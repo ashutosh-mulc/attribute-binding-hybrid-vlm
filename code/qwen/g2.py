@@ -190,7 +190,7 @@ def main():
                         grp.append(k)
             X, y, sh, grp = np.array(X), np.array(y), np.array(sh), np.array(grp)
             corr = np.zeros(len(y))
-            for tr, te in GroupKFold(5).split(X, y, grp):
+            for tr, te in GroupKFold(min(5, len(ids))).split(X, y, grp):
                 for s in np.unique(sh[te]):
                     trs, tes = tr[sh[tr] == s], te[sh[te] == s]
                     if len(np.unique(y[trs])) < 2:

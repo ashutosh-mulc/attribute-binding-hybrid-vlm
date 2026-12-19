@@ -1,0 +1,14 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E005"
+title: "Length-aware (log-N) query scaling as a training-free fix (G4)"
+description: "SSMax-style scaling of caption/answer attention queries in the 6 softmax-attention layers of Qwen3.5-0.8B, with a blank 1792-px image before the target."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G4): code/qwen/g4.py, tune dev 2100-2149, evaluate dev 2000-2099"
+    executed: false
+    result_file: null
+    metric: "gate/pass"
+negative_results: []
+known_limitations:
+  - "Gate tier; launched before G1/G2/G3 were decided (human override); no paper numbers come from it."

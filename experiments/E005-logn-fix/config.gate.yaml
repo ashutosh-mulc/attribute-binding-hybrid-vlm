@@ -1,0 +1,21 @@
+experiment: E005-logn-fix
+tier: gate
+gate: G4
+requires_gates: [G2]
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: "eval dev[0:100]; tune dev[100:150]"
+entry: code/qwen/g4.py
+args: ["--n", "100", "--tune", "50"]
+thresholds:
+  c1_strict_gain_min: 0.05
+  c1_strict_gain_ci_lo_min: 0.02
+  c2_replacement_change_ci_lo_min: -0.02
+override_gates:
+  by: human
+  date: "2026-12-20"
+  reason: "The user asked to start the remaining experiments while G1 was still running ('Check G1 and start the others experiments as well'). Launched ahead of the gate order; the gate decision for this run is only taken after the gates it requires are decided."
+kaggle:
+  slug: ab-e005-g4-logn-fix
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]

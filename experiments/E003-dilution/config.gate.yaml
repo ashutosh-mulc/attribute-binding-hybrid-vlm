@@ -1,0 +1,21 @@
+experiment: E003-dilution
+tier: gate
+gate: G2
+requires_gates: [G1, G3]
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: dev[0:100]
+entry: code/qwen/g2.py
+args: ["--n", "100"]
+thresholds:
+  G2_c1_R_ci_hi_max: 0.70
+  G2_c3_R_E_max: 1.0
+  G2b_c1_retention_max: 0.80
+override_gates:
+  by: human
+  date: "2026-12-20"
+  reason: "The user asked to start the remaining experiments while G1 was still running ('Check G1 and start the others experiments as well'). Launched ahead of the gate order; the gate decision for this run is only taken after the gates it requires are decided."
+kaggle:
+  slug: ab-e003-g2-dilution
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]

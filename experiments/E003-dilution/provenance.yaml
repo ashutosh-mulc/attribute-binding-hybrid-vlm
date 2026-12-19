@@ -1,0 +1,14 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E003"
+title: "Binding dilution with decoder-side visual-token count; DeltaNet state retention (G2, G2b)"
+description: "Blank images before/after the target (target tokens identical), canvas growth, and probes on the Gated DeltaNet recurrent state, for Qwen3.5-0.8B."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G2, G2b): code/qwen/g2.py on dev seeds 2000-2099"
+    executed: false
+    result_file: null
+    metric: "gate/G2_pass, gate/G2b_pass"
+negative_results: []
+known_limitations:
+  - "Gate tier on 100 dev scenes; no paper numbers come from it."

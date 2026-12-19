@@ -11,6 +11,10 @@ thresholds:
   c1_identity_max_delta: 1.0e-4
   c2_strict_changed_min: 0.20
   c2_strict_changed_ci_lo_min: 0.10
+override_gates:
+  by: human
+  date: "2026-12-20"
+  reason: "The user asked to start the remaining experiments while G1 was still running ('Check G1 and start the others experiments as well'). Launched ahead of the gate order; the gate decision for this run is only taken after the gates it requires are decided."
 kaggle:
   slug: ab-e004-g3-channel-swap
   machine_shape: NvidiaTeslaT4

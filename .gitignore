@@ -8,3 +8,6 @@ __pycache__/
 
 # Generated Kaggle bundles (rebuilt from git by scripts/kaggle_run.py)
 build/
+
+# large result arrays (features, states) stay on disk, not in git
+results/**/*.npz

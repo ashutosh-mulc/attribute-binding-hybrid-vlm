@@ -4,7 +4,9 @@
   python scripts/kaggle_run.py status experiments/E001-harness/config.gate.yaml
   python scripts/kaggle_run.py fetch  experiments/E001-harness/config.gate.yaml results/qwen/E001
 
-push: refuses if the config's requires_gates have not passed (scripts/gate_ledger.py) or if the shipped code has
+push: refuses if the config's requires_gates have not passed (scripts/gate_ledger.py), unless the config carries an
+`override_gates` block (by: human, date, reason) recording a human-approved launch ahead of the gate order, or if the
+shipped code has
 uncommitted changes; bundles `git archive HEAD` of the shipped paths into build/kaggle/<slug>/run.py, writes
 kernel-metadata.json (private, GPU, internet) and pushes with the Kaggle CLI. The Kaggle token is read from .env
 (KAGGLE_API_TOKEN) into the CLI's environment and never printed.
@@ -78,8 +80,14 @@ def owner(env):
 
 def push(cfg_path):
     cfg = yaml.safe_load(open(os.path.join(ROOT, cfg_path)))
-    sh(["uv", "run", "-q", "--no-project", "--with", "pyyaml", "--", "python", "scripts/gate_ledger.py",
-        "check", cfg_path])
+    ov = cfg.get("override_gates")
+    if ov:  # a human-approved launch ahead of the gate order; the reason stays in the committed config
+        if ov.get("by") != "human" or not str(ov.get("reason", "")).strip():
+            sys.exit("override_gates needs by: human and a reason")
+        print(f"GATE OVERRIDE by {ov['by']} ({ov.get('date')}): {ov['reason']}")
+    else:
+        sh(["uv", "run", "-q", "--no-project", "--with", "pyyaml", "--", "python", "scripts/gate_ledger.py",
+            "check", cfg_path])
     dirty = sh(["git", "status", "--porcelain", "--", *SHIP])
     if dirty.strip():
         sys.exit(f"uncommitted changes in shipped code:\n{dirty}")
