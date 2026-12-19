@@ -40,5 +40,29 @@ Unlocks: E004 main (test split, 4B replication); G2's attribution of dilution to
 Cost: about 0.3 GPU h (about 70 short continuations per scene).
 
 ## Results
+Run: Kaggle script kernel `ab-e004-g3-channel-swap` v1, Tesla T4, commit 50c00e5, launched under a recorded human
+override before G1 was decided. 568 s of measurement. Summary: results/qwen/E004/out/g3_summary.json.
+
+| Check | Result | Pass |
+|---|---|---|
+| c1 identity | same-image channel mix vs unmixed continuation: max delta 0.0 (route error vs plain forward 6.3e-5, logged) | yes |
+| c2 localization | attention swap changes the strict decision on 0.89 [0.82, 0.95] of scenes; DeltaNet swap on 0.05 [0.01, 0.10] | yes |
+
+Unswapped (100 scenes): pairing 0.98, choice 0.92, strict 0.87, mean H 7.99.
+
+| Swap from the twin | H ratio [95% CI] (-1 = full transfer) | Pairing changed | Strict changed |
+|---|---|---|---|
+| attention KV, all 6 layers | -0.993 [-0.998, -0.988] | 1.00 | 0.89 |
+| DeltaNet states, all 18 layers | +0.993 [0.988, 0.998] | 0.00 | 0.05 |
+| both (= the twin) | -1.000 (max delta to the twin's own scores 0.0) | 1.00 | 0.88 |
+| attention layer 3 | +0.96 | 0.00 | 0.04 |
+| attention layer 7 | **-0.75** [-0.78, -0.72] | 0.99 | 0.87 |
+| attention layer 11 | +0.84 | 0.01 | 0.08 |
+| attention layers 15, 19, 23 | +1.00 | 0.00 | <= 0.01 |
+| any single DeltaNet block | +0.99 to +1.00 | 0.00 | <= 0.03 |
 
 ## Gate decision
+2026-12-20: **G3 passed** on its own criteria (c1, c2). It ran ahead of G1 under a human override; G1 then failed, so
+how G3 is used depends on the user's pivot decision. Reading: what the caption learns about which colour goes with
+which shape comes entirely through the softmax-attention KV (mostly the second attention layer, layer 7); swapping
+all 18 Gated DeltaNet states between the twins changes nothing.

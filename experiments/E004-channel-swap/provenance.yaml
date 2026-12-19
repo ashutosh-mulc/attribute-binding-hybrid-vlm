@@ -6,9 +6,10 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
 planned_vs_executed:
   - planned: "Gate tier (G3): code/qwen/g3.py on dev seeds 2000-2099"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: results/qwen/E004/out/g3_summary.json
     metric: "gate/pass"
-negative_results: []
+negative_results:
+  - "Swapping all 18 Gated DeltaNet states between twins leaves H unchanged (ratio +0.99): the DeltaNet state does not carry binding to the caption in this setting."
 known_limitations:
   - "Gate tier on 100 dev scenes; no paper numbers come from it."

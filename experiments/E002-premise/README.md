@@ -61,5 +61,44 @@ Unlocks: G3, G2.
 Cost: about 0.5 GPU h (E001: 0.09 s per base forward; 1024-px canvas and arm-D forwards 0.5-3 s).
 
 ## Results
+Run: Kaggle script kernel `ab-e002-g1-premise` v1, Tesla T4, torch 2.11.0+cu130, transformers 5.27.1, no fla kernels.
+Commit 268cb7d. 785 s of measurement, 27 min wall. Summary: results/qwen/E002/out/g1_summary.json (features in
+g1_features.npz, kept out of git).
+
+| Check | Result | Pass |
+|---|---|---|
+| c1 present | `obj` probe max 0.48 over the 25 depths (layer 19); bag-of-words control 0.50 | **no** |
+| c2 recognition | colour-replacement choice 0.997 [0.99, 1.00] (300 decisions) | yes |
+| c3 not fully read | no regime qualifies (below) | **no** |
+
+Probe accuracy on the 4 held-out shape pairs (31 scenes, 124 examples), at the decoder input and after layers
+0-23 (best depth in brackets):
+
+| Pool | Max | Reading |
+|---|---|---|
+| `obj` (equal-weight object cells) | 0.48 (19) | at the bag-of-words ceiling at every depth (0.34-0.48) |
+| `union` (area-weighted cells) | 0.48 (4) | same |
+| `img` (all 64 tokens) | 0.56 (15) | barely above the ceiling |
+| `named` (the shape's own cells) | 0.83 (decoder input), falls to 0.65-0.69 by the last layers | local colour is there |
+| `read` (answer position of "What color is the <shape>?") | 1.00 (from layer 15 on) | the model has bound the answer |
+
+Colour QA: 0.975 [0.96, 0.99] among the two colours present (0.98 on held-out-pair scenes), 0.975 among all six.
+
+| Regime | Pairing | Choice | Strict [95% CI] | Mean H | Mean max(\|A\|,\|B\|) |
+|---|---|---|---|---|---|
+| base (256 px) | 0.99 | 0.95 | 0.90 [0.85, 0.95] | 8.16 | 1.20 |
+| canvas1024 | 1.00 | 0.99 | 0.99 [0.98, 1.00] | 8.84 | 0.80 |
+| distractor | 0.98 | 0.89 | 0.86 [0.80, 0.91] | 6.31 | 1.34 |
+
+Lesson checks: image-token states are identical for the two questions about the same image (max delta 0.0, L1).
+Encoding path (L2, 20 scenes, blank 1792-px image before the target): joint vs per-image encoding moves s by at most
+7.2e-4 and H by at most 3.2e-4 (relative 1.5e-4, mean H about 8); no strict decision changes; repeat floor 0.0. The
+G0b c6 drift is therefore about four orders of magnitude below the effects we measure.
 
 ## Gate decision
+2026-12-20: **G1 failed** on c1 and c3 (c2 passed). Recorded in the ledger; this is a result, not a rerun case.
+What it shows (dev, gate tier): binding is *not* linearly decodable from the visual tokens, pooled over the objects
+or the whole image, at any depth (at the bag-of-words ceiling), while each object's own cells carry its colour; yet
+the model reads binding almost perfectly (QA 0.975; answer-position probe 1.00; strict 0.86-0.99, and growing the
+canvas to 1024 px does not hurt). Pre-registered on-fail: (human) pivot. Decision pending with the user. G3 (run
+under a human override before this decision) localizes the read to the softmax-attention layers.

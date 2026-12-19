@@ -6,9 +6,10 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
 planned_vs_executed:
   - planned: "Gate tier (G1): code/qwen/g1.py on dev seeds 2000-2149"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: results/qwen/E002/out/g1_summary.json
     metric: "gate/pass"
-negative_results: []
+negative_results:
+  - "G1 failed (c1, c3): binding not linearly decodable from pooled visual tokens at any depth (max 0.48 vs bag-of-words ceiling 0.50), and read almost perfectly in all three regimes (strict 0.86-0.99, QA 0.975)."
 known_limitations:
   - "Gate tier on 150 dev scenes; max-over-depth probe accuracies are optimistic; no paper numbers come from it."
