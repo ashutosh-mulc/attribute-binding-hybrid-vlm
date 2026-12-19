@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{bm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dI}{\Delta_{I}}
+\newcommand{\dT}{\Delta_{T}}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+\newcommand{\tbd}[1]{\textcolor{red}{#1}}
+
+\title{Where Contrastive Vision--Language Models Lose Attribute Binding}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sec_abstract}
+\end{abstract}
+
+\input{sec_body}
+
+\bibliography{refs}
+
+\appendix
+\input{sec_appendix}
+
+\end{document}

@@ -1,0 +1,152 @@
+\section{Introduction}
+
+Attribute binding, knowing that the square is red and the circle is blue rather than the reverse, is a textbook test of compositional meaning \citep{treisman1980feature,smolensky1990tensor,greff2020binding}. Contrastive dual encoders such as CLIP \citep{radford2021clip} and SigLIP \citep{zhai2023siglip} fail it: on controlled scenes their preference between a caption and its attribute swap is at chance, and natural-image benchmarks built from swaps remain far from solved \citep{yuksekgonul2023aro,hsieh2023sugarcrepe,lewis2024clipbind}. Figure~\ref{fig:teaser} shows the failure in its simplest form: given a red square and a blue circle, CLIP B/32 prefers \emph{a blue square}.
+
+A natural explanation is that pooling into a single vector destroys the structure, so that each embedding is a bag of words \citep{yuksekgonul2023aro,kamath2023text}. Recent work rejects this account. Linear probes recover attribute--object pairs from either tower in isolation \citep{koishigarina2026bow}, scene embeddings decompose additively into object components \citep{uselis2026bind}, and an information-theoretic analysis places a substantial part of the binding information in the pooled token \citep{huang2026formalizing}. The information is present. What remains open is \emph{where} it is lost on the way to a similarity score, and what role the linguistic form of the caption plays in that loss. These two questions are the subject of this paper.
+
+We make the question precise with an exact identity (\S\ref{sec:framework}). For a swap quadruple (two images, two captions), the difference between correct and incorrect pairings equals \(\ip{\dI}{\dT}=\|\dI\|\,\|\dT\|\cos\theta\), where \(\dI\) and \(\dT\) are the swap directions of the two towers. All bag-of-words terms cancel. Binding can therefore fail for three separable reasons: the image tower writes little energy along the swap (\(\|\dI\|\) small), the text tower does (\(\|\dT\|\) small), or the two directions are misaligned (\(\cos\theta\approx 0\)). We measure all three across seven encoders, four datasets, and the layers, heads, and weights of the towers.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_teaser_maps.pdf}
+\caption{Binding failure in CLIP B/32. Columns 2--5 show dense patch--phrase similarity (MaskCLIP read-out, shared colour scale per row); titles give the pooled image--text cosine. The dense maps localise \emph{red}, \emph{square}, \emph{blue}, and \emph{towels} correctly, yet the pooled score prefers the swapped caption (\emph{a blue square}, bold) for the synthetic scene and is indifferent for the COCO image from SugarCrepe.}
+\label{fig:teaser}
+\end{figure*}
+
+Our findings are as follows.
+\textbf{(i) The bottleneck is angular.} Binding is decodable at \(\geq\)0.97 from every embedding we test, and swap energy is of the same order as concept energy, but image and text swap directions are nearly orthogonal (matched cosine 0.01--0.04, against 0.46--0.70 for concepts; \S\ref{sec:geometry}).
+\textbf{(ii) Syntax sets salience and shapes the code.} Prenominal adjectives yield about twice the swap energy of relative, predicative, or participial frames; binding weakens with dependency distance; head-final noun phrases compose the attribute at the noun, whereas postnominal frames leave two opposed positional codes. The binding direction is construction-specific: a read-out fitted on prenominal captions transfers to postnominal paraphrases at chance. These effects hold for causal and bidirectional towers and track caption statistics (84\% of COCO adjectives are prenominal; \S\ref{sec:ling}).
+\textbf{(iii) Mechanisms differ by tower.} SigLIP relies on a redundant pair of layer-1 heads that attend from nouns to modifiers; CLIP binding is distributed. Projection heads are neutral, and image-side binding is written by late heads into directions near-orthogonal to the text binding subspace (\S\ref{sec:mech}).
+\textbf{(iv) Linear alignment works in-domain but does not transfer.} A linear map fitted on a few hundred synthetic swaps raises held-out alignment from 0.03 to 0.73; maps fitted on natural captions give a few points on benchmarks, do not change synthetic binding at all, and hurt paraphrases (\S\ref{sec:repair}).
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Compositionality benchmarks.} ARO \citep{yuksekgonul2023aro}, Winoground \citep{thrush2022winoground}, SugarCrepe \citep{hsieh2023sugarcrepe}, and SugarCrepe++ \citep{dumpala2024sugarcrepepp} measure sensitivity to word order, attribute swaps, and paraphrase. We add image-agnostic and shuffled-image controls, as earlier benchmarks were partly solvable from text \citep{hsieh2023sugarcrepe}.
+
+\paragraph{Where binding is lost.} \citet{kamath2023text} showed that CLIP text embeddings do not support recovering compositional captions and argued that the text encoder is a bottleneck. \citet{lewis2024clipbind} found that CLIP composes single objects but fails at two-object binding. \citet{koishigarina2026bow} probed both towers, found binding linearly present, and trained a linear map on text embeddings (LABCLIP). \citet{uselis2026bind} attributed the failure to a high-complexity binding function that the two encoders fit differently, and \citet{huang2026formalizing} quantified binding information with an information-theoretic probe. \citet{kang2025clipideal} proved that cosine similarity cannot jointly represent several compositional properties and proposed dense similarity maps. We add an exact salience--angle decomposition, a localisation in layers, heads, and weights, and a linguistic account of text-side binding.
+
+\paragraph{Probing and linguistics.} We follow good practice on probe design \citep{hewitt2019control,belinkov2022probing} by fixing the bag-of-words ceiling of every probe at exactly 0.5 and by separating information (standardised features) from salience (features at the scale used for matching). Our dependency-distance analysis connects to dependency locality in human processing \citep{gibson1998locality,futrell2015dlm}, and our head analysis to work on syntactic attention in text encoders \citep{clark2019bert,hewitt2019structural}. For mechanism we use activation patching \citep{meng2022rome,zhang2024patching} and the additive decomposition of CLIP's image representation into heads \citep{gandelsman2024interpreting,elhage2021framework}.
+
+\section{A Salience--Angle Decomposition}
+\label{sec:framework}
+
+Let \(\hat{\imath}(x)\) and \(\hat t(c)\) be the unit-norm image and text embeddings and \(s(x,c)=\ip{\hat\imath(x)}{\hat t(c)}\). A \emph{swap quadruple} consists of an image \(x^{+}\) and its attribute-swapped twin \(x^{-}\) (same objects, same positions, colours exchanged), with captions \(c^{+}\) and \(c^{-}\). Define the swap directions \(\dI=\hat\imath(x^{+})-\hat\imath(x^{-})\) and \(\dT=\hat t(c^{+})-\hat t(c^{-})\).
+
+\begin{proposition}\label{prop:identity}
+For every swap quadruple,
+\begin{align*}
+G &\equiv s(x^{+}\!,c^{+})+s(x^{-}\!,c^{-})-s(x^{+}\!,c^{-})-s(x^{-}\!,c^{+})\\
+  &= \ip{\dI}{\dT} = \|\dI\|\,\|\dT\|\,\cos\theta .
+\end{align*}
+\end{proposition}
+The proof is bilinearity of the inner product. The identity holds to \(10^{-7}\) numerically on our data. \(G>0\) is the Winoground-style group criterion; text-choice accuracy, \(s(x^{+}\!,c^{+})>s(x^{+}\!,c^{-})\), equals \(\ip{\hat\imath(x^{+})}{\dT}>0\), where \(\hat\imath(x^{+})=\tfrac12(\hat\imath(x^{+})+\hat\imath(x^{-}))+\tfrac12\dI\) and the first term is shared by both twins. Whatever an encoder knows about the bag of words therefore cancels in \(G\), and binding can only enter through three numbers: two \emph{saliences} \(\|\dI\|\), \(\|\dT\|\) and one \emph{alignment} \(\cos\theta\). Replacing a swap by a concept change (recolouring one object) defines \(\Gamma_I,\Gamma_T\) and the same three factors for concepts, which serve as a within-model reference.
+
+For sets of quadruples we also compare subspaces. Let \(B_I\) and \(B_T\) be the top-\(k\) right singular vectors of the stacked \(\dI\) and \(\dT\). The cosines of the principal angles between \(B_I\) and \(B_T\) are the singular values of \(B_I^{\top}B_T\) \citep{bjorck1973angles}; for random \(k\)-dimensional subspaces of \(\mathbb{R}^d\) the mean squared cosine is \(k/d\).
+
+\paragraph{Information versus salience.} A linear probe on standardised features measures whether binding is \emph{present}; standardisation rescales low-variance directions, which cosine matching does not do. We therefore also report a probe on the unit-norm embeddings with fixed regularisation (\(C=10\)), which is sensitive to the scale at which binding is written, together with \(\|\dT\|\) itself. Both probes predict the colour of a given shape and are trained and tested on scenes together with their swapped twins. Twins share the bag of words and differ in the answer, so any bag-of-words representation scores exactly 0.5; we verified this with a one-hot bag-of-words control.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Models.} OpenAI CLIP ViT-B/32, B/16, and L/14 \citep{radford2021clip}; LAION-2B CLIP B/32 \citep{schuhmann2022laion,cherti2023scaling}; MetaCLIP B/32 \citep{xu2024metaclip}; SigLIP B/16 \citep{zhai2023siglip}; and SigLIP 2 B/16 \citep{tschannen2025siglip2}. CLIP text towers are causal and pool the end-of-text token; SigLIP text towers are bidirectional and pool the last position. All forward passes are re-implemented for inspection and editing (features match the reference to \(5\times10^{-6}\)).
+
+\paragraph{Synthetic scenes.} Each scene contains two coloured shapes (six colours, six shapes, distinct per scene) at jittered positions in a \(2\times2\) layout. Every scene has a swap twin and a concept twin (one object recoloured with an unused colour). Captions are generated in five frames: prenominal (\emph{a red square and a blue circle}), relative clause (\emph{a square that is red \dots}), predicative (\emph{the square is red \dots}), participial (\emph{a square colored red \dots}), and prepositional (\emph{a square with red color \dots}). A construction battery (\S\ref{sec:ling}) adds twelve further frames. We use 1{,}200 scenes for B/32, 900 for the other base models, and 500 for L/14.
+
+\paragraph{Natural images.} SugarCrepe (all seven splits; \citealp{hsieh2023sugarcrepe}), SugarCrepe++ paraphrases \citep{dumpala2024sugarcrepepp}, and 2{,}000 items of ARO VG-Attribution \citep{yuksekgonul2023aro}, all scored by text choice. Fitting data for read-outs (\S\ref{sec:repair}) come from the 3{,}440 COCO val2017 images \citep{lin2014coco} that SugarCrepe does not use, with negatives generated by a dependency parser \citep{honnibal2020spacy}: attribute swaps between two \emph{amod} dependents of different nouns, same-class attribute replacements, noun swaps, and inserted attributes.
+
+\section{Binding Is Encoded and Salient but Misaligned}
+\label{sec:geometry}
+
+\input{tab_main}
+
+Table~\ref{tab:main} summarises the synthetic results. Three facts hold for every model. First, binding is present: the standardised probe decodes the colour of each shape from the image embedding at 0.99--1.00 and from the text embedding at \(\geq\)0.97 in every frame. Second, it is cross-modally unread: text-choice accuracy on swaps is 0.50--0.55 while concept replacements are solved at 0.99--1.00. Third, the swap is not faint. The image swap energy \(\|\dI\|\) is 0.13--0.27 on the unit sphere, 0.46--0.78 of the concept energy \(\|\Gamma_I\|\), and the prenominal text swap energy \(\|\dT\|\) is 0.30--0.56 of \(\|\Gamma_T\|\).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_geometry.pdf}
+\caption{Geometry of the swap margin. (a) Principal-angle cosines between image and text difference subspaces (\(k=8\)); binding subspaces are as aligned as random subspaces, while concept subspaces share about five strongly aligned directions. (b) Mean cosine between matched image and text difference vectors per model. (c) Text salience by frame for CLIP B/32 compared with image salience.}
+\label{fig:geometry}
+\end{figure*}
+
+The angle explains it (Figure~\ref{fig:geometry}). The cosine between matched image and text swap directions is 0.01--0.04 in every model, compared with 0.46--0.70 for concept changes. At the level of subspaces, the eight principal cosines between \(B_I\) and \(B_T\) track those of random subspaces, whereas concept subspaces share five directions with cosines of 0.62--0.83 followed by a sharp drop, one fewer than the number of colours, as expected for a simplex of colour prototypes. The mean squared cosine at \(k=8\) is 0.024--0.047 for binding and 0.32--0.45 for concepts (random: \(k/d=0.010\)--0.016). Through Proposition~\ref{prop:identity}, the alignment factor is 16 to 45 times smaller for binding than for concepts, while each salience factor differs by at most a factor of 3.3.
+
+\section{Syntax Controls Text-Side Salience}
+\label{sec:ling}
+
+Although binding is decodable in every frame, the energy at which it is written differs sharply between frames (Figure~\ref{fig:geometry}c). We map this dependence with a construction battery of twelve frames (Figure~\ref{fig:ling}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_ling.pdf}
+\caption{Construction battery. (a) Text swap salience \(\|\dT\|\) per construction, averaged over models (dots: individual models). (b) Salience-sensitive probe accuracy (thin lines: models; bold: mean) and mean relative salience against adjective--noun dependency distance (\emph{a red big shiny square}). (c) Swap text-choice accuracy against text salience for every model and frame: with the frozen cosine score (gray) accuracy stays at chance whatever the salience; with a linear map fitted on 70\% of the scenes (blue, held-out scenes) it rises to 0.81--0.94 for prenominal and relative frames alike.}
+\label{fig:ling}
+\end{figure*}
+
+\paragraph{Head-final noun phrases.} Prenominal frames (\emph{a red square}, also with \emph{next to} or as two sentences) have the largest swap energy, roughly twice that of relative clauses, predicatives, possessive paraphrases (\emph{the square's color is red}), and \emph{of}-phrases. Mixed captions fall in between. The salience-sensitive probe follows the same ranking (0.91--0.99 for prenominal captions against 0.52--0.74 for the four postnominal frames across models), while the information probe stays at or above 0.97 everywhere. Averaged over the four postnominal frames, the swap energy is 0.47--0.57 of the prenominal energy in six models and 0.81 in SigLIP 2.
+
+\paragraph{Dependency distance.} Inserting neutral adjectives between the colour and its noun (\emph{a red big shiny square}) weakens binding with distance (Figure~\ref{fig:ling}b). The salience-sensitive probe falls monotonically in every model, from 0.94--1.00 at distance one to 0.58--0.80 at distance four. Raw swap energy drops from distance one to two in every model (by 19--41\%) and keeps falling in the OpenAI models (CLIP B/32: 0.23, 0.15, 0.13, 0.11), but plateaus in the others, where the inserted words add swap energy that the probe does not read as binding. The decay mirrors the cost of long dependencies in human sentence processing \citep{gibson1998locality} and the preference of natural languages for short ones \citep{futrell2015dlm}.
+
+\paragraph{Not an artefact of causal masking.} A causal tower might favour modifiers that precede their head, since only then can the noun attend to them. SigLIP and SigLIP 2, whose text towers are bidirectional, show the same asymmetry (Table~\ref{tab:main}). The construction statistics of the training distribution offer a simpler account: in 12{,}000 COCO captions, 84.1\% of adjectives are prenominal attributive, 2.1\% are predicative, and \emph{that is}/\emph{which is} relative clauses occur in 2.6\% of captions; for colour terms, predicative uses are 0.9\%. The towers write binding saliently in the construction that dominates the captions they were trained on.
+
+\paragraph{Construction-specific binding codes.} The same proposition is bound along different directions in different constructions (Figure~\ref{fig:frames}). In the five CLIP-family towers the swap direction of a prenominal caption has a mean cosine of 0.05--0.47 with the swap directions of the four postnominal paraphrases of the same scene, whereas the postnominal frames are closer to one another (0.32--0.75). A linear read-out fitted on one frame (\S\ref{sec:repair}) reaches 0.72--0.94 on held-out scenes in that frame, but transfers from prenominal to postnominal captions at 0.44--0.51, that is, at chance. The bidirectional SigLIP towers are more construction-invariant (prenominal--postnominal cosines 0.50--0.55, transfer 0.58--0.59) but far from invariant. Text-side binding is thus not a property of the proposition alone: it is a property of the proposition in a particular syntactic form.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_frames.pdf}
+\caption{Construction specificity of text-side binding. (a, b) Mean cosine between the text swap directions of the same scene described in two frames (pre: prenominal; rel: relative clause; pred: predicative; part: participial; with: prepositional). (c, d) Text-choice accuracy on held-out scenes of a linear read-out \(M\) fitted on one frame (rows) and applied to another (columns); 0.5 is chance.}
+\label{fig:frames}
+\end{figure*}
+
+\paragraph{Natural captions.} SugarCrepe swaps are almost all prenominal; SugarCrepe++ has only 39 predicative paraphrases, and the comparison is mixed: CLIP B/32, B/16, L/14, and LAION score predicative paraphrases 5--12 points lower than attributive ones (e.g.\ 0.49 against 0.61 for CLIP B/32), whereas MetaCLIP and the two SigLIP towers score them 5--13 points higher. Salience alone, however, does not produce cross-modal binding. Figure~\ref{fig:ling}c plots swap accuracy against text salience for all models and frames: with the cosine score, accuracy is at chance across a threefold range of salience, and with a linear read-out it is high across the same range. Salience matters only once the angle is non-zero. Finally, the text towers are more sensitive to surface form than to binding: in CLIP B/32 a meaning-preserving paraphrase is farther from the original caption (cosine 0.934) than the attribute swap that changes its meaning (0.950).
+
+\section{Inside the Towers}
+\label{sec:mech}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_text_internals.pdf}
+\caption{Text tower of CLIP B/32. (a) Relative swap distance at the pooled position after each layer. (b, c) Activation patching: the residual at (layer, token) is replaced by its value under the colour-swapped caption, and the cell shows the fraction of the full swap difference recovered in the final embedding along the swap direction (values outside \([-1,1]\) are printed).}
+\label{fig:text}
+\end{figure*}
+
+\paragraph{Where the text tower composes.} The pooled-position swap distance separates by frame from layer 4 onwards and rises from 0.17 to 0.29 for prenominal captions in the last two layers (Figure~\ref{fig:text}a). Activation patching explains why. In a prenominal caption, patching the first colour token recovers about half of the swap effect, and from layer 2 onwards the following noun carries a further 0.22--0.38: the attribute is written into the head noun, the last word of its phrase. In a relative clause the noun precedes its modifier and carries nothing. The swap is then encoded by the two colour tokens as large, opposed effects (\(+1.5\) to \(+1.9\) and about \(-0.95\)), whose sum is small. Postnominal frames thus keep a positional code (first colour, second colour) rather than a bound attribute--noun unit, and it largely cancels at the pooled token.
+
+\paragraph{Dependency heads: distributed in CLIP, concentrated in SigLIP.} We rank text heads by attention from a noun to its adjectival dependent at dependency distance \(\geq\)2, which excludes adjacency, and replace the attention pattern of the top heads by uniform attention (Appendix~\ref{app:heads}). In CLIP B/32 the strongest such head reaches only 0.14, and knocking out the top 16 heads lowers the salience-sensitive probe from 0.95 to 0.87, less than 16 random heads do (0.81); SugarCrepe swap accuracy is unchanged within sampling noise. Binding in this causal tower is distributed. SigLIP B/16 behaves differently. Knocking out its top four heads lowers the probe from 0.92 to 0.64, the swap energy from 0.21 to 0.13, and SugarCrepe swap-attribute accuracy from 0.72 to 0.61 (300 items), while four random heads have no effect (0.92). Two of the four heads sit in layer 1, and knocking out this pair alone reproduces the full effect (0.64), although each head alone costs at most 0.05. In the bidirectional tower, a redundant pair of early heads that attend from nouns to their modifiers is necessary for binding, and the binding it enables is used cross-modally.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_image_internals.pdf}
+\caption{Image tower of CLIP B/32 on synthetic scenes. (a) Norm of each head's contribution to the swap direction \(\dI\) of the pooled embedding (linearised final LayerNorm and projection). (b) Fraction of that contribution lying in the text binding subspace \(B_T\) (\(k=8\)), relative to chance. (c) Attention of the class token in the head with the largest swap contribution.}
+\label{fig:image}
+\end{figure*}
+
+\paragraph{Where the image tower binds.} Decomposing the pooled image embedding into per-head and per-MLP contributions \citep{gandelsman2024interpreting} (reconstruction error \(10^{-6}\)) shows that the swap direction is written mainly by the last layer's heads, whose class-token attention concentrates on the two objects (Figure~\ref{fig:image}). A ridge colour-of-shape probe on the cumulative sum of contributions rises from 0.35 after layer 1 to 0.97 after layer 12. The overlap of these contributions with the text binding subspace is close to chance: energy-weighted, 1.25 times the random fraction (LAION B/32: 1.66), compared with 4.4 times (7.8) for concept contributions in the text concept subspace. The last layer writes 30\% (36\%) of the swap energy, and its heads with the largest swap contribution attend to both objects.
+
+\paragraph{The projection heads are neutral.} The linear heads that map each tower into the joint space are badly conditioned (condition number \(7\times10^{3}\) for the CLIP B/32 text head), so they could in principle suppress binding. They do not single it out: binding and concept differences receive nearly the same average gain (0.29 and 0.28 for text, 0.32 and 0.31 for image), in every frame, and their energy profiles over the singular directions of the heads nearly coincide (Appendix~\ref{app:weights}). The frame effect is already present before the head: the pre-projection swap norm is 6.7 for prenominal captions and 3.3--3.8 for postnominal ones. Misalignment is therefore produced inside the towers, not by the final linear maps.
+
+\section{Natural Benchmarks with Controls}
+\label{sec:real}
+
+\input{tab_real}
+
+Table~\ref{tab:real} reports SugarCrepe, SugarCrepe++, and ARO for all models together with two controls: the mean image embedding (an image-agnostic prior) and images shuffled within the split. On the swap splits both controls are at or below chance for every model, so the above-chance accuracy is image-dependent. It is nonetheless modest, 0.60--0.72 on swap-attribute against 0.79--0.87 on replace-attribute, which needs only concept alignment. On add-attribute the image-agnostic prior matches or beats five of seven models. SugarCrepe++ exposes the text side directly: every model scores the paraphrase lower than the original caption against the same negative, and in the text-only test the swapped negative is closer to the caption than its meaning-preserving paraphrase in 51--70\% of items (text accuracy 0.30--0.49). The text towers are more sensitive to lexical form than to the binding that changes truth conditions.
+
+\section{Can a Linear Read-Out Repair Binding?}
+\label{sec:repair}
+
+\paragraph{In-domain.} If misalignment is the bottleneck, a linear map \(M\) applied to the text swap direction should restore \(G\). We fit \(M\) by ridge regression from \(\dT\) to \(\dI\) on 70\% of the synthetic quadruples. On held-out scenes the matched cosine rises from 0.03 to 0.73 (CLIP B/32) and from 0.02 to 0.70 (SigLIP B/16), and text-choice accuracy with the mapped score rises from 0.52 to 0.94 and from 0.57 to 0.88. On shape pairs never seen in fitting the gains persist (0.87 and 0.83; 0.81--0.93 across the seven models, against 0.45--0.63 without the map). The misalignment is, to first order, a fixed linear rotation that compositionally generalises within the domain.
+
+\paragraph{Across domains.} Natural images lack swap twins, so \(M\) must be estimated from captions. We compare two estimators fitted on the disjoint COCO images with parser-generated negatives: (a) a closed-form one-step estimator, \(A=I+\alpha\,\mathbb{E}[(\hat\imath-\bar\imath)(\hat t^{+}-\hat t^{-})^{\top}]\), the regularised maximiser of \(\sum\ip{\hat\imath}{A(\hat t^{+}-\hat t^{-})}-\tfrac{1}{2\alpha}\|A-I\|_F^2\), optionally restricted to the text binding subspace; and (b) a LABCLIP-style linear map trained by gradient descent with hard negatives \citep{koishigarina2026bow}. Hyperparameters are selected on held-out COCO images.
+
+\input{tab_repair_small}
+
+Table~\ref{tab:repair} shows the outcome. The LABCLIP-style map gains 4.4--10.7 points on swap-attribute and 4.7--20.1 on ARO but loses 3.6--9.5 on SugarCrepe++ paraphrases: it learns the surface form of the fitting captions, in line with \S\ref{sec:ling}. The closed-form estimator helps mainly on ARO (\(+4.9\) to \(+17.4\)), whose template captions (\emph{the open door and the crouched man}) resemble parser-generated swaps, and it lowers add-attribute accuracy and retrieval; a one-step estimate of the alignment from natural captions is therefore not a usable repair. Transfer fails in both directions. Applying the COCO-fitted maps to the synthetic scenes leaves swap accuracy between 0.48 and 0.57 for every model and frame and leaves the matched cosine unchanged (0.033 for CLIP B/32 before and after; Appendix~\ref{app:transfer}). Conversely, in a preliminary experiment a bilinear read-out fitted on 800 synthetic scenes improved SugarCrepe swap-attribute accuracy of CLIP B/32 by at most 1.7 points while lowering replace-attribute accuracy by 2.8 points. A linear map suffices when fitted on the distribution where it is used; transfer across caption distributions and constructions is the open problem, consistent with the high-complexity binding function described by \citet{uselis2026bind}.
+
+\section{Conclusion}
+
+Both towers of contrastive encoders encode attribute binding saliently, but in nearly orthogonal directions, while concept directions align. Syntax governs the text side: head-final noun phrases compose the attribute at the noun; other constructions leave weaker, construction-specific codes. Binding should be measured by the cross-modal angle, and negatives should vary construction.
+
+\section*{Limitations}
+
+Our controlled scenes use two objects, six colours, and six shapes; binding with more objects, relations, or non-colour attributes is tested only through natural benchmarks. All experiments run on CPUs, which limited us to base-size models plus CLIP L/14, to 2{,}000 ARO items, and to subsets of the fitting data for L/14. Winoground and ColorSwap, which provide natural image twins, are gated and were not available to us, so the angle analysis on natural images relies on text-side swaps. The linguistic analysis covers English only; languages with postnominal adjectives as the default order would test the distributional account directly. Probes measure decodability, not use; our causal evidence comes from patching and head knock-outs in the text tower and from additive decomposition in the image tower.

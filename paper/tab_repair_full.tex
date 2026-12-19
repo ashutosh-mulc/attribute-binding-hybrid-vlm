@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ll ccccccc}
+\toprule
+Model & read-out & swap-att & swap-obj & repl.-att & add-att & SC++ para. & ARO VG-A & R@1 \\
+\midrule
+CLIP B/32 & frozen & 0.64 & 0.61 & 0.80 & 0.70 & 0.60 & 0.60 & 0.44 \\
+ & closed form & 0.66\,{\scriptsize\textcolor{gray}{+1.7}} & 0.64\,{\scriptsize\textcolor{gray}{+2.4}} & 0.80\,{\scriptsize\textcolor{gray}{-0.8}} & 0.54\,{\scriptsize\textcolor{gray}{-15.3}} & 0.50\,{\scriptsize\textcolor{gray}{-9.5}} & 0.65\,{\scriptsize\textcolor{gray}{+4.9}} & 0.30\,{\scriptsize\textcolor{gray}{-13.8}} \\
+ & LABCLIP-style & 0.68\,{\scriptsize\textcolor{gray}{+4.4}} & 0.62\,{\scriptsize\textcolor{gray}{+0.8}} & 0.82\,{\scriptsize\textcolor{gray}{+1.8}} & 0.78\,{\scriptsize\textcolor{gray}{+8.7}} & 0.55\,{\scriptsize\textcolor{gray}{-4.5}} & 0.66\,{\scriptsize\textcolor{gray}{+5.4}} & 0.50\,{\scriptsize\textcolor{gray}{+5.9}} \\
+\midrule
+CLIP B/16 & frozen & 0.65 & 0.60 & 0.81 & 0.67 & 0.60 & 0.62 & 0.48 \\
+ & closed form & 0.64\,{\scriptsize\textcolor{gray}{-0.6}} & 0.61\,{\scriptsize\textcolor{gray}{+1.2}} & 0.75\,{\scriptsize\textcolor{gray}{-6.9}} & 0.49\,{\scriptsize\textcolor{gray}{-18.2}} & 0.47\,{\scriptsize\textcolor{gray}{-12.8}} & 0.69\,{\scriptsize\textcolor{gray}{+6.3}} & 0.21\,{\scriptsize\textcolor{gray}{-27.0}} \\
+ & LABCLIP-style & 0.70\,{\scriptsize\textcolor{gray}{+4.7}} & 0.67\,{\scriptsize\textcolor{gray}{+7.3}} & 0.82\,{\scriptsize\textcolor{gray}{+0.6}} & 0.80\,{\scriptsize\textcolor{gray}{+13.2}} & 0.56\,{\scriptsize\textcolor{gray}{-3.6}} & 0.67\,{\scriptsize\textcolor{gray}{+4.7}} & 0.51\,{\scriptsize\textcolor{gray}{+3.1}} \\
+\midrule
+LAION B/32 & frozen & 0.68 & 0.61 & 0.82 & 0.78 & 0.61 & 0.59 & 0.56 \\
+ & closed form & 0.64\,{\scriptsize\textcolor{gray}{-4.5}} & 0.63\,{\scriptsize\textcolor{gray}{+1.6}} & 0.77\,{\scriptsize\textcolor{gray}{-5.8}} & 0.66\,{\scriptsize\textcolor{gray}{-11.8}} & 0.52\,{\scriptsize\textcolor{gray}{-8.9}} & 0.71\,{\scriptsize\textcolor{gray}{+11.8}} & 0.29\,{\scriptsize\textcolor{gray}{-27.1}} \\
+ & LABCLIP-style & 0.73\,{\scriptsize\textcolor{gray}{+4.8}} & 0.68\,{\scriptsize\textcolor{gray}{+6.5}} & 0.86\,{\scriptsize\textcolor{gray}{+3.2}} & 0.86\,{\scriptsize\textcolor{gray}{+7.8}} & 0.53\,{\scriptsize\textcolor{gray}{-8.7}} & 0.65\,{\scriptsize\textcolor{gray}{+5.8}} & 0.57\,{\scriptsize\textcolor{gray}{+1.1}} \\
+\midrule
+MetaCLIP B/32 & frozen & 0.60 & 0.61 & 0.81 & 0.78 & 0.54 & 0.59 & 0.51 \\
+ & closed form & 0.62\,{\scriptsize\textcolor{gray}{+2.0}} & 0.61\,{\scriptsize\textcolor{gray}{+0.0}} & 0.77\,{\scriptsize\textcolor{gray}{-3.4}} & 0.64\,{\scriptsize\textcolor{gray}{-13.7}} & 0.50\,{\scriptsize\textcolor{gray}{-3.3}} & 0.72\,{\scriptsize\textcolor{gray}{+12.3}} & 0.33\,{\scriptsize\textcolor{gray}{-18.1}} \\
+ & LABCLIP-style & 0.68\,{\scriptsize\textcolor{gray}{+7.8}} & 0.69\,{\scriptsize\textcolor{gray}{+7.8}} & 0.85\,{\scriptsize\textcolor{gray}{+3.9}} & 0.88\,{\scriptsize\textcolor{gray}{+10.5}} & 0.46\,{\scriptsize\textcolor{gray}{-7.8}} & 0.64\,{\scriptsize\textcolor{gray}{+4.7}} & 0.52\,{\scriptsize\textcolor{gray}{+1.3}} \\
+\midrule
+SigLIP B/16 & frozen & 0.71 & 0.60 & 0.87 & 0.84 & 0.66 & 0.55 & 0.62 \\
+ & closed form & 0.70\,{\scriptsize\textcolor{gray}{-1.2}} & 0.61\,{\scriptsize\textcolor{gray}{+0.8}} & 0.81\,{\scriptsize\textcolor{gray}{-6.1}} & 0.80\,{\scriptsize\textcolor{gray}{-4.0}} & 0.59\,{\scriptsize\textcolor{gray}{-7.2}} & 0.65\,{\scriptsize\textcolor{gray}{+10.3}} & 0.44\,{\scriptsize\textcolor{gray}{-17.1}} \\
+ & LABCLIP-style & 0.82\,{\scriptsize\textcolor{gray}{+10.7}} & 0.70\,{\scriptsize\textcolor{gray}{+9.8}} & 0.90\,{\scriptsize\textcolor{gray}{+3.2}} & 0.95\,{\scriptsize\textcolor{gray}{+11.4}} & 0.56\,{\scriptsize\textcolor{gray}{-9.5}} & 0.73\,{\scriptsize\textcolor{gray}{+18.6}} & 0.63\,{\scriptsize\textcolor{gray}{+1.9}} \\
+\midrule
+SigLIP2 B/16 & frozen & 0.72 & 0.63 & 0.82 & 0.80 & 0.66 & 0.57 & 0.64 \\
+ & closed form & 0.68\,{\scriptsize\textcolor{gray}{-3.9}} & 0.65\,{\scriptsize\textcolor{gray}{+2.0}} & 0.79\,{\scriptsize\textcolor{gray}{-3.7}} & 0.56\,{\scriptsize\textcolor{gray}{-23.4}} & 0.51\,{\scriptsize\textcolor{gray}{-14.7}} & 0.74\,{\scriptsize\textcolor{gray}{+17.4}} & 0.16\,{\scriptsize\textcolor{gray}{-48.3}} \\
+ & LABCLIP-style & 0.79\,{\scriptsize\textcolor{gray}{+6.9}} & 0.71\,{\scriptsize\textcolor{gray}{+8.6}} & 0.88\,{\scriptsize\textcolor{gray}{+5.5}} & 0.92\,{\scriptsize\textcolor{gray}{+12.4}} & 0.58\,{\scriptsize\textcolor{gray}{-8.1}} & 0.77\,{\scriptsize\textcolor{gray}{+20.1}} & 0.65\,{\scriptsize\textcolor{gray}{+1.5}} \\
+\bottomrule
+\end{tabular}
+\caption{Linear read-outs fitted on COCO images disjoint from SugarCrepe with parser-generated negatives; gray numbers give the change in points. \emph{Closed form}: one-step estimator restricted to the 16-dimensional text binding subspace; \emph{LABCLIP-style}: linear text map trained with hard negatives. R@1: text-to-image retrieval among the 1{,}560 SugarCrepe images (sanity check of global alignment).}
+\label{tab:repair_full}
+\end{table*}

@@ -1,0 +1,106 @@
+# DECISIONS log — Idea 07 → ACL paper
+
+## 2026-11-27 D0. Repositioning after literature check
+- The proposal's headline diagnostic ("binding linearly present in each modality, lost cross-modally")
+  is PRIOR ART: Koishigarina, Uselis & Oh, ICLR 2026 (LABCLIP, arXiv 2502.03566); extended by
+  Uselis et al. ICML 2026 (arXiv 2605.31503, additive decomposition + binding-function complexity) and
+  Huang et al. ICML 2026 (arXiv 2606.03976, information-theoretic binding; CLS holds <50%).
+- DCSM (Kang et al., ICCV 2025) proves cosine-space impossibility results and scores on dense maps.
+- New positioning: *where* and *why* the bound signal is lost — (i) geometry: principal angles between
+  image-side and text-side binding subspaces vs concept subspaces; energy-vs-angle decomposition of the
+  swap margin; (ii) weights: spectrum of the projection heads vs binding directions; (iii) linguistics:
+  syntactic frame, dependency distance, linear order, causal (CLIP) vs bidirectional (SigLIP) text towers,
+  dependency-aligned "binding heads" with causal ablation; (iv) a closed-form read-out fitted on
+  COCO images disjoint from SugarCrepe with parser-generated swaps.
+- Constraint: CPU-only sandbox (2 cores, 7 GB). Gated datasets (Winoground, ColorSwap) unavailable.
+  Benchmarks: synthetic (ours), SugarCrepe (7 splits), SugarCrepe++ (5 splits, paraphrase), ARO VG-Attribution.
+  Models: OpenAI CLIP B/32, B/16, L/14; LAION B/32; MetaCLIP B/32; SigLIP B/16; SigLIP2 B/16.
+- Manual hookable forward (code/lib.py) matches HF features to <5e-6 for all 7 models.
+
+## G0 (synthetic, clip-b32) pre-registered checks
+- G0a replication: cross-modal swap acc (prenominal frame) < 0.60 while image and text unimodal
+  binding probes > 0.90.
+- G0b geometry: mean cos^2 of principal angles between image and text *binding* subspaces (k=8)
+  is < 1/3 of the same quantity for *concept* subspaces. If it fails, the story pivots to an
+  energy explanation (|Delta_t| small) rather than misalignment.
+- G0c frames: text-side swap energy |Delta_t| differs across frames by > 25% (relative) for CLIP.
+
+## G0 results (2026-11-27 16:20)
+- G0a PASS (all CLIP B models): swap acc ~0.50, replace ~0.99; image twin probe 0.95-0.96.
+- G0b PASS: binding subspace cos^2 (k=8) 0.034-0.040 vs concept 0.35-0.43 (random 0.016).
+- G0c PASS: |dT| prenominal 0.23 vs postnominal frames 0.11-0.13.
+- CORRECTION D1: the apparent "text binds only prenominal" result was a probe-regularisation artefact.
+  With standardised features binding is decodable at >=0.99 in every frame, before AND after the projection.
+  Re-framed as *information vs salience*: frame/dependency distance modulates the ENERGY of binding in the
+  metric used for matching (cosine), not its presence. Report both probes, define them explicitly.
+- Probe = twin probe (scene + colour-swapped twin; BoW ceiling exactly 0.5; verified with one-hot BoW control).
+
+## Later decisions (2026-11-27 evening)
+- D2 Projection heads: equal gain for binding/concept in all frames -> NOT the locus (negative, reported).
+- D3 Text dependency heads (CLIP B/32): knock-out no worse than random -> distributed (negative). SigLIP B/16: top-4 knock-out
+  collapses binding (0.92->0.64) and SugarCrepe swap-att (0.72->0.61); the layer-1 pair alone reproduces it (positive).
+- D4 Frame transfer: text binding direction construction-specific; prenominal read-out -> postnominal at chance (CLIP family).
+- D5 Repair: closed-form one-step estimator is a NEGATIVE result (hurts add/paraphrase/retrieval); LABCLIP-style gives
+  +4.4..+10.7 swap-att but -3.6..-9.5 paraphrase. COCO maps do not change synthetic binding (two-way non-transfer).
+  Gate from proposal (+8 swap-att, <=1 replace loss) FAILED for closed form; reported honestly.
+- D6 Recency claim on SugarCrepe dropped (non-monotone). SC++ predicative vs attributive: mixed, n=39, reported as underpowered.
+- D7 Dependency-distance: S-probe monotone in all models; raw energy monotone only for OpenAI CLIP. Text states this.
+- D8 CLIP L/14: real benchmarks without fitting set (compute); no repair for L/14.
+
+## 2026-12-19 D9. Draft choice: pursue overleaf_newwriteup/ (v2); retire paper/ (v1)
+- Compared the two drafts as ACL submissions. Neither is acceptable as is.
+- CHOSEN: overleaf_newwriteup/acl_main.tex (joint patch selection / calibration-ceiling story). Reasons: a positive,
+  causal, controlled result (shuffling only the colour map drops pairing to chance; margin bound from spatial ranges);
+  external ColorSwap evaluation with no fitting (+31.9..+42.0 strict points); bootstrap intervals throughout; it already
+  corrects the v1 overclaims listed below.
+- DROPPED: paper/ (salience-angle geometry story). Its headline ("the bottleneck is angular") restates chance accuracy
+  through the identity G = |dI||dT|cos(theta). It overclaims against its own numbers: binding subspaces called "as
+  aligned as random" (table: 2-3x random); G>0 called the Winoground group criterion (Winoground needs all four
+  comparisons); the ridge map called a "rotation"; the SigLIP head ablation called binding-specific although
+  replacement accuracy also drops (0.88 -> 0.82). Its repairs are mostly negative, and it is close to LABCLIP and
+  Uselis et al.
+- CARRY OVER from v1: clear prose and an explicit contributions list; the construction battery and dependency-distance
+  analysis (ACL fit). The seven-model study stays in v2's appendix; code/, results/ and figs/ are kept and still back it.
+- OPEN RISKS for v2:
+  1. Provenance: v2's follow-up results (H100 studies, ColorSwap, additive grid) and their analysis code are NOT in this
+     repo, and the data/ folder its PGFPlots figures read is missing (the PDF builds with errors and empty figures).
+     Recover these before any rewrite.
+  2. Novelty: the H/A/B decomposition and calibration ceiling come from Anudeep & Poddar (arXiv 2611.30538); shared vs
+     independent support from ConstraintBind (Zhou et al., arXiv 2611.00784); pairing = GroupMatch (Zhu et al., ICLR 2026).
+     The contribution must be stated against these.
+  3. The title is still v1's; the intro has no contributions list; the prose is choppy and heavily hedged.
+  4. Natural-image evidence is exploratory (SugarCrepe gains come from an exploratory subset; ColorSwap is scored on the
+     full collection, not the official test split). The method fails beyond colour (strict: pattern 29-48%, size 4-18%).
+- paper/ removed from the repo on 2026-12-19 by moving it to the macOS Trash (this repo has no git history).
+
+## 2026-12-19 D10. paper/ restored; draft choice reopened
+- paper/ moved back from the Trash (all 21 files). Both drafts are in the repo again.
+- Reason: a second review favoured paper/ (geometry + syntax story) for ACL on narrative, model coverage and ACL fit,
+  and v2's follow-up results/data (D9 risk 1) have still not been located.
+- D9's choice is on hold until the user decides. Whichever draft is chosen, D9's list of v1 overclaims still has to be fixed.
+
+## 2026-12-19 D11. Redesign: one new paper on Qwen3.5 ("Present but Unreadable"); both CLIP drafts become sources
+- Scope: drop CLIP dual encoders as the subject. Study ONE family, Qwen3.5 (open, early-fusion VLM; decoder =
+  repeating [3x Gated DeltaNet -> 1x gated softmax attention]). Question kept from paper/: binding is present in
+  the representation, so where/why is it lost? Answer to prove and test: the text side reads visual tokens through
+  two channels; softmax selection dilutes as Theta(1/N) in competing visual tokens (fixed by log-N logit scaling);
+  the Gated DeltaNet state loses it by decay over tokens written after the objects.
+- Target: ACL 2027 via ARR January 2027, deadline 4 Jan 2027 AoE (scoped version). Compute: Kaggle only.
+- Plan: ~/.claude/plans (approved 2026-12-19); experiment gates in experiments/design.md, ledger experiments/gates.yaml.
+- Reused: swap-quadruple H/A/B framework + joint-selection bound (overleaf_newwriteup), renderer (code/synth.py),
+  twin probe (code/bprobe.py), syntax battery (paper/). Old CLIP results -> appendix as the late-fusion limit.
+- G0a (theory numerics) passed. Refinements: P1 (binding-blind) holds for the raw linear read only; the Gated
+  DeltaNet output gate is a second-order binding route (P1b). P4 pure decay needs background keys orthogonal to
+  object keys; correlated keys distort the read.
+
+## 2026-12-19 D12. Experiment design revision R1 (external plan review), before any Qwen run
+- N-scaling confound: canvas size changes the encoder's input as well as the decoder's token count. Primary
+  dilution test is now arm D: blank extra images before/after the target image (target tokens bit-identical,
+  checked in G0b c6); canvas growth (arm E) is secondary and never gates the mechanism. N = logged post-merge
+  token count.
+- DeltaNet: G2b now measures binding retained in the recurrent state (probe / crossed read on the state), and logs
+  the raw read S·q vs output-gate route separately; prod(alpha) is logged only, not evidence.
+- "Present": probes test held-out shape pairs; readout-position probe (answer token) compared with visual tokens.
+- Order: G3 (channel swap) moved before G2. Paired bootstrap over scene IDs everywhere; ratio criterion replaces
+  the log-log slope (nonpositive mean H counts as ratio <= 0).
+- Framing: claims name a mechanism only after its gate passes; the paper must not depend on both mechanisms.

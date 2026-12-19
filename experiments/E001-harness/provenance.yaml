@@ -1,0 +1,14 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E001"
+title: "Qwen3.5 harness checks (G0b)"
+description: "Exactness of scoring paths, channel captures, token counts/positions and image-encoding independence for Qwen3.5-0.8B on a Kaggle T4."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G0b): c1-c6 in code/qwen/g0b.py on dev seeds 2000-2019"
+    executed: false
+    result_file: null
+    metric: "gate/pass"
+negative_results: []
+known_limitations:
+  - "Gate-tier harness check only; no paper numbers come from it."

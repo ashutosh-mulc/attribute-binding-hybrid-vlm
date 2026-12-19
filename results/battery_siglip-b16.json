@@ -1,0 +1,87 @@
+{
+ "model": "siglip-b16",
+ "pre_d1": {
+  "bind_probe": 0.9418149724319952,
+  "info_probe": 1.0,
+  "probe_first": 0.6952532449916475,
+  "probe_second": 0.48126435499582265,
+  "swap_dist": 0.20764471590518951
+ },
+ "pre_d2": {
+  "bind_probe": 0.7172477612180027,
+  "info_probe": 0.9975961538461539,
+  "probe_first": 0.6853402939991708,
+  "probe_second": 0.41036465010370016,
+  "swap_dist": 0.16269759833812714
+ },
+ "pre_d3": {
+  "bind_probe": 0.655783784711712,
+  "info_probe": 0.9983974358974358,
+  "probe_first": 0.7443864626634071,
+  "probe_second": 0.4185455608134972,
+  "swap_dist": 0.1801978200674057
+ },
+ "pre_d4": {
+  "bind_probe": 0.6144934980083426,
+  "info_probe": 0.995145173453997,
+  "probe_first": 0.8344218800357622,
+  "probe_second": 0.40651248525174105,
+  "swap_dist": 0.20582781732082367
+ },
+ "two_sentences": {
+  "bind_probe": 0.9620844600814773,
+  "info_probe": 0.9983974358974358,
+  "probe_first": 0.6627982282673597,
+  "probe_second": 0.4776564803935575,
+  "swap_dist": 0.19261905550956726
+ },
+ "next_to": {
+  "bind_probe": 0.9756995715392636,
+  "info_probe": 1.0,
+  "probe_first": 0.670268319248089,
+  "probe_second": 0.5107828369405336,
+  "swap_dist": 0.2055906057357788
+ },
+ "relative": {
+  "bind_probe": 0.5833319319723316,
+  "info_probe": 0.992642538086836,
+  "probe_first": 0.6212456880664066,
+  "probe_second": 0.43089257235793305,
+  "swap_dist": 0.11862457543611526
+ },
+ "predicative": {
+  "bind_probe": 0.6130166252079404,
+  "info_probe": 0.989292315119521,
+  "probe_first": 0.5816572681152381,
+  "probe_second": 0.4227568309922511,
+  "swap_dist": 0.10382645577192307
+ },
+ "mixed_pre_rel": {
+  "bind_probe": 0.7665144060988954,
+  "info_probe": 0.9927727501256913,
+  "probe_first": 0.6298673322827492,
+  "probe_second": 0.4146327024368925,
+  "swap_dist": 0.15574602782726288
+ },
+ "mixed_rel_pre": {
+  "bind_probe": 0.8130278684350549,
+  "info_probe": 0.9967634489693312,
+  "probe_first": 0.7170472014647111,
+  "probe_second": 0.46264187516575467,
+  "swap_dist": 0.1767762005329132
+ },
+ "possessive": {
+  "bind_probe": 0.5389027987442944,
+  "info_probe": 0.9876544003382239,
+  "probe_first": 0.5666986480816268,
+  "probe_second": 0.41089068516610694,
+  "swap_dist": 0.07393290102481842
+ },
+ "of_color": {
+  "bind_probe": 0.6804946839370397,
+  "info_probe": 0.999198717948718,
+  "probe_first": 0.7371225710692051,
+  "probe_second": 0.43684871825715293,
+  "swap_dist": 0.16957497596740723
+ }
+}

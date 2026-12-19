@@ -1,0 +1,51 @@
+# Gate ledger. Edit with gate_ledger.py set ..., not by hand.
+gates:
+  G0a:
+    title: Theory numerics (P1, P1b, P2, T3, P4, Lemma 0)
+    experiment: E000-theory
+    unlocks:
+    - G0b
+    status: passed
+    evidence: results/qwen/theory_check.json
+    note: all six checks pass; P1 refined to raw linear read; P4 pure decay needs orthogonal background
+      keys
+    decided_by: agent
+    decided: '2026-12-19'
+  G0b:
+    title: Qwen3.5 harness on Kaggle (exact hooks, sane scoring, token counts and positions, blank-image invariance)
+    experiment: E001-harness
+    unlocks:
+    - G1
+    status: pending
+  G1:
+    title: Premise - binding decodable in visual tokens (held-out pairs, BoW control) but not fully read at the readout
+    experiment: E002-premise
+    unlocks:
+    - G3
+    - G2
+    status: pending
+  G2:
+    title: Softmax dilution - mean H falls with decoder-side visual-token count (arm D-before; arm E secondary)
+    experiment: E003-dilution
+    unlocks:
+    - E003 main
+    - G4
+    status: pending
+  G2b:
+    title: DeltaNet retention vs gating - state-level binding retention after vs before (not via prod alpha)
+    experiment: E003-dilution
+    unlocks:
+    - P4 main
+    status: pending
+  G3:
+    title: Channel swap localizes the read (attention cache vs DeltaNet state)
+    experiment: E004-channel-swap
+    unlocks:
+    - E004 main
+    status: pending
+  G4:
+    title: log-N logit scaling recovers binding without hurting recognition
+    experiment: E005-logn-fix
+    unlocks:
+    - E005 main
+    status: pending

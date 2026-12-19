@@ -1,0 +1,17 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E000"
+title: "Numerical checks of the theory (P1, P1b, P2, T3, P4, Lemma 0)"
+description: "Random instances of a toy read model (numpy, CPU) checking each proposition used in the paper."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (numpy on CPU); no ARS prompts to hash. Script and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G0a): all six checks in code/qwen/theory_check.py"
+    executed: true
+    result_file: results/qwen/theory_check.json
+    metric: "gate/pass"
+negative_results:
+  - "First run: P2 tau->inf check failed due to an absolute threshold on an asymptotic quantity (check-design bug); replaced by a rate test (slope -1), which passes."
+  - "P4 pure-decay ratio does not hold for correlated background keys (ratio -0.85 to 6.6 over 10 seeds): delta-rule erasure distorts the read."
+known_limitations:
+  - "Toy model: one read layer with linear readout; real Qwen3.5 stacks reads, MLPs and norms."
+  - "P1 (binding-blind) holds for the raw linear read only; the Gated DeltaNet output gate adds a second-order route (P1b)."

@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+\definecolor{bind}{HTML}{257DE0}\definecolor{conc}{HTML}{F47230}\definecolor{head}{HTML}{8A8A8A}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.35cm}, width=4.1cm, height=3.4cm,
+  xmode=log, ymin=0, ymax=1.02, xlabel={singular direction (sorted)}, scale only axis,
+  axis lines=left, axis line style={-}, every pin/.style={font=\scriptsize},  tick style={black!60}, grid=major, grid style={black!8}, title style={font=\small, anchor=south west, at={(0,1.04)}},
+  label style={font=\small}, tick label style={font=\scriptsize}, every axis plot/.append style={line cap=round}]
+
+\nextgroupplot[title={(a) $W_T$ (text head)\\[-1pt]\scriptsize gain b/c $=\,0.29/0.28$}, title style={align=left}, ylabel={cumulative energy},]
+\addplot[bind, thick] table[x=k,y=binding,col sep=comma] {data/weights_text.csv};
+\addplot[conc, thick] table[x=k,y=concept,col sep=comma] {data/weights_text.csv};
+\addplot[head, thick, densely dotted] table[x=k,y=head,col sep=comma] {data/weights_text.csv};
+\node[head,anchor=west,font=\scriptsize] (lh) at (axis cs:1.4,0.90) {head $\sigma^2$};
+\node[bind,anchor=west,font=\scriptsize] (lb) at (axis cs:1.4,0.78) {binding};
+\node[conc,anchor=west,font=\scriptsize] (lc) at (axis cs:1.4,0.66) {concept};
+\draw[head!70,thin] (lh.east) -- (axis cs:165,0.450);
+\draw[bind!70,thin] (lb.east) -- (axis cs:139,0.200);
+\draw[conc!70,thin] (lc.east) -- (axis cs:126,0.100);
+\nextgroupplot[title={(b) $W_I$ (image head)\\[-1pt]\scriptsize gain b/c $=\,0.32/0.31$}, title style={align=left}, yticklabels={},]
+\addplot[bind, thick] table[x=k,y=binding,col sep=comma] {data/weights_image.csv};
+\addplot[conc, thick] table[x=k,y=concept,col sep=comma] {data/weights_image.csv};
+\addplot[head, thick, densely dotted] table[x=k,y=head,col sep=comma] {data/weights_image.csv};
+\node[head,anchor=west,font=\scriptsize] (lh) at (axis cs:1.4,0.90) {head $\sigma^2$};
+\node[bind,anchor=west,font=\scriptsize] (lb) at (axis cs:1.4,0.78) {binding};
+\node[conc,anchor=west,font=\scriptsize] (lc) at (axis cs:1.4,0.66) {concept};
+\draw[head!70,thin] (lh.east) -- (axis cs:154,0.452);
+\draw[bind!70,thin] (lb.east) -- (axis cs:98,0.200);
+\draw[conc!70,thin] (lc.east) -- (axis cs:64,0.101);
+\end{groupplot}
+\end{tikzpicture}

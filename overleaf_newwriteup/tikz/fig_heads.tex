@@ -1,0 +1,55 @@
+\begin{tikzpicture}
+\begin{axis}[paper, name=A,  width=5.6cm, height=3.7cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=7.5,
+  xtick={0,6,11}, xticklabels={1,7,12}, ytick={0,7}, yticklabels={1,8}, xlabel={layer}, ylabel={head}, title={(a) CLIP B/32: noun$\to$adj., $d\geq2$},
+  colormap={blues}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=.15, 
+  axis line style={ink!70}, tick style={ink!60}, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.2pt] table[col sep=comma, x=layer, y=head, meta=v] {data/heads_clip.csv};
+\end{axis}
+\begin{axis}[paper, name=Bx, at={(A.east)}, anchor=west, xshift=1.5cm, width=5.6cm, height=3.7cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,6,11}, xticklabels={1,7,12}, ytick={0,11}, yticklabels={1,12}, xlabel={layer},  title={(b) SigLIP B/16: noun$\to$adj., $d\geq2$},
+  colormap={blues}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=.15, colorbar, colorbar style={width=.2cm, ytick={0,.05,.1,.15}, yticklabels={0,0.05,0.10,0.15}, yticklabel style={font=\tiny}, ylabel={attention to adjective}, ylabel style={font=\scriptsize}},
+  axis line style={ink!70}, tick style={ink!60}, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.2pt] table[col sep=comma, x=layer, y=head, meta=v] {data/heads_siglip.csv};
+\end{axis}
+\begin{axis}[paper, name=Cx, at={(A.south west)}, anchor=north west, yshift=-1.6cm, width=6.4cm, height=3.9cm, xmin=-.6, xmax=2.6, ymin=.5, ymax=1.0, xtick={0,1,2}, xticklabels={4,8,16}, xmajorgrids=false,
+  ytick={.5,.6,.7,.8,.9,1}, xlabel={heads knocked out}, ylabel={S-probe accuracy}, title={(c) Knock-out, CLIP B/32}, tick style={draw=none}]
+\draw[bar=cBlue] (axis cs:-0.37,0.5) rectangle (axis cs:-0.02,0.9752);
+\draw[bar=cGray] (axis cs:0.02,0.5) rectangle (axis cs:0.37,0.9590);
+\draw[ink,line width=.6pt] (axis cs:0.195,0.9476) -- (axis cs:0.195,0.9705); \draw[ink,line width=.6pt] (axis cs:0.12,0.9476) -- (axis cs:0.27,0.9476); \draw[ink,line width=.6pt] (axis cs:0.12,0.9705) -- (axis cs:0.27,0.9705);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:-0.195,0.512) {0.98};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.195,0.512) {0.96};
+\draw[bar=cBlue] (axis cs:0.63,0.5) rectangle (axis cs:0.98,0.8988);
+\draw[bar=cGray] (axis cs:1.02,0.5) rectangle (axis cs:1.37,0.9364);
+\draw[ink,line width=.6pt] (axis cs:1.195,0.9146) -- (axis cs:1.195,0.9583); \draw[ink,line width=.6pt] (axis cs:1.12,0.9146) -- (axis cs:1.27,0.9146); \draw[ink,line width=.6pt] (axis cs:1.12,0.9583) -- (axis cs:1.27,0.9583);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.8049999999999999,0.512) {0.90};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.195,0.512) {0.94};
+\draw[bar=cBlue] (axis cs:1.63,0.5) rectangle (axis cs:1.98,0.8727);
+\draw[bar=cGray] (axis cs:2.02,0.5) rectangle (axis cs:2.37,0.8063);
+\draw[ink,line width=.6pt] (axis cs:2.195,0.7214) -- (axis cs:2.195,0.8912); \draw[ink,line width=.6pt] (axis cs:2.12,0.7214) -- (axis cs:2.27,0.7214); \draw[ink,line width=.6pt] (axis cs:2.12,0.8912) -- (axis cs:2.27,0.8912);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.805,0.512) {0.87};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:2.195,0.512) {0.81};
+\draw[ink,densely dashed,line width=.55pt] (axis cs:-.6,0.9494) -- (axis cs:2.6,0.9494); \node[font=\tiny,text=ink!70,anchor=south east] at (axis cs:2.6,0.9544) {intact};
+\end{axis}
+\begin{axis}[paper, name=Dx, at={(Cx.east)}, anchor=west, xshift=1.1cm, width=6.9cm, height=3.9cm, xmin=-.6, xmax=3.6, ymin=.5, ymax=1.0, xtick={0,1,2,3}, xticklabels={4,8,16,pair}, xmajorgrids=false,
+  ytick={.5,.6,.7,.8,.9,1}, xlabel={heads knocked out},  title={(d) Knock-out, SigLIP B/16}, tick style={draw=none}]
+\draw[bar=cBlue] (axis cs:-0.37,0.5) rectangle (axis cs:-0.02,0.6376);
+\draw[bar=cGray] (axis cs:0.02,0.5) rectangle (axis cs:0.37,0.9248);
+\draw[ink,line width=.6pt] (axis cs:0.195,0.9221) -- (axis cs:0.195,0.9274); \draw[ink,line width=.6pt] (axis cs:0.12,0.9221) -- (axis cs:0.27,0.9221); \draw[ink,line width=.6pt] (axis cs:0.12,0.9274) -- (axis cs:0.27,0.9274);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:-0.195,0.512) {0.64};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.195,0.512) {0.92};
+\draw[bar=cBlue] (axis cs:0.63,0.5) rectangle (axis cs:0.98,0.6383);
+\draw[bar=cGray] (axis cs:1.02,0.5) rectangle (axis cs:1.37,0.9139);
+\draw[ink,line width=.6pt] (axis cs:1.195,0.9121) -- (axis cs:1.195,0.9156); \draw[ink,line width=.6pt] (axis cs:1.12,0.9121) -- (axis cs:1.27,0.9121); \draw[ink,line width=.6pt] (axis cs:1.12,0.9156) -- (axis cs:1.27,0.9156);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.8049999999999999,0.512) {0.64};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.195,0.512) {0.91};
+\draw[bar=cBlue] (axis cs:1.63,0.5) rectangle (axis cs:1.98,0.6932);
+\draw[bar=cGray] (axis cs:2.02,0.5) rectangle (axis cs:2.37,0.9044);
+\draw[ink,line width=.6pt] (axis cs:2.195,0.8810) -- (axis cs:2.195,0.9278); \draw[ink,line width=.6pt] (axis cs:2.12,0.8810) -- (axis cs:2.27,0.8810); \draw[ink,line width=.6pt] (axis cs:2.12,0.9278) -- (axis cs:2.27,0.9278);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.805,0.512) {0.69};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:2.195,0.512) {0.90};
+\draw[bar=cOrange] (axis cs:2.75,0.5) rectangle (axis cs:3.25,0.6364);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:3,0.512) {0.64};
+\draw[ink,densely dashed,line width=.55pt] (axis cs:-.6,0.9223) -- (axis cs:3.6,0.9223); \node[font=\tiny,text=ink!70,anchor=south east] at (axis cs:3.6,0.9273) {intact};
+\end{axis}
+\fill[cBlue!88!white,draw=cBlue!55!black,line width=.45pt] ($(Cx.south west)+(0.1cm,-1.35cm)$) rectangle +(.28cm,.2cm) node[right,font=\scriptsize,text=ink,xshift=1pt,yshift=-1pt] {top dependency heads};\fill[cGray!88!white,draw=cGray!55!black,line width=.45pt] ($(Cx.south west)+(3.6cm,-1.35cm)$) rectangle +(.28cm,.2cm) node[right,font=\scriptsize,text=ink,xshift=1pt,yshift=-1pt] {random heads ($\pm$ s.d.)};\fill[cOrange!88!white,draw=cOrange!55!black,line width=.45pt] ($(Cx.south west)+(7.6cm,-1.35cm)$) rectangle +(.28cm,.2cm) node[right,font=\scriptsize,text=ink,xshift=1pt,yshift=-1pt] {head pair};\draw[ink,densely dashed,line width=.55pt] ($(Cx.south west)+(10.0cm,-1.25cm)$) -- +(.5cm,0) node[right,font=\scriptsize,text=ink] {intact};
+\end{tikzpicture}

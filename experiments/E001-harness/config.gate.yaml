@@ -1,0 +1,20 @@
+experiment: E001-harness
+tier: gate
+gate: G0b
+requires_gates: [G0a]
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: dev[0:20]
+entry: code/qwen/g0b.py
+args: ["--n", "20"]
+thresholds:
+  c1_max_delta: 1.0e-4
+  c2_replacement_min: 0.90
+  c3_rowsum_tol: 1.0e-4
+  c4_patch_exact: 20
+  c5_quad_seconds_max: 5
+  c6_max_delta: 1.0e-5
+kaggle:
+  slug: ab-e001-g0b-harness
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]

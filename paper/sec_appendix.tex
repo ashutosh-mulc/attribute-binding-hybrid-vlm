@@ -1,0 +1,56 @@
+\section{Implementation Details}
+\label{app:impl}
+
+\paragraph{Forward passes.} For every model we load the public weights and re-implement the pre-LayerNorm transformer blocks, attention, pooling, and projection heads, so that attention maps, per-head writes at the pooled position, and residual streams can be recorded and edited. Pooled embeddings agree with the reference implementation to within \(5\times10^{-6}\) for all seven models. SigLIP captions are lower-cased and padded to 64 tokens, as in its training; CLIP captions are truncated at 77 tokens.
+
+\paragraph{Probes.} The twin probe predicts the colour of a fixed shape from an embedding. For each of the six shapes, training and test sets contain every scene that includes the shape together with its swap twin; the split is by scene (70/30), so twins never cross it. We report the mean accuracy over shapes. The information probe standardises features and uses logistic regression with \(C=1\); the salience-sensitive probe uses unit-norm embeddings and \(C=10\). A one-hot bag-of-words encoding of the same scenes scores exactly 0.50 with either probe.
+
+\paragraph{Subspaces.} \(B_I\), \(B_T\) (binding) and \(C_I\), \(C_T\) (concept) are the top-\(k\) right singular vectors of the uncentred matrices of difference vectors. Principal cosines are the singular values of \(B_I^{\top}B_T\).
+
+\paragraph{Image decomposition.} The pooled image embedding is \(W_I\,\mathrm{LN}(x_L^{\mathrm{cls}})\) with \(x_L^{\mathrm{cls}}=x_0^{\mathrm{cls}}+\sum_{\ell,h}a_{\ell h}+\sum_\ell m_\ell\). We linearise the final LayerNorm with the per-image mean and standard deviation, so each head write \(a_{\ell h}\) maps to \(W_I\,\gamma\odot(a_{\ell h}-\bar a_{\ell h})/\sigma\); the sum of all terms reproduces the embedding to \(10^{-6}\).
+
+\paragraph{Activation patching.} For 100 scenes per frame we run the original caption and replace the residual stream at one (layer, token) position by its value under the swapped caption. Colour names are single tokens in all tokenisers we patch, so positions align. The effect is \(\ip{y_{\mathrm{patch}}-y}{y^{-}-y}/\|y^{-}-y\|^{2}\), where \(y\) and \(y^{-}\) are the final embeddings of the original and swapped caption.
+
+\paragraph{Parser-generated negatives.} From the 17{,}208 captions of the 3{,}440 COCO val2017 images not used by SugarCrepe we keep the captions that admit an attribute swap or replacement (5{,}390 captions). We generate 1{,}949 attribute swaps (two \emph{amod} dependents of different nouns), 4{,}762 same-class attribute replacements (colour, material, size, age, other), 5{,}292 noun swaps, and 4{,}981 attribute insertions before a bare noun. Read-out hyperparameters (subspace, negative types, in-batch term, step size \(\alpha\)) are selected on a 20\% split of the fitting images by mean accuracy over all negative types and a caption-versus-other-caption check.
+
+\paragraph{Compute.} All experiments ran on a 2-core CPU with 8\,GB of memory. Encoding one natural-image benchmark suite takes 40 minutes for a base model and about 3 hours for L/14.
+
+\section{Dependency Heads and Knock-Outs}
+\label{app:heads}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_heads.pdf}
+\caption{Dependency heads on 1{,}500 COCO captions. (a, b) Mean attention from a noun to its prenominal adjectival dependent at dependency distance \(\geq\)2 (distance 1 is dominated by previous-token heads). (c, d) Replacing the attention pattern of the most dependency-aligned heads by uniform attention, compared with random heads (mean and standard deviation over two draws); \emph{pair}: the two layer-1 heads among SigLIP's top four.}
+\label{fig:heads}
+\end{figure*}
+
+Figure~\ref{fig:heads} shows the head analysis summarised in \S\ref{sec:mech}. In CLIP B/32 the strongest noun-to-adjective attention at distance 1 coincides with previous-token heads, so it reflects adjacency; heads ranked at distance \(\geq\)2 are diffuse, and knocking them out is no more harmful than knocking out random heads. In SigLIP B/16 one layer-1 head stands out (attention 0.14 at distance \(\geq\)2 against 0.08 to the previous token), and the layer-1 pair among the top four heads is jointly necessary for binding.
+
+\paragraph{Patching in a bidirectional tower.} The same analysis in SigLIP B/16 (100 scenes per frame) gives a different picture. At the embedding layer, patching the first colour token recovers 1.12 of the prenominal swap effect and the second colour \(-0.17\), as in CLIP. From the first layer onwards, however, no single content position has any measurable effect (\(|e|\leq 0.013\) in all three frames), while the effect at the pooled position, which is a padding token, grows only in the last three layers (0.08, 0.39, 0.48). Since SigLIP captions are padded to 64 tokens and attention is bidirectional, this is consistent with the caption being copied into the many padding positions in the first layer, which then carry the computation redundantly, so that no single content position remains causally necessary. Binding in this tower is therefore not localised at the head noun, which matches its higher construction invariance (Figure~\ref{fig:frames}).
+
+\section{Projection Heads}
+\label{app:weights}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{fig_weights.pdf}
+\caption{Cumulative energy of pre-projection swap and concept differences along the right singular vectors of the CLIP B/32 projection heads (sorted by decreasing singular value), with the cumulative squared singular values of the head. Binding and concept differences have nearly the same profile, and the mean gains \(\|Wx\|/\|x\|\) are equal.}
+\label{fig:weights}
+\end{figure}
+
+Differences of both kinds concentrate in directions with small singular values (Figure~\ref{fig:weights}), because the variation that distinguishes two closely related captions or scenes is small compared with the dominant directions of the residual stream. The profiles of binding and concept differences nearly coincide, so the heads do not single out binding.
+
+\section{Construction Battery}
+\label{app:battery}
+
+\input{tab_battery}
+
+Table~\ref{tab:battery} lists the salience and the salience-sensitive probe for each construction and model.
+
+\section{Full Read-Out Results and Transfer}
+\label{app:transfer}
+
+\input{tab_repair_full}
+
+Table~\ref{tab:repair_full} gives absolute accuracies for both read-outs on all splits. Applying either COCO-fitted map to the synthetic scenes leaves swap accuracy between 0.48 and 0.57 for every model and frame, and leaves the matched cosine between image and text swap directions unchanged (e.g.\ 0.033 for CLIP B/32 before and after).

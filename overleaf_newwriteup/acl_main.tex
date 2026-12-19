@@ -1,0 +1,1284 @@
+\pdfminorversion=7
+\documentclass[11pt]{article}
+
+% ACL 2027 style.
+% Change "review" to "final" to generate the camera-ready version,
+% or to "preprint" for a non-anonymous version with page numbers.
+
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{bm}
+% >>> BEGIN tikz style: style <<<
+% Shared figure style for all PGFPlots figures. \input this in the paper preamble (after pgfplots).
+\usepackage{graphicx}
+\usepackage{pgfplots}\usepgfplotslibrary{groupplots}\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{cBlue}{HTML}{257DE0}\definecolor{cOrange}{HTML}{F47230}\definecolor{cTeal}{HTML}{0E8F7E}
+\definecolor{cPurple}{HTML}{6A4CE2}\definecolor{cGold}{HTML}{E0A526}\definecolor{cRed}{HTML}{C8454B}
+\definecolor{cGray}{HTML}{8A8A8A}\definecolor{cDeep}{HTML}{116A76}\definecolor{cViolet}{HTML}{7855A0}
+% outlined "fill + darker edge" look for bars/markers: usage  \draw[bar=cBlue] ...
+\tikzset{bar/.style={fill=#1!88!white, draw=#1!55!black, line width=0.45pt, line join=round},
+         pt/.style={circle, inner sep=0pt, minimum size=4.2pt, fill=#1, draw=white, line width=0.5pt}}
+\pgfplotsset{paper/.style={
+  clip mode=individual, axis lines=left, axis line style={ink!70, line width=0.5pt, -},
+  tick style={ink!60, line width=0.5pt}, major tick length=2pt,
+  grid=major, grid style={black!7, line width=0.4pt}, axis on top=false,
+  label style={font=\footnotesize, text=ink}, tick label style={font=\scriptsize, text=ink},
+  title style={font=\footnotesize, text=ink, anchor=south west, at={(0,1.035)}, align=left},
+  legend style={font=\scriptsize, draw=none, fill=none}, every axis plot/.append style={line cap=round, line join=round}}}
+% >>> END tikz style: style <<<
+\newcommand{\dI}{\Delta_{I}}
+\newcommand{\dT}{\Delta_{T}}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+
+\title{Where Contrastive Vision–Language Models Lose Attribute Binding}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+% >>> BEGIN section: sec_abstract <<<
+Can a vision--language model match \emph{red square} to the correct object without a text representation specific to that combination? We remove the colour--noun interaction from phrase embeddings and vary how the remaining components select visual evidence. Independent selection must tie on colour exchanges. Joint selection reaches 99.0\% and 98.8\% strict accuracy on rendered pairs with two CLIP encoders. Shuffling only the colour evidence across patches reduces pairing to chance. We derive a bound on the assignment margin from the spatial contrasts of the two cues. On 1,000 generated ColorSwap pairs, a rule that reads each caption independently raises strict accuracy by 31.9--42.0 points across CLIP and SigLIP. Additive queries retain most of the benefit on exact exchanges, although full phrases perform better. Local matching survives changes from prenominal to predicative wording that disrupt a learned global read-out. Its success depends on the attribute. Strict accuracy with full phrases falls from over 91\% on rendered colours to 29--48\% on patterns and 4--18\% on size.
+% >>> END section: sec_abstract <<<
+\end{abstract}
+
+% >>> BEGIN section: sec_body <<<
+\section{Introduction}
+
+A red square sits beside a blue circle. A model assigns the higher score to \emph{a blue square and a red circle}. Exchange the colours in the image and the model still chooses that caption. Is one caption simply more appealing, or has the score lost the assignment?
+
+This distinction matters for what can fix the error. A caption preference can obscure a correct pairing of two images with two captions. In Figure~\ref{fig:teaser}, even the pairing is wrong. No correction that adds separate biases to the images and captions can fix that example. We use a known ceiling for these corrections \citep{anudeep2026shared} to test when patch selection creates a preference that the original pairing cannot support.
+
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_assignment <<<
+\begin{tikzpicture}[x=1.50cm,y=1.10cm]
+\node[font=\bfseries\small,text=cTeal,anchor=west] at (0.025,2.31) {A}; \node[font=\small,anchor=west] at (0.33,2.31) {a red square and a blue circle};
+\node[font=\bfseries\small,text=cTeal,anchor=west] at (4.95,2.31) {B}; \node[font=\small,anchor=west] at (5.25,2.31) {a blue square and a red circle};
+\draw[ink,line width=.6pt] (0.02,2.09) -- (9.2,2.09); \draw[ink,line width=.5pt] (0.02,0.12) -- (9.2,0.12);
+\node[font=\bfseries\small] at (0.65,1.77) {Twins};
+\definecolor{sRed}{HTML}{CE382A}\definecolor{sBlue}{HTML}{2656BF}
+\fill[black!5] (0.08,0.795) rectangle (1.23,1.285);
+\fill[sRed] ($(0.316,1.040)+(-0.202cm,-0.202cm)$) rectangle +(0.403cm,0.403cm);
+\fill[sBlue] (0.973,1.040) circle (0.252cm);
+\fill[black!5] (0.08,0.215) rectangle (1.23,0.705);
+\fill[sBlue] ($(0.316,0.460)+(-0.202cm,-0.202cm)$) rectangle +(0.403cm,0.403cm);
+\fill[sRed] (0.973,0.460) circle (0.252cm);
+\node[font=\bfseries\small] at (2.69,1.82) {Pooled};
+\node[font=\footnotesize,text=ink!70] at (2.13,1.48) {A};
+\node[font=\small,text=ink!70] at (2.13,1.04) {0.339};
+\node[font=\small,text=ink!70] at (2.13,0.46) {0.331};
+\node[font=\footnotesize,text=ink!70] at (3.25,1.48) {B};
+\fill[cOrange!20!white] (2.715,0.795) rectangle (3.785,1.285);
+\node[font=\small\bfseries,text=cRed!90!black] at (3.25,1.04) {0.353};
+\fill[cTeal!16!white] (2.715,0.215) rectangle (3.785,0.705);
+\node[font=\small\bfseries,text=cTeal!85!black] at (3.25,0.46) {0.336};
+\node[font=\bfseries\small] at (5.27,1.82) {Separate maxima};
+\node[font=\footnotesize,text=ink!70] at (4.71,1.48) {A};
+\node[font=\small,text=ink!70] at (4.71,1.04) {0.387};
+\node[font=\small,text=ink!70] at (4.71,0.46) {0.342};
+\node[font=\footnotesize,text=ink!70] at (5.83,1.48) {B};
+\node[font=\small,text=ink!70] at (5.83,1.04) {0.387};
+\node[font=\small,text=ink!70] at (5.83,0.46) {0.342};
+\node[font=\bfseries\small] at (7.85,1.82) {Joint maximum};
+\node[font=\footnotesize,text=ink!70] at (7.29,1.48) {A};
+\fill[cTeal!16!white] (6.755,0.795) rectangle (7.825,1.285);
+\node[font=\small\bfseries,text=cTeal!85!black] at (7.29,1.04) {0.374};
+\node[font=\small,text=ink!70] at (7.29,0.46) {0.288};
+\node[font=\footnotesize,text=ink!70] at (8.41,1.48) {B};
+\node[font=\small,text=ink!70] at (8.41,1.04) {0.331};
+\fill[cTeal!16!white] (7.875,0.215) rectangle (8.945,0.705);
+\node[font=\small\bfseries,text=cTeal!85!black] at (8.41,0.46) {0.335};
+\end{tikzpicture}
+% >>> END tikz figure: fig_assignment <<<
+\caption{One CLIP B/32 pair, with images shown schematically. Bold indicates the higher score in each row. Both pooled decisions favour B. Encoding colour and noun separately in an additive query gives a tie if each component chooses its own patch. Requiring the two components to use the same patch yields all four correct comparisons. The last two matrices use identical component scores.}
+\label{fig:teaser}
+\end{figure*}
+
+CLIP and SigLIP can encode an assignment that their pooled scores miss \citep{radford2021clip,zhai2023siglip,koishigarina2026bow,huang2026formalizing}. Local matching offers another way to read the encoders. Its success leaves an ambiguity. Does a phrase such as \emph{red square} need a special representation of the combination, or can the scoring operation assemble the assignment from separate cues?
+
+We remove the interaction between colour and noun from the text query. We then vary only how the two components select visual evidence. On rendered scenes, shared selection exceeds the pooled calibration ceiling by 38--46 points. A separate balanced study excludes every candidate phrase from the additive estimate and retains over 97\% strict accuracy. A spatial permutation preserves individual patch similarities while disrupting their correspondence and eliminates the pairing advantage.
+
+The benefit of patch matching depends on which attribute changes. Local colour matching survives a change from \emph{a red square} to \emph{the square is red}, even though that change roughly halves text displacement and disrupts a learned global read-out. Matching size is much harder. We examine that boundary with reference changes, a bidirectional encoder, and two external evaluations that distinguish single-caption scoring from candidate-aware reranking.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Compositionality benchmarks.} ARO \citep{yuksekgonul2023aro}, Winoground \citep{thrush2022winoground}, SugarCrepe \citep{hsieh2023sugarcrepe}, and SugarCrepe++ \citep{dumpala2024sugarcrepepp} measure sensitivity to word order, attribute swaps, and paraphrase. \citet{campbell2024binding} relate binding to multi-object reasoning. SABER broadens the range of attributes, object counts and modality pairings \citep{tamir2026shuffle}. GroupMatch tests the total assignment score \citep{zhu2026matching}. \citet{anudeep2026shared} show that a correction can raise group accuracy without changing caption rankings. We use both criteria to trace improvements back to patch selection.
+
+\paragraph{Binding in the encoders.} Compositional caption recovery and object binding remain difficult for CLIP \citep{kamath2023text,lewis2024clipbind}. Probes detect assignment information in both towers \citep{koishigarina2026bow,huang2026formalizing}. \citet{uselis2026bind} study how encoders fit a complex binding function, and \citet{gurung2025common} manipulate training data. We intervene on the score with the encoders frozen. Probe accuracy alone cannot establish how a score uses the available information \citep{hewitt2019control,belinkov2022probing}.
+
+\paragraph{Local evidence.}
+\citet{kang2025clipideal} study limits of cosine matching. ABE-CLIP refines text tokens and aligns them to patches \citep{zhang2025abe}. BindCLIP uses a balanced coupling \citep{song2026bindclip}. Closest to our work, ConstraintBind compares shared and independent regional support and calibrates a penalty on global similarity \citep{zhou2026constraint}. We use this distinction to ask a different question. After removing text interactions, which assignments can a scoring rule recover that no separate recalibration of the original scores could recover? We test the answer across attribute types and grammatical constructions.
+
+% >>> BEGIN section: framework <<<
+\section{Which errors can calibration fix?}
+\label{sec:framework}
+
+We use the symmetric decomposition of \citet[Appendix J]{anudeep2026shared}, scaling its contrasts to express margins directly. Take a red square and a blue circle. Exchange the colours to make a twin, keeping the objects in place. Score both images against both captions. Write the scores as $S=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, with images in rows and the correct matches on the diagonal. Define three contrasts,
+\begin{align*}
+H&=(a-b-c+d)/2,\\
+B&=(a-b+c-d)/2,\\
+A&=(a+b-c-d)/2.
+\end{align*}
+$H$ measures the interaction, $B$ the shared preference for the first caption and $A$ the shared preference for the first image. The two correct caption margins are $H+B$ and $H-B$. The image margins are $H+A$ and $H-A$. Consequently,
+\begin{align*}
+\text{correct pairing} &\iff H>0,\\
+\text{both caption choices} &\iff H>|B|,\\
+\text{strict success} &\iff H>\max(|A|,|B|).
+\end{align*}
+Pairing implements GroupMatch \citep{zhu2026matching}. Strict success is the Winoground group criterion \citep{thrush2022winoground}. If $|B|>|H|$, the two images prefer the same caption, even when the total score favours the correct pairing.
+
+\paragraph{A calibration ceiling.}
+Suppose we can adjust any score by $S'_{ij}=S_{ij}+u_i+v_j$. All four offsets cancel in $H$. Thus strict accuracy after \emph{any} such correction is bounded by the original pairing accuracy. The bound is sharp per pair. Subtracting the row and column means and restoring the grand mean gives
+\[
+ S'=\tfrac{H}{2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+This oracle uses all four scores. Removing only row means instead gives strict success exactly when both original caption choices pass. We include this ranking-preserving ceiling, also attained by mean-erasure \citep{anudeep2026shared}. A correction estimated from other examples can do worse. A new score that passes strict on an example with $H\leq0$ must have changed the interaction. We count those examples directly, including when the new score is nonlinear.
+
+\paragraph{Connection to pooled embeddings.}
+For unit image vectors $\hat\imath^\pm$ and caption vectors $\hat t^\pm$, let $\dI=\hat\imath^+-\hat\imath^-$ and $\dT=\hat t^+-\hat t^-$. Under cosine scoring,
+\[
+2H=G=\ip{\dI}{\dT}=\|\dI\|\|\dT\|\cos\theta.
+\]
+This separates displacement from alignment at the score. It cannot identify a training cause. A constant offset in the normalised space cancels, though anisotropy can remain \citep{liang2022gap}. Replacing one colour with an unused colour gives reference directions $\Gamma_I,\Gamma_T$.
+
+\paragraph{Decodability and displacement.}
+We predict the colour of a given shape with a linear probe on standardised features. A second probe uses the unit embeddings with fixed regularisation ($C=10$), making it sensitive to feature scale. Both keep twins in the same split. Every bag of words has two conflicting labels, bounding its accuracy at 0.5. We verify this with a one-hot control. We also compare the top eight right singular vectors of the two difference matrices using principal angles \citep{bjorck1973angles}.
+% >>> END section: framework <<<
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Models.} We evaluate OpenAI CLIP ViT-B/32, B/16, and L/14 \citep{radford2021clip}, LAION-2B CLIP B/32 \citep{schuhmann2022laion,cherti2023scaling}, MetaCLIP B/32 \citep{xu2024metaclip}, SigLIP B/16 \citep{zhai2023siglip}, and SigLIP 2 B/16 \citep{tschannen2025siglip2}. CLIP text towers are causal and pool the end-of-text token. SigLIP text towers are bidirectional and pool the last position. The model families differ in training data and architecture. We compare read-outs within each checkpoint.
+
+\paragraph{Synthetic scenes.} For the seven-model comparison, each scene contains two coloured shapes (six colours, six shapes, distinct per scene) at jittered positions in a \(2\times2\) layout. Every scene has a swap twin and a concept twin (one object recoloured with an unused colour). We generate five caption forms, including prenominal (\emph{a red square and a blue circle}), relative clause (\emph{a square that is red \dots}), predicative (\emph{the square is red \dots}), participial (\emph{a square colored red \dots}), and prepositional (\emph{a square with red color \dots}). A construction battery (\S\ref{sec:ling}) adds variants of these frames. We use 1{,}200 scenes for OpenAI B/32, 900 for the other base models, and 500 for L/14.
+
+\paragraph{Follow-up experiments.}
+We reuse images across scoring rules. The calibration study uses four shape pairs held out from a reference bank. Separate balanced studies cross all 15 unordered shape pairs with all 15 colour pairs in both orders. Each has three seeds of 900 pairs. We report pointwise 95\% paired bootstrap intervals conditional on the fitted maps and checkpoints. Unless specified, choice averages both image decisions in the follow-ups. The initial seven-model study uses the original image. Appendix~\ref{app:controls} gives seeds, tie rules and image processing.
+
+\section{What the Pooled Score Misses}
+\label{sec:geometry}
+% >>> BEGIN generated table: tab_main <<<
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.45pt}
+\begin{tabular}{l cc ccc ccccc cc cc}
+\toprule
+ & \multicolumn{2}{c}{information} & \multicolumn{3}{c}{cross-modal accuracy} & \multicolumn{5}{c}{salience (difference norm)} & \multicolumn{2}{c}{matched cosine} & \multicolumn{2}{c}{$\overline{\cos^2}$, $k{=}8$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}
+Model & img & txt & swap & repl. & pair & $\|\Delta_I\|$ & $\|\Gamma_I\|$ & $\|\Delta_T\|_{\text{pre}}$ & $\|\Delta_T\|_{\text{post}}$ & $\|\Gamma_T\|$ & bind & conc. & bind & conc. \\
+\midrule
+CLIP B/32 & 1.00 & 0.99 & 0.50 & 0.99 & 0.63 & 0.22 & 0.30 & 0.23 & 0.12 & 0.47 & 0.03 & 0.52 & 0.034 & 0.35 \\
+CLIP B/16 & 1.00 & 0.99 & 0.50 & 1.00 & 0.56 & 0.21 & 0.31 & 0.25 & 0.12 & 0.52 & 0.02 & 0.57 & 0.040 & 0.38 \\
+CLIP L/14 & 1.00 & 0.98 & 0.50 & 1.00 & 0.60 & 0.27 & 0.39 & 0.30 & 0.16 & 0.54 & 0.02 & 0.46 & 0.024 & 0.32 \\
+LAION B/32 & 1.00 & 0.98 & 0.51 & 1.00 & 0.59 & 0.23 & 0.37 & 0.24 & 0.14 & 0.64 & 0.02 & 0.64 & 0.040 & 0.42 \\
+MetaCLIP B/32 & 1.00 & 0.99 & 0.51 & 0.99 & 0.56 & 0.24 & 0.31 & 0.21 & 0.10 & 0.53 & 0.02 & 0.48 & 0.031 & 0.33 \\
+SigLIP B/16 & 0.99 & 0.98 & 0.55 & 1.00 & 0.56 & 0.17 & 0.30 & 0.21 & 0.11 & 0.54 & 0.01 & 0.61 & 0.025 & 0.39 \\
+SigLIP2 B/16 & 0.99 & 0.98 & 0.55 & 1.00 & 0.65 & 0.12 & 0.27 & 0.15 & 0.12 & 0.52 & 0.04 & 0.70 & 0.047 & 0.45 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic two-object scenes. The probe predicts colour given shape, with text accuracy minimised over five frames. Bag-of-words ceiling is 0.50. Cross-modal columns give caption choice for swaps and replacements, then pairing ($G>0$) on prenominal captions. Displacements use unit embeddings. Postnominal displacement averages four frames. Alignment columns give mean matched cosine and mean squared principal cosine for eight directions (random expectation $8/d$).}
+\label{tab:main}
+\end{table*}
+% >>> END generated table: tab_main <<<
+
+The standardised probe recovers colour from both towers at $\geq0.97$ across frames (Table~\ref{tab:main}). Caption choice reaches 0.99--1.00 for replacements and 0.50--0.55 for swaps. Pairing reaches 0.56--0.65. All seven pairing intervals exclude 0.50, as do the two SigLIP choice intervals (Appendix~\ref{app:stats}).
+
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_geometry <<<
+\begin{tikzpicture}
+\begin{axis}[paper, name=A, scale only axis, width=3.3cm, height=3.0cm, xmin=.7, xmax=8.3, ymin=0, ymax=1, xtick={1,2,4,6,8}, xlabel={principal angle index $j$}, ylabel={$\cos\theta_j$ (image vs.\ text)}, title={(a) Principal angles, $k=8$}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}]
+\addplot[cOrange, line width=1.2pt, , mark=*, mark size=1.9pt, mark options={solid, fill=cOrange, draw=white, line width=.4pt}] table[col sep=comma] {data/geom_clip-b32_cos_concept_k8.csv};
+\addplot[cBlue, line width=1.2pt, , mark=square*, mark size=1.9pt, mark options={solid, fill=cBlue, draw=white, line width=.4pt}] table[col sep=comma] {data/geom_clip-b32_cos_binding_k8.csv};
+\addplot[cOrange, line width=1.2pt, dashed, mark=*, mark size=1.9pt, mark options={solid, fill=cOrange, draw=white, line width=.4pt}] table[col sep=comma] {data/geom_siglip-b16_cos_concept_k8.csv};
+\addplot[cBlue, line width=1.2pt, dashed, mark=square*, mark size=1.9pt, mark options={solid, fill=cBlue, draw=white, line width=.4pt}] table[col sep=comma] {data/geom_siglip-b16_cos_binding_k8.csv};
+\addplot[cGray, line width=1pt, densely dotted] table[col sep=comma] {data/geom_random.csv};
+\node[font=\scriptsize,text=cOrange!85!black,anchor=south west,inner sep=1pt] at (axis cs:3.4,0.758) {concept};
+\node[font=\scriptsize,text=cBlue!85!black,anchor=south west,inner sep=1pt] at (axis cs:2.6,0.233) {binding};
+\node[font=\tiny,text=ink!70,anchor=north east,align=left] at (rel axis cs:.98,.98) {solid: CLIP B/32\\dashed: SigLIP B/16\\dotted: random};
+\end{axis}
+\begin{axis}[paper, name=B, at={(A.east)}, anchor=west, xshift=1.45cm, scale only axis, width=4.5cm, height=3.0cm, xmin=-.6, xmax=6.6, ymin=0, ymax=.9, xtick={0,1,2,3,4,5,6},
+  xticklabels={{CLIP\\B/32},{CLIP\\B/16},{CLIP\\L/14},{LAION\\B/32},{MetaCLIP\\B/32},{SigLIP\\B/16},{SigLIP2\\B/16}}, xticklabel style={align=center,font=\fontsize{4.6}{5}\selectfont}, xmajorgrids=false, ylabel={mean matched-pair cosine}, title={(b) Matched-pair $\cos$(image, text diff.)}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}, tick style={draw=none}]
+\draw[bar=cOrange] (axis cs:-0.370,0) rectangle (axis cs:-0.010,0.5181); \draw[bar=cBlue] (axis cs:0.010,0) rectangle (axis cs:0.370,0.0329);
+\draw[bar=cOrange] (axis cs:0.630,0) rectangle (axis cs:0.990,0.5682); \draw[bar=cBlue] (axis cs:1.010,0) rectangle (axis cs:1.370,0.0225);
+\draw[bar=cOrange] (axis cs:1.630,0) rectangle (axis cs:1.990,0.4568); \draw[bar=cBlue] (axis cs:2.010,0) rectangle (axis cs:2.370,0.0188);
+\draw[bar=cOrange] (axis cs:2.630,0) rectangle (axis cs:2.990,0.6450); \draw[bar=cBlue] (axis cs:3.010,0) rectangle (axis cs:3.370,0.0194);
+\draw[bar=cOrange] (axis cs:3.630,0) rectangle (axis cs:3.990,0.4819); \draw[bar=cBlue] (axis cs:4.010,0) rectangle (axis cs:4.370,0.0172);
+\draw[bar=cOrange] (axis cs:4.630,0) rectangle (axis cs:4.990,0.6121); \draw[bar=cBlue] (axis cs:5.010,0) rectangle (axis cs:5.370,0.0135);
+\draw[bar=cOrange] (axis cs:5.630,0) rectangle (axis cs:5.990,0.6958); \draw[bar=cBlue] (axis cs:6.010,0) rectangle (axis cs:6.370,0.0420);
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:0.19,0.0329) {0.03};
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:1.19,0.0225) {0.02};
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:2.19,0.0188) {0.02};
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:3.19,0.0194) {0.02};
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:4.19,0.0172) {0.02};
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:5.19,0.0135) {0.01};
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:6.19,0.0420) {0.04};
+\node[font=\scriptsize,text=cOrange!85!black,anchor=north west] at (rel axis cs:.03,.97) {concept};
+\node[font=\scriptsize,text=cBlue!85!black,anchor=north west] at (rel axis cs:.2,.97) {binding};
+\end{axis}
+\begin{axis}[paper, name=C, at={(B.east)}, anchor=west, xshift=1.4cm, scale only axis, width=3.3cm, height=3.0cm, xmin=-.6, xmax=4.6, ymin=0, ymax=.8, xtick={0,1,2,3,4}, xticklabels={pre,rel,pred,part,PP}, xticklabel style={align=center,font=\fontsize{4.6}{5}\selectfont}, xmajorgrids=false,
+  ylabel={difference norm}, title={(c) Salience by frame (B/32)}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}, tick style={draw=none}]
+\draw[bar=cOrange] (axis cs:-0.370,0) rectangle (axis cs:-0.010,0.4743); \draw[bar=cBlue] (axis cs:0.010,0) rectangle (axis cs:0.370,0.2284);
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:0.190,0.2284) {0.23};
+\draw[bar=cOrange] (axis cs:0.630,0) rectangle (axis cs:0.990,0.4603); \draw[bar=cBlue] (axis cs:1.010,0) rectangle (axis cs:1.370,0.1110);
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:1.190,0.1110) {0.11};
+\draw[bar=cOrange] (axis cs:1.630,0) rectangle (axis cs:1.990,0.3985); \draw[bar=cBlue] (axis cs:2.010,0) rectangle (axis cs:2.370,0.1205);
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:2.190,0.1205) {0.12};
+\draw[bar=cOrange] (axis cs:2.630,0) rectangle (axis cs:2.990,0.4377); \draw[bar=cBlue] (axis cs:3.010,0) rectangle (axis cs:3.370,0.1150);
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:3.190,0.1150) {0.12};
+\draw[bar=cOrange] (axis cs:3.630,0) rectangle (axis cs:3.990,0.5131); \draw[bar=cBlue] (axis cs:4.010,0) rectangle (axis cs:4.370,0.1266);
+\node[font=\tiny,anchor=south,text=ink!80,inner sep=1pt] at (axis cs:4.190,0.1266) {0.13};
+\draw[cTeal, densely dashed, line width=.9pt] (axis cs:-.6,0.2234) -- (axis cs:4.6,0.2234);
+\node[font=\scriptsize,text=cTeal!80!black,anchor=south east,inner sep=1pt] at (axis cs:4.6,0.2334) {image $\|\Delta_I\|$};
+\node[font=\scriptsize,text=cOrange!85!black,anchor=north west] at (rel axis cs:.03,.97) {concept};
+\node[font=\scriptsize,text=cBlue!85!black,anchor=north west] at (rel axis cs:.48,.97) {binding};
+\end{axis}
+\end{tikzpicture}
+% >>> END tikz figure: fig_geometry <<<
+\caption{Geometry of the swap margin. (a) Principal-angle cosines between image and text difference subspaces (\(k=8\)). Binding overlap exceeds the random expectation modestly, while concept subspaces share about five strongly aligned directions. (b) Mean cosine between matched image and text difference vectors per model. (c) Text salience by frame for CLIP B/32 compared with image salience.}
+\label{fig:geometry}
+\end{figure*}
+
+Matched swap cosines are small but positive (0.01--0.04), below those for replacements (0.46--0.70). The latter reuse colour prototypes, with five prominent principal directions for six colours (Figure~\ref{fig:geometry}). This comparison confounds binding with the availability of a shared colour basis. In CLIP B/32, replacing both colours with unused ones still yields 0.543. Conversely, keeping the ordered colour change but pairing each image swap with text swaps for other shape pairs gives $-0.001$ versus 0.033 for matched swaps. The small positive signal depends on matching the objects.
+
+% >>> BEGIN section: dense <<<
+\section{Where can the interaction arise?}
+\label{sec:local}
+
+\paragraph{Can separate biases explain the errors?}
+On the initial 1,200 B/32 colour pairs both images prefer the same caption 87.1\% of the time [85.2, 88.9]. The first caption has positive $B$ on 48.1\% of pairs. A preference that balances across scenes can dominate within a scene. In our rerun, 753 pairs have positive $H$, but only 98 pass both caption choices and 19 pass all four comparisons. Among the 734 lost pairs, caption preference alone rules out 121, image preference alone 79, and both 534.
+
+We next estimate each image's mean score against unrelated captions and each caption's mean score against unrelated images. We subtract both estimates. Each of three seeds uses 256 calibration pairs and 1,200 test pairs with disjoint shape combinations. Calibration changes strict colour accuracy by $-0.03$ points for B/32 and $+1.5$ for B/16 (Table~\ref{tab:dense}). Even the oracle leaves at least 38\% of pairs unresolved on both checkpoints.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Colour} & \multicolumn{2}{c}{Size}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Score & B/32 & B/16 & B/32 & B/16\\
+\midrule
+Pooled caption & 2.5&2.4&0.1&0.7\\
+Calibrated & 2.5&3.9&6.4&2.4\\
+Oracle ceiling &61.4&53.2&89.7&59.8\\
+\midrule
+Pooled phrases &3.6&3.9&3.4&0.3\\
+Patch mean &0.1&0.2&0.0&6.5\\
+Patch maximum &95.8&98.0&4.4&2.7\\
+Additive maximum &\textbf{99.0}&\textbf{98.8}&0.8&7.7\\
+Colour/size shuffled &26.8&29.2&6.6&4.1\\
+\bottomrule
+\end{tabular}
+\caption{Strict accuracy (\%) on 3,600 test pairs per attribute. The oracle ceiling equals pooled pairing accuracy. The last row permutes only the attribute map of the additive maximum. Independent maxima and additive means tie on every pair.}
+\label{tab:dense}
+\end{table}
+
+\paragraph{Removing the text interaction.}
+For each patch $p$ we extract a normalised vector $z_p$ from the last block's projected values before attention mixing \citep{zhou2022maskclip}. For a colour $i$ and a noun $j$, let $q_{ij}$ encode a prompt such as \emph{a photo of a red square.} We compare scoring each phrase against the pooled image, averaging patch similarities, and selecting the best patch. We average the resulting phrase scores and allow patch reuse.
+
+A phrase embedding itself can encode the combination. To remove that contribution, project the grid of unit phrase vectors onto additive effects,
+\[
+ q^0_{ij}=\underbrace{\bar q_{i\cdot}-\bar q_{\cdot\cdot}}_{u_i}
+           +\underbrace{\bar q_{\cdot j}}_{v_j}.
+\]
+Bars average over the indicated vocabulary axes. We do not renormalise cells. Write $U_i(p)=z_p^\top u_i$ and $V_j(p)=z_p^\top v_j$. An assignment made from the same two colours and nouns ties under any common linear average over patches. Even selecting each component's best patch independently gives the same sum for either assignment.
+
+\paragraph{What joint selection adds.}
+Let $J_{ij}=\max_p[U_i(p)+V_j(p)]$. Following the shared support comparison of \citet{zhou2026constraint}, define the cost of requiring agreement,
+\[
+ L_{ij}=\max_p U_i(p)+\max_p V_j(p)-J_{ij}.
+\]
+For one image the margin of assignment $(i,j),(k,l)$ against its swap is exactly
+\[
+ \tfrac12(L_{il}+L_{kj}-L_{ij}-L_{kl}).
+\]
+The independent maxima cancel. With additive queries, the entire caption margin comes from the difference in these costs. Accurate recognition of each word is insufficient if the costs also cancel.
+
+\paragraph{When can the maximum break a tie?}
+Let $U=U_i-U_k$ and $V=V_j-V_l$ be the attribute and noun contrasts over patches. The single-image assignment margin has magnitude at most half the smaller spatial range of $U$ and $V$. This is a property of the patch maps before selection. In the two-region case we can predict the exact margin from the overlap of two intervals and test a change that keeps both contrasts fixed (Appendix~\ref{app:interval}).
+
+\paragraph{Testing shared selection.}
+The additive maximum passes strict on 99.0\% and 98.8\% of colour pairs. In 38.2\% [36.7, 39.9] and 46.4\% [44.8, 48.1] of \emph{all} pairs, it passes strict where the original pairing fails. No separate offsets could produce those successes. Relative to the full phrase maximum it gains 3.2 [2.6, 3.8] and 0.8 [0.3, 1.3] points.
+
+Permuting both maps together preserves every score. Permuting only the colour map preserves its values but breaks correspondence with the noun map. Pairing falls from 100\% to 49.9\% and 48.5\%, averaged over 16 permutations. The same intervention costs 72.2 [71.7, 72.8] and 69.6 [69.1, 70.1] strict points. The result isolates a property of the scoring operation. Contextual patches can still encode visual conjunctions.
+
+\paragraph{A strict gain without better pairing.}
+The converse matters for interpreting gains. Replace $J$ with $-L$ in the additive score. This subtracts the independent maxima, a constant across the two captions of each image. It can change $A$ but leaves $H$, $B$ and every caption decision fixed. On B/16 size swaps this single change raises strict accuracy from 7.7 to 36.7\% [gain 27.5, 30.5 points]. Mean $|A|$ falls from 0.0128 to 0.0012. Caption choice stays at 66.0\% and pairing at 74.9\%. The effect is smaller for B/32 size ($+3.2$ points) and reverses for B/16 colour ($-4.3$). A higher group score by itself therefore need not indicate a stronger binding signal.
+
+\paragraph{Could the grid memorise the phrases?}
+On 2,700 new pairs covering all 15 shape combinations, we exclude all four candidate phrases when constructing the additive query. Strict colour accuracy remains 97.7\% and 98.4\%. Even encoding the two objects separately and pooling their foreground patches gives 92.5\% and 86.9\% with full phrases. Nearby background patches also carry evidence (Appendix~\ref{app:controls}). The winning patch need not coincide with the object.
+% >>> END section: dense <<<
+
+\section{Which attributes benefit?}
+\label{sec:attr}
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_attributes <<<
+\begin{tikzpicture}
+\definecolor{cBrown}{HTML}{A94D15}\definecolor{cViolet2}{HTML}{5B48A0}
+\begin{axis}[paper, name=A,  scale only axis, width=5.4cm, height=3.1cm, xmin=-1, xmax=102, ymin=-.5, ymax=3.5, xtick={0,25,50,75,100}, ytick={0,1,2,3}, yticklabels={Size (mixed colours),Size (blue),Pattern,Colour}, tick style={draw=none}, ymajorgrids=false,
+  title={Caption choice (\%)}, title style={font=\small\bfseries,anchor=south west,at={(0,1.03)}}]
+\draw[black!8,line width=.4pt] (axis cs:-1,.5) -- (axis cs:102,.5);\draw[black!8,line width=.4pt] (axis cs:-1,1.5) -- (axis cs:102,1.5);\draw[black!8,line width=.4pt] (axis cs:-1,2.5) -- (axis cs:102,2.5);
+\addplot[only marks, mark=*, mark size=3.2pt, mark options={fill=cDeep, draw=white, line width=.5pt}, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={cDeep, line width=1pt}] table[col sep=comma, x=x, y=y, x error minus=em, x error plus=ep] {data/attr_twin_choice_0.csv};
+\addplot[only marks, mark=square*, mark size=3.2pt, mark options={fill=cBrown, draw=white, line width=.5pt}, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={cBrown, line width=1pt}] table[col sep=comma, x=x, y=y, x error minus=em, x error plus=ep] {data/attr_twin_choice_1.csv};
+\addplot[only marks, mark=triangle*, mark size=3.2pt, mark options={fill=cViolet2, draw=white, line width=.5pt}, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={cViolet2, line width=1pt}] table[col sep=comma, x=x, y=y, x error minus=em, x error plus=ep] {data/attr_twin_choice_2.csv};
+\end{axis}
+\begin{axis}[paper, name=Bx, at={(A.east)}, anchor=west, xshift=.7cm, scale only axis, width=5.4cm, height=3.1cm, xmin=-1, xmax=102, ymin=-.5, ymax=3.5, xtick={0,25,50,75,100}, ytick={0,1,2,3}, yticklabels={}, tick style={draw=none}, ymajorgrids=false,
+  title={Strict success (\%)}, title style={font=\small\bfseries,anchor=south west,at={(0,1.03)}}]
+\draw[black!8,line width=.4pt] (axis cs:-1,.5) -- (axis cs:102,.5);\draw[black!8,line width=.4pt] (axis cs:-1,1.5) -- (axis cs:102,1.5);\draw[black!8,line width=.4pt] (axis cs:-1,2.5) -- (axis cs:102,2.5);
+\addplot[only marks, mark=*, mark size=3.2pt, mark options={fill=cDeep, draw=white, line width=.5pt}, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={cDeep, line width=1pt}] table[col sep=comma, x=x, y=y, x error minus=em, x error plus=ep] {data/attr_strict_0.csv};
+\addplot[only marks, mark=square*, mark size=3.2pt, mark options={fill=cBrown, draw=white, line width=.5pt}, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={cBrown, line width=1pt}] table[col sep=comma, x=x, y=y, x error minus=em, x error plus=ep] {data/attr_strict_1.csv};
+\addplot[only marks, mark=triangle*, mark size=3.2pt, mark options={fill=cViolet2, draw=white, line width=.5pt}, error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={cViolet2, line width=1pt}] table[col sep=comma, x=x, y=y, x error minus=em, x error plus=ep] {data/attr_strict_2.csv};
+\end{axis}
+\begin{scope}[shift={($(A.south west)+(1.2cm,-1.2cm)$)}]\draw plot[mark=*, mark size=3.2pt, mark options={fill=cDeep, draw=white, line width=.5pt}] coordinates {(0,0)}; \node[font=\small,anchor=west] at (.3,0) {CLIP B/32};\end{scope}\begin{scope}[shift={($(A.south west)+(4.4cm,-1.2cm)$)}]\draw plot[mark=square*, mark size=3.2pt, mark options={fill=cBrown, draw=white, line width=.5pt}] coordinates {(0,0)}; \node[font=\small,anchor=west] at (.3,0) {CLIP B/16};\end{scope}\begin{scope}[shift={($(A.south west)+(7.6cm,-1.2cm)$)}]\draw plot[mark=triangle*, mark size=3.2pt, mark options={fill=cViolet2, draw=white, line width=.5pt}] coordinates {(0,0)}; \node[font=\small,anchor=west] at (.3,0) {SigLIP B/16};\end{scope}
+\end{tikzpicture}
+% >>> END tikz figure: fig_attributes <<<
+\caption{Full phrase maxima on matched layouts. Each row uses 2,700 pairs per model. Choice averages both caption decisions. Strict requires all four comparisons. Intervals are 95\% paired bootstrap estimates, often narrower than the markers. The last row holds different colours fixed as sizes change.}
+\label{fig:attr}
+\end{figure*}
+
+We compare colour, striped versus dotted patterns, and size on the same layouts (Figure~\ref{fig:attr}). The models are CLIP B/32, CLIP B/16 and SigLIP B/16, in that order for all three-model comparisons. For SigLIP we apply its native pooling head to each token in isolation. The full phrase maximum gives 91.9, 91.4 and 95.1\% strict accuracy on colour swaps, against 2.3, 1.8 and 3.4\% for whole captions. Pattern accuracy falls to 30.7, 29.4 and 48.4\%. For size it falls further to 3.5, 5.6 and 18.1\%. Giving the two blue objects different colours while still exchanging only size changes these figures to 3.9, 6.7 and 15.9\%.
+
+\paragraph{Can the model detect scale?}
+Show a single shape at two radii. CLIP B/16 pairs \emph{large} and \emph{small} correctly 99.5\% of the time with pooled scores. Yet it chooses the correct caption for both images on only 17.6\%. The other two encoders achieve 77.0\% and 98.7\% pairing but never choose both labels correctly. A score can respond consistently to scale while favouring one adjective across both images.
+
+\paragraph{Changing the reference.}
+We fix the target at radius 29 pixels and change its partner from 18 to 39. A patch query naming only the target must reverse its preferred label. It succeeds on both views in just 1.7, 3.7 and 8.9\% of pairs. Pooled comparatives (\emph{the square is larger than the circle}) give 2.1, 0.8 and 1.6\%. An explicit comparison that assigns nouns to regions using patch scores and then compares measured extents misses at most one pair per model. This diagnostic knows the layout and background. It establishes what can be achieved with a supplied comparison rule, leaving open how well a model could find the regions unaided.
+
+\section{Does the wording still matter?}
+\label{sec:ling}
+
+We compare text displacements across twelve templates (Figure~\ref{fig:ling}).
+
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_ling <<<
+\begin{tikzpicture}
+\begin{axis}[paper, name=A, width=11.2cm, height=4.2cm, xmin=0, xmax=1.45, ymin=-.6, ymax=8.6, ytick={8,7,6,5,4,3,2,1,0}, yticklabels={{\textit{a red square next to a blue circle}},{\textit{a red square and a blue circle}},{\textit{a red square. a blue circle.}},{\textit{a red square and a circle that is blue}},{\textit{a square that is red and a blue circle}},{\textit{the square is red and the circle is blue}},{\textit{a square of red color and \ldots}},{\textit{a square that is red and a circle that is blue}},{\textit{the square's color is red and \ldots}}}, grid=none, xmajorgrids=true,
+  tick style={draw=none}, xtick={0,.25,.5,.75,1,1.25}, xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  xlabel={swap salience $\|\Delta_T\|$ (relative to prenominal)}, title={(a) Construction battery (7 models)}, title style={at={(-0.37,1.035)}}]
+\draw[ink!55,densely dashed,line width=.5pt] (axis cs:1,-.6) -- (axis cs:1,8.6);
+\draw[bar=cBlue] (axis cs:0,7.69) rectangle (axis cs:1.0989,8.31);
+\draw[bar=cBlue] (axis cs:0,6.69) rectangle (axis cs:1.0000,7.31);
+\draw[bar=cBlue] (axis cs:0,5.69) rectangle (axis cs:0.9235,6.31);
+\draw[bar=cTeal] (axis cs:0,4.69) rectangle (axis cs:0.8583,5.31);
+\draw[bar=cTeal] (axis cs:0,3.69) rectangle (axis cs:0.8618,4.31);
+\draw[bar=cOrange] (axis cs:0,2.69) rectangle (axis cs:0.5152,3.31);
+\draw[bar=cOrange] (axis cs:0,1.69) rectangle (axis cs:0.6553,2.31);
+\draw[bar=cOrange] (axis cs:0,0.69) rectangle (axis cs:0.5505,1.31);
+\draw[bar=cOrange] (axis cs:0,-0.31) rectangle (axis cs:0.3995,0.31);
+\fill[ink!85,fill opacity=.6] (axis cs:1.1529,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0752,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0835,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0852,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0721,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9901,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.2336,8) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0000,7) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9627,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9019,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9753,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8831,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9486,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9276,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8650,6) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8826,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8671,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9352,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.7370,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8258,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.7501,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0101,5) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.7597,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.7470,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.7008,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.7700,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8288,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8513,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.3748,4) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5302,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4921,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5869,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4987,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.3920,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5000,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.6064,3) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5572,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5191,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4827,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.6563,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5291,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.8167,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:1.0260,2) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4878,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.3812,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4435,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5865,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4695,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.5713,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.9135,1) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4537,0) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.3853,0) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4129,0) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4030,0) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.3761,0) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.3561,0) circle (1.1pt);
+\fill[ink!85,fill opacity=.6] (axis cs:0.4092,0) circle (1.1pt);
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,8) {1.10};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,7) {1.00};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,6) {0.92};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,5) {0.86};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,4) {0.86};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,3) {0.52};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,2) {0.66};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,1) {0.55};
+\node[font=\scriptsize\bfseries,text=white,anchor=west] at (axis cs:.02,0) {0.40};
+\end{axis}
+\begin{axis}[paper, name=Bx, at={(A.south west)}, anchor=north west, xshift=-3.55cm, yshift=-1.8cm, width=6.9cm, height=3.5cm, xmin=.8, xmax=4.2, ymin=.3, ymax=1.05, xtick={1,2,3,4},
+  xlabel={adjective--noun distance}, ytick={.4,.6,.8,1}, title={(b) Dependency distance}]
+\draw[ink!55,densely dotted,line width=.5pt] (axis cs:.8,.5) -- (axis cs:4.2,.5); \node[font=\tiny,text=ink!60,anchor=north west] at (axis cs:.85,.5) {chance};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_clip-b32.csv};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_clip-b16.csv};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_clip-l14.csv};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_laion-b32.csv};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_metaclip-b32.csv};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_siglip-b16.csv};
+\addplot[cOrange!55, line width=.5pt, opacity=.6] table[col sep=comma] {data/ling_b_siglip2-b16.csv};
+\addplot[cBlue,line width=1.5pt,mark=*,mark size=2.2pt,mark options={fill=cBlue,draw=white,line width=.5pt}] table[col sep=comma] {data/ling_b_sal.csv};
+\addplot[cOrange,line width=1.5pt,mark=square*,mark size=2.1pt,mark options={fill=cOrange,draw=white,line width=.5pt}] table[col sep=comma] {data/ling_b_probe.csv};
+\node[font=\scriptsize,text=cBlue!85!black,anchor=west] at (axis cs:2.15,.6) {salience (rel.)};
+\node[font=\scriptsize,text=cOrange!85!black,anchor=west] at (axis cs:2.2,.95) {S-probe (mean)};
+\end{axis}
+\begin{axis}[paper, name=Cx, at={(Bx.east)}, anchor=west, xshift=1.75cm, width=7.1cm, height=3.5cm, xmin=.06, xmax=.33, ymin=.4, ymax=1.0,
+  xlabel={text swap salience $\|\Delta_T\|$}, ylabel={swap text-choice acc.}, title={(c) Salience without alignment}]
+\draw[ink!55,densely dotted,line width=.5pt] (axis cs:.06,.5) -- (axis cs:.33,.5);
+\addplot[only marks,mark=*,mark size=1.9pt,mark options={fill=cGray,draw=white,line width=.4pt}] table[col sep=comma] {data/ling_c_frozen.csv};
+\addplot[only marks,mark=square*,mark size=2.2pt,mark options={fill=cBlue,draw=white,line width=.4pt}] table[col sep=comma] {data/ling_c_map.csv};
+\node[font=\scriptsize,text=cGray!70!black,anchor=west] at (axis cs:.17,.585) {frozen cosine};
+\node[font=\scriptsize,text=cBlue!85!black,anchor=west] at (axis cs:.12,.69) {with linear map $M$};
+\end{axis}
+\end{tikzpicture}
+% >>> END tikz figure: fig_ling <<<
+\caption{Construction battery. (a) Text swap salience \(\|\dT\|\) per construction, averaged over models with one dot per model. (b) Salience-sensitive probe accuracy (thin curves for models and bold for the mean) and mean relative salience against adjective--noun dependency distance (\emph{a red big shiny square}). (c) Swap text-choice accuracy against text salience for every model and frame. Grey shows frozen scores and blue shows held-out accuracy for prenominal and relative captions with fixed-penalty ridge regression.}
+
+\label{fig:ling}
+\end{figure*}
+
+\paragraph{Prenominal adjectives.} Prenominal frames (\emph{a red square}, also with \emph{next to} or as two sentences) have the largest swap energy, roughly twice that of relative clauses, predicatives, possessive paraphrases (\emph{the square's color is red}), and \emph{of}-phrases. Mixed captions fall in between. The salience-sensitive probe follows the same ranking (0.91--0.99 for prenominal captions against 0.52--0.74 for the four postnominal frames across models), while the information probe stays at or above 0.97 everywhere. Averaged over the four postnominal frames, the swap energy is 0.47--0.57 of the prenominal energy in six models and 0.81 in SigLIP 2.
+
+\paragraph{Matching token positions.} We place both colours at identical absolute positions and distances to the end token across two frames. Over all 450 ordered shape and unordered colour pairings in CLIP B/32, the prenominal swap norm is 0.249 versus 0.110 for predication. The gap survives normalisation by local caption dispersion (0.476 versus 0.244, Appendix~\ref{app:stats}). Recency alone cannot explain this contrast. Other words still differ.
+
+\paragraph{Intervening modifiers.} Adding \emph{big}, \emph{shiny} and \emph{plain} between colour and noun lowers the scale-sensitive probe monotonically across models. Raw displacement falls monotonically only in OpenAI CLIP (B/32, 0.23 to 0.15 to 0.13 to 0.11). The manipulation changes both distance and competing attributes.
+
+\paragraph{Caption frequencies.} The prenominal advantage also appears in bidirectional SigLIP, so causal masking is unnecessary. Of adjectives in 12{,}000 COCO captions, 84.1\% are prenominal attributives and 2.1\% predicative. COCO is a proxy. We have no corresponding counts from the training mixtures and cannot attribute the effect to exposure.
+
+\paragraph{Construction-specific binding codes.} Changing the construction changes the swap direction (Appendix Figure~\ref{fig:frames}). In the five CLIP-family towers the swap direction of a prenominal caption has a mean cosine of 0.05--0.47 with the swap directions of the four postnominal paraphrases of the same scene, whereas the postnominal frames are closer to one another (0.32--0.75). A linear read-out fitted on one frame (\S\ref{sec:repair}) reaches 0.72--0.94 on held-out scenes in that frame, but mean transfer from prenominal to the four postnominal frames is 0.44--0.51. The bidirectional SigLIP towers are more construction-invariant (prenominal--postnominal cosines 0.50--0.55, transfer 0.58--0.59) but far from invariant. 
+
+\paragraph{Keeping the words intact.}
+We split each two-clause colour caption at \emph{and}. The two extracted spans match the generator's boundaries on every template. We encode the spans verbatim, without a photo prefix or a rewrite. On 2,700 pairs, switching from prenominal to predicative wording changes strict patch accuracy from 89.3 to 91.4\% (B/32), 82.9 to 84.4\% (B/16), and 97.5 to 99.7\% (SigLIP). Yet mean $H$ falls in every model, as does mean $\max(|A|,|B|)$. A smaller average interaction need not hurt decisions when the competing preferences also shrink. A paired audit makes the distinction concrete. In B/32, predication fixes 195 strict failures and introduces 137. In 117 of the recoveries $H$ actually falls. In each, the larger absolute preference falls even further. The corresponding counts are 209 of 287 recoveries in B/16 and 9 of 67 in SigLIP.
+
+
+
+\paragraph{Natural captions.} Only 39 SugarCrepe++ paraphrases are predicative, with inconsistent effects across models. Across the full swap-attribute split, CLIP B/32 embeds a meaning-preserving paraphrase farther from the original on average (cosine 0.934) than its attribute swap (0.950).
+
+\paragraph{Evidence inside the towers.}
+In CLIP B/32, replacing a noun activation with its counterpart from the swapped caption recovers part of the swap effect when the colour precedes that noun. A causal noun token cannot see a later colour. In bidirectional SigLIP, two early heads together account for much of a probe drop under ablation. These interventions also affect other tasks (Appendix~\ref{sec:mech}).
+
+\paragraph{Changing the training examples.}
+Can a linear map learn the missing interaction? We freeze both encoders and train on 660 pairs per seed. We vary the type of negative (exchange two colours or replace one with an absent colour) and the number of training constructions (one or three). All four maps see the same images and number of updates. Test pairs contain four unseen shape combinations. Predicatives are held out in every condition.
+
+Under prenominal training, swaps outperform replacements by 11.9, 12.1 and 10.7 strict points on prenominal test captions. On predicatives, that advantage shrinks by 11.9 [9.4, 14.6], 12.4 [9.7, 15.1] and 8.9 [6.0, 11.8] points. Even training with three constructions and swaps yields only 0.6, 0.7 and 3.9\% strict accuracy on predicatives (Appendix~\ref{app:controls}). The experiment concerns learning a read-out from frozen vectors. It cannot explain how pretraining produced those vectors.
+
+\section{Does the result transfer?}
+\label{sec:external}
+% >>> BEGIN section: external <<<
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Caption choice (\%)}&\multicolumn{3}{c}{Strict accuracy (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Scoring rule& B/32 & B/16 & SigLIP & B/32 & B/16 & SigLIP\\
+\midrule
+Pooled caption &65.0&66.7&80.2&13.8&11.9&33.3\\
+Pooled phrases &62.8&61.4&73.9&8.1&7.0&19.9\\
+Mean patch &56.5&56.8&69.7&4.1&4.0&14.3\\
+Max patch &81.4&81.6&88.9&\textbf{55.8}&\textbf{53.2}&\textbf{65.2}\\
+\midrule
+Row centring &65.0&66.7&80.2&38.2&38.3&62.2\\
+Double centring &75.4&79.8&90.2&75.4&79.8&90.2\\
+\bottomrule
+\end{tabular}
+\caption{ColorSwap, all 1,000 pairs. The first four rules score each image--caption combination independently. Row centring uses both captions and attains the ranking-preserving ceiling. Double centring uses all four scores and attains the pairing ceiling. Neither oracle can correct an incorrect pairing.}
+\label{tab:external}
+\end{table*}
+
+\paragraph{Generated pairs, one caption at a time.}
+We evaluate all 1,000 ColorSwap pairs \citep{burapacheep2024colorswap} without fitting. We use the full collection to study scoring rules, so the percentages are not directly comparable to official test-split results. The images can differ in more than colour. Before inference we fixed a rule using the 12 colour words from our earlier SugarCrepe analysis. If a caption has two colour--successor bigrams with distinct successors, we score those phrases. Otherwise we use the whole caption. The rule activates on both captions for 689 pairs and neither for 311.
+
+The maximum improves strict accuracy by 42.0 [38.7, 45.3], 41.3 [38.2, 44.5] and 31.9 [28.6, 35.3] points (Table~\ref{tab:external}). It exceeds the row-centring ceiling on average but falls below the double-centring oracle. Individual decisions show why averages alone are incomplete. The maximum passes strict on 105, 91 and 40 pairs respectively where even the pooled oracle fails.
+
+\paragraph{How much does the phrase contribute?}
+On 679 pairs with the same two distinct colours and successors exchanged, additive queries achieve 74.7, 71.1 and 80.6\% strict accuracy. Full phrase maxima improve on those results by 3.7 [1.0, 6.3], 3.1 [0.3, 5.9] and 3.1 [0.6, 5.6] points. Thus the ordering of full and additive queries reverses relative to the two CLIP models on rendered shapes. Shuffling the colour map reduces additive pairing from 96.8, 96.0 and 96.9\% to 48.2, 49.9 and 48.9\%. Appendix~\ref{app:external} checks vocabulary and source effects.
+% >>> END section: external <<<
+\paragraph{Photographs with paired candidates.}
+On SugarCrepe \citep{hsieh2023sugarcrepe}, we also test a symmetric rule that reads \emph{both} candidates. When exactly two words exchange places, we pair each with its successor under the filter in Appendix~\ref{app:stats}. We rerank 231 items with full phrase maxima and keep the pooled scores on the remaining 435. On all 666 items, accuracy rises from 64.0 to 70.9\%, 65.0 to 71.0\% and 71.3 to 77.5\%. Paired intervals for the gains are [4.4, 9.4], [2.9, 9.0] and [3.7, 8.6] points, clustering by 593 images. Unrelated photographs yield 48.9--51.1\%.
+
+All gains come from the earlier exploratory subset. The fallback quantifies coverage but offers no independent replication on those 435 items. The three-frame swap-trained maps change accuracy by only $+0.6$, $+0.7$ and $+0.2$ points, with each interval including zero. Appendix~\ref{sec:real} reports the broader seven-model evaluation.
+
+\section{Conclusion}
+
+Our results support a narrower account of binding errors than a single alignment bottleneck. The four scores contain an interaction term and two shared preferences. Existing work shows that row and column offsets can obscure strict paired decisions while leaving caption rankings intact. Our experiments ask when changing the visual read-out changes the interaction itself.
+
+For colour swaps, local patch selection recovers assignments across CLIP and SigLIP. On rendered scenes, the result survives removing colour--noun interactions from the text queries and depends on preserving correspondence between the two cues across patches. On generated ColorSwap pairs, a caption-independent local rule improves strict accuracy across all three encoders. Full phrase queries outperform additive queries on that external set, so the encoder's phrase representation contributes beyond the scoring rule.
+
+These gains have clear limits. Patch selection transfers across the tested wording changes, while a learned global map transfers poorly to held-out constructions. Performance also falls sharply from colour to pattern and size. A diagnostic that corrects image preference alone can raise strict size accuracy without changing caption choice or pairing. The next step is a locked evaluation with independently extracted phrases and natural image twins, alongside attribute-specific tests of the visual evidence. We therefore describe the contribution as a measured account of when local scoring helps, rather than a general solution to binding.
+
+\section*{Limitations}
+
+The controlled scenes use six shapes, six colours and a fixed layout family. Texture and size also change low-level image statistics. The three-object pilot uses only B/32. Generated ColorSwap images can differ beyond the target colours, and the experiment includes the full collection rather than the official test split. Its lexical rule covers 689 pairs, with 311 full-caption fallbacks. SugarCrepe lacks controlled image twins, and its local reranker reads both candidates while covering 231 of 666 items. We test English and simple phrase rules that can miss complex modifiers. Patch vectors contain context from earlier layers. The two-region diagnostic uses renderer coordinates. Our interventions identify properties of scores and frozen features. They do not establish how encoders acquired these properties.
+% >>> END section: sec_body <<<
+
+\bibliography{refs}
+
+\appendix
+% >>> BEGIN section: sec_appendix <<<
+% >>> BEGIN section: regions <<<
+\section{When does a shared patch break a tie?}
+\label{app:interval}
+
+Consider two attributes $i,k$ and two nouns $j,l$. Set $U=U_i-U_k$ and $V=V_j-V_l$ as vectors over patches, and let $R(f)=\max_p f(p)-\min_p f(p)$. For one image let $m=(J_{ij}+J_{kl}-J_{il}-J_{kj})/2$ be its caption margin. Then
+\begin{equation}
+ |m|\leq \tfrac12\min\{R(U),R(V)\}.
+ \label{eq:bound}
+\end{equation}
+Indeed, $J_{ij}-J_{kj}$ lies between the minimum and maximum of $U$ by evaluating at the maximiser of either term. The same holds for noun $l$. Subtracting gives the bound for $U$. Exchanging attribute and noun gives the other bound. Thus even perfect noun localisation cannot compensate for spatially constant colour contrast.
+
+\paragraph{Two regions.}
+Write $r_i=U_i(1)-U_i(2)$ and $t_j=V_j(2)-V_j(1)$. The reversed order for the noun makes $r_i=t_j$ the threshold where the preferred region switches. Then
+\[
+ J_{ij}=U_i(2)+V_j(2)+(r_i-t_j)_+.
+\]
+Let $I$ have endpoints $r_k,r_i$ and $K$ have endpoints $t_j,t_l$, with lengths measured ignoring order. Taking the crossed difference gives
+\begin{align*}
+ 2m &= \int_{r_k}^{r_i}
+ (\mathbf{1}_{x>t_j}-\mathbf{1}_{x>t_l})\,dx\\
+ &= \operatorname{sgn}((r_i-r_k)(t_l-t_j))\,|I\cap K|.
+\end{align*}
+Two nonzero contrasts can therefore tie. For example, intervals $[2,3]$ and $[0,1]$ have positive lengths but no overlap. If they overlap, their relative order determines which caption wins.
+
+\paragraph{A controlled intervention.}
+At every patch subtract the mean of its two attribute scores from each attribute score, and do the same within the nouns. This uses the words of a single caption. It changes no within-patch attribute or noun contrast. With two regions it places both interval midpoints at zero, attaining the bound in Eq.~\ref{eq:bound}. Every nonzero preference keeps its direction. A previously tied pair can now favour either assignment.
+
+For any number of regions the centred scores for the two correct phrases are $\pm(U+V)/2$ before maximisation, and $\pm(U-V)/2$ for the crossed phrases. Thus
+\[
+ m_{\rm ctr}=\tfrac14\{R(U+V)-R(U-V)\}.
+\]
+The sign guarantee requires two regions. With more patches the extreme values of the sum and difference can occur at different sites.
+
+\paragraph{Empirical check.}
+The exploratory study uses a fresh balanced B/32 sample (seed 204301, 900 pairs per attribute). We first retain the patch containing each object's centre, using known renderer coordinates and the full scene as encoder input. We then repeat with all 49 patches. We resample pairs within each of 15 unordered shape combinations. The numerical audit checks the bound and range formula for every image and the overlap identity for two regions.
+% >>> BEGIN section: region_table <<<
+% Generated from the fresh sample.
+% >>> END section: region_table <<<
+% >>> END section: regions <<<
+% >>> BEGIN section: controls <<<
+\section{Controlled follow-ups}
+\label{app:controls}
+
+\paragraph{Study design.}
+We distinguish the initial seven-model measurements and pilot studies (Appendix~\ref{app:stats}) from three additional samples. Within a sample we reuse pairs across models and scoring rules. For the follow-up synthetic experiments, a margin of at most $10^{-6}$ counts as a failure. For the natural single-image experiments we retain the original positive-margin criterion. Estimates are conditional on the checkpoints and the chosen vocabularies. We use 5,000 paired bootstrap draws within each seed for the rendered studies, additionally stratifying by shape pair in the spatial study. We resample whole pairs, keeping both views and all methods together. Intervals are pointwise. Apart from the specified ColorSwap family, comparisons are exploratory.
+
+\paragraph{Calibration.}
+For seeds 202701, 202711 and 202721 we reserve square--circle, circle--triangle, triangle--cross and cross--diamond for testing. We draw 256 calibration pairs with the remaining 11 combinations using seed plus one. Let $\bar i,\bar t$ average the two views of all calibration pairs in each tower. The corrected score is
+\[
+  s(x,c)-\hat\imath(x)^\top\bar t-\bar i^\top\hat t(c).
+\]
+We verified that this preserves $H$ to within numerical tolerance. Relative to the oracle strict ceiling, the additive maximum gains 37.6 [36.0, 39.3] and 45.5 [43.8, 47.2] points for colour. These net differences differ from the fraction of individual pairs that the maximum solves beyond the ceiling, since a new scorer can also lose previously correct pairs.
+
+\paragraph{Grid construction.}
+The colour grid consists of six colours (red, blue, green, yellow, purple, orange) by six shapes (square, circle, triangle, cross, diamond, star). For size we replace the colour axis with \emph{large} and \emph{small}. We project unit vectors onto row and column effects without cell-specific renormalisation, which could introduce interactions. For the correspondence test we use a single permutation per pair and draw, shared across views, phrases and candidates. With both maps permuted alike the set of joint scores is unchanged. Permuting one component alone preserves its marginal distribution across patches. We average the 16 binary decisions per pair before resampling. A shuffled score need not have a universal strict chance rate.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ &\multicolumn{2}{c}{Colour}&\multicolumn{2}{c}{Size}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Strict accuracy (\%) & B/32 & B/16 & B/32 & B/16\\
+\midrule
+Original phrase maximum &91.3&91.4&3.4&5.1\\
+Standalone word prompts, joint maximum &94.3&87.4&2.4&5.2\\
+Additive grid, joint maximum &98.1&98.3&1.0&6.5\\
+Additive grid excluding the four candidates &97.7&98.4&---&---\\
+\midrule
+Original phrases, foreground only &91.8&91.4&3.3&3.0\\
+Original phrases, objects encoded separately &92.5&86.9&1.4&8.1\\
+Original phrases, nearest four background tokens &36.7&13.4&0.7&7.6\\
+Original phrases, farthest four background tokens &0.9&1.1&0.1&0.9\\
+\bottomrule
+\end{tabular}
+\caption{Exploratory spatial controls on all 15 shape pairs, 2,700 pairs per condition. The two-adjective size grid leaves no attributes after removing both candidates.}
+\label{tab:spatial}
+\end{table*}
+
+\paragraph{Withholding candidate cells.}
+In the spatial study (seeds 202780, 202790, 202800), we compute each colour's effect from the four shapes outside the scene and each noun's effect from the four unused colours. We subtract the mean of the remaining $4\times4$ grid. Thus none of the four candidate prompts contributes. Compared to the full additive grid, the changes are $-0.41$ [$-0.81$, $-0.04$] and $+0.07$ [$-0.33$, $+0.48$] strict points. The lowest scores over individual shape pairs are 83.9\% and 93.9\% (Table~\ref{tab:spatial}). With standalone prompts, we use the mean of unit vectors for \emph{a photo of red.} and \emph{a photo of a square.}
+
+\paragraph{Context and spatial support.}
+Background patches contain no foreground pixel in either twin. We rank them by distance between the patch centre and the closest object centre. The nearest four beat the farthest four by 35.8 [34.0, 37.5] and 12.3 [11.0, 13.6] strict colour points. Patch widths differ across models. Encoding each object separately at its original coordinates and combining the two sets of foreground tokens changes strict accuracy relative to joint foreground by $+0.7$ [$-0.1$, 1.6] and $-4.5$ [$-5.5$, $-3.4$] points. Removing the top-scoring token for each query in the calibration study leaves 97.7\% and 98.1\% strict colour accuracy. The evidence need not reside in a unique patch.
+
+\paragraph{Balanced attribute and language study.}
+Seeds 203101, 203111 and 203121 each contribute $15\times15\times4=900$ pairs. We cross noun and colour pairs with both orders of each. Size swaps change radii between 19 and 38, preserving either a common blue or the two original colours. Stripes and dots use blue ink and radius 34. These patterns can differ in low-level statistics. For fixed-target trials, the partner's changing pixels can provide evidence even to a query that names only the target.
+
+The extent diagnostic segments non-background pixels within the four known quadrants. It assigns the two nouns to distinct occupied regions by maximising the sum of their best regional patch similarities and compares the larger of horizontal and vertical spans. It gets 2,700, 2,699 and 2,700 fixed-target pairs correct, respectively. This diagnostic has privileged layout information.
+
+\paragraph{Patch and text features.}
+CLIP uses the value vectors of the final vision block, its attention output projection, final LayerNorm and visual projection. We use 49 patches for B/32 and 196 for B/16. For SigLIP B/16 the native attention pooling head applied to one token has unit attention weight. We apply its value and output projections and residual MLP independently to all 196 final tokens, checking the result against single-token pooling. We normalise projected vectors. CLIP uses bicubic short-side resize and a centre crop for photographs. SigLIP uses direct resize to $224\times224$ and text padded to 64 tokens.
+
+\paragraph{Wording.}
+For bare spans the paired changes from prenominal to predicative are $+2.1$ [0.8, 3.5], $+1.6$ [$-0.1$, 3.3] and $+2.3$ [1.6, 2.9] strict points. The corresponding changes for patch selection relative to the change for the identical spans against pooled images are $+3.6$ [2.1, 5.0], $+4.4$ [2.7, 6.1] and $+3.4$ [2.6, 4.2] points. Prefixing each span with \emph{a photo of} changes the estimates and can produce awkward predicatives. Rewriting every span into prenominal form would recover that baseline by construction.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ &\multicolumn{3}{c}{Prenominal test}&\multicolumn{3}{c}{Predicative test}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Training & B/32 & B/16 & SigLIP & B/32 & B/16 & SigLIP\\
+\midrule
+Frozen &2.6&2.4&2.1&0.6&0.4&0.4\\
+Replacement, one frame &4.7&6.0&3.8&0.1&0.6&1.1\\
+Swap, one frame &16.7&18.1&14.4&0.1&0.3&2.9\\
+Replacement, three frames &4.9&4.4&3.1&0.1&0.4&0.8\\
+Swap, three frames &6.0&5.1&10.7&0.6&0.7&3.9\\
+\bottomrule
+\end{tabular}
+\caption{Strict accuracy (\%) on 720 pairs with unseen shape combinations. Both towers are frozen for all rows. Only the text map is trained.}
+\label{tab:factorial}
+\end{table*}
+
+\paragraph{Frozen-feature intervention.}
+We start the linear text map at the identity and renormalise mapped captions. We minimise the softplus of 100 times the difference between negative and positive scores. Each view has one negative. Replacement substitutes an absent colour for the first colour. Swap exchanges the two. We keep the same ordering of examples across cells, batch size 64, Adam learning rate $10^{-4}$ and six epochs. The three-frame condition cycles prenominal, relative and participial captions once per epoch. It has fewer prenominal exposures and different token counts than the single-frame condition. The four held-out shape pairs match those of the calibration study. Intervals condition on the three trained maps (Table~\ref{tab:factorial}).
+
+\paragraph{Natural reranking.}
+The full SugarCrepe evaluation retains the filter described in Appendix~\ref{app:stats}. The full-caption, pooled-phrase, mean-patch and maximum accuracies are 64.0, 59.5, 61.0, 70.9\% for B/32, 65.0, 61.0, 64.3, 71.0\% for B/16, and 71.3, 64.6, 67.7, 77.5\% for SigLIP. Each unrelated control averages ten unrelated images sampled excluding the target photograph. We resample image identifiers and weight by item count. For trained maps we first average correctness across seeds within item. The two CLIP full-caption and maximum decisions agree with every earlier subset decision. One B/16 pooled-phrase control changes sign at a margin of magnitude $1.4\times10^{-5}$.
+% >>> END section: controls <<<
+% >>> BEGIN section: external_details <<<
+\section{External evaluation details}
+\label{app:external}
+
+\paragraph{Data and scope.}
+We use the public Voxel51 distribution of ColorSwap\footnote{\url{https://huggingface.co/datasets/Voxel51/ColorSwap}} at revision \texttt{6bdc0169}. The 2,000 images have distinct SHA-256 hashes and are paired by example identifier. We include training and test examples for zero-shot measurement. We do not fit a model or tune a prompt using these scores. The paired design tests assignment. Unlike the renderer, the generator can change the entire scene, so a successful decision need not follow from colour alone.
+
+\paragraph{Rule and tests.}
+We lowercase, extract contiguous alphabetic tokens and keep a colour token with its immediate successor. Each bigram receives the photo prompt from Appendix~\ref{app:stats}. Swapping caption order leaves each score attached to its caption. The comparison, exact tests and multiplicity family were specified before scoring in a local design note. This was not a public preregistration.
+
+For the primary maximum versus pooled caption contrast we count pairs gained and lost, respectively, as 440 and 20 for B/32, 427 and 14 for B/16, and 357 and 38 for SigLIP. Two-sided exact McNemar tests give $p<10^{-60}$ for all three after Holm adjustment. Intervals use 5,000 resamples of whole pairs. The exact tests treat examples as independent. We therefore also check sensitivity to repeated vocabulary.
+
+\paragraph{Coverage.}
+The rule activates for 476 of 497 SDXL pairs and 196 of 483 DALL-E~3 pairs. The remaining sources contribute 20 pairs in total. Strict gains range from 46.1 to 63.0 points on SDXL and 17.8 to 21.5 points on DALL-E~3. Source, prompt distribution and coverage vary together. We cannot attribute the difference to image generation alone.
+
+\paragraph{Additive queries.}
+For an external attribute we average prompts with the six synthetic shape names. For a successor we average prompts with the six synthetic colours. We subtract the original $6\times6$ grid mean. No term depends on the competing caption. We evaluate this control on the 679 exact exchanges because they have the same marginal words in both assignments. Independent maxima and additive averaging produce ties throughout. A common patch permutation preserves the score. We use one fixed attribute permutation per pair in this study. With standalone word prompts, joint maxima yield 68.3, 66.7 and 66.3\% strict accuracy.
+
+\paragraph{Lexical sensitivity.}
+In an exploratory check added after seeing B/32, we first average the strict gain of full phrases over pooled captions within each of 53 unordered colour pairs and then weight those means equally. The gains are 52.0 [41.3, 61.9], 48.0 [37.9, 57.4] and 45.1 [35.5, 54.2] points, resampling the colour pairs. Weighting each of 509 successor pairs equally gives 60.6, 58.7 and 47.3 points. These are alternative weightings of the 679 exchanges. On the 257 pairs where neither colour nor either successor appears on the corresponding synthetic grid axis, additive maxima still reach 77.0, 75.1 and 84.4\%. This excludes direct reuse of a candidate prompt in the grid. It says nothing about prior exposure of the encoders to the words.
+
+\paragraph{Offset sensitivity.}
+Using negative joint selection cost in place of the additive maximum changes strict accuracy on exact exchanges by $+0.9$, $-1.6$ and $-9.9$ points. Caption preference and pairing remain fixed. This is an exploratory control on the uncalibrated cost. ConstraintBind \citep{zhou2026constraint} uses a spatial calibration and a global score, which we do not implement.
+% >>> END section: external_details <<<
+% >>> BEGIN section: stats <<<
+\section{Uncertainty and Additional Controls}
+\label{app:stats}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrccc}
+\toprule
+Model & $n$ & Caption choice & Pairing & Matched cosine\\
+\midrule
+CLIP B/32 &1200& .503 [.474,.531]& .628 [.601,.655]& .033 [.028,.038]\\
+CLIP B/16 &900& .499 [.466,.531]& .563 [.531,.595]& .022 [.017,.028]\\
+CLIP L/14 &500& .496 [.452,.540]& .598 [.554,.640]& .019 [.014,.024]\\
+LAION B/32 &900& .514 [.482,.547]& .587 [.554,.618]& .019 [.014,.025]\\
+MetaCLIP B/32 &900& .512 [.480,.545]& .564 [.532,.596]& .017 [.013,.022]\\
+SigLIP B/16 &900& .546 [.513,.578]& .561 [.528,.593]& .014 [.007,.020]\\
+SigLIP 2 B/16 &900& .552 [.520,.584]& .647 [.615,.677]& .042 [.035,.049]\\
+\bottomrule
+\end{tabular}
+\caption{Pointwise 95\% intervals on the original prenominal colour swaps. Wilson intervals for accuracies and normal intervals from the recorded scene-level standard deviations for cosine. These quantify scene sampling conditional on the generator and checkpoint.}
+\label{tab:unc}
+\end{table*}
+
+\paragraph{Sampling.} Table~\ref{tab:unc} uses the original aggregate records. For the new CLIP B/32 comparisons we resample whole quadruples with replacement, using 5,000 shared draws per condition (seed 2027) and percentile endpoints. The matched cosine interval is [0.028, 0.038], the image norm interval [0.219, 0.227] and the text norm interval [0.223, 0.234]. The independent forward implementation reproduces 603 correct choices and gives 753 versus 754 successful pairings in the original run. A perfect observed pairing rate (1,200/1,200 for max patch) has a Wilson lower endpoint of 0.997. For SigLIP ablations the original records retain only marginal counts on the first 300 items. Their Wilson intervals assume independent items. If the correct sets overlap on $r$ items, $99\le r\le184$. Among $399-2r$ discordant items, $184-r$ favour ablation. The largest exact two-sided McNemar $p$ over feasible overlaps is 0.0341. This sensitivity calculation assumes independent pairs, ignores multiple head selections and cannot account for repeated photographs. We do not use it as confirmatory evidence.
+
+\paragraph{Controls.} We use the original generator (seed 0) and its first 600 draws for replacing one or both colours with distinct unused colours (seed 1). Mean cosine is 0.520 [0.512, 0.528] and 0.543 [0.538, 0.549], respectively. In the conditional mismatch comparison, each image difference receives equal weight after averaging over all text differences with the same ordered colours and a different unordered pair of shapes.
+
+The size test uses 600 blue two-shape scenes (seed 41), exchanging radii 19 and 38 pixels and alternating which comes first. Captions use \emph{small} and \emph{large}. The third-object test uses 600 scenes (seed 42), with three distinct colours and shapes, holding the third fixed. Max-patch pairing and strict accuracy are 70.3\% and 2.8\% for size and 100\% and 92.3\% for three objects. Size can require comparison across objects. Appendix~\ref{app:controls} describes the subsequent scale and comparison tests.
+
+\paragraph{Position and dispersion.} Compare \emph{here is a red square and also a blue circle} with \emph{the square is red and the circle is blue.} The colours occupy positions 4 and 9 after the start marker, with ten tokens before the end marker. We verify token indices for every pair. Adding a period to the first and \emph{here} before the period in the second gives eleven tokens and norms 0.241 versus 0.119. For each ordered shape pair we compute each caption's mean distance to the other 29 distinct colour assignments in that frame. We divide each swap norm by the mean of the two endpoint distances before averaging. Normalised values are 0.476 versus 0.244 and 0.456 versus 0.282. These are exhaustive template contrasts.
+
+\paragraph{Split sensitivity.} CLIP B/32 standardised probe accuracy over five scene permutations (seeds 0--4) spans 0.996--0.999 for images, 1.000 for prenominal text and 0.998--0.999 for predicative text. Ridge fits minimise summed squared error plus $0.01\|M\|_F^2$, with the penalty inherited from the frame-transfer analysis. We exclude earlier sweeps selected by test cosine. Random splits assign each scene to test with probability 0.3. Unseen-pair splits hold out four unordered shape pairs together. The five splits overlap and their ranges measure sensitivity to the partition.
+
+\paragraph{Phrase templates.} For B/32 we reuse the first 300 colour twins. For \emph{a photo of a red square.}, \emph{a photo of a square that is red.}, \emph{the square is red.}, \emph{a red square} and \emph{a square that is red}, max-patch choice is 96.3, 99.3, 99.0, 95.0 and 99.3\%, respectively. Strict accuracy is 91.3, 96.3, 93.7, 87.3 and 96.7\%. These are exploratory prompt checks with oracle boundaries. A patch value has access to context through preceding layers.
+
+\paragraph{Exploratory natural-image filter.} We lowercase both candidates and allow letters, spaces and an optional terminal period. After stripping the period we require the same token count, exactly two nonadjacent mismatches which exchange words, and two different immediately following words. We prompt each resulting bigram with \emph{a photo of a} and a final period, in both candidates. This symmetric rule can extract fragments or produce agreement errors. We use bicubic resize and centre crop to 224 pixels. For this initial subset study each mismatched-image control averages over all other item images, excluding repeats of the correct image. Natural intervals resample 223 image identifiers with replacement 5,000 times, retaining all captions per draw and weighting by item count. For B/16, pooled phrases, patch means and mismatched maxima score 48.5, 57.6 and 53.0\%. This subset excludes 435 items, including many paraphrastic and inflectional changes.
+
+In an exploratory breakdown, 90 items exchange two terms from \emph{red, blue, green, yellow, orange, purple, white, black, brown, pink, gray, grey}. Choice gains are 28.9 points on these items and 14.2 on the remainder for B/32, and 21.1 and 14.9 points for B/16. The remainder includes mixed swaps and cannot isolate size.
+
+\paragraph{Second checkpoint.} We run the identical prompts on ViT-B/16 with 196 patches and 300 fresh scenes per contrast (colour seed 71, size seed 72). The paired choice gains in points are $46.3$ [40.3, 52.0] and $1.0$ [$-6.0$, 8.0], respectively. Strict accuracy rises from 1.3\% to 92.3\% for colour and by 8.7 points [5.7, 12.0] for size. Mean swap cosine is 0.025 for colour and 0.040 for size. The two checkpoints share a model family and pretraining source.
+% >>> END section: stats <<<
+\section{Implementation Details}
+\label{app:impl}
+
+\paragraph{Forward passes.} In the original seven-model study we load the public weights and re-implement the pre-LayerNorm transformer blocks, attention, pooling, and projection heads, so that attention maps, per-head writes at the pooled position, and residual streams can be recorded and edited. Pooled embeddings agree with the reference implementation to within \(5\times10^{-6}\) for all seven models. SigLIP captions are lower-cased and padded to 64 tokens, as in its training. CLIP captions are truncated at 77 tokens.
+
+\paragraph{Probes.} The twin probe predicts the colour of a fixed shape from an embedding. For each of the six shapes, training and test sets contain every scene that includes the shape together with its swap twin. The split is by scene (70/30), so twins never cross it. We report the mean accuracy over shapes. The information probe standardises features and uses logistic regression with \(C=1\). The salience-sensitive probe uses unit-norm embeddings and \(C=10\). A one-hot bag-of-words encoding of the same scenes scores 0.50 with either probe.
+
+\paragraph{Subspaces.} \(B_I\), \(B_T\) (binding) and \(C_I\), \(C_T\) (concept) are the top-\(k\) right singular vectors of the uncentred matrices of difference vectors. Principal cosines are the singular values of \(B_I^{\top}B_T\).
+
+\paragraph{Image decomposition.} The pooled image embedding is \(W_I\,\mathrm{LN}(x_L^{\mathrm{cls}})\) with \(x_L^{\mathrm{cls}}=x_0^{\mathrm{cls}}+\sum_{\ell,h}a_{\ell h}+\sum_\ell m_\ell\). We linearise the final LayerNorm with the per-image mean and standard deviation, so each head write \(a_{\ell h}\) maps to \(W_I\,\gamma\odot(a_{\ell h}-\bar a_{\ell h})/\sigma\). The sum of all terms reproduces the embedding to \(10^{-6}\).
+
+\paragraph{Activation patching.} Following activation-based interventions \citep{meng2022rome,zhang2024patching}, for 100 scenes per frame we run the original caption and replace the residual stream at one (layer, token) position by its value under the swapped caption. Colour names are single tokens in all tokenisers we patch, so positions align. The effect is \(\ip{y_{\mathrm{patch}}-y}{y^{-}-y}/\|y^{-}-y\|^{2}\), where \(y\) and \(y^{-}\) are the final embeddings of the original and swapped caption.
+
+\paragraph{Parser-generated negatives.} From the 17{,}208 captions of the 3{,}440 COCO val2017 images not used by SugarCrepe we keep the captions that admit an attribute swap or replacement (5{,}390 captions). We generate 1{,}949 attribute swaps (two \emph{amod} dependents of different nouns), 4{,}762 same-class attribute replacements (colour, material, size, age, other), 5{,}292 noun swaps, and 4{,}981 attribute insertions before a bare noun. Read-out hyperparameters (subspace, negative types, in-batch term, step size \(\alpha\)) are selected on a 20\% split of the fitting images by mean accuracy over all negative types and a caption-versus-other-caption check.
+
+\paragraph{Reproducibility.} The supplement includes the generator, scoring and inference code, seeds, scene-level scores for the new contrasts, item margins for the natural subset and aggregate records for the original suite. Model weights and source images are external. For the follow-ups we provide per-pair scores, source checksums and analysis scripts.
+
+\paragraph{Compute.} The follow-up controlled studies used a single H100 at a time. The ColorSwap evaluation used one CPU thread. The original experiments ran on a 2-core CPU with 8\,GB of memory. Encoding one natural-image benchmark suite takes 40 minutes for a base model and about 3 hours for L/14.
+
+\section{Inside the Towers}
+\label{sec:mech}
+
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_text_internals <<<
+\begin{tikzpicture}
+\definecolor{d0}{RGB}{33,102,172}\definecolor{d1}{RGB}{146,197,222}\definecolor{d2}{RGB}{247,247,247}\definecolor{d3}{RGB}{244,165,130}\definecolor{d4}{RGB}{178,24,43}
+\begin{axis}[paper, name=Q, scale only axis, width=11.6cm, height=3.1cm, xmin=.8, xmax=12.2, xtick={1,4,8,12}, ymin=0, xlabel={text layer}, ylabel={$\|h^{+}-h^{-}\|/\|h^{+}\|$}, title={(a) Swap salience across layers (pooled token)}]
+\addplot[cBlue, line width=1.2pt, mark=*, mark size=1.6pt, mark options={fill=cBlue, draw=white, line width=.3pt}] table[col sep=comma] {data/tint_prenominal.csv};
+\addplot[cOrange, line width=1.2pt, mark=*, mark size=1.6pt, mark options={fill=cOrange, draw=white, line width=.3pt}] table[col sep=comma] {data/tint_relative.csv};
+\addplot[cTeal, line width=1.2pt, mark=*, mark size=1.6pt, mark options={fill=cTeal, draw=white, line width=.3pt}] table[col sep=comma] {data/tint_predicative.csv};
+\addplot[cPurple, line width=1.2pt, mark=*, mark size=1.6pt, mark options={fill=cPurple, draw=white, line width=.3pt}] table[col sep=comma] {data/tint_participle.csv};
+\node[font=\scriptsize,text=cBlue!85!black,anchor=west,inner sep=1pt] at (axis cs:12.45,0.28617197275161743) {a red square}; \draw[cBlue!70,line width=.4pt] (axis cs:12.1,0.286) -- (axis cs:12.4,0.28617197275161743);
+\node[font=\scriptsize,text=cTeal!85!black,anchor=west,inner sep=1pt] at (axis cs:12.45,0.185) {the square is red}; \draw[cTeal!70,line width=.4pt] (axis cs:12.1,0.161) -- (axis cs:12.4,0.185);
+\node[font=\scriptsize,text=cOrange!85!black,anchor=west,inner sep=1pt] at (axis cs:12.45,0.135) {a square that is red}; \draw[cOrange!70,line width=.4pt] (axis cs:12.1,0.148) -- (axis cs:12.4,0.135);
+\node[font=\scriptsize,text=cPurple!85!black,anchor=west,inner sep=1pt] at (axis cs:12.45,0.1) {a square colored red}; \draw[cPurple!70,line width=.4pt] (axis cs:12.1,0.144) -- (axis cs:12.4,0.1);
+\end{axis}
+\begin{axis}[paper, name=H0, at={(Q.south west)}, anchor=north west, yshift=-1.9cm, scale only axis, width=4.16cm, height=3.2cm, enlargelimits=false, grid=none, xmin=-.5, xmax=7.5, ymin=-.5, ymax=11.5,
+  xtick={0,1,2,3,4,5,6,7}, xticklabels={{a},{orange},{cross},{and},{a},{purple},{star},{[EOS]}}, xticklabel style={rotate=55,anchor=east,font=\tiny}, ytick={0,3,7,11}, yticklabels={1,4,8,12},
+  ylabel={layer}, title={(b) Patching, prenominal}, tick style={draw=none}, colormap={m}{rgb255=(33,102,172) rgb255=(146,197,222) rgb255=(247,247,247) rgb255=(244,165,130) rgb255=(178,24,43)}, point meta min=-1, point meta max=1, axis on top]
+\addplot[matrix plot*, mesh/cols=8, point meta=explicit, draw=white, line width=.15pt] table[col sep=comma, x=t, y=l, meta=v] {data/tint_patch0.csv};
+
+\coordinate (H0se) at (rel axis cs:1,0);
+\end{axis}
+\begin{axis}[paper, name=H1, at={(H0.east)}, anchor=west, xshift=1.1cm, scale only axis, width=6.24cm, height=3.2cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,1,2,3,4,5,6,7,8,9,10,11}, xticklabels={{a},{cross},{that},{is},{orange},{and},{a},{star},{that},{is},{purple},{[EOS]}}, xticklabel style={rotate=55,anchor=east,font=\tiny}, ytick={0,3,7,11}, yticklabels={1,4,8,12},
+  yticklabels={}, title={(c) Patching, relative clause}, tick style={draw=none}, colormap={m}{rgb255=(33,102,172) rgb255=(146,197,222) rgb255=(247,247,247) rgb255=(244,165,130) rgb255=(178,24,43)}, point meta min=-1, point meta max=1, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.15pt] table[col sep=comma, x=t, y=l, meta=v] {data/tint_patch1.csv};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,0) {1.8};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,1) {1.8};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,2) {1.8};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,3) {1.7};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,4) {1.7};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,5) {1.7};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,6) {1.7};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,7) {1.7};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,8) {1.5};
+\node[font=\fontsize{4.2}{4.4}\selectfont,text=white] at (axis cs:4,9) {1.5};
+\coordinate (H1se) at (rel axis cs:1,0);
+\end{axis}
+\shade[bottom color=d0, top color=d1] ($(H1se)+(.25cm,0.000cm)$) rectangle +(.17cm,0.800cm);
+\shade[bottom color=d1, top color=d2] ($(H1se)+(.25cm,0.800cm)$) rectangle +(.17cm,0.800cm);
+\shade[bottom color=d2, top color=d3] ($(H1se)+(.25cm,1.600cm)$) rectangle +(.17cm,0.800cm);
+\shade[bottom color=d3, top color=d4] ($(H1se)+(.25cm,2.400cm)$) rectangle +(.17cm,0.800cm);\draw[ink!60,line width=.4pt] ($(H1se)+(.25cm,0)$) rectangle +(.17cm,3.2cm);\node[font=\tiny,anchor=west,inner sep=1.5pt] at ($(H1se)+(.42cm,0.00cm)$) {$-1$};
+\node[font=\tiny,anchor=west,inner sep=1.5pt] at ($(H1se)+(.42cm,1.60cm)$) {0};
+\node[font=\tiny,anchor=west,inner sep=1.5pt] at ($(H1se)+(.42cm,3.20cm)$) {1};\node[font=\scriptsize,rotate=90,anchor=south] at ($(H1se)+(1.0cm,1.6cm)$) {swap effect recovered};
+\end{tikzpicture}
+% >>> END tikz figure: fig_text_internals <<<
+\caption{Text tower of CLIP B/32. (a) Relative swap distance at the pooled position after each layer. (b, c) In activation patching, the residual at (layer, token) is replaced by its value under the colour-swapped caption, and the cell shows the fraction of the full swap difference recovered in the final embedding along the swap direction (values outside \([-1,1]\) are printed).}
+\label{fig:text}
+\end{figure*}
+
+\paragraph{Where the text tower composes.} The pooled-position swap distance separates by frame from layer 4 onwards and rises from 0.17 to 0.29 for prenominal captions in the last two layers (Figure~\ref{fig:text}a). Single-token patches reveal a difference in where the swap is accessible. In a prenominal caption, patching the first colour token recovers about half of the swap effect, and from layer 2 onwards the following noun recovers 0.22--0.38. This detects colour information at the head noun. In a relative clause the first noun precedes its modifier and patching it produces no detectable change. The swap is then encoded by the two colour tokens as large, opposed effects (\(+1.5\) to \(+1.9\) and about \(-0.95\)), whose sum is small. In causal CLIP the earlier noun cannot see the later colour. The opposed patch effects are consistent with cancellation, though single-position interventions need not add linearly. SigLIP shows a different pattern (Appendix~\ref{app:heads}).
+
+\paragraph{Ablating dependency heads.} Following analyses of syntactic attention \citep{clark2019bert}, we rank text heads by attention from a noun to its adjectival dependent at dependency distance \(\geq\)2, which excludes adjacency, and replace the attention pattern of the top heads by uniform attention (Appendix~\ref{app:heads}). In CLIP B/32 the strongest such head reaches only 0.14, and knocking out the top 16 heads lowers the salience-sensitive probe from 0.95 to 0.87, less than 16 random heads do (0.81). The SugarCrepe result changes little. In SigLIP B/16, ablating four heads reduces the probe from 0.92 to 0.64 and SugarCrepe accuracy from 215/300 to 184/300 (95\% Wilson intervals 0.663--0.765 and 0.557--0.667). Two layer-1 heads together reproduce the probe drop, while either alone costs at most 0.05. This suggests redundancy. The four-head intervention also lowers replacement accuracy from 0.88 to 0.82, limiting claims of specificity.
+
+The image decomposition in Appendix~\ref{app:image} assigns 30\% of B/32 swap energy to the last layer. Its heads attend to both shapes.
+
+\paragraph{Projection gain.} The linear heads that map each tower into the joint space are badly conditioned (condition number \(7\times10^{3}\) for the CLIP B/32 text head), so they could in principle suppress binding. In CLIP B/32, binding and concept differences receive nearly the same average gain (0.29 and 0.28 for text, 0.32 and 0.31 for image), in every frame, and their energy profiles over the singular directions of the heads nearly coincide (Appendix~\ref{app:weights}). The frame effect is already present before the head. The pre-projection swap norm is 6.7 for prenominal captions and 3.3--3.8 for postnominal ones. Equal gains still permit different rotations.
+
+\section{Dependency Heads and Knock-Outs}
+\label{app:heads}
+
+\begin{figure*}[ht]
+\centering
+% >>> BEGIN tikz figure: fig_heads <<<
+\begin{tikzpicture}
+\begin{axis}[paper, name=A,  width=5.6cm, height=3.7cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=7.5,
+  xtick={0,6,11}, xticklabels={1,7,12}, ytick={0,7}, yticklabels={1,8}, xlabel={layer}, ylabel={head}, title={(a) CLIP B/32: noun$\to$adj., $d\geq2$},
+  colormap={blues}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=.15, 
+  axis line style={ink!70}, tick style={ink!60}, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.2pt] table[col sep=comma, x=layer, y=head, meta=v] {data/heads_clip.csv};
+\end{axis}
+\begin{axis}[paper, name=Bx, at={(A.east)}, anchor=west, xshift=1.5cm, width=5.6cm, height=3.7cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,6,11}, xticklabels={1,7,12}, ytick={0,11}, yticklabels={1,12}, xlabel={layer},  title={(b) SigLIP B/16: noun$\to$adj., $d\geq2$},
+  colormap={blues}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=.15, colorbar, colorbar style={width=.2cm, ytick={0,.05,.1,.15}, yticklabels={0,0.05,0.10,0.15}, yticklabel style={font=\tiny}, ylabel={attention to adjective}, ylabel style={font=\scriptsize}},
+  axis line style={ink!70}, tick style={ink!60}, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.2pt] table[col sep=comma, x=layer, y=head, meta=v] {data/heads_siglip.csv};
+\end{axis}
+\begin{axis}[paper, name=Cx, at={(A.south west)}, anchor=north west, yshift=-1.6cm, width=6.4cm, height=3.9cm, xmin=-.6, xmax=2.6, ymin=.5, ymax=1.0, xtick={0,1,2}, xticklabels={4,8,16}, xmajorgrids=false,
+  ytick={.5,.6,.7,.8,.9,1}, xlabel={heads knocked out}, ylabel={S-probe accuracy}, title={(c) Knock-out, CLIP B/32}, tick style={draw=none}]
+\draw[bar=cBlue] (axis cs:-0.37,0.5) rectangle (axis cs:-0.02,0.9752);
+\draw[bar=cGray] (axis cs:0.02,0.5) rectangle (axis cs:0.37,0.9590);
+\draw[ink,line width=.6pt] (axis cs:0.195,0.9476) -- (axis cs:0.195,0.9705); \draw[ink,line width=.6pt] (axis cs:0.12,0.9476) -- (axis cs:0.27,0.9476); \draw[ink,line width=.6pt] (axis cs:0.12,0.9705) -- (axis cs:0.27,0.9705);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:-0.195,0.512) {0.98};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.195,0.512) {0.96};
+\draw[bar=cBlue] (axis cs:0.63,0.5) rectangle (axis cs:0.98,0.8988);
+\draw[bar=cGray] (axis cs:1.02,0.5) rectangle (axis cs:1.37,0.9364);
+\draw[ink,line width=.6pt] (axis cs:1.195,0.9146) -- (axis cs:1.195,0.9583); \draw[ink,line width=.6pt] (axis cs:1.12,0.9146) -- (axis cs:1.27,0.9146); \draw[ink,line width=.6pt] (axis cs:1.12,0.9583) -- (axis cs:1.27,0.9583);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.8049999999999999,0.512) {0.90};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.195,0.512) {0.94};
+\draw[bar=cBlue] (axis cs:1.63,0.5) rectangle (axis cs:1.98,0.8727);
+\draw[bar=cGray] (axis cs:2.02,0.5) rectangle (axis cs:2.37,0.8063);
+\draw[ink,line width=.6pt] (axis cs:2.195,0.7214) -- (axis cs:2.195,0.8912); \draw[ink,line width=.6pt] (axis cs:2.12,0.7214) -- (axis cs:2.27,0.7214); \draw[ink,line width=.6pt] (axis cs:2.12,0.8912) -- (axis cs:2.27,0.8912);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.805,0.512) {0.87};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:2.195,0.512) {0.81};
+\draw[ink,densely dashed,line width=.55pt] (axis cs:-.6,0.9494) -- (axis cs:2.6,0.9494); \node[font=\tiny,text=ink!70,anchor=south east] at (axis cs:2.6,0.9544) {intact};
+\end{axis}
+\begin{axis}[paper, name=Dx, at={(Cx.east)}, anchor=west, xshift=1.1cm, width=6.9cm, height=3.9cm, xmin=-.6, xmax=3.6, ymin=.5, ymax=1.0, xtick={0,1,2,3}, xticklabels={4,8,16,pair}, xmajorgrids=false,
+  ytick={.5,.6,.7,.8,.9,1}, xlabel={heads knocked out},  title={(d) Knock-out, SigLIP B/16}, tick style={draw=none}]
+\draw[bar=cBlue] (axis cs:-0.37,0.5) rectangle (axis cs:-0.02,0.6376);
+\draw[bar=cGray] (axis cs:0.02,0.5) rectangle (axis cs:0.37,0.9248);
+\draw[ink,line width=.6pt] (axis cs:0.195,0.9221) -- (axis cs:0.195,0.9274); \draw[ink,line width=.6pt] (axis cs:0.12,0.9221) -- (axis cs:0.27,0.9221); \draw[ink,line width=.6pt] (axis cs:0.12,0.9274) -- (axis cs:0.27,0.9274);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:-0.195,0.512) {0.64};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.195,0.512) {0.92};
+\draw[bar=cBlue] (axis cs:0.63,0.5) rectangle (axis cs:0.98,0.6383);
+\draw[bar=cGray] (axis cs:1.02,0.5) rectangle (axis cs:1.37,0.9139);
+\draw[ink,line width=.6pt] (axis cs:1.195,0.9121) -- (axis cs:1.195,0.9156); \draw[ink,line width=.6pt] (axis cs:1.12,0.9121) -- (axis cs:1.27,0.9121); \draw[ink,line width=.6pt] (axis cs:1.12,0.9156) -- (axis cs:1.27,0.9156);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:0.8049999999999999,0.512) {0.64};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.195,0.512) {0.91};
+\draw[bar=cBlue] (axis cs:1.63,0.5) rectangle (axis cs:1.98,0.6932);
+\draw[bar=cGray] (axis cs:2.02,0.5) rectangle (axis cs:2.37,0.9044);
+\draw[ink,line width=.6pt] (axis cs:2.195,0.8810) -- (axis cs:2.195,0.9278); \draw[ink,line width=.6pt] (axis cs:2.12,0.8810) -- (axis cs:2.27,0.8810); \draw[ink,line width=.6pt] (axis cs:2.12,0.9278) -- (axis cs:2.27,0.9278);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:1.805,0.512) {0.69};
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:2.195,0.512) {0.90};
+\draw[bar=cOrange] (axis cs:2.75,0.5) rectangle (axis cs:3.25,0.6364);
+\node[font=\scriptsize\bfseries,text=white,anchor=south] at (axis cs:3,0.512) {0.64};
+\draw[ink,densely dashed,line width=.55pt] (axis cs:-.6,0.9223) -- (axis cs:3.6,0.9223); \node[font=\tiny,text=ink!70,anchor=south east] at (axis cs:3.6,0.9273) {intact};
+\end{axis}
+\fill[cBlue!88!white,draw=cBlue!55!black,line width=.45pt] ($(Cx.south west)+(0.1cm,-1.35cm)$) rectangle +(.28cm,.2cm) node[right,font=\scriptsize,text=ink,xshift=1pt,yshift=-1pt] {top dependency heads};\fill[cGray!88!white,draw=cGray!55!black,line width=.45pt] ($(Cx.south west)+(3.6cm,-1.35cm)$) rectangle +(.28cm,.2cm) node[right,font=\scriptsize,text=ink,xshift=1pt,yshift=-1pt] {random heads ($\pm$ s.d.)};\fill[cOrange!88!white,draw=cOrange!55!black,line width=.45pt] ($(Cx.south west)+(7.6cm,-1.35cm)$) rectangle +(.28cm,.2cm) node[right,font=\scriptsize,text=ink,xshift=1pt,yshift=-1pt] {head pair};\draw[ink,densely dashed,line width=.55pt] ($(Cx.south west)+(10.0cm,-1.25cm)$) -- +(.5cm,0) node[right,font=\scriptsize,text=ink] {intact};
+\end{tikzpicture}
+% >>> END tikz figure: fig_heads <<<
+\caption{Dependency heads on 1{,}500 COCO captions. (a, b) Mean attention from a noun to its prenominal adjectival dependent at dependency distance \(\geq\)2 (distance 1 is dominated by previous-token heads). (c, d) Replacing the attention pattern of the most dependency-aligned heads by uniform attention, compared with random heads (mean and standard deviation over two draws). The label \emph{pair} identifies the two layer-1 heads among SigLIP's top four.}
+\label{fig:heads}
+\end{figure*}
+
+Figure~\ref{fig:heads} shows the head analysis summarised in \S\ref{sec:mech}. In CLIP B/32 the strongest noun-to-adjective attention at distance 1 coincides with previous-token heads, so it reflects adjacency. Heads ranked at distance \(\geq\)2 are diffuse, and knocking them out is no more harmful than knocking out random heads. In SigLIP B/16 one layer-1 head stands out (attention 0.14 at distance \(\geq\)2 against 0.08 to the previous token), and ablating the layer-1 pair among the top four heads reduces probe performance.
+
+\paragraph{Patching in a bidirectional tower.} The same analysis in SigLIP B/16 (100 scenes per frame) gives a different picture. At the embedding layer, patching the first colour token recovers 1.12 of the prenominal swap effect and the second colour \(-0.17\), as in CLIP. From the first layer onwards, however, no single content position has any measurable effect (\(|e|\leq 0.013\) in all three frames), while the effect at the pooled position, which is a padding token, grows only in the last three layers (0.08, 0.39, 0.48). Since SigLIP captions are padded to 64 tokens and attention is bidirectional, this is consistent with the caption being copied into the many padding positions in the first layer, which then carry the computation redundantly, so that no single content position remains causally necessary. This intervention alone does not establish the role of the padding positions.
+
+\section{Projection Heads}
+\label{app:weights}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\columnwidth}{!}{%
+% >>> BEGIN tikz figure: fig_weights <<<
+\begin{tikzpicture}
+\definecolor{bind}{HTML}{257DE0}\definecolor{conc}{HTML}{F47230}\definecolor{head}{HTML}{8A8A8A}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.35cm}, width=4.1cm, height=3.4cm,
+  xmode=log, ymin=0, ymax=1.02, xlabel={singular direction (sorted)}, scale only axis,
+  axis lines=left, axis line style={-}, every pin/.style={font=\scriptsize},  tick style={black!60}, grid=major, grid style={black!8}, title style={font=\small, anchor=south west, at={(0,1.04)}},
+  label style={font=\small}, tick label style={font=\scriptsize}, every axis plot/.append style={line cap=round}]
+
+\nextgroupplot[title={(a) $W_T$ (text head)\\[-1pt]\scriptsize gain b/c $=\,0.29/0.28$}, title style={align=left}, ylabel={cumulative energy},]
+\addplot[bind, thick] table[x=k,y=binding,col sep=comma] {data/weights_text.csv};
+\addplot[conc, thick] table[x=k,y=concept,col sep=comma] {data/weights_text.csv};
+\addplot[head, thick, densely dotted] table[x=k,y=head,col sep=comma] {data/weights_text.csv};
+\node[head,anchor=west,font=\scriptsize] (lh) at (axis cs:1.4,0.90) {head $\sigma^2$};
+\node[bind,anchor=west,font=\scriptsize] (lb) at (axis cs:1.4,0.78) {binding};
+\node[conc,anchor=west,font=\scriptsize] (lc) at (axis cs:1.4,0.66) {concept};
+\draw[head!70,thin] (lh.east) -- (axis cs:165,0.450);
+\draw[bind!70,thin] (lb.east) -- (axis cs:139,0.200);
+\draw[conc!70,thin] (lc.east) -- (axis cs:126,0.100);
+\nextgroupplot[title={(b) $W_I$ (image head)\\[-1pt]\scriptsize gain b/c $=\,0.32/0.31$}, title style={align=left}, yticklabels={},]
+\addplot[bind, thick] table[x=k,y=binding,col sep=comma] {data/weights_image.csv};
+\addplot[conc, thick] table[x=k,y=concept,col sep=comma] {data/weights_image.csv};
+\addplot[head, thick, densely dotted] table[x=k,y=head,col sep=comma] {data/weights_image.csv};
+\node[head,anchor=west,font=\scriptsize] (lh) at (axis cs:1.4,0.90) {head $\sigma^2$};
+\node[bind,anchor=west,font=\scriptsize] (lb) at (axis cs:1.4,0.78) {binding};
+\node[conc,anchor=west,font=\scriptsize] (lc) at (axis cs:1.4,0.66) {concept};
+\draw[head!70,thin] (lh.east) -- (axis cs:154,0.452);
+\draw[bind!70,thin] (lb.east) -- (axis cs:98,0.200);
+\draw[conc!70,thin] (lc.east) -- (axis cs:64,0.101);
+\end{groupplot}
+\end{tikzpicture}
+% >>> END tikz figure: fig_weights <<<
+}
+\caption{Cumulative energy of pre-projection swap and concept differences along the right singular vectors of the CLIP B/32 projection heads (sorted by decreasing singular value), with the cumulative squared singular values of the head. Binding and concept differences have nearly the same profile, and the mean gains \(\|Wx\|/\|x\|\) are similar.}
+\label{fig:weights}
+\end{figure}
+
+Differences of both kinds concentrate in directions with small singular values (Figure~\ref{fig:weights}), because the variation that distinguishes two closely related captions or scenes is small compared with the dominant directions of the residual stream. The profiles of binding and concept differences nearly coincide, although these diagnostics would miss a selective rotation.
+
+\section{Construction Battery}
+\label{app:battery}
+
+% >>> BEGIN generated table: tab_battery <<<
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{l cccccccccccccc}
+\toprule
+Construction & \multicolumn{2}{c}{CLIP B/32} & \multicolumn{2}{c}{CLIP B/16} & \multicolumn{2}{c}{CLIP L/14} & \multicolumn{2}{c}{LAION B/32} & \multicolumn{2}{c}{MetaCLIP B/32} & \multicolumn{2}{c}{SigLIP B/16} & \multicolumn{2}{c}{SigLIP2 B/16} \\
+ & $\|\Delta_T\|$ & S & $\|\Delta_T\|$ & S & $\|\Delta_T\|$ & S & $\|\Delta_T\|$ & S & $\|\Delta_T\|$ & S & $\|\Delta_T\|$ & S & $\|\Delta_T\|$ & S \\
+\midrule
+\emph{a red square and a blue circle} & 0.23 & 0.98 & 0.25 & 0.98 & 0.31 & 1.00 & 0.24 & 0.96 & 0.21 & 0.98 & 0.21 & 0.94 & 0.15 & 0.94 \\
+\emph{a red big square and a blue big circle} & 0.15 & 0.86 & 0.15 & 0.91 & 0.20 & 0.96 & 0.19 & 0.80 & 0.16 & 0.88 & 0.16 & 0.72 & 0.12 & 0.71 \\
+\emph{a red big shiny square and \dots} & 0.13 & 0.62 & 0.10 & 0.70 & 0.14 & 0.86 & 0.20 & 0.66 & 0.16 & 0.66 & 0.18 & 0.66 & 0.12 & 0.65 \\
+\emph{a red big shiny plain square and \dots} & 0.11 & 0.60 & 0.09 & 0.65 & 0.14 & 0.80 & 0.19 & 0.58 & 0.17 & 0.63 & 0.21 & 0.61 & 0.11 & 0.61 \\
+\emph{a red square next to a blue circle} & 0.26 & 0.99 & 0.27 & 0.99 & 0.33 & 1.00 & 0.26 & 0.98 & 0.22 & 0.98 & 0.21 & 0.98 & 0.19 & 0.96 \\
+\emph{a red square. a blue circle.} & 0.22 & 0.98 & 0.23 & 0.99 & 0.30 & 1.00 & 0.21 & 0.98 & 0.20 & 0.97 & 0.19 & 0.96 & 0.13 & 0.93 \\
+\emph{a red square and a circle that is blue} & 0.20 & 0.77 & 0.22 & 0.92 & 0.29 & 0.96 & 0.18 & 0.79 & 0.17 & 0.85 & 0.16 & 0.77 & 0.16 & 0.63 \\
+\emph{a square that is red and a blue circle} & 0.17 & 0.84 & 0.19 & 0.87 & 0.22 & 0.94 & 0.18 & 0.75 & 0.17 & 0.78 & 0.18 & 0.81 & 0.21 & 0.77 \\
+\emph{the square is red and the circle is blue} & 0.12 & 0.72 & 0.13 & 0.75 & 0.18 & 0.82 & 0.12 & 0.63 & 0.08 & 0.64 & 0.10 & 0.61 & 0.09 & 0.56 \\
+\emph{a square that is red and a circle that is blue} & 0.11 & 0.58 & 0.10 & 0.67 & 0.14 & 0.76 & 0.14 & 0.58 & 0.10 & 0.60 & 0.12 & 0.58 & 0.14 & 0.53 \\
+\emph{a square of red color and \dots} & 0.13 & 0.72 & 0.13 & 0.69 & 0.15 & 0.83 & 0.16 & 0.62 & 0.11 & 0.65 & 0.17 & 0.68 & 0.16 & 0.64 \\
+\emph{the square's color is red and \dots} & 0.10 & 0.56 & 0.10 & 0.67 & 0.13 & 0.70 & 0.10 & 0.51 & 0.08 & 0.53 & 0.07 & 0.54 & 0.06 & 0.51 \\
+\bottomrule
+\end{tabular}
+\caption{Construction battery (1{,}000 scenes, text only). $\|\Delta_T\|$ is text displacement and S is the scale-sensitive twin probe (bag-of-words ceiling 0.50). The standardised information probe is $\geq$0.97 for every construction and model.}
+\label{tab:battery}
+\end{table*}
+% >>> END generated table: tab_battery <<<
+
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_frames <<<
+\begin{tikzpicture}
+\begin{axis}[paper, name=P0,  scale only axis, width=2.75cm, height=2.75cm, enlargelimits=false, grid=none, y dir=reverse, xmin=-.5, xmax=4.5, ymin=-.5, ymax=4.5,
+  xtick={0,1,2,3,4}, xticklabels={pre,rel,pred,part,with}, ytick={0,1,2,3,4}, yticklabels={pre,rel,pred,part,with},    xticklabel style={font=\tiny}, yticklabel style={font=\tiny},
+  title={(a) CLIP B/32: $\cos(\Delta_T^a,\Delta_T^b)$}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}, tick style={draw=none},
+  colormap={m}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=1, axis on top]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit, draw=white, line width=.3pt] table[col sep=comma, x=c, y=r, meta=v] {data/frames_0.csv};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:0,0) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,0) {.24};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,0) {.17};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,0) {.23};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,0) {.25};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,1) {.24};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:1,1) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,1) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,1) {.60};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:4,1) {.69};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,2) {.17};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,2) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:2,2) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,2) {.44};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,2) {.39};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,3) {.23};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,3) {.60};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,3) {.44};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:3,3) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,3) {.57};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,4) {.25};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:1,4) {.69};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,4) {.39};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,4) {.57};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:4,4) {1};
+\end{axis}
+\begin{axis}[paper, name=P1, at={(P0.east)}, anchor=west, xshift=1.05cm, scale only axis, width=2.75cm, height=2.75cm, enlargelimits=false, grid=none, y dir=reverse, xmin=-.5, xmax=4.5, ymin=-.5, ymax=4.5,
+  xtick={0,1,2,3,4}, xticklabels={pre,rel,pred,part,with}, ytick={0,1,2,3,4}, yticklabels={pre,rel,pred,part,with}, yticklabels={},   xticklabel style={font=\tiny}, yticklabel style={font=\tiny},
+  title={(b) SigLIP B/16: $\cos(\Delta_T^a,\Delta_T^b)$}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}, tick style={draw=none},
+  colormap={m}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=1, axis on top]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit, draw=white, line width=.3pt] table[col sep=comma, x=c, y=r, meta=v] {data/frames_1.csv};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:0,0) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,0) {.55};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,0) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,0) {.36};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,0) {.54};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,1) {.55};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:1,1) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:2,1) {.76};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,1) {.62};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:4,1) {.74};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,2) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:1,2) {.76};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:2,2) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,2) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:4,2) {.67};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,3) {.36};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,3) {.62};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,3) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:3,3) {1};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,3) {.53};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,4) {.54};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:1,4) {.74};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:2,4) {.67};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,4) {.53};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:4,4) {1};
+\end{axis}
+\begin{axis}[paper, name=P2, at={(P1.east)}, anchor=west, xshift=1.25cm, scale only axis, width=2.75cm, height=2.75cm, enlargelimits=false, grid=none, y dir=reverse, xmin=-.5, xmax=4.5, ymin=-.5, ymax=4.5,
+  xtick={0,1,2,3,4}, xticklabels={pre,rel,pred,part,with}, ytick={0,1,2,3,4}, yticklabels={pre,rel,pred,part,with},  ylabel={fit frame}, xlabel={test frame}, xticklabel style={font=\tiny}, yticklabel style={font=\tiny},
+  title={(c) CLIP B/32: read-out transfer}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}, tick style={draw=none},
+  colormap={m}{rgb255=(255,245,235) rgb255=(253,208,162) rgb255=(253,141,60) rgb255=(217,72,1) rgb255=(127,39,4)}, point meta min=0.3, point meta max=1, axis on top]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit, draw=white, line width=.3pt] table[col sep=comma, x=c, y=r, meta=v] {data/frames_2.csv};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:0,0) {.94};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,0) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,0) {.49};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,0) {.51};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,0) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,1) {.34};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:1,1) {.87};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,1) {.69};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,1) {.64};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,1) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,2) {.43};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,2) {.71};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:2,2) {.89};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,2) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,2) {.62};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,3) {.50};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,3) {.60};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,3) {.60};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:3,3) {.90};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,3) {.63};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,4) {.43};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,4) {.68};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,4) {.55};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,4) {.65};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:4,4) {.86};
+\end{axis}
+\begin{axis}[paper, name=P3, at={(P2.east)}, anchor=west, xshift=1.05cm, scale only axis, width=2.75cm, height=2.75cm, enlargelimits=false, grid=none, y dir=reverse, xmin=-.5, xmax=4.5, ymin=-.5, ymax=4.5,
+  xtick={0,1,2,3,4}, xticklabels={pre,rel,pred,part,with}, ytick={0,1,2,3,4}, yticklabels={pre,rel,pred,part,with}, yticklabels={},  xlabel={test frame}, xticklabel style={font=\tiny}, yticklabel style={font=\tiny},
+  title={(d) SigLIP B/16: read-out transfer}, title style={font=\scriptsize,anchor=south west,at={(0,1.03)}}, tick style={draw=none},
+  colormap={m}{rgb255=(255,245,235) rgb255=(253,208,162) rgb255=(253,141,60) rgb255=(217,72,1) rgb255=(127,39,4)}, point meta min=0.3, point meta max=1, axis on top]
+\addplot[matrix plot*, mesh/cols=5, point meta=explicit, draw=white, line width=.3pt] table[col sep=comma, x=c, y=r, meta=v] {data/frames_3.csv};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:0,0) {.88};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,0) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,0) {.59};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,0) {.52};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,0) {.62};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,1) {.63};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,1) {.78};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,1) {.66};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,1) {.59};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,1) {.65};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,2) {.64};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,2) {.60};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:2,2) {.85};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,2) {.55};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,2) {.51};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,3) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,3) {.61};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,3) {.56};
+\node[font=\fontsize{5.6}{6}\selectfont,text=white] at (axis cs:3,3) {.82};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,3) {.60};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:0,4) {.64};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:1,4) {.59};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:2,4) {.59};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:3,4) {.58};
+\node[font=\fontsize{5.6}{6}\selectfont,text=ink] at (axis cs:4,4) {.79};
+\end{axis}
+\end{tikzpicture}
+% >>> END tikz figure: fig_frames <<<
+\caption{Construction specificity of text-side binding. (a, b) Mean cosine between the text swap directions of the same scene described in two frames (prenominal, relative, predicative, participial and prepositional). (c, d) Text-choice accuracy on held-out scenes of a linear read-out \(M\) fitted on one frame (rows) and applied to another (columns). Chance accuracy is 0.5.}
+\label{fig:frames}
+\end{figure*}
+
+Table~\ref{tab:battery} lists the salience and the salience-sensitive probe for each construction and model.
+
+\section{Natural Benchmarks with Controls}
+\label{sec:real}
+
+% >>> BEGIN generated table: tab_real <<<
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{l ccc cc cc cc ccc cc}
+\toprule
+ & \multicolumn{3}{c}{swap-att} & \multicolumn{2}{c}{swap-obj} & \multicolumn{2}{c}{replace-att} & \multicolumn{2}{c}{add-att} & \multicolumn{3}{c}{SugarCrepe++ swap-att} & \multicolumn{2}{c}{ARO VG-A} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-13}\cmidrule(lr){14-15}
+Model & acc & prior & shuf. & acc & prior & acc & prior & acc & prior & cap. & para. & text & acc & prior \\
+\midrule
+CLIP B/32 & 0.64 & 0.47 & 0.48 & 0.61 & 0.46 & 0.80 & 0.44 & 0.70 & 0.75 & 0.66 & 0.60 & 0.34 & 0.60 & 0.43 \\
+CLIP B/16 & 0.65 & 0.50 & 0.50 & 0.60 & 0.40 & 0.81 & 0.43 & 0.67 & 0.74 & 0.67 & 0.60 & 0.33 & 0.62 & 0.46 \\
+CLIP L/14 & 0.62 & 0.50 & 0.50 & 0.61 & 0.51 & 0.79 & 0.43 & 0.71 & 0.71 & 0.61 & 0.61 & 0.30 & 0.60 & 0.52 \\
+LAION B/32 & 0.68 & 0.41 & 0.44 & 0.61 & 0.39 & 0.82 & 0.41 & 0.78 & 0.62 & 0.68 & 0.61 & 0.43 & 0.59 & 0.32 \\
+MetaCLIP B/32 & 0.60 & 0.43 & 0.45 & 0.61 & 0.44 & 0.81 & 0.45 & 0.78 & 0.79 & 0.61 & 0.54 & 0.39 & 0.59 & 0.38 \\
+SigLIP B/16 & 0.71 & 0.45 & 0.48 & 0.60 & 0.42 & 0.87 & 0.42 & 0.84 & 0.86 & 0.72 & 0.66 & 0.49 & 0.55 & 0.29 \\
+SigLIP2 B/16 & 0.72 & 0.37 & 0.40 & 0.63 & 0.40 & 0.82 & 0.34 & 0.80 & 0.71 & 0.71 & 0.66 & 0.48 & 0.57 & 0.24 \\
+\bottomrule
+\end{tabular}
+\caption{Caption choice on photographs. The prior uses the mean image of the benchmark. Shuffled accuracy averages five permutations. SugarCrepe++ measures choice of the original or paraphrase against the negative. The text-only test asks whether the original lies closer to the paraphrase than to the swap.}
+\label{tab:real}
+\end{table*}
+% >>> END generated table: tab_real <<<
+
+Across seven models, SugarCrepe swap-attribute accuracy ranges from 0.60 to 0.72, compared with 0.79--0.87 for replacement (Table~\ref{tab:real}). Mean-image and shuffled controls reach at most 0.50 on swap-attribute. On add-attribute the mean image matches or beats five models. In the SugarCrepe++ text-only test the negative is closer to the caption than its paraphrase on 51--70\% of items.
+
+\paragraph{Natural images.} We use all seven splits of SugarCrepe (\citealp{hsieh2023sugarcrepe}), SugarCrepe++ paraphrases \citep{dumpala2024sugarcrepepp}, and 2{,}000 items of ARO VG-Attribution \citep{yuksekgonul2023aro,krishna2017vg}, all scored by text choice. Fitting data for read-outs (\S\ref{sec:repair}) come from the 3{,}440 COCO val2017 images \citep{lin2014coco} that SugarCrepe does not use, with negatives generated by a dependency parser \citep{honnibal2020spacy}. They include attribute swaps between two \emph{amod} dependents of different nouns, same-class attribute replacements, noun swaps, and inserted attributes.
+
+\section{Can a Linear Read-Out Repair Binding?}
+\label{sec:repair}
+
+\paragraph{In-domain.} We regress $\dT$ onto $\dI$ with ridge penalty 0.01 fixed across splits. This requires paired image supervision during fitting. For CLIP B/32, held-out cosine rises from 0.031 to 0.727 and choice from 0.520 to 0.936 ($n=373$). Five random splits give 0.924--0.951 choice. Holding out four of fifteen shape pairs gives 0.841 on the original split and 0.816--0.920 across five splits. This establishes within-domain predictability. Ridge regression need not learn a rotation.
+
+\paragraph{Across domains.} On COCO images disjoint from SugarCrepe, we fit a LABCLIP-style map with hard negatives \citep{koishigarina2026bow} and a one-step map $A=I+\alpha C/\|C\|_2$. Here $C$ sums cross-covariances of centred images with positive-minus-negative text differences, optionally projected onto a text subspace (Appendix~\ref{app:transfer}).
+
+% >>> BEGIN generated table: tab_repair_small <<<
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.65pt}
+\begin{tabular}{l c rr rr rr rr}
+\toprule
+ & frozen & \multicolumn{2}{c}{swap-att} & \multicolumn{2}{c}{SC++ para.} & \multicolumn{2}{c}{ARO VG-A} & \multicolumn{2}{c}{R@1} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Model & swap-att & L & C & L & C & L & C & L & C \\
+\midrule
+CLIP B/32 & 0.64 & +4.4 & +1.7 & -4.5 & -9.5 & +5.4 & +4.9 & +5.9 & -13.8 \\
+CLIP B/16 & 0.65 & +4.7 & -0.6 & -3.6 & -12.8 & +4.7 & +6.3 & +3.1 & -27.0 \\
+LAION B/32 & 0.68 & +4.8 & -4.5 & -8.7 & -8.9 & +5.8 & +11.8 & +1.1 & -27.1 \\
+MetaCLIP B/32 & 0.60 & +7.8 & +2.0 & -7.8 & -3.3 & +4.7 & +12.3 & +1.3 & -18.1 \\
+SigLIP B/16 & 0.71 & +10.7 & -1.2 & -9.5 & -7.2 & +18.6 & +10.3 & +1.9 & -17.1 \\
+SigLIP 2 B/16 & 0.72 & +6.9 & -3.9 & -8.1 & -14.7 & +20.1 & +17.4 & +1.5 & -48.3 \\
+\bottomrule
+\end{tabular}
+\caption{Change (points) from linear read-outs fitted on COCO images disjoint from SugarCrepe with parser-generated negatives. L denotes a LABCLIP-style map trained with hard negatives and C a closed-form one-step estimator in the 16-dimensional text binding subspace. R@1 measures text-to-image retrieval among the 1{,}560 SugarCrepe images. Full results in Table~\ref{tab:repair_full}.}
+\label{tab:repair}
+\end{table}
+% >>> END generated table: tab_repair_small <<<
+
+The LABCLIP-style map adds 4.4--10.7 points on swap-attribute but loses 3.6--9.5 on SugarCrepe++ paraphrases (Table~\ref{tab:repair}). The restricted one-step map helps on ARO but impairs retrieval. Neither the validation-selected full map nor the LABCLIP-style map transfers reliably to synthetic swaps (0.48--0.57 choice).
+
+\section{Full Read-Out Results and Transfer}
+\label{app:transfer}
+
+% >>> BEGIN generated table: tab_repair_full <<<
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ll ccccccc}
+\toprule
+Model & read-out & swap-att & swap-obj & repl.-att & add-att & SC++ para. & ARO VG-A & R@1 \\
+\midrule
+CLIP B/32 & frozen & 0.64 & 0.61 & 0.80 & 0.70 & 0.60 & 0.60 & 0.44 \\
+ & closed form & 0.66\,{\scriptsize\textcolor{gray}{+1.7}} & 0.64\,{\scriptsize\textcolor{gray}{+2.4}} & 0.80\,{\scriptsize\textcolor{gray}{-0.8}} & 0.54\,{\scriptsize\textcolor{gray}{-15.3}} & 0.50\,{\scriptsize\textcolor{gray}{-9.5}} & 0.65\,{\scriptsize\textcolor{gray}{+4.9}} & 0.30\,{\scriptsize\textcolor{gray}{-13.8}} \\
+ & LABCLIP-style & 0.68\,{\scriptsize\textcolor{gray}{+4.4}} & 0.62\,{\scriptsize\textcolor{gray}{+0.8}} & 0.82\,{\scriptsize\textcolor{gray}{+1.8}} & 0.78\,{\scriptsize\textcolor{gray}{+8.7}} & 0.55\,{\scriptsize\textcolor{gray}{-4.5}} & 0.66\,{\scriptsize\textcolor{gray}{+5.4}} & 0.50\,{\scriptsize\textcolor{gray}{+5.9}} \\
+\midrule
+CLIP B/16 & frozen & 0.65 & 0.60 & 0.81 & 0.67 & 0.60 & 0.62 & 0.48 \\
+ & closed form & 0.64\,{\scriptsize\textcolor{gray}{-0.6}} & 0.61\,{\scriptsize\textcolor{gray}{+1.2}} & 0.75\,{\scriptsize\textcolor{gray}{-6.9}} & 0.49\,{\scriptsize\textcolor{gray}{-18.2}} & 0.47\,{\scriptsize\textcolor{gray}{-12.8}} & 0.69\,{\scriptsize\textcolor{gray}{+6.3}} & 0.21\,{\scriptsize\textcolor{gray}{-27.0}} \\
+ & LABCLIP-style & 0.70\,{\scriptsize\textcolor{gray}{+4.7}} & 0.67\,{\scriptsize\textcolor{gray}{+7.3}} & 0.82\,{\scriptsize\textcolor{gray}{+0.6}} & 0.80\,{\scriptsize\textcolor{gray}{+13.2}} & 0.56\,{\scriptsize\textcolor{gray}{-3.6}} & 0.67\,{\scriptsize\textcolor{gray}{+4.7}} & 0.51\,{\scriptsize\textcolor{gray}{+3.1}} \\
+\midrule
+LAION B/32 & frozen & 0.68 & 0.61 & 0.82 & 0.78 & 0.61 & 0.59 & 0.56 \\
+ & closed form & 0.64\,{\scriptsize\textcolor{gray}{-4.5}} & 0.63\,{\scriptsize\textcolor{gray}{+1.6}} & 0.77\,{\scriptsize\textcolor{gray}{-5.8}} & 0.66\,{\scriptsize\textcolor{gray}{-11.8}} & 0.52\,{\scriptsize\textcolor{gray}{-8.9}} & 0.71\,{\scriptsize\textcolor{gray}{+11.8}} & 0.29\,{\scriptsize\textcolor{gray}{-27.1}} \\
+ & LABCLIP-style & 0.73\,{\scriptsize\textcolor{gray}{+4.8}} & 0.68\,{\scriptsize\textcolor{gray}{+6.5}} & 0.86\,{\scriptsize\textcolor{gray}{+3.2}} & 0.86\,{\scriptsize\textcolor{gray}{+7.8}} & 0.53\,{\scriptsize\textcolor{gray}{-8.7}} & 0.65\,{\scriptsize\textcolor{gray}{+5.8}} & 0.57\,{\scriptsize\textcolor{gray}{+1.1}} \\
+\midrule
+MetaCLIP B/32 & frozen & 0.60 & 0.61 & 0.81 & 0.78 & 0.54 & 0.59 & 0.51 \\
+ & closed form & 0.62\,{\scriptsize\textcolor{gray}{+2.0}} & 0.61\,{\scriptsize\textcolor{gray}{+0.0}} & 0.77\,{\scriptsize\textcolor{gray}{-3.4}} & 0.64\,{\scriptsize\textcolor{gray}{-13.7}} & 0.50\,{\scriptsize\textcolor{gray}{-3.3}} & 0.72\,{\scriptsize\textcolor{gray}{+12.3}} & 0.33\,{\scriptsize\textcolor{gray}{-18.1}} \\
+ & LABCLIP-style & 0.68\,{\scriptsize\textcolor{gray}{+7.8}} & 0.69\,{\scriptsize\textcolor{gray}{+7.8}} & 0.85\,{\scriptsize\textcolor{gray}{+3.9}} & 0.88\,{\scriptsize\textcolor{gray}{+10.5}} & 0.46\,{\scriptsize\textcolor{gray}{-7.8}} & 0.64\,{\scriptsize\textcolor{gray}{+4.7}} & 0.52\,{\scriptsize\textcolor{gray}{+1.3}} \\
+\midrule
+SigLIP B/16 & frozen & 0.71 & 0.60 & 0.87 & 0.84 & 0.66 & 0.55 & 0.62 \\
+ & closed form & 0.70\,{\scriptsize\textcolor{gray}{-1.2}} & 0.61\,{\scriptsize\textcolor{gray}{+0.8}} & 0.81\,{\scriptsize\textcolor{gray}{-6.1}} & 0.80\,{\scriptsize\textcolor{gray}{-4.0}} & 0.59\,{\scriptsize\textcolor{gray}{-7.2}} & 0.65\,{\scriptsize\textcolor{gray}{+10.3}} & 0.44\,{\scriptsize\textcolor{gray}{-17.1}} \\
+ & LABCLIP-style & 0.82\,{\scriptsize\textcolor{gray}{+10.7}} & 0.70\,{\scriptsize\textcolor{gray}{+9.8}} & 0.90\,{\scriptsize\textcolor{gray}{+3.2}} & 0.95\,{\scriptsize\textcolor{gray}{+11.4}} & 0.56\,{\scriptsize\textcolor{gray}{-9.5}} & 0.73\,{\scriptsize\textcolor{gray}{+18.6}} & 0.63\,{\scriptsize\textcolor{gray}{+1.9}} \\
+\midrule
+SigLIP2 B/16 & frozen & 0.72 & 0.63 & 0.82 & 0.80 & 0.66 & 0.57 & 0.64 \\
+ & closed form & 0.68\,{\scriptsize\textcolor{gray}{-3.9}} & 0.65\,{\scriptsize\textcolor{gray}{+2.0}} & 0.79\,{\scriptsize\textcolor{gray}{-3.7}} & 0.56\,{\scriptsize\textcolor{gray}{-23.4}} & 0.51\,{\scriptsize\textcolor{gray}{-14.7}} & 0.74\,{\scriptsize\textcolor{gray}{+17.4}} & 0.16\,{\scriptsize\textcolor{gray}{-48.3}} \\
+ & LABCLIP-style & 0.79\,{\scriptsize\textcolor{gray}{+6.9}} & 0.71\,{\scriptsize\textcolor{gray}{+8.6}} & 0.88\,{\scriptsize\textcolor{gray}{+5.5}} & 0.92\,{\scriptsize\textcolor{gray}{+12.4}} & 0.58\,{\scriptsize\textcolor{gray}{-8.1}} & 0.77\,{\scriptsize\textcolor{gray}{+20.1}} & 0.65\,{\scriptsize\textcolor{gray}{+1.5}} \\
+\bottomrule
+\end{tabular}
+\caption{Linear read-outs fitted on COCO images disjoint from SugarCrepe with parser-generated negatives. Grey numbers give the change in points. The closed-form estimator uses the 16-dimensional text binding subspace. The LABCLIP-style map trains on hard negatives. R@1 measures text-to-image retrieval among the 1{,}560 SugarCrepe images (sanity check of global alignment).}
+\label{tab:repair_full}
+\end{table*}
+% >>> END generated table: tab_repair_full <<<
+
+Table~\ref{tab:repair_full} reports the 16-direction variant selected within its family. The validation winner across families used the full space in all six models. Its swap-attribute change ranges from $-2.4$ to $+4.7$ points, its paraphrase change from $-14.7$ to $-7.7$ and its retrieval change from $-35.4$ to $-10.6$. This full map and the LABCLIP-style map were tested on synthetic prenominal, relative and predicative frames. CLIP B/32 prenominal cosine rounds to 0.033 before and after either map.
+
+Each negative type contributes a mean outer product. We search full, 16- and 32-direction updates with a possible random-caption term and $\alpha\in\{0.25,0.5,1,2,4,8,16\}$. The fitting image mean includes validation images. Closed-form maps are refitted on all fitting items. The LABCLIP-style baseline uses the training partition for four epochs of Adam, learning rate $10^{-4}$, batch size 256, logit scale 100 and seed 0.
+
+\section{Image Contributions}\label{app:image}
+\begin{figure*}[t]
+\centering
+% >>> BEGIN tikz figure: fig_image_internals <<<
+\begin{tikzpicture}
+\definecolor{c0}{RGB}{247,251,255}\definecolor{c1}{RGB}{198,219,239}\definecolor{c2}{RGB}{107,174,214}\definecolor{c3}{RGB}{33,113,181}\definecolor{c4}{RGB}{8,48,107}
+\definecolor{d0}{RGB}{33,102,172}\definecolor{d1}{RGB}{146,197,222}\definecolor{d2}{RGB}{247,247,247}\definecolor{d3}{RGB}{244,165,130}\definecolor{d4}{RGB}{178,24,43}
+\begin{axis}[paper, name=A,  scale only axis, width=2.55cm, height=3.0cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,5,11}, xticklabels={1,6,12}, ytick={0,5,11}, yticklabels={1,6,12}, xlabel={image layer}, ylabel={head}, title={(a) Swap energy\\written per head},
+  colormap={m}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=0.05802159756422043, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.15pt] table[col sep=comma, x=layer, y=head, meta=v] {data/img_energy.csv};
+\coordinate (Ase) at (rel axis cs:1,0); \coordinate (Ane) at (rel axis cs:1,1);
+\end{axis}
+\begin{axis}[paper, name=Bx, at={(A.east)}, anchor=west, xshift=1.9cm, scale only axis, width=2.55cm, height=3.0cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,5,11}, xticklabels={1,6,12}, ytick={0,5,11}, yticklabels={1,6,12}, xlabel={image layer},  title={(b) Overlap with text\\binding subspace (1 = chance)},
+  colormap={m}{rgb255=(33,102,172) rgb255=(146,197,222) rgb255=(247,247,247) rgb255=(244,165,130) rgb255=(178,24,43)}, point meta min=0, point meta max=2, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.15pt] table[col sep=comma, x=layer, y=head, meta=v] {data/img_overlap.csv};
+\coordinate (Bxse) at (rel axis cs:1,0); \coordinate (Bxne) at (rel axis cs:1,1);
+\end{axis}
+\shade[bottom color=c0, top color=c1] ($(Ase)+(.2cm,0.000cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=c1, top color=c2] ($(Ase)+(.2cm,0.750cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=c2, top color=c3] ($(Ase)+(.2cm,1.500cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=c3, top color=c4] ($(Ase)+(.2cm,2.250cm)$) rectangle +(.17cm,0.750cm);
+\draw[ink!60,line width=.4pt] ($(Ase)+(.2cm,0)$) rectangle +(.17cm,3.0cm);
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Ase)+(.37cm,0.000cm)$) {0};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Ase)+(.37cm,1.500cm)$) {0.03};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Ase)+(.37cm,3.000cm)$) {0.06};
+\shade[bottom color=d0, top color=d1] ($(Bxse)+(.2cm,0.000cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=d1, top color=d2] ($(Bxse)+(.2cm,0.750cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=d2, top color=d3] ($(Bxse)+(.2cm,1.500cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=d3, top color=d4] ($(Bxse)+(.2cm,2.250cm)$) rectangle +(.17cm,0.750cm);
+\draw[ink!60,line width=.4pt] ($(Bxse)+(.2cm,0)$) rectangle +(.17cm,3.0cm);
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Bxse)+(.37cm,0.000cm)$) {0};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Bxse)+(.37cm,1.500cm)$) {1};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Bxse)+(.37cm,3.000cm)$) {2};
+\node[font=\footnotesize,anchor=south west,align=left,text=ink] at ($(Bxne)+(1.9cm,.3cm)$) {(c) [CLS] attention of the top binding head\\(L12, H4)};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(1.90cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene0.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(1.90cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn0.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(3.30cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene1.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(3.30cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn1.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(4.70cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene2.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(4.70cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn2.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(6.10cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene3.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(6.10cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn3.png}};
+\node[font=\tiny,text=ink!60,rotate=90,anchor=south] at ($(Bxne)+(1.85cm,-.75cm)$) {scene};
+\node[font=\tiny,text=ink!60,rotate=90,anchor=south] at ($(Bxne)+(1.85cm,-2.3cm)$) {attention};
+\end{tikzpicture}
+% >>> END tikz figure: fig_image_internals <<<
+\caption{Image tower of CLIP B/32 on synthetic scenes. (a) Norm of each head's contribution to the swap direction \(\dI\) of the pooled embedding (linearised final LayerNorm and projection). (b) Fraction of that contribution lying in the text binding subspace \(B_T\) (\(k=8\)), relative to chance. (c) Attention of the class token in the head with the largest swap contribution.}
+\label{fig:image}
+\end{figure*}
+
+\paragraph{Where the image tower binds.} Decomposing the pooled image embedding into per-head and per-MLP contributions \citep{gandelsman2024interpreting} (reconstruction error \(10^{-6}\)) shows that the swap direction receives a substantial contribution from the last layer's heads, whose class-token attention concentrates on the two objects (Figure~\ref{fig:image}). A ridge colour-of-shape probe on the cumulative sum of contributions rises from 0.35 after layer 1 to 0.97 after layer 12. The overlap of these contributions with the text binding subspace is 1.25 times the random fraction in CLIP B/32 and 1.66 times in LAION B/32 after weighting by energy. Concept contributions overlap their text subspace by 4.4 and 7.8 times the random fraction, respectively. The last layer writes 30\% (36\%) of the swap energy, and its heads with the largest swap contribution attend to both objects.
+% >>> END section: sec_appendix <<<
+
+\end{document}

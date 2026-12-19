@@ -1,0 +1,18 @@
+% Shared figure style for all PGFPlots figures. \input this in the paper preamble (after pgfplots).
+\usepackage{graphicx}
+\usepackage{pgfplots}\usepgfplotslibrary{groupplots}\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{cBlue}{HTML}{257DE0}\definecolor{cOrange}{HTML}{F47230}\definecolor{cTeal}{HTML}{0E8F7E}
+\definecolor{cPurple}{HTML}{6A4CE2}\definecolor{cGold}{HTML}{E0A526}\definecolor{cRed}{HTML}{C8454B}
+\definecolor{cGray}{HTML}{8A8A8A}\definecolor{cDeep}{HTML}{116A76}\definecolor{cViolet}{HTML}{7855A0}
+% outlined "fill + darker edge" look for bars/markers: usage  \draw[bar=cBlue] ...
+\tikzset{bar/.style={fill=#1!88!white, draw=#1!55!black, line width=0.45pt, line join=round},
+         pt/.style={circle, inner sep=0pt, minimum size=4.2pt, fill=#1, draw=white, line width=0.5pt}}
+\pgfplotsset{paper/.style={
+  clip mode=individual, axis lines=left, axis line style={ink!70, line width=0.5pt, -},
+  tick style={ink!60, line width=0.5pt}, major tick length=2pt,
+  grid=major, grid style={black!7, line width=0.4pt}, axis on top=false,
+  label style={font=\footnotesize, text=ink}, tick label style={font=\scriptsize, text=ink},
+  title style={font=\footnotesize, text=ink, anchor=south west, at={(0,1.035)}, align=left},
+  legend style={font=\scriptsize, draw=none, fill=none}, every axis plot/.append style={line cap=round, line join=round}}}

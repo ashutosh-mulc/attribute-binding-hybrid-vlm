@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l cc ccc ccccc cc cc}
+\toprule
+ & \multicolumn{2}{c}{information} & \multicolumn{3}{c}{cross-modal accuracy} & \multicolumn{5}{c}{salience (difference norm)} & \multicolumn{2}{c}{matched cosine} & \multicolumn{2}{c}{$\overline{\cos^2}$, $k{=}8$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}
+Model & img & txt & swap & repl. & group & $\|\Delta_I\|$ & $\|\Gamma_I\|$ & $\|\Delta_T\|_{\text{pre}}$ & $\|\Delta_T\|_{\text{post}}$ & $\|\Gamma_T\|$ & bind & conc. & bind & conc. \\
+\midrule
+CLIP B/32 & 1.00 & 0.99 & 0.50 & 0.99 & 0.63 & 0.22 & 0.30 & 0.23 & 0.12 & 0.47 & 0.03 & 0.52 & 0.034 & 0.35 \\
+CLIP B/16 & 1.00 & 0.99 & 0.50 & 1.00 & 0.56 & 0.21 & 0.31 & 0.25 & 0.12 & 0.52 & 0.02 & 0.57 & 0.040 & 0.38 \\
+CLIP L/14 & 1.00 & 0.98 & 0.50 & 1.00 & 0.60 & 0.27 & 0.39 & 0.30 & 0.16 & 0.54 & 0.02 & 0.46 & 0.024 & 0.32 \\
+LAION B/32 & 1.00 & 0.98 & 0.51 & 1.00 & 0.59 & 0.23 & 0.37 & 0.24 & 0.14 & 0.64 & 0.02 & 0.64 & 0.040 & 0.42 \\
+MetaCLIP B/32 & 1.00 & 0.99 & 0.51 & 0.99 & 0.56 & 0.24 & 0.31 & 0.21 & 0.10 & 0.53 & 0.02 & 0.48 & 0.031 & 0.33 \\
+SigLIP B/16 & 0.99 & 0.98 & 0.55 & 1.00 & 0.56 & 0.17 & 0.30 & 0.21 & 0.11 & 0.54 & 0.01 & 0.61 & 0.025 & 0.39 \\
+SigLIP2 B/16 & 0.99 & 0.98 & 0.55 & 1.00 & 0.65 & 0.12 & 0.27 & 0.15 & 0.12 & 0.52 & 0.04 & 0.70 & 0.047 & 0.45 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic two-object scenes. \emph{Information}: standardised colour-of-shape probe on scene--twin pairs (bag-of-words ceiling 0.50; text: minimum over the five frames). \emph{Cross-modal}: text choice for swaps and concept replacements, and the group criterion $G>0$ (prenominal captions). \emph{Salience}: mean norm of swap ($\Delta$) and concept ($\Gamma$) differences of unit embeddings; $\|\Delta_T\|_{\text{post}}$ averages the four postnominal frames. \emph{Alignment}: mean cosine between matched image and text differences, and mean squared principal cosine between the top-8 difference subspaces (random: $8/d$, i.e.\ 0.016 for $d{=}512$, 0.010 for $d{=}768$).}
+\label{tab:main}
+\end{table*}

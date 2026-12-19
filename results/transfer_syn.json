@@ -1,0 +1,86 @@
+{
+ "clip-b32": {
+  "labclip": {
+   "prenominal": 0.5125,
+   "relative": 0.4866666666666667,
+   "predicative": 0.5016666666666667,
+   "pair_cos": 0.03313731402158737
+  },
+  "closed": {
+   "prenominal": 0.4875,
+   "relative": 0.485,
+   "predicative": 0.51,
+   "pair_cos": 0.03325705928739251
+  }
+ },
+ "laion-b32": {
+  "labclip": {
+   "prenominal": 0.5133333333333333,
+   "relative": 0.5222222222222223,
+   "predicative": 0.5333333333333333,
+   "pair_cos": 0.019470734521746635
+  },
+  "closed": {
+   "prenominal": 0.5044444444444445,
+   "relative": 0.51,
+   "predicative": 0.48444444444444446,
+   "pair_cos": 0.013430161672356547
+  }
+ },
+ "siglip-b16": {
+  "labclip": {
+   "prenominal": 0.5433333333333333,
+   "relative": 0.4766666666666667,
+   "predicative": 0.5177777777777778,
+   "pair_cos": 0.01425695326179266
+  },
+  "closed": {
+   "prenominal": 0.5366666666666666,
+   "relative": 0.4888888888888889,
+   "predicative": 0.5066666666666667,
+   "pair_cos": 0.016194542882609672
+  }
+ },
+ "metaclip-b32": {
+  "labclip": {
+   "prenominal": 0.52,
+   "relative": 0.49666666666666665,
+   "predicative": 0.4922222222222222,
+   "pair_cos": 0.017571402713656425
+  },
+  "closed": {
+   "prenominal": 0.5266666666666666,
+   "relative": 0.4811111111111111,
+   "predicative": 0.4866666666666667,
+   "pair_cos": 0.018838474248494805
+  }
+ },
+ "clip-b16": {
+  "labclip": {
+   "prenominal": 0.49444444444444446,
+   "relative": 0.4811111111111111,
+   "predicative": 0.5244444444444445,
+   "pair_cos": 0.022287070751190186
+  },
+  "closed": {
+   "prenominal": 0.5044444444444445,
+   "relative": 0.4822222222222222,
+   "predicative": 0.5177777777777778,
+   "pair_cos": 0.02463513556134078
+  }
+ },
+ "siglip2-b16": {
+  "labclip": {
+   "prenominal": 0.5466666666666666,
+   "relative": 0.49333333333333335,
+   "predicative": 0.5166666666666667,
+   "pair_cos": 0.04177391156554222
+  },
+  "closed": {
+   "prenominal": 0.5677777777777778,
+   "relative": 0.5,
+   "predicative": 0.5211111111111111,
+   "pair_cos": 0.038937642089725236
+  }
+ }
+}

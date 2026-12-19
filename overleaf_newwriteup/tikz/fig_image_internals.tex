@@ -1,0 +1,43 @@
+\begin{tikzpicture}
+\definecolor{c0}{RGB}{247,251,255}\definecolor{c1}{RGB}{198,219,239}\definecolor{c2}{RGB}{107,174,214}\definecolor{c3}{RGB}{33,113,181}\definecolor{c4}{RGB}{8,48,107}
+\definecolor{d0}{RGB}{33,102,172}\definecolor{d1}{RGB}{146,197,222}\definecolor{d2}{RGB}{247,247,247}\definecolor{d3}{RGB}{244,165,130}\definecolor{d4}{RGB}{178,24,43}
+\begin{axis}[paper, name=A,  scale only axis, width=2.55cm, height=3.0cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,5,11}, xticklabels={1,6,12}, ytick={0,5,11}, yticklabels={1,6,12}, xlabel={image layer}, ylabel={head}, title={(a) Swap energy\\written per head},
+  colormap={m}{rgb255=(247,251,255) rgb255=(198,219,239) rgb255=(107,174,214) rgb255=(33,113,181) rgb255=(8,48,107)}, point meta min=0, point meta max=0.05802159756422043, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.15pt] table[col sep=comma, x=layer, y=head, meta=v] {data/img_energy.csv};
+\coordinate (Ase) at (rel axis cs:1,0); \coordinate (Ane) at (rel axis cs:1,1);
+\end{axis}
+\begin{axis}[paper, name=Bx, at={(A.east)}, anchor=west, xshift=1.9cm, scale only axis, width=2.55cm, height=3.0cm, enlargelimits=false, grid=none, xmin=-.5, xmax=11.5, ymin=-.5, ymax=11.5,
+  xtick={0,5,11}, xticklabels={1,6,12}, ytick={0,5,11}, yticklabels={1,6,12}, xlabel={image layer},  title={(b) Overlap with text\\binding subspace (1 = chance)},
+  colormap={m}{rgb255=(33,102,172) rgb255=(146,197,222) rgb255=(247,247,247) rgb255=(244,165,130) rgb255=(178,24,43)}, point meta min=0, point meta max=2, axis on top]
+\addplot[matrix plot*, mesh/cols=12, point meta=explicit, draw=white, line width=.15pt] table[col sep=comma, x=layer, y=head, meta=v] {data/img_overlap.csv};
+\coordinate (Bxse) at (rel axis cs:1,0); \coordinate (Bxne) at (rel axis cs:1,1);
+\end{axis}
+\shade[bottom color=c0, top color=c1] ($(Ase)+(.2cm,0.000cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=c1, top color=c2] ($(Ase)+(.2cm,0.750cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=c2, top color=c3] ($(Ase)+(.2cm,1.500cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=c3, top color=c4] ($(Ase)+(.2cm,2.250cm)$) rectangle +(.17cm,0.750cm);
+\draw[ink!60,line width=.4pt] ($(Ase)+(.2cm,0)$) rectangle +(.17cm,3.0cm);
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Ase)+(.37cm,0.000cm)$) {0};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Ase)+(.37cm,1.500cm)$) {0.03};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Ase)+(.37cm,3.000cm)$) {0.06};
+\shade[bottom color=d0, top color=d1] ($(Bxse)+(.2cm,0.000cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=d1, top color=d2] ($(Bxse)+(.2cm,0.750cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=d2, top color=d3] ($(Bxse)+(.2cm,1.500cm)$) rectangle +(.17cm,0.750cm);
+\shade[bottom color=d3, top color=d4] ($(Bxse)+(.2cm,2.250cm)$) rectangle +(.17cm,0.750cm);
+\draw[ink!60,line width=.4pt] ($(Bxse)+(.2cm,0)$) rectangle +(.17cm,3.0cm);
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Bxse)+(.37cm,0.000cm)$) {0};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Bxse)+(.37cm,1.500cm)$) {1};
+\node[font=\tiny,text=ink,anchor=west,inner sep=1.5pt] at ($(Bxse)+(.37cm,3.000cm)$) {2};
+\node[font=\footnotesize,anchor=south west,align=left,text=ink] at ($(Bxne)+(1.9cm,.3cm)$) {(c) [CLS] attention of the top binding head\\(L12, H4)};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(1.90cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene0.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(1.90cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn0.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(3.30cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene1.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(3.30cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn1.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(4.70cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene2.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(4.70cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn2.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(6.10cm,0)$) {\includegraphics[width=1.3cm]{data/img_scene3.png}};
+\node[anchor=north west,inner sep=0] at ($(Bxne)+(6.10cm,-1.4cm)$) {\includegraphics[width=1.3cm]{data/img_attn3.png}};
+\node[font=\tiny,text=ink!60,rotate=90,anchor=south] at ($(Bxne)+(1.85cm,-.75cm)$) {scene};
+\node[font=\tiny,text=ink!60,rotate=90,anchor=south] at ($(Bxne)+(1.85cm,-2.3cm)$) {attention};
+\end{tikzpicture}

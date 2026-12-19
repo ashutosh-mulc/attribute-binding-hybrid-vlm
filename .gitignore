@@ -1,0 +1,10 @@
+# Secrets: the Kaggle Jupyter URL (KAGGLE_JUPYTER_URL) lives here and grants code execution
+.env
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+
+# Generated Kaggle bundles (rebuilt from git by scripts/kaggle_run.py)
+build/

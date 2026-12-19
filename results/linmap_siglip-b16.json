@@ -1,0 +1,38 @@
+{
+ "prenominal": {
+  "random": {
+   "binding_cos": 0.6961228277170658,
+   "binding_swap_acc": 0.8804347826086957,
+   "concept_cos": 0.9225392443772953,
+   "identity_binding_cos": 0.015639906749129295,
+   "identity_swap_acc": 0.572463768115942,
+   "n_test": 276
+  },
+  "unseen_shape_pairs": {
+   "binding_cos": 0.5919780139075047,
+   "binding_swap_acc": 0.825531914893617,
+   "concept_cos": 0.8816790027447835,
+   "identity_binding_cos": 0.01510586030781269,
+   "identity_swap_acc": 0.5531914893617021,
+   "n_test": 235
+  }
+ },
+ "relative": {
+  "random": {
+   "binding_cos": 0.6501634060514481,
+   "binding_swap_acc": 0.8586956521739131,
+   "concept_cos": 0.9235646598720144,
+   "identity_binding_cos": -0.006043015979230404,
+   "identity_swap_acc": 0.4891304347826087,
+   "n_test": 276
+  },
+  "unseen_shape_pairs": {
+   "binding_cos": 0.5347579687488747,
+   "binding_swap_acc": 0.8,
+   "concept_cos": 0.8799216976078761,
+   "identity_binding_cos": -0.010177013464272022,
+   "identity_swap_acc": 0.502127659574468,
+   "n_test": 235
+  }
+ }
+}
