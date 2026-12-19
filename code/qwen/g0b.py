@@ -130,8 +130,8 @@ def main():
     chk["log_prod_alpha_over_image"] = {i: float(rec["gdn"][i]["alpha"][st:en].log().sum(0).mean()) for i in ng}
     chk["beta_range"] = [float(min(rec["gdn"][i]["beta"].min() for i in ng)),
                          float(max(rec["gdn"][i]["beta"].max() for i in ng))]
-    chk["hidden_layers"] = len(rec["hid"])
-    chk["hmean_layers"] = len(rec["hmean"]["objects"])
+    chk["hidden_layers"] = sum(k >= 0 for k in rec["hid"])  # -1 = decoder input (added after G0b)
+    chk["hmean_layers"] = sum(k >= 0 for k in rec["hmean"]["objects"])
     feats = H.features([imA])
     cache, emb, pos = H.prefill(enc, feats, en + 1)
     rs = [H.recurrent_state(cache, i) for i in ng]

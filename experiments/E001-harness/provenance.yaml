@@ -13,4 +13,5 @@ negative_results:
   - "G0b c6 failed: target-image tokens differ by up to 3.9e-5 when the target is encoded in one call with a blank 1792-px image (T4, fp32). Rescue: per-image encoding in arm D."
   - "After the vision encoder, drawing the objects changes nearly all 64 tokens (most-changed token is an object token on 11/20 scenes); object information is not confined to the object cells at the decoder input."
 known_limitations:
+  - "G0b was waived by the user on 2026-12-20 with the c6 failure kept on record; lessons L1-L4 in the E001 README."
   - "Gate-tier harness check only; no paper numbers come from it."

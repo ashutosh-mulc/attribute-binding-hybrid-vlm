@@ -17,13 +17,13 @@ gates:
     experiment: E001-harness
     unlocks:
     - G1
-    status: failed
+    status: waived
     evidence: results/qwen/E001/out/g0b_summary.json
-    note: 'c1-c5 pass; c6 fails: target tokens differ by max 3.9e-5 (threshold 1e-5) when encoded together
-      with a blank 1792 image on the T4. Pre-registered rescue applied: arm D encodes each image separately
-      (harness.features), which is the same computation as the single-image path (c1 feats delta 0.0).
-      Needs human waiver to unlock G1.'
-    decided_by: agent
+    note: 'Waived by the user 2026-12-20 (''Okay lets move to G1 and G3 but we should learn from the failure
+      of G0''). Failure kept on record: c6 max delta 3.9e-5 > 1e-5 (joint encoding with a blank 1792 image,
+      T4 fp32); c1-c5 passed. Arm D uses per-image encoding (delta 0.0). Lessons L1-L4 in experiments/E001-harness/README.md
+      applied to G1/G3 before they run.'
+    decided_by: human
     decided: '2026-12-20'
   G1:
     title: Premise - binding decodable in visual tokens (held-out pairs, BoW control) but not fully read

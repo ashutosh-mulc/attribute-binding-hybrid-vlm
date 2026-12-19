@@ -1,0 +1,14 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E004"
+title: "Channel swap: attention KV vs Gated DeltaNet state (G3)"
+description: "Interchange of the attention-layer KV cache or the DeltaNet recurrent/conv states between colour-swapped twin images, before the caption, in Qwen3.5-0.8B."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G3): code/qwen/g3.py on dev seeds 2000-2099"
+    executed: false
+    result_file: null
+    metric: "gate/pass"
+negative_results: []
+known_limitations:
+  - "Gate tier on 100 dev scenes; no paper numbers come from it."

@@ -69,5 +69,7 @@ Run order: G0b → G1 → G3 → G2 + G2b (one capture) → G4. All intervals ar
 Cost per tier (to refine with G0b throughput): G0b ≈ 0.5 GPU h; G1 ≈ 1; G3 ≈ 1; G2+G2b ≈ 3; G4 ≈ 1; main tiers
 (test split, 0.8B + 4B replication) ≈ 10–15 GPU h. Weekly Kaggle quota 30 h (reset Sat 00:00 UTC).
 
+R2 (2026-12-20, before G1/G3 run): G0b waived by the user (D13). Lessons L1-L4 from its c6 failure (experiments/E001-harness/README.md) applied: exactness checks compare the same route on both sides and log their noise floor; tolerances are also reported in units of s and H. Exact G1/G3 definitions: experiments/E002-premise/README.md, experiments/E004-channel-swap/README.md. Thresholds unchanged.
+
 Framing rule (R1): the paper must not depend on both mechanisms. If only softmax dilution holds, or only the
 DeltaNet effect, the paper follows the evidence; claims name a mechanism only after its gate passes.

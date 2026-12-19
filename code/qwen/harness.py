@@ -115,6 +115,11 @@ class Harness:
         return self._yn(self.model(**enc, logits_to_keep=1, use_cache=False).logits)
 
     @torch.no_grad()
+    def last_logits(self, enc):
+        """Full next-token logits at the first answer position (float32, CPU)."""
+        return self.model(**enc, logits_to_keep=1, use_cache=False).logits[0, -1].float().cpu()
+
+    @torch.no_grad()
     def score_feats(self, enc, feats):
         emb, pos = self.embed(enc, feats)
         return self._yn(self.model(inputs_embeds=emb, position_ids=pos, logits_to_keep=1,
@@ -140,10 +145,16 @@ class Harness:
     def conv_state(self, cache, i):
         return cache.get_conv_state(i)
 
-    def mix_cache(self, base, src, channel):
-        """Copy of `base` whose `channel` ("attention" | "gdn") states are taken from `src`."""
+    def mix_cache(self, base, src, channel, layers=None):
+        """Copy of `base` whose `channel` ("attention" | "gdn" | "all") states are taken from `src`,
+        in every layer of that channel or only in `layers` (decoder layer indices)."""
         out = copy.deepcopy(base)
+        if channel == "all":
+            out = self.mix_cache(out, src, "attention", layers)
+            return self.mix_cache(out, src, "gdn", layers)
         for i, t in enumerate(self.layer_types):
+            if layers is not None and i not in layers:
+                continue
             lb, ls = out.layers[i], src.layers[i]
             if channel == "attention" and t == "full_attention":
                 lb.keys, lb.values = ls.keys.clone(), ls.values.clone()
@@ -160,7 +171,8 @@ class Harness:
     def capture(self, rows=(), hidden_rows=(), hidden_means=None, gdn_gates=True):
         """Record, for one forward pass over the full sequence:
         - attn[i]: (heads, len(rows), L) softmax probabilities of query rows, full-attention layer i
-        - hid[i]: (len(hidden_rows), d) residual stream after layer i; hmean[name][i]: mean over a position set
+        - hid[i]: (len(hidden_rows), d) residual stream after layer i; hmean[name][i]: mean over a position set;
+          index -1 is the decoder input (visual tokens as the vision encoder delivers them)
         - gdn[i]: alpha, beta (L, heads); raw read S.q, gate silu(z), gated output at `rows` (len, heads, dv)
         """
         rec = {"attn": {}, "hid": {}, "hmean": {k: {} for k in (hidden_means or {})}, "gdn": {}}
@@ -174,14 +186,19 @@ class Harness:
                 rec["attn"][i] = None if w is None else w[0][:, rows, :].float().cpu()
             return h
 
+        def store(i, hs):
+            if hidden_rows:
+                rec["hid"][i] = hs[0, hidden_rows].float().cpu()
+            for k, idx in (hidden_means or {}).items():
+                rec["hmean"][k][i] = hs[0, idx].float().mean(0).cpu()
+
         def layer_hook(i):
             def h(mod, args, out):
-                hs = out[0] if isinstance(out, tuple) else out
-                if hidden_rows:
-                    rec["hid"][i] = hs[0, hidden_rows].float().cpu()
-                for k, idx in (hidden_means or {}).items():
-                    rec["hmean"][k][i] = hs[0, idx].float().mean(0).cpu()
+                store(i, out[0] if isinstance(out, tuple) else out)
             return h
+
+        def input_hook(mod, args, kwargs):
+            store(-1, args[0] if args else kwargs["hidden_states"])
 
         def gdn_hooks(i, m):
             d = rec["gdn"].setdefault(i, {})
@@ -207,6 +224,8 @@ class Harness:
                     m.norm.register_forward_pre_hook(hpre), m.norm.register_forward_hook(hpost)]
 
         try:
+            if hidden_rows or hidden_means:
+                hooks.append(self.layers[0].register_forward_pre_hook(input_hook, with_kwargs=True))
             for i, (t, layer) in enumerate(zip(self.layer_types, self.layers)):
                 hooks.append(layer.register_forward_hook(layer_hook(i)))
                 if t == "full_attention":
@@ -217,6 +236,27 @@ class Harness:
         finally:
             for h in hooks:
                 h.remove()
+
+
+def env_info(script_file):
+    import os
+    import platform
+    import transformers
+    rev = os.path.join(os.path.dirname(os.path.abspath(script_file)), "..", "..", "REVISION")
+    env = {"python": platform.python_version(), "torch": torch.__version__,
+           "transformers": transformers.__version__, "cuda": torch.version.cuda,
+           "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+           "revision": open(rev).read().strip() if os.path.exists(rev) else None}
+    try:
+        import fla  # noqa: F401
+        env["fla"] = True
+    except Exception:
+        env["fla"] = False
+    return env
+
+
+def jsonable(o):
+    return o.tolist() if hasattr(o, "tolist") else str(o)
 
 
 def _sync():

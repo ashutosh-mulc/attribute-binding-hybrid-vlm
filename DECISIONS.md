@@ -104,3 +104,12 @@
 - Order: G3 (channel swap) moved before G2. Paired bootstrap over scene IDs everywhere; ratio criterion replaces
   the log-log slope (nonpositive mean H counts as ratio <= 0).
 - Framing: claims name a mechanism only after its gate passes; the paper must not depend on both mechanisms.
+
+## 2026-12-20 D13. G0b waived by the user; lessons from its failure applied before G1/G3
+- G0b failed one check (c6: target tokens differ by 3.9e-5 when encoded together with a blank 1792-px image; limit
+  1e-5); c1-c5 passed. The user waived it ("lets move to G1 and G3 but we should learn from the failure of G0").
+- Lessons (experiments/E001-harness/README.md): L1 measure the noise floor and compare like with like before setting
+  exactness thresholds; L2 state tolerances in units of the decision (s, H); L3 CPU checks do not certify GPU
+  numerics; L4 test the property the next experiment needs (arm D uses per-image encoding, exact by construction).
+- Applied: G3's identity check uses the same route on both sides; G1 logs encoding-path sensitivity in s and H and
+  prefix independence; G1 probes report both object cells and the whole image.

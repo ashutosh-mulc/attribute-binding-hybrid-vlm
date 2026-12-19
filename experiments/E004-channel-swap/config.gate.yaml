@@ -1,0 +1,17 @@
+experiment: E004-channel-swap
+tier: gate
+gate: G3
+requires_gates: [G1]
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: dev[0:100]
+entry: code/qwen/g3.py
+args: ["--n", "100", "--route-n", "20"]
+thresholds:
+  c1_identity_max_delta: 1.0e-4
+  c2_strict_changed_min: 0.20
+  c2_strict_changed_ci_lo_min: 0.10
+kaggle:
+  slug: ab-e004-g3-channel-swap
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]

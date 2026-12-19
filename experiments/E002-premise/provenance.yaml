@@ -1,0 +1,14 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E002"
+title: "Premise: binding present in Qwen3.5 visual tokens but not fully read (G1)"
+description: "Held-out-pair colour-of-shape probes on decoder hidden states (object cells, whole image, readout token), colour QA, and swap-quadruple scores in three regimes (base, 1024-px canvas, one-cue distractor) for Qwen3.5-0.8B."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G1): code/qwen/g1.py on dev seeds 2000-2149"
+    executed: false
+    result_file: null
+    metric: "gate/pass"
+negative_results: []
+known_limitations:
+  - "Gate tier on 150 dev scenes; max-over-depth probe accuracies are optimistic; no paper numbers come from it."
