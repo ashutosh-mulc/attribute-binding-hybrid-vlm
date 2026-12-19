@@ -45,7 +45,27 @@ unchanged. Same smoke test: c1, c2, c3, c6 passed on CPU. The amended position c
 also run locally on CPU on the gate's 20 dev scenes before the gate run: 20/20 exact.
 
 ## Results
-_(to be filled after the run)_
+Run: Kaggle script kernel `ab-e001-g0b-harness` v1, Tesla T4, torch 2.11.0+cu130, transformers 5.27.1, Python 3.13,
+no fla kernels (torch fallback). Commit 9bdf95a. 93 s of compute. Summary: results/qwen/E001/out/g0b_summary.json.
+
+| Check | Result | Pass |
+|---|---|---|
+| c1 exact paths | per-image features 0.0; hooked 0.0; prefill + continuation 6.3e-5 | yes |
+| c2 replacement (T1) | 0.975 (T2: 0.925) | yes |
+| c3 channels | 6/6 attention layers (row-sum error 1.8e-7), 18/18 DeltaNet layers, 18 recurrent (1x16x128x128) + 18 conv states, 6 KV layers; same-image cache mix 2.5e-5 | yes |
+| c4 tokens | all 7 counts as expected; patch-level positions exact 20/20 (logged: output-level argmax 11/20, top-k IoU 0.34) | yes |
+| c5 throughput | 0.089 s per base forward (0.35 s per quadruple); arm D 1792-before 1.6 s; arm E 1792 canvas 4.3 s; peak 4.7 GB | yes |
+| c6 independence | max abs delta 3.9e-5 before and after (threshold 1e-5) | **no** |
+
+Logged, not gating (20 dev scenes, T1): pairing 1.00, both choices 0.85, strict 0.80; mean H 6.49 vs mean
+max(|A|,|B|) 1.52. Readout attention mass on the image tokens 2-7% per attention layer. Over the 64 image tokens,
+log prod(alpha) per DeltaNet layer ranges from -2.0 to -57.4 (mean over heads).
+Channel-swap preview on one scene (caption A): A 9.18, B -6.41, A with B's attention KV -6.43, A with B's DeltaNet
+state 9.51.
 
 ## Gate decision
-_(to be filled after the run)_
+2026-12-20: **G0b failed on c6** (3.9e-5 > 1e-5); c1-c5 passed. Encoding the target together with a 1792-px blank
+image changes its tokens by rounding (different GPU kernel shapes), not by information flow (the vision encoder
+attends within each image). Pre-registered rescue applied: arm D encodes every image separately with
+`Harness.features`, the same computation as the single-image path (c1: delta 0.0), so the target's tokens are
+identical at every N by construction. Unlocking G1 needs a human waiver (ledger rule).
