@@ -71,4 +71,10 @@ gates:
     experiment: E005-logn-fix
     unlocks:
     - E005 main
-    status: pending
+    status: failed
+    evidence: results/qwen/E005/out/g4_summary.json
+    note: 'Ran under a human override before G1/G2 were decided (G1 failed; G2 pending). Tuning (dev 2100-2149,
+      arm D-before 1792): strict 0.90 at s=0, 0.88/0.86/0.84/0.86/0.74 at s=0.05/0.1/0.2/0.3/0.5; mean
+      H 4.46 -> 2.46. s*=0, so c1 fails (gain 0.00); c2 replacement unchanged (0.995).'
+    decided_by: agent
+    decided: '2026-12-20'

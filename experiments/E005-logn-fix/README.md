@@ -38,5 +38,30 @@ Unlocks: E005 main (test split).
 Cost: about 0.3 GPU h.
 
 ## Results
+Run: Kaggle script kernel `ab-e005-g4-logn-fix` v1, Tesla T4, commit 50c00e5, launched under a recorded human
+override before G1 and G2 were decided. 818 s wall. N0 = 69 keys (no blank); with the 1792-px blank N = 3,205, so
+ln(N/N0) = 3.84 and lambda = 1 + 3.84 s. Summary: results/qwen/E005/out/g4_summary.json.
+
+Tuning scenes (dev 2100-2149, arm D-before 1792 px, template T2):
+
+| s | lambda | Pairing | Choice | Strict | Mean H | Mean max(\|A\|,\|B\|) |
+|---|---|---|---|---|---|---|
+| 0 | 1.00 | 0.98 | 0.94 | **0.90** | 4.46 | 1.00 |
+| 0.05 | 1.19 | 0.98 | 0.94 | 0.88 | 4.52 | 1.02 |
+| 0.1 | 1.38 | 0.94 | 0.92 | 0.86 | 4.33 | 1.03 |
+| 0.2 | 1.77 | 0.94 | 0.90 | 0.84 | 3.96 | 1.09 |
+| 0.3 | 2.15 | 0.96 | 0.92 | 0.86 | 3.13 | 0.99 |
+| 0.5 | 2.92 | 0.94 | 0.78 | 0.74 | 2.46 | 0.89 |
+
+s* = 0 (no s beats no scaling), so the evaluation compares s = 0 with itself.
+
+| Check | Result | Pass |
+|---|---|---|
+| c1 recovery | strict gain 0.00 [0.00, 0.00] (evaluation scenes: strict 0.82, mean H 4.42 at s = 0) | **no** |
+| c2 no harm | replacement choice 0.995 -> 0.995, change 0.00 | yes |
 
 ## Gate decision
+2026-12-20: **G4 failed** (c1). Sharpening the caption's attention logits with a log-N factor does not recover
+binding with a 1792-px blank image before the target; it lowers mean H monotonically (4.46 -> 2.46 at s = 0.5).
+Recorded as a negative result. Caveats: it ran under a human override before G2 was decided and after G1 failed;
+SSMax-style scaling multiplies the whole logit row (text keys too), not only the image keys.
