@@ -6,9 +6,12 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
 planned_vs_executed:
   - planned: "Gate tier (G2, G2b): code/qwen/g2.py on dev seeds 2000-2099"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: results/qwen/E003/out/g2_summary.json
     metric: "gate/G2_pass, gate/G2b_pass"
-negative_results: []
+negative_results:
+  - "G2 failed: with a blank 1792-px image before the target, mean H falls to 0.725 [0.69, 0.76] of no blank (needed CI upper < 0.70); log-log slope -0.08, far from 1/N; a larger canvas raises H (R = 1.25)."
+  - "G2b failed: the DeltaNet recurrent state holds no decodable binding even before the blank (probe <= 0.54 vs 0.50 ceiling); H is higher with the blank after the target than before (+1.41)."
 known_limitations:
+  - "About 2.1 GPU-hours were spent on CPU-only probes inside the GPU session (lesson L5)."
   - "Gate tier on 100 dev scenes; no paper numbers come from it."
