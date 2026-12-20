@@ -218,6 +218,37 @@ Recall at 4B: P alone 8.04, then an unrelated Q 17.25, with the rewind 6.05; the
 -1.36. At both sizes the rewind returns the last image's H to its single-image level, whether the earlier image
 lowered it (0.8B) or raised it (4B).
 
+### Main tier, Qwen3.5-0.8B (float32)
+Run: Kaggle script kernel `ab-e007-main-08b` v1, Tesla T4, commit f34e263, transformers 5.27.1; test seeds
+3000-3299 (n = 300), all arms; 18.0 s per scene, wall 5,447 s. Summary: results/qwen/E007/main_08b/out/g7_summary.json;
+log beside it. Validity: identities I1, I2, I4, I6, I7 = 0.0, I5 = 3.2e-5, feature path 0.0, all scores finite
+(DelimScaling too): **main/valid passed**.
+
+| Rule | Result [95% CI] | Pass |
+|---|---|---|
+| M1 blank-before loss | 1.93 [1.80, 2.06] (H 6.23 -> 4.30) | yes |
+| M2 rewind recovers it | rho_R1 1.20 [1.17, 1.23] | yes |
+| M3 blocking target-to-blank attention does not | rho_R2 -0.29 [-0.32, -0.26] | yes |
+| M4 rewind keeps recognition | replacement 1.000 (R1) vs 0.998 (clean) | yes |
+| M5 twin first flips the answer | H_twin -2.51 [-2.68, -2.35]; pairing 0.02 | yes |
+| M6 both routes, together all | rho_R1R6 0.96 [0.95, 0.96]; rho_R1 0.32 [0.31, 0.33]; rho_R6 0.54 [0.53, 0.55] | yes |
+| M7 unrelated earlier image lowers H; rewind recovers it | loss 2.09 [1.88, 2.31]; rho_other_R1 1.06 [0.99, 1.14] | yes |
+| M8 rewind keeps the first image readable | H ratio 0.94 [0.90, 0.97] passes, but first-image replacement accuracy drops 0.992 -> 0.917 (limit: drop <= 0.02) | **no** |
+
+Other values (test, n = 300): R5 1.00 [0.98, 1.02]; position pi_R3 0.02; caption read R6 0.08 [0.06, 0.11]; zero reset
+-0.01 [-0.07, 0.05] and on clean H x0.80 [0.79, 0.82]; DelimScaling lambda 4 / 8: -0.47 / -0.68 (strict rises to 0.85
+from 0.81 while H falls, as on dev). Twin first: R2 -0.07, iso 1.00, DelimScaling 0.01. Other first: caption read R6
+-0.15. Answer-position attention of layer 7 on the target's object cells: 0.0020 clean, 0.0006 before, 0.0017 rewind.
+Recall arm: P alone 6.25, then an unrelated Q 5.22, with the rewind 4.90; exploratory, P then its twin 3.69, with the
+rewind **-0.18 [-0.24, -0.12]** (pairing 0.40).
+
+Reading (0.8B): every E006 dev finding replicates on held-out test scenes at nearly the same values (M1-M7). The
+rewind is a full fix for the target (blank or unrelated earlier image), but not a free one: after a rewind the model
+still ranks the first image's own binding over its twin's (H ratio 0.94), yet it rejects a wrong-colour caption about
+the first image less reliably (replacement 0.917 vs 0.992), and when the later image is the first image's twin it
+loses the first image's binding entirely (exploratory). No deployable-fix claim; the rewind is reported as a
+diagnostic intervention with a measured cost.
+
 ## Gate decision
 2026-12-20: **G7, G8 and G9 passed** on their pre-registered criteria.
 - G7: the twin-first flip replicates on 50 fresh dev scenes at nearly E006's values (flip in 96% of scenes; state
