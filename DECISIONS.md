@@ -113,3 +113,23 @@
   numerics; L4 test the property the next experiment needs (arm D uses per-image encoding, exact by construction).
 - Applied: G3's identity check uses the same route on both sides; G1 logs encoding-path sensitivity in s and H and
   prefix independence; G1 probes report both object cells and the whole image.
+
+## 2026-12-20 D14. "Read, not stored" rejected; the before-image effect becomes the lead; G5/G6 pre-registered
+- Context: G1 and G2/G2b failed, G3 passed, G4 failed (gates.yaml). The proposed pivot "read, not stored" (binding
+  is not in the image tokens; the read builds it) was checked against an external review (2026-12-20) and the prior
+  literature, and is rejected:
+  - "Not stored" was a measurement artefact: G1's pooled probe cannot see co-located binding (E002 erratum, lesson
+    L6). Token-level re-analysis: colour readable from the named object's own cells at 0.94 (held-out shape pairs),
+    0.02 from the other object's cells. Binding is stored by co-location and read by selection.
+  - Softmax-KV-only reading in Qwen3.5-0.8B is largely anticipated by Shin (arXiv 2612.08134, 1 Dec 2026: zeroing
+    the visual KV removes nearly all of the image's gain on reading tasks; zeroing the DeltaNet state keeps most of
+    it). G3 adds binding specificity, counterfactual twins and layer 7, so it is incremental.
+  - "DeltaNet plays no part" is too strong: in text retrieval the DeltaNet layers build the query
+    (Zeng et al., 2611.01909).
+- New lead (to be tested, not claimed): the loss of binding when another image comes first (E003: -27% before vs
+  -4% after with the same extra keys). No published before/after test was found; cross-image leakage is documented
+  only for softmax LVLMs (Park et al. 2508.13744; Lee et al. 2602.01984, whose DelimScaling is included as a
+  baseline). E006 pre-registers G5 (which route: DeltaNet state, attention leakage, position) and G6 (a state
+  "rewind" at the image boundary as a training-free fix), with a twin-as-earlier-image arm as exploratory.
+- Post hoc on dev scenes: whatever G5/G6 show, paper claims need the main tier (test seeds, 4B replication; a
+  softmax-only control is a scope question for the user, since the plan is one model family).

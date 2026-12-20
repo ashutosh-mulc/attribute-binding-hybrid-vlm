@@ -1,0 +1,20 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E006"
+title: "Routes of the before-image loss of binding, and a DeltaNet state rewind (G5, G6)"
+description: "In Qwen3.5-0.8B, which route (inherited DeltaNet state, target-to-blank attention, M-RoPE position shift, caption read) carries the loss of binding when a blank image precedes the target, and whether restoring the DeltaNet state at the image boundary removes it. Exploratory arm: a colour-swapped twin as the earlier image."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G5, G6): code/qwen/g5.py on dev seeds 2000-2099"
+    executed: false
+    result_file: null
+    metric: "gate/G5_pass, gate/G6_pass"
+  - planned: "Main tier: test seeds, 4B replication, collateral test for the rewind on a task that needs the earlier image"
+    executed: false
+    result_file: null
+    metric: "to be pre-registered after G5/G6"
+negative_results: []
+known_limitations:
+  - "Gate tier on the 100 dev scenes where the before-effect was found (E003); post hoc with respect to that observation, so the paper's claims need the main tier on test scenes."
+  - "G6 was redefined after a 2-scene CPU smoke test (README, Disclosure)."
+  - "The blank arm cannot show collateral damage of the rewind: the blank carries no information."

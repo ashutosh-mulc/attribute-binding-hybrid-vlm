@@ -102,3 +102,43 @@ or the whole image, at any depth (at the bag-of-words ceiling), while each objec
 the model reads binding almost perfectly (QA 0.975; answer-position probe 1.00; strict 0.86-0.99, and growing the
 canvas to 1024 px does not hurt). Pre-registered on-fail: (human) pivot. Decision pending with the user. G3 (run
 under a human override before this decision) localizes the read to the softmax-attention layers.
+
+## Erratum and re-analysis (2026-12-20, after the decision; exploratory)
+**c1 could not detect the form of binding the model uses.** It probed features averaged over the two objects (equal
+weight) or over the whole image. If each object's tokens carry its own colour and shape (binding by co-location),
+swapping the colours between the same two shapes leaves that average unchanged, so the two twins have *identical*
+pooled vectors and no probe of any kind on them, linear, bilinear or nonlinear, can beat the bag-of-words ceiling of
+0.50. c1 therefore tested only for a conjunctive code (a feature for "red AND square" that survives pooling) and
+found none. It did not test whether binding is in the image tokens. The G1 decision (failed) stands as recorded;
+the reading "binding is not in the visual tokens" in the Gate decision above is withdrawn.
+
+An information bound makes the same point: the caption can learn about the image only from the image tokens, and
+colour QA was 0.975 on a balanced two-way choice, so those tokens carry at least 1 - h(0.025), about 0.83 bit, of
+which-colour-goes-with-which-shape.
+
+Re-analysis of the saved features (code/qwen/g1_reanalysis.py; results/qwen/E002/out/g1_named_reanalysis.json): one
+colour probe for all shapes (standardise, PCA, logistic regression; settings chosen by grouped 5-fold CV on training
+scenes only), read from the named object's own cells (E002's oracle token mask), trained on 11 shape pairs and tested
+on the 4 held-out pairs (31 scenes; 95% bootstrap CI over scenes). Applied to the *other* object's cells, the same
+probe should return the other colour if binding is by co-location, i.e. score near 0.
+
+| Decoder depth | Own cells [95% CI] | Other object's cells |
+|---|---|---|
+| input | 0.935 [0.895, 0.968] | 0.024 |
+| after layer 3 | 0.927 [0.887, 0.968] | 0.024 |
+| after layer 7 | 0.887 [0.823, 0.944] | 0.016 |
+| after layer 11 | 0.895 [0.839, 0.944] | 0.016 |
+| after layer 15 | 0.815 [0.742, 0.887] | 0.040 |
+| after layer 19 | 0.774 [0.685, 0.855] | 0.056 |
+| after layer 23 | 0.645 [0.540, 0.750] | 0.081 |
+
+Reading: binding is stored by co-location (each object's cells carry its own colour, from the decoder input on) and
+read by selection (G3: the softmax-attention KV, mostly layer 7). This is a post-hoc, exploratory analysis with an
+oracle mask; a learned attention probe on token-level features (not saved by E002) would remove the oracle.
+
+## Lesson L6 (2026-12-20)
+**Check that a gate's measure can pass under the hypothesis in its most natural form.** c1 was meant to test "binding
+is present in the visual tokens", but pooling erases the one thing co-located binding depends on (which cells carry
+which features), so the measure could fail even when the hypothesis is true. Before fixing a gate's measure, write
+down at least one concrete way the hypothesis could hold and check, on paper or with a synthetic example, that the
+measure would detect it.

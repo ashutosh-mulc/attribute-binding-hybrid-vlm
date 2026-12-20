@@ -71,5 +71,11 @@ Cost per tier (to refine with G0b throughput): G0b ≈ 0.5 GPU h; G1 ≈ 1; G3 �
 
 R2 (2026-12-20, before G1/G3 run): G0b waived by the user (D13). Lessons L1-L4 from its c6 failure (experiments/E001-harness/README.md) applied: exactness checks compare the same route on both sides and log their noise floor; tolerances are also reported in units of s and H. Exact G1/G3 definitions: experiments/E002-premise/README.md, experiments/E004-channel-swap/README.md. Thresholds unchanged.
 
+R3 (2026-12-20, D14): G1's c1 is mis-specified (E002 erratum, lesson L6); the before-image effect from E003 is the
+lead. **G5** (E006, dev 100 = E003's scenes): which route carries the before-image loss (DeltaNet state R1, attention
+leakage R2, position R3; R5 = clean target must recover >= 0.70). **G6** (same run): the DeltaNet state rewind at the
+image boundary recovers >= 0.50 without lowering replacement accuracy. Requires G3. Budget 0.5 GPU h. Thresholds and
+the smoke-test disclosure are in experiments/E006-before-routes/README.md.
+
 Framing rule (R1): the paper must not depend on both mechanisms. If only softmax dilution holds, or only the
 DeltaNet effect, the paper follows the evidence; claims name a mechanism only after its gate passes.

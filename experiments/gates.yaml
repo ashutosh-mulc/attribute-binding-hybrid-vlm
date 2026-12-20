@@ -92,3 +92,15 @@ gates:
       H 4.46 -> 2.46. s*=0, so c1 fails (gain 0.00); c2 replacement unchanged (0.995).'
     decided_by: agent
     decided: '2026-12-20'
+  G5:
+    title: Route of the before-image loss - DeltaNet state vs target-to-blank attention vs position shift
+    experiment: E006-before-routes
+    unlocks:
+    - E006 main
+    status: pending
+  G6:
+    title: DeltaNet state rewind at the image boundary recovers the before-image loss without hurting recognition
+    experiment: E006-before-routes
+    unlocks:
+    - rewind fix (main tier, with a cross-image collateral test)
+    status: pending

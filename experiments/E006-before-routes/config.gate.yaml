@@ -1,0 +1,25 @@
+experiment: E006-before-routes
+tier: gate
+gate: G5
+also_decides: [G6]
+requires_gates: [G3]
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: dev[0:100]
+entry: code/qwen/g5.py
+args: ["--n", "100", "--route-n", "10"]
+thresholds:
+  valid_same_route_max_delta: 1.0e-4
+  valid_cross_route_I5_max_delta: 1.0e-3
+  G5_c0_loss_ci_lo_min: 0.0
+  G5_c1_rho_R5_min: 0.70
+  G5_c1_rho_R5_ci_lo_min: 0.40
+  G5_c2_single_route_min: 0.50
+  G5_c2_single_route_ci_lo_min: 0.20
+  G6_c1_rho_R1_min: 0.50
+  G6_c1_rho_R1_ci_lo_min: 0.20
+  G6_c2_replacement_drop_max: 0.02
+kaggle:
+  slug: ab-e006-g5-routes
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]
