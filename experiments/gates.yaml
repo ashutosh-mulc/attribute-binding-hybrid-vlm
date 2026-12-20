@@ -97,10 +97,26 @@ gates:
     experiment: E006-before-routes
     unlocks:
     - E006 main
-    status: pending
+    status: passed
+    evidence: results/qwen/E006/out/g5_summary.json
+    note: 'valid: I1/I2/I4 0.0, I5 4.2e-5. c0 loss 1.68 [1.46, 1.90] (clean 6.10, before 4.42 = E003).
+      c1 rho_R5 1.00 [0.96, 1.04]. c2 via the DeltaNet state: rho_R1 1.23 [1.17, 1.29]; target-to-blank
+      attention rho_R2 -0.33 [-0.40, -0.27] (blocking it hurts); position pi_R3 0.02 [0.02, 0.03]; caption
+      read rho_R6 0.08 [0.03, 0.12]. Dev scenes where the effect was found (post hoc); a 2-scene smoke
+      test was seen before pre-registration (disclosed).'
+    decided_by: agent
+    decided: '2026-12-20'
   G6:
-    title: DeltaNet state rewind at the image boundary recovers the before-image loss without hurting recognition
+    title: DeltaNet state rewind at the image boundary recovers the before-image loss without hurting
+      recognition
     experiment: E006-before-routes
     unlocks:
     - rewind fix (main tier, with a cross-image collateral test)
-    status: pending
+    status: passed
+    evidence: results/qwen/E006/out/g5_summary.json
+    note: c1 rewind (= R1 here) rho 1.23 [1.17, 1.29], H 6.48 vs clean 6.10; c2 replacement 0.99 vs clean
+      0.98. Zero reset hurts (rho -0.18 [-0.32, -0.05]; on clean H x0.80); DelimScaling lambda 4/8 rho
+      -0.54/-0.79. G6 was redefined after the 2-scene smoke test (disclosed); no cross-image collateral
+      test yet.
+    decided_by: agent
+    decided: '2026-12-20'

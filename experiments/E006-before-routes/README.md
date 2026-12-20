@@ -119,7 +119,76 @@ Two scenes are not evidence, but G5 and G6 are therefore not blind to the direct
 must come from the main tier on test scenes.
 
 ## Results
-_(after the run)_
+Run: Kaggle script kernel `ab-e006-g5-routes` v1, Tesla T4, commit a4cad5d, transformers 5.27.1, torch 2.11 (CUDA 13),
+no fla kernels (PyTorch fallback). Scene loop 1,360 s; wall 1,406 s. Summary: results/qwen/E006/out/g5_summary.json;
+log: results/qwen/E006/ab-e006-g5-routes.log. Geometry as asserted: prefix 3,141 tokens with the blank (3 without),
+blank 3,136 tokens, target offset +58, no tokens between the images; DelimScaling scaled all 4 delimiters in
+layers 0-3. Consistency with E003: clean 6.10 and before 4.42, identical to E003 at two decimals.
+
+| Check | Result | Pass |
+|---|---|---|
+| valid | I1 0.0, I2 0.0, I4 0.0 (limit 1e-4); I5 4.2e-5 (limit 1e-3; it would also meet 1e-4) | yes |
+| G5 c0 | loss 1.68 [1.46, 1.90] | yes |
+| G5 c1 | rho_R5 1.00 [0.96, 1.04] | yes |
+| G5 c2 | rho_R1 1.23 [1.17, 1.29] (rho_R2 -0.33, pi_R3 0.02) | yes |
+| G6 c1 | rho_R1 1.23 [1.17, 1.29] | yes |
+| G6 c2 | replacement 0.99 under R1 vs 0.98 clean | yes |
+
+Blank arm, 100 dev scenes (95% paired-bootstrap CIs):
+
+| Condition | Mean H [95% CI] | Recovery rho [95% CI] | Strict | Mean max(\|A\|,\|B\|) | Replacement |
+|---|---|---|---|---|---|
+| clean | 6.10 [5.35, 6.86] | (1) | 0.89 | 0.96 | 0.98 |
+| before | 4.42 [3.77, 5.08] | (0) | 0.82 | 1.03 | 0.995 |
+| R1_state (= rewind) | 6.48 [5.64, 7.33] | **1.23 [1.17, 1.29]** | 0.88 | 1.07 | 0.99 |
+| R2_attn | 3.87 [3.25, 4.50] | -0.33 [-0.40, -0.27] | 0.81 | 1.00 | 0.995 |
+| R5_both | 6.10 [5.31, 6.90] | 1.00 [0.96, 1.04] | 0.88 | 1.02 | 0.99 |
+| R3_pos | 6.06 [5.32, 6.82] | pi = 0.02 [0.02, 0.03] | 0.89 | 0.96 | 0.98 |
+| R6_read | 4.55 [3.90, 5.19] | 0.08 [0.03, 0.12] | 0.87 | 0.98 | 1.00 |
+| R7_iso | 6.06 [5.32, 6.82] | 0.98 [0.97, 0.98] | 0.89 | 0.96 | 0.98 |
+| F2_reset (zero state) | 4.13 [3.55, 4.72] | -0.18 [-0.32, -0.05] | 0.90 | 0.70 | 0.98 |
+| F2_reset_clean | 4.87 [4.23, 5.52] | H ratio to clean 0.80 [0.77, 0.83] | 0.91 | 0.81 | 0.98 |
+| F1 DelimScaling lambda 4 | 3.53 [3.00, 4.05] | -0.54 [-0.65, -0.44] | 0.91 | 0.65 | 1.00 |
+| F1 DelimScaling lambda 8 | 3.10 [2.64, 3.56] | -0.79 [-0.94, -0.66] | 0.91 | 0.57 | 1.00 |
+
+Attention (logged): at the answer position, layer 7's share on the target's object cells is 0.0020 clean, 0.0006
+before, 0.0017 under R1 and 0.0016 under R5; it falls when the inherited state is contaminated and returns when the
+state is restored. In the target pass, the object cells put 45% of their layer-3 attention on the blank (32% under R1).
+
+Exploratory arm (no gate), template T3, 100 dev scenes; recovery is towards T3_clean:
+
+| Image before the target | Mean H [95% CI] | Pairing | Strict |
+|---|---|---|---|
+| none (T3_clean) | 5.52 [4.83, 6.22] | 0.98 | 0.88 |
+| the same image | 6.40 [5.71, 7.09] | 0.98 | 0.89 |
+| image A of another scene | 3.61 [3.03, 4.19] | 0.95 | 0.64 |
+| the colour-swapped twin | **-2.29 [-2.58, -2.02]** | 0.06 | 0.02 |
+
+| Twin first, intervention | Mean H | Recovery [95% CI] |
+|---|---|---|
+| R1 rewind | 0.13 | 0.31 [0.29, 0.33] |
+| R2 target masked from the twin | -2.93 | -0.08 [-0.11, -0.05] |
+| R5 = R1 + R2 | 0.00 | 0.29 [0.27, 0.32] |
+| R6 caption masked from the twin | 1.98 | 0.55 [0.53, 0.57] |
+| R1 + R6 | 5.27 | 0.97 [0.96, 0.98] |
+| iso (R1 + R2 + R6) | 5.49 | 1.00 [1.00, 1.00] |
+| zero reset | 0.00 | 0.29 [0.28, 0.31] |
+| DelimScaling lambda 8 | -2.31 | 0.00 [-0.02, 0.02] |
 
 ## Gate decision
-_(after the run)_
+2026-12-20: **G5 passed** and **G6 passed** on their pre-registered criteria. Reading (dev, gate tier; post hoc with
+respect to E003, and G6 was redefined after a 2-scene smoke test, see Disclosure):
+- The whole before-image loss runs through the Gated DeltaNet state the target inherits: restoring the no-blank state
+  at the target's start recovers all of it and slightly more (1.23), and the clean-target condition R5 recovers
+  exactly 1.00. The target's attention to the blank is not the problem: blocking it lowers H further (-0.33), so the
+  blank in the attention memory slightly helps (one reading, untested: it acts as an extra attention sink). Position
+  (0.02) and the caption's read of the blank (0.08) are minor.
+- Mechanistic chain consistent with G3: the contaminated state changes how the target's tokens are written, and the
+  answer's layer-7 attention then finds the target's object cells less (share 0.0006 vs 0.0020); with the rewind it
+  returns to 0.0017.
+- Rewind is not a reset: zeroing the state hurts (-0.18) and costs 20% of H even with no earlier image, because the
+  state also carries the prompt prefix. DelimScaling lowers H (-0.54, -0.79). Both shrink the bias terms A and B more
+  than H, so strict accuracy rises to 0.90-0.91 under them while H falls: H and strict disagree for these two baselines.
+- Exploratory: with the colour-swapped twin first, the model answers about the last image by the first image's
+  binding in 94% of scenes (H -2.29). The caption's read of the twin explains about half (0.55), the inherited state
+  about a third (0.31), together 0.97; DelimScaling does nothing. This needs its own gate before any claim.

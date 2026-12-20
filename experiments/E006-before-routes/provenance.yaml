@@ -6,15 +6,21 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (Kaggle GPU script). Script, commit and result file recorded below."
 planned_vs_executed:
   - planned: "Gate tier (G5, G6): code/qwen/g5.py on dev seeds 2000-2099"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: results/qwen/E006/out/g5_summary.json
     metric: "gate/G5_pass, gate/G6_pass"
   - planned: "Main tier: test seeds, 4B replication, collateral test for the rewind on a task that needs the earlier image"
     executed: false
     result_file: null
     metric: "to be pre-registered after G5/G6"
-negative_results: []
+negative_results:
+  - "Blocking the target's attention to the preceding blank image does not remove the loss; it lowers H further (recovery -0.33 [-0.40, -0.27])."
+  - "Zeroing the DeltaNet state at the image boundary hurts (recovery -0.18 [-0.32, -0.05]) and lowers H by 20% without any earlier image."
+  - "DelimScaling (Lee et al., ICLR 2026; lambda 4 and 8, layers 0-3, untuned) lowers H (recovery -0.54, -0.79) and does nothing for the twin-first case (0.00)."
+  - "The position shift (pi 0.02) and the caption's read of the blank (0.08) explain little of the loss."
+
 known_limitations:
+  - "H and strict accuracy disagree for the zero reset and DelimScaling (H falls, strict rises because the bias terms shrink); gates used H."
   - "Gate tier on the 100 dev scenes where the before-effect was found (E003); post hoc with respect to that observation, so the paper's claims need the main tier on test scenes."
   - "G6 was redefined after a 2-scene CPU smoke test (README, Disclosure)."
   - "The blank arm cannot show collateral damage of the rewind: the blank carries no information."
