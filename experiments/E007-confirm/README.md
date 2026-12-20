@@ -145,7 +145,87 @@ most 8 GPU h; 25.5 h of this week's Kaggle quota remained on 2026-12-20 (reset 2
   rewind / as usual 0.88 with an unrelated Q, and -0.08 with P's twin as Q (exploratory case; no rule added for it).
 
 ## Results
-(after the runs)
+
+### Gate tier
+Run: Kaggle script kernel `ab-e007-gates` v1, Tesla T4, commit f34e263, transformers 5.27.1, no fla kernels; four
+g7.py runs in one session, all exit 0 (wall 565 + 210 + 220 + 352 s). Summary:
+results/qwen/E007/gates/out/e007_gate_summary.json (per-run summaries beside it); log:
+results/qwen/E007/gates/ab-e007-gates.log.
+
+**G7 and G8** (Qwen3.5-0.8B, float32, dev 2100-2149, n = 50; identities I6 = I7 = 0.0):
+
+| Condition (T3: about the last image) | Mean H [95% CI] | Pairing | Strict |
+|---|---|---|---|
+| no earlier image (T3_clean) | 5.89 [4.94, 6.82] | 1.00 | 0.96 |
+| the same image first | 6.71 [5.78, 7.59] | 1.00 | 0.96 |
+| an unrelated scene first (other) | 3.65 [2.89, 4.45] | 0.94 | 0.70 |
+| other first, rewind | 6.02 [4.94, 7.13] | 1.00 | 0.88 |
+| the colour-swapped twin first | **-2.41 [-2.79, -2.04]** | 0.04 | 0.00 |
+
+| Recovery toward T3_clean [95% CI] | Twin first | Other first |
+|---|---|---|
+| R1 rewind | 0.32 [0.29, 0.35] | **1.06 [0.90, 1.25]** |
+| R6 caption masked from the earlier image | 0.54 [0.51, 0.57] | -0.16 [-0.30, -0.06] |
+| R1 + R6 | **0.96 [0.95, 0.97]** | 0.93 [0.90, 0.97] |
+| (twin only) R2 -0.08, R5 0.30, iso 1.00, zero reset 0.30, DelimScaling 0.01 | | |
+
+| Recall arm (T4: about the first image P) | Mean H [95% CI] | Pairing | Replacement |
+|---|---|---|---|
+| P alone | 6.47 [5.47, 7.45] | 1.00 | 1.00 |
+| P, then an unrelated Q | 5.31 [4.59, 6.01] | 1.00 | 1.00 |
+| P, then an unrelated Q, rewind at Q | 4.98 [4.11, 5.87] | 0.96 | 0.96 |
+| P, then P's twin (exploratory) | 3.75 [3.26, 4.22] | 1.00 | 1.00 |
+| P, then P's twin, rewind (exploratory) | **-0.25 [-0.42, -0.09]** | 0.34 | 1.00 |
+
+Rewind / as usual: 0.94 [0.84, 1.03] with an unrelated Q; -0.07 [-0.11, -0.03] with P's twin as Q.
+
+| Gate | Check | Result | Pass |
+|---|---|---|---|
+| G7 | valid | I6 = I7 = 0.0, all finite | yes |
+| G7 | c1 | H_twin -2.41 [-2.79, -2.04] | yes |
+| G7 | c2 | H_other 3.65 [2.89, 4.45] | yes |
+| G7 | c3 | rho_R1R6 0.96 [0.95, 0.97] | yes |
+| G7 | c4 | rho_R1 0.32 [0.29, 0.35]; rho_R6 0.54 [0.51, 0.57] | yes |
+| G8 | c1 | loss_other 2.24 [1.72, 2.74]; rho_other_R1 1.06 [0.90, 1.25] | yes |
+| G8 | c2 | H_first 5.31 [4.59, 6.01], pairing 1.00 | yes |
+| G8 | c3 | ratio 0.94 [0.84, 1.03] | yes |
+| G8 | c4 | replacement 0.96 vs 1.00 (limit: drop <= 0.05) | yes |
+
+**G9** (dev 2000-2009, n = 10, all arms):
+
+| Check | Result | Pass |
+|---|---|---|
+| c1 | every score finite in 0.8B float16 and 4B float16 (DelimScaling also finite) | yes |
+| c2 | 0.8B float16 vs float32: \|mean dH\| <= 0.016 and max per-scene \|dH\| <= 0.12 over the six conditions | yes |
+| c3 | 4B same-route identities 0.0; I5 0.031 | yes |
+| c4 | 4B replacement (clean) 1.00; T3_clean pairing 1.00 | yes |
+| c5 | 4B feature path 0.0 | yes |
+
+4B speed: 26.6 s per scene, so 2.2 GPU h for 300 test scenes; the 4B main tier keeps n = 300.
+
+Regression (pre-registered, checked locally): the 0.8B float32 run on dev 2000-2009 reproduces E006's scores exactly
+(max |ds| = 0.0 over the 23 shared conditions). In T3_other the 10th scene differs by design: its unrelated image is
+the next scene of the run's list (2000 after wrapping here, 2010 in E006).
+
+Logged, not gated: 4B on dev 2000-2009 (n = 10; mean H). The before-image effects reverse sign at 4B:
+
+| | clean | before | R1 rewind | R2 | R5 | T3_clean | twin first | same first | other first | other, rewind |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.8B float32 | 6.06 | 4.31 | 6.32 | 3.91 | 6.03 | 5.92 | -2.25 | 6.46 | 3.88 | 6.62 |
+| 4B float16 | 7.85 | 9.14 | 7.98 | 8.62 | 7.79 | 8.30 | 7.80 | 15.62 | 16.24 | 7.42 |
+
+Recall at 4B: P alone 8.04, then an unrelated Q 17.25, with the rewind 6.05; then P's twin 13.11, with the rewind
+-1.36. At both sizes the rewind returns the last image's H to its single-image level, whether the earlier image
+lowered it (0.8B) or raised it (4B).
 
 ## Gate decision
-(after the runs)
+2026-12-20: **G7, G8 and G9 passed** on their pre-registered criteria.
+- G7: the twin-first flip replicates on 50 fresh dev scenes at nearly E006's values (flip in 96% of scenes; state
+  0.32 and caption read 0.54, together 0.96). Claims M5 and M6 may count in the main tier.
+- G8: with an unrelated earlier image, the rewind recovers the whole loss (1.06) and keeps 94% of the first image's
+  binding readable, at a cost of 0.04 in first-image replacement accuracy (within the gate's 0.05; the main tier's
+  rule M8 allows 0.02). Claims M7 and M8 may count. Exploratory and important for any "fix" claim: when the second
+  image is the first image's twin, the rewind flips the answer about the first image (3.75 to -0.25), at 4B too.
+- G9: float16 is safe for 4B on the T4; the 4B main tier runs on 300 test scenes. The 10 dev scenes suggest the
+  0.8B effects do not replicate at 4B in sign (rules M1, M5, M7 would fail there), while the rewind still returns
+  the single-image level. The 4B main tier decides this on test scenes; whatever it shows, the paper reports it.

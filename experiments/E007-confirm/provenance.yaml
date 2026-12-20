@@ -6,8 +6,8 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (Kaggle GPU scripts). Scripts, commits and result files recorded below."
 planned_vs_executed:
   - planned: "Gate tier (G7, G8: 0.8B float32, dev 2100-2149, pair + recall arms; G9: 0.8B float32/float16 and 4B float16, dev 2000-2009, all arms): code/qwen/e007_gate.py"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: results/qwen/E007/gates/out/e007_gate_summary.json
     metric: "gate/G7_pass, gate/G8_pass, gate/G9_pass"
   - planned: "Main tier 0.8B float32, test 3000-3299, all arms: code/qwen/g7.py (config.main.08b.yaml)"
     executed: false
@@ -23,3 +23,5 @@ known_limitations:
   - "Rendered two-object colour scenes only; templates T2-T4 fixed in advance."
   - "4B runs in float16 (does not fit a T4 in float32); its numerical noise is bounded by G9 on 0.8B, a proxy."
   - "G7's thresholds were set after E006's exploratory twin numbers were known (README, Disclosure)."
+  - "Rewind collateral (exploratory, gate run): when the second image is the first image's colour-swapped twin, the rewind flips the answer about the first image (0.8B H 3.75 -> -0.25; 4B 13.11 -> -1.36 on 10 dev scenes)."
+  - "On 10 dev scenes (G9 run, logged) the 0.8B before-image effects reverse sign at 4B; the 4B main tier decides this on test scenes."

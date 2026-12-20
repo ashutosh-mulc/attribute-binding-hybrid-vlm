@@ -121,22 +121,45 @@ gates:
     decided_by: agent
     decided: '2026-12-20'
   G7:
-    title: Twin-first effect on fresh dev scenes - with the colour-swapped twin first the answer about the last image
-      flips; the caption-read and inherited-state routes together account for it
+    title: Twin-first effect on fresh dev scenes - with the colour-swapped twin first the answer about
+      the last image flips; the caption-read and inherited-state routes together account for it
     experiment: E007-confirm
     unlocks:
     - E007 main claims M5, M6
-    status: pending
+    status: passed
+    evidence: results/qwen/E007/gates/out/e007_gate_summary.json
+    note: '0.8B fp32, dev 2100-2149 (n=50). valid: I6 = I7 = 0.0. c1 H_twin -2.41 [-2.79, -2.04], pairing
+      0.04; c2 H_other 3.65 [2.89, 4.45]; c3 rho_R1R6 0.96 [0.95, 0.97]; c4 rho_R1 0.32 [0.29, 0.35],
+      rho_R6 0.54 [0.51, 0.57]. Replicates E006''s exploratory twin arm on fresh scenes.'
+    decided_by: agent
+    decided: '2026-12-20'
   G8:
-    title: Rewind with an unrelated earlier image - recovers the last image's binding and keeps the first image
-      readable (collateral)
+    title: Rewind with an unrelated earlier image - recovers the last image's binding and keeps the first
+      image readable (collateral)
     experiment: E007-confirm
     unlocks:
     - E007 main claims M7, M8
-    status: pending
+    status: passed
+    evidence: results/qwen/E007/gates/out/e007_gate_summary.json
+    note: 'Same run. c1 loss_other 2.24 [1.72, 2.74], rewind rho_other_R1 1.06 [0.90, 1.25] (caption read
+      R6 -0.16); c2 first image readable: H 5.31 [4.59, 6.01], pairing 1.00; c3 rewind keeps 0.94 [0.84,
+      1.03] of first-image H; c4 replacement 0.96 vs 1.00 (limit -0.05). Exploratory: with P''s twin as
+      the second image the rewind flips the first-image answer (H 3.75 -> -0.25; ratio -0.07 [-0.11, -0.03]).'
+    decided_by: agent
+    decided: '2026-12-20'
   G9:
-    title: Qwen3.5-4B in float16 on a T4 - finite scores, identities, fp16 noise floor, task sanity, feature path
+    title: Qwen3.5-4B in float16 on a T4 - finite scores, identities, fp16 noise floor, task sanity, feature
+      path
     experiment: E007-confirm
     unlocks:
     - E007 main tier at 4B
-    status: pending
+    status: passed
+    evidence: results/qwen/E007/gates/out/e007_gate_summary.json
+    note: 'c1 all finite (0.8B and 4B fp16, DelimScaling too); c2 fp16 noise on 0.8B |mean dH| <= 0.016,
+      max 0.12; c3 4B same-route 0.0, I5 0.031; c4 4B replacement 1.00, T3_clean pairing 1.00; c5 feature
+      path 0.0. 4B 26.6 s/scene -> 2.2 GPU h for 300 test scenes (n stays 300). Logged, not gated (dev
+      2000-2009, n=10): at 4B the effects reverse sign - a blank before raises H (7.85 -> 9.14), no twin
+      flip (7.80 vs 8.30), an unrelated earlier image raises H (16.24); the rewind returns H to the single-image
+      level (7.98, 7.42).'
+    decided_by: agent
+    decided: '2026-12-20'
