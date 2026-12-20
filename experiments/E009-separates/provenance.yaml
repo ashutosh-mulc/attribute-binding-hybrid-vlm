@@ -10,8 +10,8 @@ planned_vs_executed:
     result_file: "results/qwen/E009/main_08b/out/g7_summary.json"
     metric: "N1-N5"
   - planned: "4B float16, same scenes (config.main.4b.yaml); rules N1-N4"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: "results/qwen/E009/main_4b/out/g7_summary.json"
     metric: "N1-N4"
 negative_results: []
 known_limitations:

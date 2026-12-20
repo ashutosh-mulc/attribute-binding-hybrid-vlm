@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797798948.41302 "main.aux" "main.bbl" "main" 1797798949.18384 0
+["bibtex main"] 1797799808.11969 "main.aux" "main.bbl" "main" 1797799809.32018 0
   "./acl_natbib.bst" 1797786197.02223 45442 bb9ea745fc0a84096e0948d1c1b99bbe ""
   "./refs.bib" 1797786204.07492 10160 24026df92e8e651a5769bc669729df3a ""
-  "main.aux" 1797798949.00407 23033 1a377ea8b69be9c9a38a9e3127441680 "pdflatex"
+  "main.aux" 1797799808.99503 23150 4210347ab742848a8ea122c962a6f580 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797798948.47539 "main.tex" "main.pdf" "main" 1797798949.18396 0
+["pdflatex"] 1797799808.21611 "main.tex" "main.pdf" "main" 1797799809.32032 0
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc" 1558214095 7631 5169ff1acd97ff1c4ab83563c99f96f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -221,18 +221,18 @@
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1794861955 3636778 710646feb8f52cab230043575063bb57 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
   "acl.sty" 1797786197.02174 11615 e2c027f483aa40e577ed34264c8b0655 ""
-  "main.aux" 1797798949.00407 23033 1a377ea8b69be9c9a38a9e3127441680 "pdflatex"
-  "main.bbl" 1797798948.47323 10888 a45b45b0eb88395ffe8724916758180f "bibtex main"
-  "main.out" 1797798949.00726 3993 b249a3c641a816b6bc8cfdd380442421 "pdflatex"
+  "main.aux" 1797799808.99503 23150 4210347ab742848a8ea122c962a6f580 "pdflatex"
+  "main.bbl" 1797799808.21321 10888 a45b45b0eb88395ffe8724916758180f "bibtex main"
+  "main.out" 1797799808.99612 3993 b249a3c641a816b6bc8cfdd380442421 "pdflatex"
   "main.tex" 1797794992.69986 1059 39a2c0c6048b3d3d51c516a657521fed ""
-  "sections/abstract.tex" 1797798945.99948 1166 804d130999b150bcafc5d095fcb60c78 ""
+  "sections/abstract.tex" 1797799806.92469 1171 2deeaa41afab4ac838fd74d2580d3472 ""
   "sections/appendix_negative.tex" 1797794992.69937 3468 ca37434eafa85e935d98ee8ecf939538 ""
-  "sections/appendix_rules.tex" 1797798945.99982 1180 7faaac7b4bc6421f0cd9deb165c1326d ""
-  "sections/conclusion.tex" 1797798925.40334 1628 17160655d853a93d895410e70fbbf244 ""
-  "sections/intro.tex" 1797798945.99954 3314 f42437cf1fcef244e3b651a24cc81196 ""
+  "sections/appendix_rules.tex" 1797799806.92443 1184 d78656426d5921f2ca39a86bba95ecc3 ""
+  "sections/conclusion.tex" 1797799806.92501 1633 c06cf8c9ddb74b4c971f13c968f3021d ""
+  "sections/intro.tex" 1797799806.92484 3319 438b9db7ff5f04133a6c40d95270d8b9 ""
   "sections/method.tex" 1797798925.40283 6276 60d8433a7607b68f69989af0018832e6 ""
   "sections/related.tex" 1797794992.69966 2745 d728fb3eb72bdb46b44a81cb242d9a23 ""
-  "sections/results.tex" 1797798935.31315 6203 fb272219c94985e60c29cc09e4971afe ""
+  "sections/results.tex" 1797799806.9241 6558 b05149f3b78fdeccb3ddf1bb7cc2d4a2 ""
   "sections/setup.tex" 1797798925.40293 5156 b475dc021f2a87307607c9dfac2060ce ""
   "sections/tab_before.tex" 1797795029.70572 1720 1eb90efbc04a53773900c229d268afb5 ""
   "sections/tab_rules.tex" 1797795029.7073 792 d45a14641b81960f5bf8baf0dad7b4cd ""

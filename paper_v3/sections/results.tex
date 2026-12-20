@@ -73,8 +73,11 @@ and later attention needs that mark to tell two similar images apart.
 scene (N3). With the twin first, pairing for the last image is 4\% [2, 6] while pairing for the first image with the
 twin second is 98\% [96, 99] (N5), and rewinding with the question mask restores the last image to 93\% strict, 88
 points [84, 92] above the rewind alone (N2). Rule N4 does not apply to 0.8B, which fails the last-image question
-without any intervention.
-\todo{4B confirmation run (E009) pending: add its N1--N4 outcomes here and to Table~\ref{tab:rules}}
+without any intervention. In 4B all four of its rules pass. The first-image question is answered perfectly with the
+twin second, and the rewind lowers strict accuracy by 97 points [95, 99] (N1), 95 points [93, 98] more than with an
+unrelated second scene (N3). The last-image question, answered at 89\% with the twin first, falls by 55 points
+[49, 61] under the rewind (N4), and rewinding with the question mask restores it to 100\%, 66 points [61, 71] above
+the rewind alone (N2).
 
 \paragraph{The rewind is not a free fix.} Even with an unrelated second scene it costs access to the first image. In
 0.8B the first image's $H$ is retained (ratio 0.94), but rejecting a wrong-colour caption about it drops from 99.2\%

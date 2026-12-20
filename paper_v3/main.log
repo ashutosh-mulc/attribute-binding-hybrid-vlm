@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.17)  21 DEC 2026 02:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.17)  21 DEC 2026 02:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -832,7 +832,7 @@ LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
 (Font)              scaled to size 7.0pt on input line 44.
 ) (./sections/method.tex [3{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/
 inconsolata/i4-t1-0.enc}]) (./sections/results.tex (./sections/tab_before.tex) 
-[4] (./sections/tab_twin.tex) [5]) (./sections/conclusion.tex) [6] (./main.bbl
+[4] (./sections/tab_twin.tex) [5]) (./sections/conclusion.tex [6]) (./main.bbl
 Underfull \hbox (badness 1122) in paragraph at lines 27--33
 \T1/ptm/m/n/10 (+20) Nicolò De Sab-bata, Kia Gh-ods, Amogh Joshi,
  []
@@ -854,10 +854,15 @@ Underfull \hbox (badness 1308) in paragraph at lines 149--154
 []\T1/ptm/m/n/10 (+20) Netanel Y. Tamir, Michael Green, Is-sar Tza-chor,
  []
 
-[7]) (./sections/appendix_rules.tex (./sections/tab_rules.tex)) (./sections/app
-endix_negative.tex [8]) [9
+[7]) (./sections/appendix_rules.tex (./sections/tab_rules.tex
 
-] (./main.aux)
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+)) (./sections/appendix_negative.tex
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[8]) [9] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -866,11 +871,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: B249A3C641A816B6BC8CFDD380442421;3993.
  ) 
 Here is how much of TeX's memory you used:
- 26646 strings out of 467525
- 486937 string characters out of 5418981
- 923673 words of memory out of 5000000
- 54578 multiletter control sequences out of 15000+600000
- 696805 words of font info for 376 fonts, out of 8000000 for 9000
+ 26641 strings out of 467525
+ 486896 string characters out of 5418981
+ 924701 words of memory out of 5000000
+ 54579 multiletter control sequences out of 15000+600000
+ 696545 words of font info for 372 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,12n,94p,1001b,849s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/inconsolata/Inconsolat
@@ -892,10 +897,10 @@ e/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2026/
 texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist
 /fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
 e1/urw/times/utmri8a.pfb>
-Output written on main.pdf (9 pages, 267352 bytes).
+Output written on main.pdf (9 pages, 267827 bytes).
 PDF statistics:
- 541 PDF objects out of 1000 (max. 8388607)
- 486 compressed objects within 5 object streams
+ 540 PDF objects out of 1000 (max. 8388607)
+ 485 compressed objects within 5 object streams
  95 named destinations out of 1000 (max. 500000)
  62149 words of extra memory for PDF output out of 74296 (max. 10000000)
 

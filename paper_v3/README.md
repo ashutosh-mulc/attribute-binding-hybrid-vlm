@@ -7,8 +7,7 @@ Story (DECISIONS.md D16): the memory that leaks also separates. First full draft
 
 ## Open points
 
-- E009 0.8B confirmed the twin result (N1-N3, N5 pass; N4 n/a). 4B run pending: fill the two TODOs
-  (results.tex "Confirmation on fresh scenes", appendix_rules.tex) and the abstract's "for 0.8B".
+- E009 confirmed the twin result at both sizes (0.8B: N1-N3, N5 pass, N4 n/a; 4B: N1-N4 pass). Text updated.
 - Early review (21 Dec) addressed: conv buffer in the rewind, deciding measures, language scope paragraph, release
   statement, limitations (cost, real-world safety). Open: paraphrase robustness (E010).
 - The method subsection on cache swap and object-cell probe is inside `\iffalse` until E008 runs; drop it otherwise.

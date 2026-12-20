@@ -65,3 +65,25 @@ E007 M5-M7 also pass on these scenes; M8 fails again.
 first image's binding readable when its colour-swapped twin follows; rewinding it removes that ability far more than
 for an unrelated second image.
 
+### 4B, float16 (test 3300-3599, n = 300; run ab-e009-sep-4b, revision be51f74)
+
+Valid: identity checks I6, I7 and the same-route maximum exactly 0, feature path 0, every score finite.
+Wall time 4,493 s (14.7 s per scene). Rules from `scripts/e009_rules.py` on `results/qwen/E009/main_4b/out/g7_summary.json`:
+
+| Rule | Value [95% CI] | Pass |
+|---|---|---|
+| N1 first image readable with twin after (strict) | 1.000 | yes |
+| N1 drop under rewind | 0.967 [0.947, 0.987] | yes |
+| N2 last image restored by rewind + question mask (strict) | 0.997 | yes |
+| N2 gain over rewind alone | 0.660 [0.607, 0.713] | yes |
+| N3 extra drop vs an unrelated first image | 0.953 [0.930, 0.977] | yes |
+| N4 last image after twin (strict 0.887 >= 0.70); drop under rewind | 0.550 [0.490, 0.610] | yes |
+| N5 | 0.8B only | n/a |
+
+Supporting means (exploratory): first image with twin after H 13.02 -> -0.95 under rewind (strict 1.00 -> 0.03);
+with an unrelated image after H 16.84 -> 5.61 (strict 1.00 -> 0.99). Last image after twin H 8.16 (strict 0.89);
+rewind alone H 0.48 (strict 0.34); rewind + question mask H 7.28 (strict 1.00).
+
+**Decision (4B):** confirmed. At both sizes, on fresh scenes, rewinding the inherited DeltaNet state removes the
+model's ability to choose between two look-alike images, far more than for an unrelated pair.
+

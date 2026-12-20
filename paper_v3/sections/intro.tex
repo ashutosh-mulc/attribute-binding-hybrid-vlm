@@ -24,7 +24,7 @@ is a question we leave to the limitations.
 the margin, while attention between the images and token positions do not explain the loss.
 \item \textbf{Size.} In 4B the same images change no decision on this task, although they still shift the margin
 through the same state.
-\item \textbf{Trade-off.} The state also keeps images apart, a result we confirmed for 0.8B on fresh scenes under
+\item \textbf{Trade-off.} The state also keeps images apart, a result we confirmed at both sizes on fresh scenes under
 rules fixed in advance. Without it, neither model can answer about the
 first of two look-alike images, so resetting memory at image boundaries is not a safe fix.
 \end{itemize}

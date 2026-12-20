@@ -6,7 +6,7 @@ strict accuracy falls from 94\% to 73\% after an unrelated scene. Interventions 
 recurrent state of the Gated DeltaNet layers: rewinding that state at the image boundary restores the margin, while
 blocking attention between the images does not. In Qwen3.5-4B, the same earlier images change no decision on this
 task, although they still move the score margin through the same state. Rewinding is not a repair. When two images differ only in which object has which colour, removing the state inherited by the second
-image leaves both model sizes unable to answer about the first; for 0.8B we confirmed this on fresh scenes under rules
+image leaves both model sizes unable to answer about the first; we confirmed this at both sizes on fresh scenes under rules
 fixed in advance. The memory that carries one image into the next is also what
 keeps them apart.
 \end{abstract}
