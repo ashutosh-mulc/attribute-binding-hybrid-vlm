@@ -1,0 +1,33 @@
+experiment: E007-confirm
+tier: gate
+gate: G7
+also_decides: [G8, G9]
+requires_gates: [G5, G6]
+model: "Qwen/Qwen3.5-0.8B (G7, G8; G9 float16 noise reference) and Qwen/Qwen3.5-4B (G9)"
+dtype: "float32 (G7, G8); float32 + float16 (G9, 0.8B); float16 (G9, 4B)"
+scenes: "G7/G8 dev[100:150]; G9 dev[0:10]"
+entry: code/qwen/e007_gate.py
+args: []
+thresholds:
+  G7_valid_same_route_max: 1.0e-4
+  G7_c3_rho_R1R6_min: 0.70
+  G7_c3_rho_R1R6_ci_lo_min: 0.50
+  G7_c4_route_min: 0.10
+  G8_c1_rho_other_R1_min: 0.50
+  G8_c1_rho_other_R1_ci_lo_min: 0.20
+  G8_c2_pairing_first_min: 0.80
+  G8_c3_ratio_min: 0.80
+  G8_c3_ratio_ci_lo_min: 0.70
+  G8_c4_replacement_drop_max: 0.05
+  G9_c2_mean_dH_max: 0.10
+  G9_c2_max_dH_max: 0.50
+  G9_c3_same_route_max: 1.0e-3
+  G9_c3_I5_max: 0.10
+  G9_c4_replacement_min: 0.90
+  G9_c4_pairing_min: 0.80
+  G9_c5_feature_path_max: 0.05
+  G9_main_cap_gpu_h: 6.0
+kaggle:
+  slug: ab-e007-gates
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]

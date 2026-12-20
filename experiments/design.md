@@ -77,5 +77,11 @@ leakage R2, position R3; R5 = clean target must recover >= 0.70). **G6** (same r
 image boundary recovers >= 0.50 without lowering replacement accuracy. Requires G3. Budget 0.5 GPU h. Thresholds and
 the smoke-test disclosure are in experiments/E006-before-routes/README.md.
 
+R4 (2026-12-20, D15): G5 and G6 passed. One family stays (Qwen3.5 only; no all-attention control). E007 is E006's
+main tier: **G7** (twin-first flip and its two routes, dev 2100-2149), **G8** (rewind with an unrelated earlier image:
+benefit and the collateral test, same run), **G9** (Qwen3.5-4B in float16: finite, identities, fp16 noise on 0.8B,
+task sanity, feature path, dev 2000-2009); main tier test seeds 3000-3299 for 0.8B (float32) and 4B (float16), rules
+M1-M8. Budget at most 8 GPU h. Details: experiments/E007-confirm/README.md.
+
 Framing rule (R1): the paper must not depend on both mechanisms. If only softmax dilution holds, or only the
 DeltaNet effect, the paper follows the evidence; claims name a mechanism only after its gate passes.

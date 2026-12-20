@@ -1,0 +1,30 @@
+experiment: E007-confirm
+tier: main
+requires_gates: [G5, G6, G9]
+# claims M5-M6 count only if G7 passed, M7-M8 only if G8 passed (README); the run itself needs only the gates above
+claims_require: {M5: G7, M6: G7, M7: G8, M8: G8}
+model: Qwen/Qwen3.5-4B
+dtype: float16
+scenes: test[0:300]
+entry: code/qwen/g7.py
+args: ["--model", "Qwen/Qwen3.5-4B", "--dtype", "float16", "--split", "test", "--start", "0", "--n", "300", "--arms", "blank,pair,recall", "--tier", "main", "--route-n", "10", "--feat-check", "2"]
+thresholds:
+  same_route_max: 1.0e-3
+  cross_route_I5_max: 0.10
+  M1_loss_ci_lo_min: 0.0
+  M2_rho_R1_min: 0.50
+  M2_rho_R1_ci_lo_min: 0.20
+  M3_rho_R2_ci_hi_max: 0.25
+  M4_replacement_drop_max: 0.02
+  M5_H_twin_ci_hi_max: 0.0
+  M6_rho_R1R6_min: 0.70
+  M6_rho_R1R6_ci_lo_min: 0.50
+  M7_rho_other_R1_min: 0.50
+  M7_rho_other_R1_ci_lo_min: 0.20
+  M8_ratio_min: 0.80
+  M8_ratio_ci_lo_min: 0.70
+  M8_replacement_drop_max: 0.02
+kaggle:
+  slug: ab-e007-main-4b
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]

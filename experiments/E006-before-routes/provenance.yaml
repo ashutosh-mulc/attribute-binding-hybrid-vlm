@@ -12,7 +12,7 @@ planned_vs_executed:
   - planned: "Main tier: test seeds, 4B replication, collateral test for the rewind on a task that needs the earlier image"
     executed: false
     result_file: null
-    metric: "to be pre-registered after G5/G6"
+    metric: "moved to E007 (experiments/E007-confirm, pre-registered 2026-12-20) so this pre-registration stays frozen"
 negative_results:
   - "Blocking the target's attention to the preceding blank image does not remove the loss; it lowers H further (recovery -0.33 [-0.40, -0.27])."
   - "Zeroing the DeltaNet state at the image boundary hurts (recovery -0.18 [-0.32, -0.05]) and lowers H by 20% without any earlier image."

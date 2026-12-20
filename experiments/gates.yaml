@@ -120,3 +120,23 @@ gates:
       test yet.
     decided_by: agent
     decided: '2026-12-20'
+  G7:
+    title: Twin-first effect on fresh dev scenes - with the colour-swapped twin first the answer about the last image
+      flips; the caption-read and inherited-state routes together account for it
+    experiment: E007-confirm
+    unlocks:
+    - E007 main claims M5, M6
+    status: pending
+  G8:
+    title: Rewind with an unrelated earlier image - recovers the last image's binding and keeps the first image
+      readable (collateral)
+    experiment: E007-confirm
+    unlocks:
+    - E007 main claims M7, M8
+    status: pending
+  G9:
+    title: Qwen3.5-4B in float16 on a T4 - finite scores, identities, fp16 noise floor, task sanity, feature path
+    experiment: E007-confirm
+    unlocks:
+    - E007 main tier at 4B
+    status: pending

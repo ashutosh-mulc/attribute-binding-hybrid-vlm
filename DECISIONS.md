@@ -133,3 +133,16 @@
   "rewind" at the image boundary as a training-free fix), with a twin-as-earlier-image arm as exploratory.
 - Post hoc on dev scenes: whatever G5/G6 show, paper claims need the main tier (test seeds, 4B replication; a
   softmax-only control is a scope question for the user, since the plan is one model family).
+
+## 2026-12-20 D15. One model family stands: Qwen3.5 only, no all-attention control; E007 pre-registered
+- The external review (2026-12-20) asked for a softmax-only VLM control. Every Qwen3.5 size checked (0.8B, 2B, 4B,
+  9B, 27B, 35B-A3B; public configs, 2026-12-20) has Gated DeltaNet and attention layers in a 3:1 ratio, so such a
+  control has to come from outside the family (nearest: Qwen3-VL-2B, all attention). The user decided to stay with
+  Qwen3.5 only ("Weren't we working with qwen 3.5"; then approved the Qwen3.5-only run).
+- Consequence: the paper claims routes inside a hybrid model, identified by interventions (which state or attention
+  route carries an effect), not that hybrids lose more binding than all-attention models. The rewind (earlier image
+  visible to the attention layers only) is the within-model counterpart; the cross-family comparison goes to
+  Limitations.
+- E007 (experiments/E007-confirm) is E006's main tier: test seeds 3000-3299 for Qwen3.5-0.8B (float32) and 4B
+  (float16, 9.3 GB; float32 does not fit a T4), gates G7 (twin-first effect, fresh dev scenes), G8 (rewind with an
+  unrelated earlier image, with the collateral test G6 required) and G9 (4B float16 feasibility).

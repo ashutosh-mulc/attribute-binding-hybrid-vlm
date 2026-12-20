@@ -1,0 +1,25 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E007"
+title: "Confirmatory tier for the before-image effects in Qwen3.5 (test scenes; 0.8B and 4B): gates G7, G8, G9 and main tier"
+description: "Held-out confirmation of E006: the blank-before loss and its DeltaNet-state route (rewind), the twin-first flip and its routes, the rewind with an unrelated earlier image, and a collateral test (can the model still answer about the first image after a rewind). Qwen3.5-0.8B float32 and Qwen3.5-4B float16, test seeds 3000-3299."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU scripts). Scripts, commits and result files recorded below."
+planned_vs_executed:
+  - planned: "Gate tier (G7, G8: 0.8B float32, dev 2100-2149, pair + recall arms; G9: 0.8B float32/float16 and 4B float16, dev 2000-2009, all arms): code/qwen/e007_gate.py"
+    executed: false
+    result_file: null
+    metric: "gate/G7_pass, gate/G8_pass, gate/G9_pass"
+  - planned: "Main tier 0.8B float32, test 3000-3299, all arms: code/qwen/g7.py (config.main.08b.yaml)"
+    executed: false
+    result_file: null
+    metric: "main/valid, main/M1-M8"
+  - planned: "Main tier 4B float16, test 3000-3299 (or fewer if G9 projects > 6 GPU h), all arms (config.main.4b.yaml)"
+    executed: false
+    result_file: null
+    metric: "main/valid, main/M1-M8"
+negative_results: []
+known_limitations:
+  - "One model family (Qwen3.5; decision D15): no all-attention control, so no claim that hybrids lose more binding than all-attention models."
+  - "Rendered two-object colour scenes only; templates T2-T4 fixed in advance."
+  - "4B runs in float16 (does not fit a T4 in float32); its numerical noise is bounded by G9 on 0.8B, a proxy."
+  - "G7's thresholds were set after E006's exploratory twin numbers were known (README, Disclosure)."
