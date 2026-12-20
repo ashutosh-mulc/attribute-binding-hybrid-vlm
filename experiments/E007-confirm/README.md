@@ -249,6 +249,43 @@ the first image less reliably (replacement 0.917 vs 0.992), and when the later i
 loses the first image's binding entirely (exploratory). No deployable-fix claim; the rewind is reported as a
 diagnostic intervention with a measured cost.
 
+### Main tier, Qwen3.5-4B (float16)
+Run: Kaggle script kernel `ab-e007-main-4b` v1, Tesla T4, commit a06829f, transformers 5.27.1; test seeds 3000-3299
+(n = 300), all arms; 25.8 s per scene, wall 7,856 s. Summary: results/qwen/E007/main_4b/out/g7_summary.json; log beside
+it. Validity: same-route identities 0.0, I5 = 0.055 (float16 limit 0.10), feature path 0.0, all scores finite:
+**main/valid passed**. Pairing is 1.00 in every no-twin condition, so at 4B H differences are differences in margin,
+not in which pairing wins.
+
+| Rule | 4B result [95% CI] | Pass | 0.8B |
+|---|---|---|---|
+| M1 blank-before loss | -1.65 [-1.75, -1.54]: the blank **raises** H (7.53 -> 9.18) | no | yes |
+| M2 rewind recovers it | undefined (no loss); the rewind returns H to 7.98 | no | yes |
+| M3 blocking target-to-blank attention does not | undefined (no loss); R2 8.64 | no | yes |
+| M4 rewind keeps recognition | replacement 1.00 vs 1.00 | yes | yes |
+| M5 twin first flips the answer | H_twin 8.27 [7.80, 8.76] vs 7.92 alone; pairing 0.97 | no | yes |
+| M6 routes of the flip | undefined (no flip) | no | yes |
+| M7 unrelated earlier image lowers H | loss -8.05 [-8.30, -7.81]: it **doubles** H (7.92 -> 15.97) | no | yes |
+| M8 rewind keeps the first image readable | H ratio 0.33 [0.32, 0.34]; replacement 1.00 -> 0.938 | no | no |
+
+What holds at both sizes: an earlier image changes the last image's binding margin through the inherited DeltaNet
+state, and the rewind returns it to the single-image level (blank: 4B 9.18 -> 7.98 vs 7.53 alone; unrelated: 15.97 ->
+7.18 vs 7.92; 0.8B 4.30 -> 6.61 vs 6.23 and 3.66 -> 5.88 vs 5.75). Position (R3 7.54) and the caption's read (R6 8.72)
+do not carry the 4B blank effect either. The rewind's cost to the earlier image is larger at 4B (first-image H x0.33;
+with P's twin as Q, -1.01 [-1.14, -0.87], pairing 0.17).
+
+Twin first at 4B, exploratory: no flip, but rewinding the state alone collapses the last image's binding (H 0.60,
+pairing 0.70), while also masking the caption from the twin restores it (R1+R6 7.28; R6 alone 8.36). At 4B the
+inherited state counteracts the caption's read of the twin; at 0.8B it adds to it.
+
+Answer-position attention on the target's object cells falls with the blank at 4B too (layer 7: 0.0048 -> 0.0020;
+layer 31: 0.0121 -> 0.0030; rewind 0.0037, 0.0068) while H rises, so the attention-share account given for 0.8B does
+not explain 4B behaviour.
+
+Reading: the before-image effects of 0.8B (loss, twin flip, unrelated-image loss) do **not** replicate at 4B; their
+sign reverses. The replicating finding is the route: cross-image influence on binding enters through the DeltaNet
+state at both sizes, and its sign depends on model size. The rewind isolates images at both sizes and costs the
+earlier image at both sizes (more at 4B).
+
 ## Gate decision
 2026-12-20: **G7, G8 and G9 passed** on their pre-registered criteria.
 - G7: the twin-first flip replicates on 50 fresh dev scenes at nearly E006's values (flip in 96% of scenes; state

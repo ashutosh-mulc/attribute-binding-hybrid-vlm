@@ -14,10 +14,11 @@ planned_vs_executed:
     result_file: results/qwen/E007/main_08b/out/g7_summary.json
     metric: "main/valid, main/M1-M8"
   - planned: "Main tier 4B float16, test 3000-3299 (or fewer if G9 projects > 6 GPU h), all arms (config.main.4b.yaml)"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: results/qwen/E007/main_4b/out/g7_summary.json
     metric: "main/valid, main/M1-M8"
 negative_results:
+  - "At 4B (test, n = 300) the 0.8B before-image effects reverse sign: a blank earlier image raises H (7.53 -> 9.18), an unrelated one doubles it (7.92 -> 15.97), the twin causes no flip (8.27); M1-M3 and M5-M8 fail. The DeltaNet-state route and the rewind's return to single-image H hold at both sizes."
   - "M8 fails at 0.8B (test, n = 300): after a rewind, first-image replacement accuracy drops 0.992 -> 0.917 (limit 0.02), although the first image's binding H keeps 0.94 [0.90, 0.97]."
   - "Zero reset and DelimScaling (lambda 4/8) do not recover the before-image loss on test scenes (rho -0.01, -0.47, -0.68)."
 known_limitations:
