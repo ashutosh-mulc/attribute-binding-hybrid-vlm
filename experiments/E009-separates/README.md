@@ -40,3 +40,29 @@ E007 took 5,447 s (0.8B) and 7,856 s (4B) with all three arms; without the blank
 
 ## Results
 _(to be filled after the run)_
+
+### 0.8B, float32 (test 3300-3599, n = 300; run ab-e009-sep-08b, revision be51f74)
+
+Valid: identity checks I6, I7 and the same-route maximum all exactly 0, feature path 0, every score finite.
+Wall time 3,037 s (10.0 s per scene). Rules from `scripts/e009_rules.py` on `results/qwen/E009/main_08b/out/g7_summary.json`:
+
+| Rule | Value [95% CI] | Pass |
+|---|---|---|
+| N1 first image readable with twin after (strict) | 0.897 | yes |
+| N1 drop under rewind | 0.867 [0.827, 0.903] | yes |
+| N2 last image restored by rewind + question mask (strict) | 0.930 | yes |
+| N2 gain over rewind alone | 0.880 [0.840, 0.917] | yes |
+| N3 extra drop vs an unrelated first image | 0.817 [0.763, 0.870] | yes |
+| N4 | not applicable: strict(T3_twin) = 0.00 < 0.70 | n/a |
+| N5 pairing, last image after twin | 0.040 [0.020, 0.063] (upper <= 0.20) | yes |
+| N5 pairing, first image with twin after | 0.977 [0.957, 0.990] (lower >= 0.80) | yes |
+
+Supporting means (exploratory): first image with twin after H 3.66, strict 0.90; same with rewind H -0.19,
+strict 0.03; first image with an unrelated image after H 5.36 -> 5.11 under rewind (strict 0.91 -> 0.86).
+Last image after twin H -2.42; rewind alone H 0.14 (strict 0.05); rewind + question mask H 5.53 (strict 0.93).
+E007 M5-M7 also pass on these scenes; M8 fails again.
+
+**Decision (0.8B):** confirmed. On fresh scenes, the inherited DeltaNet state is what lets the 0.8B model keep a
+first image's binding readable when its colour-swapped twin follows; rewinding it removes that ability far more than
+for an unrelated second image.
+
