@@ -11,5 +11,11 @@ uses to tell images apart. For hybrid models, isolating images and distinguishin
 Scenes are rendered, with two coloured shapes and fixed caption and question forms. In 4B the task is at ceiling, so
 it cannot show whether harm appears on harder inputs. We study two sizes of one model family, with images placed one
 after another and no text between them, and our claims concern routes inside a hybrid model, not differences between
-hybrid and all-attention models. The 4B model runs in float16. The result that the state keeps images apart was found
-in the test runs and is not covered by rules fixed in advance. The rewind locates a route; it is not a proposed repair.
+hybrid and all-attention models. The 4B model runs in float16. The result that the state keeps images apart was found in the first test run and confirmed under
+rules fixed in advance on fresh scenes for 0.8B. The rewind locates a route; it is not a proposed repair. Each
+intervention needs a separate forward pass per condition (about 10 seconds per scene for 0.8B and 27 for 4B on one
+T4 GPU), which limits how many conditions can be run at larger scale. Diagnosing where binding is lost in this
+controlled task does not by itself make the model safer to use on real multi-image inputs.
+
+\paragraph{Release.} We will release the scene renderer, the intervention code, run configurations, seed lists, model
+revision identifiers and all per-scene scores.

@@ -82,5 +82,8 @@ same caption after one colour is replaced by a colour absent from the scene.
 
 Scenes are generated from integer seeds. All exploration and design used development seeds. The reported results use
 test seeds 3000--3299 (300 scenes, the same for both model sizes), with decision rules fixed before the test runs;
-analyses that no rule covers are marked exploratory.
+analyses that no rule covers are marked exploratory. Each rule names the measure that decides it: rules M1--M8 test
+the mean interaction $H$ and the recovery $\rho$ of Section~\ref{sec:interventions}, and rules N1--N5, written for the
+twin result, test strict accuracy and pairing (Appendix~\ref{app:rules}). Other measures in the tables describe the
+effects but decide nothing. The twin rules were checked on a second set of 300 test scenes (seeds 3300--3599).
 We report means over scenes with 95\% confidence intervals from 5{,}000 paired bootstrap resamples of scenes.

@@ -7,8 +7,10 @@ Story (DECISIONS.md D16): the memory that leaks also separates. First full draft
 
 ## Open points
 
-- Section "The same state keeps images apart" is exploratory until E009 runs
-  (`experiments/E009-separates/`, rules N1-N5). Then remove the TODO and the "exploratory" marks, or revise.
+- E009 0.8B confirmed the twin result (N1-N3, N5 pass; N4 n/a). 4B run pending: fill the two TODOs
+  (results.tex "Confirmation on fresh scenes", appendix_rules.tex) and the abstract's "for 0.8B".
+- Early review (21 Dec) addressed: conv buffer in the rewind, deciding measures, language scope paragraph, release
+  statement, limitations (cost, real-world safety). Open: paraphrase robustness (E010).
 - The method subsection on cache swap and object-cell probe is inside `\iffalse` until E008 runs; drop it otherwise.
 - Appendix B numbers are from development scenes. `experiments/design.md` says gate numbers never go in the paper:
   decide whether this appendix is the exception.

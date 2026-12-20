@@ -2,7 +2,8 @@
 \label{sec:results}
 
 All numbers are on the 300 test scenes. Rules M1--M8 were fixed before these runs (Appendix~\ref{app:rules}); strict
-accuracy was recorded but was not part of a rule. Analyses that no rule covers are marked \emph{exploratory}.
+accuracy was recorded but was not part of these rules. Rules N1--N5 for the twin result (Section~\ref{sec:separate})
+were fixed after these runs and tested on 300 further test scenes. Analyses that no rule covers are marked \emph{exploratory}.
 
 \input{sections/tab_before}
 
@@ -57,7 +58,7 @@ this is better described as a failure to select by order than as damaged binding
 passes, since the rewind and the question mask together account for the reversal, but the rewind alone only brings
 $H$ to about zero (0.15): it does not bring back the right answer.
 
-The remaining results are exploratory. When asked about the first image with its twin shown second, both models
+The following results were first seen in these runs. When asked about the first image with its twin shown second, both models
 answer correctly (strict 89\% and 100\%). Rewinding the state at the second image reduces this to 4\% in both, with
 $H$ at or below zero. In 4B, which handles the last-image question (90\%), the rewind lowers that to 31\%. The later
 image's own binding is intact: rewinding \emph{and} masking the question from the first image gives 93\% and 100\%.
@@ -66,8 +67,14 @@ where the caption's shapes already pick the image, the first-image question stay
 Our reading, which we have not tested further, is that the state an image inherits marks it as coming after something,
 and later attention needs that mark to tell two similar images apart.
 
-\todo{confirm the rewind-and-twin results on fresh scenes (seeds 3300--3599) under rules fixed in advance, then remove
-``exploratory'' or revise}
+\paragraph{Confirmation on fresh scenes.} We then fixed rules N1--N5 and ran 300 new test scenes (seeds
+3300--3599). In 0.8B all applicable rules pass. Asked about the first image with its twin second, strict accuracy is
+90\%, and the rewind lowers it by 87 points [83, 90] (N1), 82 points [76, 87] more than with an unrelated second
+scene (N3). With the twin first, pairing for the last image is 4\% [2, 6] while pairing for the first image with the
+twin second is 98\% [96, 99] (N5), and rewinding with the question mask restores the last image to 93\% strict, 88
+points [84, 92] above the rewind alone (N2). Rule N4 does not apply to 0.8B, which fails the last-image question
+without any intervention.
+\todo{4B confirmation run (E009) pending: add its N1--N4 outcomes here and to Table~\ref{tab:rules}}
 
 \paragraph{The rewind is not a free fix.} Even with an unrelated second scene it costs access to the first image. In
 0.8B the first image's $H$ is retained (ratio 0.94), but rejecting a wrong-colour caption about it drops from 99.2\%

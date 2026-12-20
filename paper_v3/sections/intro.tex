@@ -12,13 +12,20 @@ with pairs of scenes that swap the two colours. We place a blank image, an unrel
 before or after the scene of interest, and intervene separately on the three ways one image can reach another: the
 recurrent state, attention and token positions (Figure~\ref{fig:routes}). Our findings in Qwen3.5 are:
 
+We keep the language fixed on purpose. Every caption has the form \emph{a red square and a blue circle} and every
+question names the image it asks about, so a change in the answer can only come from how the images were processed,
+not from how the sentence was parsed. The task is still a language task: the model must ground the words of a
+caption, and the words \emph{first} and \emph{last}, in the right image. Whether the findings hold for freer wording
+is a question we leave to the limitations.
+
 \begin{itemize}
 \item \textbf{Harm in the small model.} In 0.8B, an irrelevant earlier image lowers strict accuracy by 12--21 points.
 \item \textbf{Route.} The loss travels through the Gated DeltaNet state. Rewinding it at the image boundary restores
 the margin, while attention between the images and token positions do not explain the loss.
 \item \textbf{Size.} In 4B the same images change no decision on this task, although they still shift the margin
 through the same state.
-\item \textbf{Trade-off (exploratory).} The state also keeps images apart. Without it, neither model can answer about the
+\item \textbf{Trade-off.} The state also keeps images apart, a result we confirmed for 0.8B on fresh scenes under
+rules fixed in advance. Without it, neither model can answer about the
 first of two look-alike images, so resetting memory at image boundaries is not a safe fix.
 \end{itemize}
 

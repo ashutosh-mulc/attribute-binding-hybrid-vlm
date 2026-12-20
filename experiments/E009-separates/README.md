@@ -39,7 +39,6 @@ E007 took 5,447 s (0.8B) and 7,856 s (4B) with all three arms; without the blank
   E009 tests the behaviour only.
 
 ## Results
-_(to be filled after the run)_
 
 ### 0.8B, float32 (test 3300-3599, n = 300; run ab-e009-sep-08b, revision be51f74)
 

@@ -18,7 +18,8 @@ pushes the later tokens to. Each intervention closes or isolates one of these ro
 claims on such changes to what the model reads \citep{geva2023dissecting,zhang2024patching}.
 
 \paragraph{State rewind.} At the later image's opening delimiter, we replace the DeltaNet state of every DeltaNet
-layer with the state saved at the first image's opening delimiter, which contains only the chat prefix. The
+layer, both the recurrent matrix and the buffer of its short causal convolution, with the state saved at the first
+image's opening delimiter, which contains only the chat prefix. The
 attention cache is left untouched, so the earlier image remains visible to attention. The rewind needs no training
 and no tuning.
 
