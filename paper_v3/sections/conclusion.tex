@@ -1,0 +1,15 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+In Qwen3.5, what one image leaves in the Gated DeltaNet state shapes how the next image is read. In the 0.8B model an
+irrelevant earlier image costs correct decisions through this route; in the 4B model it moves margins
+without changing decisions. The obvious remedy, resetting the state at image boundaries, removes information the model
+uses to tell images apart. For hybrid models, isolating images and distinguishing them are not separate problems.
+
+\section*{Limitations}
+
+Scenes are rendered, with two coloured shapes and fixed caption and question forms. In 4B the task is at ceiling, so
+it cannot show whether harm appears on harder inputs. We study two sizes of one model family, with images placed one
+after another and no text between them, and our claims concern routes inside a hybrid model, not differences between
+hybrid and all-attention models. The 4B model runs in float16. The result that the state keeps images apart was found
+in the test runs and is not covered by rules fixed in advance. The rewind locates a route; it is not a proposed repair.

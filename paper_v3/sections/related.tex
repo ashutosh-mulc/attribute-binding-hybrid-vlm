@@ -1,0 +1,33 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Memory in hybrid language models.}
+Hybrid models interleave a few softmax-attention layers with many linear-attention layers that keep a fixed-size
+state \citep{yang2024delta,yang2025gated}. Cache-level interventions on open hybrids find that exact retrieval
+depends on the key--value (KV) cache of the attention layers, while the recurrent state carries broader properties
+such as output language and persona \citep{afendulev2026recalls,dubovikov2026memory}. The linear-attention layers
+also contribute to retrieval by building the query that attention then uses
+\citep{zeng2026query,cheng2026labor}. \citet{dubovikov2026memory} further caution that zeroing the recurrent buffers
+damages behaviour that patching in states from real contexts preserves. For vision, \citet{shin2026locating} alters
+one memory of Qwen3.5 right after the last image token: removing the visual KV rows removes almost all of the
+image's benefit on reading tasks, while removing the recurrent state leaves most of it. These studies ask which
+memory a later question reads. We also ask what an image inherits from the memory while it is being processed, and
+we measure the effect on attribute binding.
+
+\paragraph{Interference between images.}
+Large vision--language models lose accuracy when given several images, and content from one image leaks into answers
+about another \citep{park2025leakage}. Proposed training-free remedies mask the other images with noise and combine
+the resulting predictions \citep{park2025leakage}, or scale the hidden states of the tokens that delimit each image
+to strengthen separation \citep{lee2026delim}. In a hybrid model a second channel exists: the recurrent state at the
+start of an image already summarises whatever preceded it. We separate that channel from attention between images,
+and include delimiter scaling \citep{lee2026delim} as a baseline.
+
+\paragraph{Binding in vision--language models.}
+Assigning attributes to the right objects is a long-standing weakness of vision--language models
+\citep{thrush2022winoground,yuksekgonul2023aro,campbell2024binding,tamir2026shuffle}. For contrastive encoders,
+binding information is often recoverable within each modality but lost in the cross-modal comparison
+\citep{koishigarina2026bow,uselis2026bind}, and vision transformers encode which patches and features belong
+together \citep{li2025binding,huang2026formalizing}. Language models bind entities to attributes with identifier
+vectors \citep{feng2023bind}, and vision--language models use a related spatial indexing scheme
+\citep{assouel2025symbolic}. These studies mostly consider one image in context. We ask how binding in an image
+changes with what came before it.
