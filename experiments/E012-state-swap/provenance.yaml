@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E012"
+title: "Test-scene run of the DeltaNet state swap and early-layer rewind"
+description: "Held-out test seeds 3600-3899, Qwen3.5-0.8B float32 and 4B float16: does the state of an unrelated image replace the inherited state for telling two colour-swapped twins apart, and do the early layers carry it."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle GPU scripts)."
+planned_vs_executed:
+  - planned: "0.8B float32, test 3600-3899: code/qwen/g12.py (config.main.08b.yaml); rules S0-S6 by scripts/e012_rules.py"
+    executed: false
+    result_file: null
+    metric: "S0-S6"
+  - planned: "4B float16, same scenes (config.main.4b.yaml); rules S0-S6"
+    executed: false
+    result_file: null
+    metric: "S0-S6"
+negative_results: []
+known_limitations:
+  - "Hypotheses and thresholds formed from E009 and E011 results; rendered two-object scenes; one model family."

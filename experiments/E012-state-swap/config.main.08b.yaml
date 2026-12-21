@@ -1,0 +1,12 @@
+experiment: E012-state-swap
+tier: main
+requires_gates: [G9, G11]
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: test[600:900]
+entry: code/qwen/g12.py
+args: ["--model", "Qwen/Qwen3.5-0.8B", "--dtype", "float32", "--split", "test", "--start", "600", "--n", "300", "--route-n", "10"]
+kaggle:
+  slug: ab-e012-swap-08b
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]
