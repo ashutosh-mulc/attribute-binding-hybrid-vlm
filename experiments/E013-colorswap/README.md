@@ -45,3 +45,23 @@ About 60 items on the Mac GPU; no Kaggle quota.
 The variants and hypotheses come from the synthetic results (E007, E009, E011). Nothing was scored on ColorSwap before
 this was written. Three train rows were printed to read the format (ids 0-2: captions, image sizes, sources); no images
 were viewed. Images in the set are diffusion-generated (Stable Diffusion XL, Midjourney, DALL-E 3), not photographs.
+
+## Results
+Run: `code/qwen/g13.py --n 60` (Qwen3.5-0.8B float32, Apple GPU, ColorSwap train, 518 s), summary
+`results/qwen/E013/gate/g13_summary.json`, computed by `scripts/e013_gate.py` into `results/qwen/E013/gate.json`.
+Valid: identities <= 9.5e-6, every score finite.
+
+| Check | Value [95% CI] | Pass |
+|---|---|---|
+| c1 single image: pairing / strict | 1.00 / 0.83 | yes |
+| c2 first image, twin second: strict | 0.80 | yes |
+| c3 cost of the rewind (0.80 -> 0.00) | 0.80 [0.70, 0.90] | yes |
+
+**Decision: G13 passed.** Logged (not decided by a rule), strict: recall sw_other 0.78; pair usual 0.23, rw 0.20,
+usual_R6 0.77, rw_R6 0.80, sw_other 0.30, sw_other_R6 0.75; harm (unrelated item's image first) usual 0.77, rw 0.78
+(H 3.26 -> 4.57; alone H 4.38). After the rewind the model answers Yes to 93% of the first-image questions.
+So on these images: the reset destroys the first-image answer, another image's state keeps it, a twin shown first
+captures the last-image answer, the question mask alone repairs that about as well as with either state change, and an
+unrelated first image costs little strict accuracy at 0.8B.
+Limits: 60 development items, 0.8B only, generated images, captions of mixed origin.
+

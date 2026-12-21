@@ -1,0 +1,65 @@
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:   0%|          | 1/473 [00:00<03:16,  2.40it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 1121.98it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I11_split': 9.54e-06, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 7.63e-06, 'I12_nomask': 0.0}
+item 1/60  12s
+item 2/60  20s
+item 3/60  29s
+item 4/60  38s
+item 5/60  46s
+item 6/60  55s
+item 7/60  63s
+item 8/60  71s
+item 9/60  80s
+item 10/60  88s
+item 11/60  96s
+item 12/60  105s
+item 13/60  113s
+item 14/60  121s
+item 15/60  130s
+item 16/60  138s
+item 17/60  146s
+item 18/60  155s
+item 19/60  163s
+item 20/60  171s
+item 21/60  180s
+item 22/60  188s
+item 23/60  196s
+item 24/60  205s
+item 25/60  213s
+item 26/60  221s
+item 27/60  230s
+item 28/60  238s
+item 29/60  246s
+item 30/60  255s
+item 31/60  263s
+item 32/60  271s
+item 33/60  280s
+item 34/60  288s
+item 35/60  296s
+item 36/60  305s
+item 37/60  313s
+item 38/60  322s
+item 39/60  330s
+item 40/60  339s
+item 41/60  347s
+item 42/60  356s
+item 43/60  364s
+item 44/60  372s
+item 45/60  381s
+item 46/60  390s
+item 47/60  399s
+item 48/60  407s
+item 49/60  416s
+item 50/60  425s
+item 51/60  434s
+item 52/60  444s
+item 53/60  453s
+item 54/60  463s
+item 55/60  472s
+item 56/60  481s
+item 57/60  490s
+item 58/60  499s
+item 59/60  509s
+item 60/60  518s
+done results/qwen/E013/gate

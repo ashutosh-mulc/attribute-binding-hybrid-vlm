@@ -193,3 +193,16 @@ gates:
       8-15 and 16-23 change nothing. Paraphrases robust.'
     decided_by: agent
     decided: '2026-12-21'
+  G13:
+    title: ColorSwap (train split) - the model binds these images and the DeltaNet rewind costs the first-image
+      answer
+    experiment: E013-colorswap
+    unlocks:
+    - test-split run on ColorSwap, both sizes
+    status: passed
+    evidence: results/qwen/E013/gate.json
+    note: ColorSwap train n=60, 0.8B fp32, MPS. alone pairing 1.00 strict 0.83; recall strict usual 0.80
+      -> rw 0.00 (cost 0.80 [0.70,0.90]); sw_other 0.78; pair usual 0.23, usual_R6 0.77, rw_R6 0.80, sw_other_R6
+      0.75.
+    decided_by: agent
+    decided: '2026-12-21'
