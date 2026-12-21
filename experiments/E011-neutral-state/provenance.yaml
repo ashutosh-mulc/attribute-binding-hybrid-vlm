@@ -6,9 +6,11 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (local script)."
 planned_vs_executed:
   - planned: "0.8B float32, dev seeds 2100-2129, recall and pair arms, variants usual/rw/sw_blank/sw_other (+ layer thirds, rw_R6 in the prenominal frame), three caption frames: code/qwen/g11.py (config.gate.yaml); gate G11"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: "results/qwen/E011/main/g11_summary.json (gate: results/qwen/E011/gate.json)"
     metric: "G11 (reproduction of the rewind cost) and the separation/leak verdicts of the neutral-state swaps"
-negative_results: []
+negative_results:
+  - "Pre-registered leak test could not have passed: it required a state swap alone to restore the last image, and the E009 rewind alone does not (it also needs the question hidden from the first image). Verdicts stay as computed (leak not removed; overall mixed); sw_X + R6 was not run."
+
 known_limitations:
   - "Dev scenes, 30 scenes, 0.8B only; rendered two-object scenes; hypothesis and thresholds formed after E007/E009/E010 results on the same scenes (usual, rw and rw_R6 known; swaps, layer thirds and paraphrases unseen)."

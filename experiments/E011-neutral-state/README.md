@@ -105,3 +105,69 @@ expect 10-20 minutes on the Apple GPU. No Kaggle quota.
   the sha256 of both are stored in the run summary. g10.py must be committed before any Kaggle push of g11.
 - 30 dev scenes give intervals of about +/-0.15 on a strict-accuracy difference; the verdicts separate effects near 0 from
   effects near 1, not intermediate ones.
+
+## Results
+Run: `code/qwen/g11.py --start 100 --n 30 --route-n 1 --device mps` (Qwen3.5-0.8B float32, Apple GPU, dev seeds
+2100-2129, 446 s = 14.9 s per scene), summary `results/qwen/E011/main/g11_summary.json`, log `results/qwen/E011/main.log`.
+Gate and verdicts computed by `scripts/e011_gate.py` into `results/qwen/E011/gate.json`. Valid: I11_split 2.5e-5,
+I11_noop 0.0, I11_selfstate 0.0, I11_plain 1.7e-5; every score finite; 32 conditions.
+
+Prenominal frame (strict = share of scenes with all four comparisons right; answers = share of right Yes/No answers):
+
+| Arm | Variant | strict | H | answers | yes | AUC |
+|---|---|---|---|---|---|---|
+| recall | usual | 0.90 | 3.43 | 0.82 | 0.63 | 0.92 |
+| | rw (E007 rewind) | 0.07 | -0.14 | 0.48 | 0.88 | 0.48 |
+| | sw_blank | 0.67 | 1.99 | 0.70 | 0.58 | 0.80 |
+| | sw_other | 0.87 | 3.19 | 0.78 | 0.58 | 0.91 |
+| | rw_e (layers 0-7) | 0.07 | 0.07 | 0.51 | 0.88 | 0.51 |
+| | rw_m (layers 8-15) | 0.90 | 2.87 | 0.79 | 0.64 | 0.92 |
+| | rw_l (layers 16-23) | 0.90 | 3.67 | 0.79 | 0.66 | 0.92 |
+| pair | usual | 0.00 | -2.32 | 0.19 | 0.59 | 0.14 |
+| | rw | 0.07 | 0.23 | 0.50 | 0.92 | 0.53 |
+| | sw_blank | 0.03 | -1.54 | 0.40 | 0.88 | 0.30 |
+| | sw_other | 0.03 | -1.89 | 0.29 | 0.61 | 0.19 |
+| | rw_e / rw_m / rw_l | 0.07 / 0.00 / 0.00 | 0.07 / -2.46 / -2.47 | 0.49 / 0.25 / 0.21 | | |
+| | rw_R6 (reference) | 0.97 | 5.36 | 0.77 | 0.73 | 0.98 |
+
+| Check / verdict | Value [95% CI] | Outcome |
+|---|---|---|
+| valid | as above | yes |
+| c1 recall strict usual / rw cost / pair usual | 0.90; 0.833 [0.700, 0.967]; 0.00 | pass |
+| separation, sw_blank (cost) | 0.233 [0.067, 0.400] | partial |
+| separation, sw_other | 0.033 [-0.067, 0.133] | kept |
+| leak, sw_blank (gain) | 0.033 [0.000, 0.100] | not removed |
+| leak, sw_other | 0.033 [0.000, 0.100] | not removed |
+| layer thirds, recall cost (e / m / l) | 0.833 [0.700, 0.967] / 0.000 [-0.100, 0.100] / 0.000 [0.000, 0.000] | logged |
+| layer thirds, pair gain (e / m / l) | 0.067 [0.000, 0.167] / 0.000 / 0.000 | logged |
+| rw_R6, pair gain | 0.967 [0.900, 1.000] | logged |
+| paraphrase predicative / participle: rw cost | 0.900 [0.767, 1.000] / 0.800 [0.667, 0.933] | robust / robust |
+| paraphrase separation (blank, other) | partial, kept in both frames | logged |
+| paraphrase leak (blank, other) | not removed in both frames | logged |
+
+**Decision: G11 passed** (valid, and the script reproduces the rewind cost against which the swaps are measured). The
+pre-registered overall verdict is **mixed**: separation is kept for sw_other and partial for sw_blank, and the leak is
+not removed for either.
+
+What the run shows, within 30 dev scenes of one model:
+- **The state does not need the first image's own content to keep two look-alike images apart.** Swapping in the state of
+  an unrelated scene's image leaves the first-image answer almost intact (strict 0.90 -> 0.87, AUC 0.92 -> 0.91). A blank
+  image's state keeps most of it (0.67), a state that has read no image keeps none (0.07). Neither H-marker nor H-content
+  fits as stated: what the second image needs is a state that has read an image, and a blank image is a weaker such state.
+- **Separation lives in the early DeltaNet layers.** Rewinding only layers 0-7 removes it completely (0.90 -> 0.07,
+  yes-rate 0.88, AUC 0.51), the same as the full rewind; rewinding only layers 8-15 or 16-23 changes nothing in either arm.
+- **The result does not depend on the caption template** (both paraphrased frames reproduce the cost and the zero pair
+  accuracy).
+
+**A flaw in the pre-registered leak test, found after the run, that does not change the verdict.** The "removed" rule
+required a state swap alone to restore the last image. E009 had already shown that the rewind alone does not do it
+(0.8B pair strict 0.05; it also needs the question hidden from the first image, R6, giving 0.93-0.97), so a swap that only
+changes the state could not have met it. The leak verdicts above therefore say "a state swap alone does not repair the
+last image", which was known for the rewind, not "the leak cannot be separated from the separation". The question that
+decides decoupling is whether sw_other + R6 restores the last image (pair) while sw_other keeps the first (recall); that
+condition was not run and is not in the pre-registered rules. It is the next experiment.
+
+Limits: dev scenes seen before in other conditions (README Disclosure), 30 scenes, 0.8B only, an Apple GPU, one blank
+and one unrelated image per scene. A probe, not paper evidence. Unlocks: a pre-registered test-tier run adding sw_X + R6,
+and the layer rewinds, on test seeds at both sizes.
+
