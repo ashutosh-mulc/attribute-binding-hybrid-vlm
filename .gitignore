@@ -11,3 +11,6 @@ build/
 
 # large result arrays (features, states) stay on disk, not in git
 results/**/*.npz
+
+# third-party datasets (gated; never commit or redistribute)
+data/
