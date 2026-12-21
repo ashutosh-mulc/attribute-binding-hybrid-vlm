@@ -1,0 +1,14 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E011"
+title: "Probe: is the inherited DeltaNet state a marker that an image came before, or does it carry the first image?"
+description: "Dev-scene probe (Qwen3.5-0.8B, float32, Apple GPU) that replaces the DeltaNet state at the second image with the state of a blank image or an unrelated scene (attention cache untouched), and rewinds only the early, middle or late DeltaNet layers, to see whether leakage can be removed without removing the separation of two colour-swapped twins; also three caption frames."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (local script)."
+planned_vs_executed:
+  - planned: "0.8B float32, dev seeds 2100-2129, recall and pair arms, variants usual/rw/sw_blank/sw_other (+ layer thirds, rw_R6 in the prenominal frame), three caption frames: code/qwen/g11.py (config.gate.yaml); gate G11"
+    executed: false
+    result_file: null
+    metric: "G11 (reproduction of the rewind cost) and the separation/leak verdicts of the neutral-state swaps"
+negative_results: []
+known_limitations:
+  - "Dev scenes, 30 scenes, 0.8B only; rendered two-object scenes; hypothesis and thresholds formed after E007/E009/E010 results on the same scenes (usual, rw and rw_R6 known; swaps, layer thirds and paraphrases unseen)."

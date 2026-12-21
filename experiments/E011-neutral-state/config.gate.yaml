@@ -1,0 +1,27 @@
+experiment: E011-neutral-state
+tier: gate
+gate: G11
+requires_gates: []
+model: "Qwen/Qwen3.5-0.8B"
+dtype: "float32"
+device: "mps (Apple GPU of one Mac), float32"
+scenes: "dev[100:130] = seeds 2100-2129"
+entry: code/qwen/g11.py
+args: ["--start", "100", "--n", "30", "--route-n", "1", "--device", "mps"]
+thresholds:
+  valid_I11_split_max: 1.0e-4
+  valid_I11_noop_max: 1.0e-4
+  valid_I11_selfstate_max: 1.0e-4
+  valid_I11_plain_max: 1.0e-3
+  c1_recall_strict_usual_min: 0.70
+  c1_rw_cost_min: 0.50
+  c1_rw_cost_ci_lo_min: 0.30
+  c1_pair_strict_usual_max: 0.20
+  kept_cost_max: 0.20
+  kept_cost_ci_hi_max: 0.35
+  lost_cost_min: 0.50
+  lost_cost_ci_lo_min: 0.30
+  removed_gain_min: 0.40
+  removed_gain_ci_lo_min: 0.25
+  not_removed_gain_max: 0.20
+  not_removed_gain_ci_hi_max: 0.35
