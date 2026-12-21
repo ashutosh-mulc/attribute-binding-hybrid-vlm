@@ -1,0 +1,17 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E010"
+title: "Probe: do Picture N labels change what the DeltaNet-state rewind does to telling two images apart?"
+description: "Dev-scene probe (Qwen3.5-0.8B, float32, Apple GPU) of whether the E007/E009 finding (rewinding the DeltaNet state at the second image removes the ability to answer about the first of two colour-swapped twins) survives Qwen3.5's native image-label format (add_vision_id: Picture 1:, Picture 2:)."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (local script)."
+planned_vs_executed:
+  - planned: "0.8B float32, dev seeds 2100-2129, recall and pair arms, formats U and L, rewinds rwA and rwB: code/qwen/g10.py (config.gate.yaml); gate G10"
+    executed: true
+    result_file: "results/qwen/E010/main/g10_summary.json (gate: results/qwen/E010/gate.json)"
+    metric: "G10 (cost of the rewind in format L, two wordings)"
+negative_results: []
+# labels did not rescue the rewind cost (G10 passed = the trade-off holds in the labelled format); no failed rule.
+known_limitations:
+  - "Run on an Apple GPU (MPS) in float32, not the T4 of the other experiments; one first attempt on CPU was stopped after one scene per shard, before any score was saved or seen (README amendment)."
+  - "Unrelated-scene contexts (--ctx other) and 4B not run."
+  - "Dev scenes, 30 scenes, 0.8B only; rendered two-object scenes; hypothesis and thresholds formed after E007/E009 results in the unlabelled format."

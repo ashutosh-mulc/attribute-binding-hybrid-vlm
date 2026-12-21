@@ -1,0 +1,19 @@
+experiment: E010-labels
+tier: gate
+gate: G10
+requires_gates: []
+model: "Qwen/Qwen3.5-0.8B"
+dtype: "float32"
+device: "mps (Apple GPU of one Mac), float32"
+scenes: "dev[100:130] = seeds 2100-2129"
+entry: code/qwen/g10.py
+args: ["--start", "100", "--n", "30", "--route-n", "1", "--ctx", "twin", "--device", "mps"]
+thresholds:
+  valid_I10_split_max: 1.0e-4
+  valid_I10_noop_max: 1.0e-4
+  valid_I10_plain_max: 1.0e-3
+  c1_strict_usual_min: 0.70
+  c2_holds_cost_min: 0.50
+  c2_holds_cost_ci_lo_min: 0.30
+  rescued_cost_max: 0.20
+  rescued_cost_ci_hi_max: 0.35
