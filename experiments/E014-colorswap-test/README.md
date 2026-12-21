@@ -30,3 +30,32 @@ synthetic scenes it did: strict 0.89); the rules are still computed and reported
 Thresholds were set from the G13 development result (train split, 60 items, 0.8B: alone strict 0.83; recall 0.80 ->
 rw 0.00, sw_other 0.78; pair usual 0.23, usual_R6 0.77; harm 0.77), with margins for sampling error. 4B has not been
 run on ColorSwap. Images are diffusion-generated, not photographs.
+
+## Results
+### 0.8B, float32 (all 300 test items, Apple GPU, 2,898 s)
+`results/qwen/E014/main_08b/g13_summary.json`, rules `results/qwen/E014/rules_08b.json`. Valid: identities <= 7.4e-5,
+every score finite. Strict accuracy, difference [95% CI].
+
+| Rule | Value | Pass |
+|---|---|---|
+| T0 single image: pairing / strict | 0.99 / 0.83 | yes |
+| T1 rewind, first-image answer | 0.80 -> 0.00, 0.80 [0.76, 0.85] | yes |
+| T2 another item's image state | 0.80 -> 0.78, 0.02 [-0.01, 0.05] | yes |
+| T3 twin first, last-image answer | 0.20 | yes |
+| T4 question hidden from the first image | 0.77 | yes |
+| T5 cost of an unrelated first image | 0.83 -> 0.79, 0.04 [0.01, 0.08] | yes |
+
+Logged: rw_R6 0.83, sw_other 0.32, sw_other_R6 0.80, pair rw 0.17; harm rw 0.83.
+
+Breakdown (recall strict accuracy):
+```
+caption_source claude 2 n 39 usual 0.85 rw 0.00 sw_other 0.82
+caption_source gpt-4 n 59 usual 0.76 rw 0.00 sw_other 0.73
+caption_source human n 202 usual 0.81 rw 0.00 sw_other 0.79
+image_source dalle3 n 148 usual 0.77 rw 0.00 sw_other 0.73
+image_source midjourney n 3 usual 0.67 rw 0.00 sw_other 0.67
+image_source sdxl n 149 usual 0.84 rw 0.00 sw_other 0.83
+```
+
+**Decision (0.8B): all rules pass.** 4B not run (pending the human's decision on uploading the data to Kaggle).
+

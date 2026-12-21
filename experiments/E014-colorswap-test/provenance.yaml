@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E014"
+title: "DeltaNet-state results on the ColorSwap test split"
+description: "All 300 ColorSwap test items (generated images, two captions swapping colours), Qwen3.5-0.8B float32: rewinding the inherited state, swapping in another image's state, twin-first capture, question mask and unrelated-image harm."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (local script)."
+planned_vs_executed:
+  - planned: "0.8B float32, ColorSwap test (300): code/qwen/g13.py; rules T0-T5 by scripts/e014_rules.py"
+    executed: true
+    result_file: "results/qwen/E014/main_08b/g13_summary.json"
+    metric: "T0-T5"
+  - planned: "4B float16, same items"
+    executed: false
+    result_file: null
+    metric: "T0-T5"
+negative_results: []
+known_limitations:
+  - "Images are diffusion-generated, not photographs; thresholds set from the train-split gate; 0.8B only so far."

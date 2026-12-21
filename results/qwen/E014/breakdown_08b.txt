@@ -1,0 +1,6 @@
+caption_source claude 2 n 39 usual 0.85 rw 0.00 sw_other 0.82
+caption_source gpt-4 n 59 usual 0.76 rw 0.00 sw_other 0.73
+caption_source human n 202 usual 0.81 rw 0.00 sw_other 0.79
+image_source dalle3 n 148 usual 0.77 rw 0.00 sw_other 0.73
+image_source midjourney n 3 usual 0.67 rw 0.00 sw_other 0.67
+image_source sdxl n 149 usual 0.84 rw 0.00 sw_other 0.83
