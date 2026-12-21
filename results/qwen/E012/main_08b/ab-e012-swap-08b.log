@@ -1,0 +1,85 @@
+[{"stream_name":"stderr","time":20.741139791,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":20.741187207,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.741194228,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.741198165,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":21.006689587,"data":"Mon Dec 21 07:34:37 2026       \n"}
+,{"stream_name":"stdout","time":21.006726952,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":21.006730705,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":21.006733197,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":21.006735845,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":21.006738079,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":21.006740366,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":21.00674273,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":21.038358628,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":21.038381253,"data":"| N/A   44C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":21.03838594,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":21.038390059,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":21.038394043,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":21.038405361,"data":"| N/A   46C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":21.038408371,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":21.038411011,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":21.039092556,"data":"\n"}
+,{"stream_name":"stdout","time":21.039100554,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":21.039104489,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":21.039108173,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":21.039111914,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":21.039115465,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":21.041112779,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":21.041126299,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stderr","time":39.874108941,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":54.817622345,"data":"\rLoading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/473 [00:00\u003c06:46,  1.16it/s]\rLoading weights:  99%|█████████▊| 466/473 [00:00\u003c00:00, 656.36it/s]\rLoading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 488.23it/s]\n"}
+,{"stream_name":"stderr","time":63.269620985,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stderr","time":63.33387576,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":65.400669855,"data":"identities {'I11_split': 5.72e-06, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 9.54e-06, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":74.527293318,"data":"scene 1/300  11s\n"}
+,{"stream_name":"stdout","time":76.15325094,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":85.14653782,"data":"scene 2/300  22s\n"}
+,{"stream_name":"stdout","time":86.76382212,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":95.812026807,"data":"scene 3/300  32s\n"}
+,{"stream_name":"stdout","time":97.409003928,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":108.230925342,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":119.005686856,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":129.567150883,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":140.178956552,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":150.884483898,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":161.470533948,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.67e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":170.281897097,"data":"scene 10/300  107s\n"}
+,{"stream_name":"stdout","time":260.631344919,"data":"scene 20/300  197s\n"}
+,{"stream_name":"stdout","time":350.553032554,"data":"scene 30/300  287s\n"}
+,{"stream_name":"stdout","time":440.077191322,"data":"scene 40/300  376s\n"}
+,{"stream_name":"stdout","time":528.480902907,"data":"scene 50/300  465s\n"}
+,{"stream_name":"stdout","time":616.619045811,"data":"scene 60/300  553s\n"}
+,{"stream_name":"stdout","time":708.853401817,"data":"scene 70/300  645s\n"}
+,{"stream_name":"stdout","time":798.73524583,"data":"scene 80/300  735s\n"}
+,{"stream_name":"stdout","time":890.618418096,"data":"scene 90/300  827s\n"}
+,{"stream_name":"stdout","time":982.862586393,"data":"scene 100/300  919s\n"}
+,{"stream_name":"stdout","time":1074.01823598,"data":"scene 110/300  1010s\n"}
+,{"stream_name":"stdout","time":1163.847641808,"data":"scene 120/300  1100s\n"}
+,{"stream_name":"stdout","time":1252.016539431,"data":"scene 130/300  1188s\n"}
+,{"stream_name":"stdout","time":1340.433695962,"data":"scene 140/300  1277s\n"}
+,{"stream_name":"stdout","time":1428.054888944,"data":"scene 150/300  1364s\n"}
+,{"stream_name":"stdout","time":1515.757976859,"data":"scene 160/300  1452s\n"}
+,{"stream_name":"stdout","time":1606.840525113,"data":"scene 170/300  1543s\n"}
+,{"stream_name":"stdout","time":1697.711833064,"data":"scene 180/300  1634s\n"}
+,{"stream_name":"stdout","time":1787.920614097,"data":"scene 190/300  1724s\n"}
+,{"stream_name":"stdout","time":1876.691437631,"data":"scene 200/300  1813s\n"}
+,{"stream_name":"stdout","time":1964.732240194,"data":"scene 210/300  1901s\n"}
+,{"stream_name":"stdout","time":2052.533312107,"data":"scene 220/300  1989s\n"}
+,{"stream_name":"stdout","time":2140.049573447,"data":"scene 230/300  2076s\n"}
+,{"stream_name":"stdout","time":2227.738391864,"data":"scene 240/300  2164s\n"}
+,{"stream_name":"stdout","time":2315.408789398,"data":"scene 250/300  2252s\n"}
+,{"stream_name":"stdout","time":2404.097777089,"data":"scene 260/300  2340s\n"}
+,{"stream_name":"stdout","time":2495.385838097,"data":"scene 270/300  2432s\n"}
+,{"stream_name":"stdout","time":2585.936461312,"data":"scene 280/300  2522s\n"}
+,{"stream_name":"stdout","time":2677.1421807,"data":"scene 290/300  2614s\n"}
+,{"stream_name":"stdout","time":2766.619013605,"data":"scene 300/300  2703s\n"}
+,{"stream_name":"stdout","time":2766.731911132,"data":"identity {'I11_split': 3.0517578125e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.6702880859375e-05, 'I12_nomask': 0.0} finite True s/scene 9.0\n"}
+,{"stream_name":"stdout","time":2766.731936076,"data":"done /kaggle/working/out\n"}
+,{"stream_name":"stdout","time":2773.192071165,"data":"EXIT 0\n"}
+,{"stream_name":"stderr","time":2775.418524283,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2775.418558361,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2775.717646897,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2775.717674682,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2776.582995897,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2777.623281589,"data":"[NbConvertApp] Writing 343514 bytes to __results__.html\n"}
+]

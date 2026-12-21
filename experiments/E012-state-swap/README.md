@@ -51,3 +51,29 @@ E009 measured 10 s (0.8B) and 15 s (4B) per scene on a similar grid: about 1 h a
   so S3 will probably not apply to 4B. 4B has never been run with sw_other or a layer subset.
 - Smoke test before this was written: two dev scenes on a Mac GPU (0.8B); identities printed (all within limits) and the
   S0 line of the rules script (n = 2); no sw, R6 or layer value was read.
+
+## Results
+Test seeds 3600-3899, n = 300, Kaggle T4; summaries `results/qwen/E012/main_{08b,4b}/out/g12_summary.json`, rules by
+`scripts/e012_rules.py` into `results/qwen/E012/rules_{08b,4b}.json`. Strict accuracy, difference [95% CI].
+
+| Rule | 0.8B (float32) | pass | 4B (float16) |
+|---|---|---|---|
+| validity | largest identity 3.1e-5, all finite | valid | **I11_split 0.039 > 1e-3 limit: invalid as pre-registered** |
+| S0 reset costs | 0.87 -> 0.04, 0.84 [0.79, 0.88] | pass | 1.00 -> 0.03, 0.96 [0.94, 0.98] |
+| S1 unrelated state keeps | 0.87 -> 0.85, 0.02 [-0.01, 0.05] | pass | 1.00 -> 0.99, 0.00 [-0.01, 0.02] |
+| S2 swap + mask answers last | 0.77 | **fail** (< 0.80) | 1.00 |
+| S3 swap adds to mask | 0.77 vs mask alone 0.74, 0.04 [0.00, 0.07] | **fail** | not applicable (mask alone 0.98) |
+| S4 early layers carry | 0.87 -> 0.08, 0.79 [0.75, 0.84] | pass | 1.00 -> 0.17, 0.83 [0.79, 0.87] |
+| S5 other layers not needed | cost 0.03 [0.01, 0.05] | pass | cost 0.03 [0.02, 0.05] |
+| S6 predicative | reset cost 0.88, swap cost 0.05 [0.03, 0.08] | pass | reset 0.86, swap 0.00 |
+
+**Decision, 0.8B:** S0, S1, S4, S5, S6 pass. The second image needs an inherited state that has read an image, not the
+first image's content, and the early DeltaNet layers carry it. S2 and S3 fail: a state swap does not repair the last
+image beyond what the question mask does alone.
+
+**4B: invalid, no rule decided.** The failing identity compares one chunk with two chunks of the same tokens. That is a
+different computation route, like the plain forward (limit 0.10, observed 0.047), but I assigned it the same-route limit
+(1e-3) when writing this README. The identities that test the interventions themselves (no-op mix, own-state mix, no-op
+mask) are exactly 0. The limit is not changed here: reclassifying it is the human's decision. Numbers are reported as
+computed for that decision.
+
