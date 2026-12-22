@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E021"
+title: "What carries the order signal, and what must the inherited state have read?"
+description: "Recurrent matrices and convolution buffer reset separately; source states that read an image, a blank, text or delimiters; wider image positions; two text passages."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "Gate G21: five dev jobs at 0.8B and 4B"
+    executed: false
+    result_file: null
+    metric: "valid, c1"
+  - planned: "Test: twins 4B, NaturalBench 4B and 0.8B, passages 4B and 0.8B, 300 items each; rules T0, R0-R3"
+    executed: false
+    result_file: null
+    metric: "R0-R3"
+negative_results: []
+known_limitations:
+  - "Gate results are never paper numbers."

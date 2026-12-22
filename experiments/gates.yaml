@@ -251,3 +251,9 @@ gates:
     unlocks:
     - E020 test tier (300 items per run, two sizes)
     status: pending
+  G21:
+    title: State content and carrier - identities hold and the model follows "first"/"last" on images and passages (dev)
+    experiment: E021-state-content
+    unlocks:
+    - E021 test tier (300 items per job)
+    status: pending

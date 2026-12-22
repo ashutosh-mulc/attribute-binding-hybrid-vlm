@@ -1,0 +1,12 @@
+experiment: E021-state-content
+tier: gate
+gate: G21
+requires_gates: []
+scenes: "twin DEV 2000-2029 (also as passages), NaturalBench yes/no dev items from index 40"
+entry: code/qwen/g21.py
+args: ["--jobs", "twins:Qwen/Qwen3.5-4B:float16:dev:0:20,nb:Qwen/Qwen3.5-4B:float16:dev:40:20,text:Qwen/Qwen3.5-4B:float16:dev:0:20,nb:Qwen/Qwen3.5-0.8B:float32:dev:40:30,text:Qwen/Qwen3.5-0.8B:float32:dev:0:30", "--data", "/kaggle/input", "--route-n", "3"]
+kaggle:
+  slug: ab-e021-state-gate
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1", "pyarrow"]
+  datasets: ["scriech/ab-naturalbench-yn"]
