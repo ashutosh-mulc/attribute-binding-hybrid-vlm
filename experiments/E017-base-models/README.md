@@ -72,3 +72,19 @@ Same pass/fail pattern as the instruction-tuned 0.8B (E012). Reading fixed in ad
 mechanism is present after pre-training. Paired by scene, Base minus instruction-tuned is within 0.07 in strict accuracy
 in every first-image condition; its contrasts H are less than half as large (1.56 vs 3.64 usual).
 
+### Test tier, 4B-Base float16 (scenes 3600-3899, Kaggle T4, run ab-e017-base-4b, revision 6812f45)
+`results/qwen/E017/main_4b/out/g12_summary.json`; rules in `results/qwen/E017/rules_4b.json`, paired comparison in
+`results/qwen/E017/paired_4b.json`. Valid: identities <= 0.016 (float16, D17), every score finite.
+
+| Rule | Value [95% CI] | Pass |
+|---|---|---|
+| S0 reset costs | 1.00 -> 0.12, 0.88 [0.84, 0.91] | yes |
+| S1 another image's state keeps | 1.00, cost 0.00 [0.00, 0.00] | yes |
+| S2 state plus question mask restores the last image | 0.93 (limit 0.80) | yes |
+| S3 the state adds to the mask | does not apply (mask alone 0.89) | - |
+| S4 the first third of the layers carries it | 0.39, cost 0.61 [0.55, 0.66] | yes |
+| S5 the other layers are not needed | 1.00, cost 0.00 [0.00, 0.00] | yes |
+| S6 paraphrase | reset 1.00 -> 0.16, swap 1.00 | yes |
+
+Same pass/fail pattern as the instruction-tuned 4B (E012). Paired by scene, Base minus instruction-tuned on the
+first-image question is 0.00 in strict accuracy under the usual condition and +0.09 [0.06, 0.13] under the reset.

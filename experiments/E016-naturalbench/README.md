@@ -84,3 +84,16 @@ Valid: identities <= 4.6e-5 (D17), every score finite.
 The separation finding extends to real photos that do not look alike. After the reset pairing is below 0.5: the answer
 follows the last photo whichever photo is asked about (last-photo pairing stays 0.82).
 
+### Test tier, 4B float16 (500 items, Kaggle T4, run ab-e016-naturalbench-4b, revision 878826a)
+`results/qwen/E016/main_4b/out/g16_summary.json`, rules in `results/qwen/E016/rules_4b.json`. Valid: identities
+<= 0.063 (float16, D17 different route), every score finite.
+
+| Rule | Value [95% CI] | Verdict |
+|---|---|---|
+| N0 | alone pairing 0.982 (strict 0.65) | readable |
+| N1 | first-photo pairing 0.986 -> 0.082 after the reset, cost 0.904 [0.874, 0.932] | **costs** |
+| N2 | another photo's state 0.984, cost 0.002 [-0.008, 0.012] | **keeps** |
+| N3 | unrelated earlier photo, cost -0.004 [-0.018, 0.010] | no cost |
+| N4 | last photo with the other shown first 0.976 vs alone 0.982 | no capture |
+
+Same verdicts as 0.8B, with a larger reset cost.

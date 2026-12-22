@@ -31,3 +31,22 @@ reset -> other image's state): twins 4B 0.97 -> 0.00 -> 0.98; ColorSwap 4B 1.00 
 0.02 -> 0.80; NaturalBench 0.8B 0.84 -> 0.01 -> 0.84; twins 0.8B and 0.8B-Base 0.02 (W0 fails). Those values are
 exploratory. Only the two unseen runs, and later experiments on new items, confirm. The sensitivity / bias split was
 used first in `paper_v4_math` (R battery). Validity follows the parent experiment (D17).
+
+## Results (2026-12-23, the two runs unseen when the rules were written)
+`scripts/e019_rules.py` into `results/qwen/E019/unseen_4b.json`.
+
+| Run | Condition | both | sensitivity [95% CI] | ratio to usual [95% CI] | first bias |
+|---|---|---|---|---|---|
+| NaturalBench 4B (n=500) | usual | 0.97 | 6.30 [5.99, 6.65] | 1 | 0.45 |
+| | reset | 0.01 | -0.01 [-0.01, -0.00] | 0.00 [0.00, 0.00] | -0.58 |
+| | another image's state | 0.97 | 6.37 [6.05, 6.71] | 1.01 [1.00, 1.02] | 0.24 |
+| Twins 4B-Base (n=300) | usual | 0.76 | 3.03 [2.88, 3.18] | 1 | 2.06 |
+| | reset | 0.05 | 0.01 [-0.03, 0.04] | 0.00 [-0.01, 0.01] | -0.33 |
+| | another image's state | 0.78 | 3.08 [2.92, 3.23] | 1.01 [1.00, 1.03] | 1.90 |
+| | blank image's state | 0.55 | 1.38 [1.29, 1.47] | 0.45 [0.44, 0.47] | 1.04 |
+| | reset, first third of layers | 0.11 | 0.13 [0.10, 0.16] | 0.04 [0.03, 0.05] | 0.50 |
+| | reset, other layers | 0.67 | 2.03 [1.90, 2.16] | 0.67 [0.65, 0.68] | 1.45 |
+
+**W0, W1 and W2 pass on both unseen runs.** The prediction held. In words: with the usual state the answer moves with
+"first" and "last"; after the reset it does not move at all; the state left by another image moves it as much as the
+right one.

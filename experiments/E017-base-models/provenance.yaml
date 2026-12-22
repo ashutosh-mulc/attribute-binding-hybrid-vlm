@@ -10,8 +10,8 @@ planned_vs_executed:
     result_file: "results/qwen/E017/main_08b/out/g12_summary.json"
     metric: "S0-S6"
   - planned: "4B-Base float16, same scenes"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: "results/qwen/E017/main_4b/out/g12_summary.json"
     metric: "S0-S6"
 negative_results:
   - "0.8B-Base: S2 and S3 fail, as for the instruction-tuned 0.8B."

@@ -1,0 +1,86 @@
+[{"stream_name":"stderr","time":19.134436942,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":19.134495947,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.134501478,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.134505427,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":19.386646569,"data":"Tue Dec 22 20:05:03 2026       \n"}
+,{"stream_name":"stdout","time":19.386674594,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":19.386692557,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":19.386697155,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":19.386701212,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":19.386704821,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":19.386708972,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":19.386712587,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":19.418255704,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":19.418274223,"data":"| N/A   50C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":19.418286663,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":19.418289156,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":19.418291421,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":19.418294009,"data":"| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":19.418296302,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":19.418298546,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":19.418879007,"data":"\n"}
+,{"stream_name":"stdout","time":19.418886734,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":19.418890579,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":19.418894013,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":19.418897435,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":19.41890101,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":19.420462191,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":19.420474783,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stderr","time":35.110373616,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":85.210760161,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:39\u003c00:39, 39.71s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:46\u003c00:00, 20.46s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:46\u003c00:00, 23.35s/it]\n"}
+,{"stream_name":"stderr","time":90.535287285,"data":"\rLoading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/723 [00:01\u003c19:04,  1.58s/it]\rLoading weights:  21%|██        | 151/723 [00:01\u003c00:04, 124.24it/s]\rLoading weights:  33%|███▎      | 237/723 [00:02\u003c00:03, 128.05it/s]\rLoading weights:  40%|████      | 290/723 [00:02\u003c00:03, 124.97it/s]\rLoading weights:  45%|████▌     | 327/723 [00:03\u003c00:03, 116.95it/s]\rLoading weights:  49%|████▉     | 354/723 [00:03\u003c00:03, 113.38it/s]\rLoading weights:  52%|█████▏    | 376/723 [00:03\u003c00:03, 109.88it/s]\rLoading weights:  54%|█████▍    | 394/723 [00:03\u003c00:02, 111.53it/s]\rLoading weights:  57%|█████▋    | 410/723 [00:04\u003c00:03, 101.28it/s]\rLoading weights:  59%|█████▊    | 423/723 [00:04\u003c00:02, 100.81it/s]\rLoading weights:  68%|██████▊   | 490/723 [00:04\u003c00:01, 191.14it/s]\rLoading weights:  81%|████████▏ | 588/723 [00:04\u003c00:00, 334.85it/s]\rLoading weights:  94%|█████████▍| 681/723 [00:04\u003c00:00, 458.47it/s]\rLoading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 158.30it/s]\n"}
+,{"stream_name":"stderr","time":99.114314898,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stderr","time":99.191086167,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":102.500631768,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":115.927831963,"data":"scene 1/300  16s\n"}
+,{"stream_name":"stdout","time":118.318617753,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":131.675736645,"data":"scene 2/300  32s\n"}
+,{"stream_name":"stdout","time":134.069105798,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":147.388144565,"data":"scene 3/300  48s\n"}
+,{"stream_name":"stdout","time":149.735670843,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":165.291484189,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":180.754928359,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":196.330814205,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":211.871934046,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":227.32900248,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":242.716851944,"data":"identities {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":255.751653701,"data":"scene 10/300  156s\n"}
+,{"stream_name":"stdout","time":388.414124475,"data":"scene 20/300  289s\n"}
+,{"stream_name":"stdout","time":520.94388182,"data":"scene 30/300  421s\n"}
+,{"stream_name":"stdout","time":653.351939661,"data":"scene 40/300  554s\n"}
+,{"stream_name":"stdout","time":785.806119567,"data":"scene 50/300  686s\n"}
+,{"stream_name":"stdout","time":918.34545434,"data":"scene 60/300  819s\n"}
+,{"stream_name":"stdout","time":1050.97335757,"data":"scene 70/300  951s\n"}
+,{"stream_name":"stdout","time":1182.994305281,"data":"scene 80/300  1084s\n"}
+,{"stream_name":"stdout","time":1314.691045006,"data":"scene 90/300  1215s\n"}
+,{"stream_name":"stdout","time":1447.171699383,"data":"scene 100/300  1348s\n"}
+,{"stream_name":"stdout","time":1578.581556681,"data":"scene 110/300  1479s\n"}
+,{"stream_name":"stdout","time":1710.071425924,"data":"scene 120/300  1611s\n"}
+,{"stream_name":"stdout","time":1841.642759614,"data":"scene 130/300  1742s\n"}
+,{"stream_name":"stdout","time":1973.477408961,"data":"scene 140/300  1874s\n"}
+,{"stream_name":"stdout","time":2104.766956799,"data":"scene 150/300  2005s\n"}
+,{"stream_name":"stdout","time":2235.457678119,"data":"scene 160/300  2136s\n"}
+,{"stream_name":"stdout","time":2366.249762039,"data":"scene 170/300  2267s\n"}
+,{"stream_name":"stdout","time":2497.217077622,"data":"scene 180/300  2398s\n"}
+,{"stream_name":"stdout","time":2627.838188156,"data":"scene 190/300  2528s\n"}
+,{"stream_name":"stdout","time":2758.317592311,"data":"scene 200/300  2659s\n"}
+,{"stream_name":"stdout","time":2889.193523166,"data":"scene 210/300  2790s\n"}
+,{"stream_name":"stdout","time":3019.288813184,"data":"scene 220/300  2920s\n"}
+,{"stream_name":"stdout","time":3149.019040164,"data":"scene 230/300  3050s\n"}
+,{"stream_name":"stdout","time":3279.07516782,"data":"scene 240/300  3180s\n"}
+,{"stream_name":"stdout","time":3409.711256013,"data":"scene 250/300  3310s\n"}
+,{"stream_name":"stdout","time":3540.119215762,"data":"scene 260/300  3441s\n"}
+,{"stream_name":"stdout","time":3670.660680798,"data":"scene 270/300  3571s\n"}
+,{"stream_name":"stdout","time":3800.564304345,"data":"scene 280/300  3701s\n"}
+,{"stream_name":"stdout","time":3930.465384161,"data":"scene 290/300  3831s\n"}
+,{"stream_name":"stdout","time":4060.108427902,"data":"scene 300/300  3961s\n"}
+,{"stream_name":"stdout","time":4060.209782533,"data":"identity {'I11_split': 0.015625, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.015625, 'I12_nomask': 0.0} finite True s/scene 13.2\n"}
+,{"stream_name":"stdout","time":4060.209806166,"data":"done /kaggle/working/out\n"}
+,{"stream_name":"stdout","time":4064.843418952,"data":"EXIT 0\n"}
+,{"stream_name":"stderr","time":4066.926699025,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4066.926724598,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4067.174987944,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4067.175008679,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4067.938977515,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4068.865417358,"data":"[NbConvertApp] Writing 347889 bytes to __results__.html\n"}
+]

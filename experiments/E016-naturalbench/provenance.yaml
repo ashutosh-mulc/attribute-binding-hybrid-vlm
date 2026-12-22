@@ -10,8 +10,8 @@ planned_vs_executed:
     result_file: "results/qwen/E016/main_08b/out/g16_summary.json"
     metric: "N0-N4"
   - planned: "4B float16, same items"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: "results/qwen/E016/main_4b/out/g16_summary.json"
     metric: "N0-N4"
 negative_results:
   - "0.8B: no cost of an unrelated earlier photo (N3) and no capture by the other photo shown first (N4)."

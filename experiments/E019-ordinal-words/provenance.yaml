@@ -1,0 +1,15 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E019"
+title: "Do 'first' and 'last' still select an image after the reset?"
+description: "Second set of rules (W0-W2) on the saved scores of E016 4B and E017 4B-Base: both arms of an item scored together."
+repro_lock: null
+repro_lock_reason: "No model run of its own; numpy analysis of Kaggle runs."
+planned_vs_executed:
+  - planned: "W0-W2 on E016 4B and E017 4B-Base, unseen when the rules were written"
+    executed: true
+    result_file: "results/qwen/E019/unseen_4b.json"
+    metric: "both, sensitivity ratio"
+negative_results:
+  - "Exploratory, not confirmed: on twins the 0.8B models ignore the wording (both 0.02), so W0 fails there."
+known_limitations:
+  - "Thresholds chosen from earlier test runs; only the two unseen runs confirm."
