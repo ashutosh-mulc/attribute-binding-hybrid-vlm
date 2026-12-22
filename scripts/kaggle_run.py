@@ -88,7 +88,7 @@ def push(cfg_path):
     else:
         sh(["uv", "run", "-q", "--no-project", "--with", "pyyaml", "--", "python", "scripts/gate_ledger.py",
             "check", cfg_path])
-    dirty = sh(["git", "status", "--porcelain", "--", *SHIP])
+    dirty = sh(["git", "status", "--porcelain", "--untracked-files=no", "--", *SHIP])  # untracked files are never shipped
     if dirty.strip():
         sys.exit(f"uncommitted changes in shipped code:\n{dirty}")
     rev = sh(["git", "rev-parse", "HEAD"]).strip()
