@@ -65,3 +65,24 @@ images pre-resized to 448 px; the local loader gives pixel-identical images from
 loader now searches the data folder recursively, so it finds the Kaggle mount; nothing else changed. The copy is to be
 deleted after the run.
 
+### 4B, float16 (all 300 test items, Kaggle T4, run ab-e014-colorswap-4b, revision 10259b3)
+`results/qwen/E014/main_4b/out/g13_summary.json`, rules `results/qwen/E014/rules_4b.json`.
+
+**Validity as pre-registered: invalid**, for the same reason as E012 4B: `scripts/e014_rules.py` lists the split
+identity (one chunk vs two) with the same-route limit 1e-3, and 4B float16 gives 0.047. The human reclassified that
+identity as different-route (limit 0.10) for E012 on 2026-12-22; under that classification this run is valid
+(split 0.047, plain forward 0.063, the intervention identities exactly 0). Applying it here awaits the human's
+confirmation. Numbers as computed:
+
+| Rule | Value | Pass |
+|---|---|---|
+| T0 single image: pairing / strict | 1.00 / 0.95 | yes |
+| T1 rewind, first-image answer | 0.95 -> 0.01, 0.95 [0.92, 0.97] | yes |
+| T2 another item's image state | 0.95 -> 0.94, 0.01 [-0.01, 0.03] | yes |
+| T3 twin first captures the last-image answer | 0.95 (no capture) | **no** (expected for 4B in the pre-registration) |
+| T4 question hidden from the first image | 0.97 | yes |
+| T5 cost of an unrelated first image | -0.01 [-0.03, 0.01] | yes |
+
+Logged: pair rw 0.61, rw_R6 0.95, sw_other 0.94; harm usual H 14.05 vs alone 6.25 (margins grow, decisions unchanged,
+as on the synthetic scenes).
+

@@ -1,0 +1,352 @@
+[{"stream_name":"stderr","time":20.136736368,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":20.136800498,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.13680887,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.136813565,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":20.393518276000002,"data":"Tue Dec 22 06:20:59 2026       \n"}
+,{"stream_name":"stdout","time":20.39357094,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":20.393578699,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":20.39358309,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":20.393588583,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":20.393594018,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":20.393599501,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":20.393605026,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":20.424605797,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":20.424626376,"data":"| N/A   42C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":20.424630903,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":20.424636253,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":20.424641416,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":20.424646786,"data":"| N/A   41C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":20.424651927,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":20.424657401,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":20.425411144999998,"data":"\n"}
+,{"stream_name":"stdout","time":20.425419392,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":20.425424435,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":20.42542965,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":20.425435041,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":20.425440453,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":20.426873161,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":20.426889887,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stderr","time":40.182328605,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":89.505193354,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:45\u003c00:45, 45.52s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:45\u003c00:00, 22.76s/it]\n"}
+,{"stream_name":"stderr","time":94.563193621,"data":"\rLoading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/723 [00:01\u003c19:54,  1.65s/it]\rLoading weights:  23%|██▎       | 167/723 [00:01\u003c00:04, 130.65it/s]\rLoading weights:  35%|███▍      | 250/723 [00:02\u003c00:03, 129.84it/s]\rLoading weights:  42%|████▏     | 301/723 [00:02\u003c00:03, 125.11it/s]\rLoading weights:  47%|████▋     | 337/723 [00:03\u003c00:03, 119.45it/s]\rLoading weights:  50%|█████     | 364/723 [00:03\u003c00:03, 111.89it/s]\rLoading weights:  53%|█████▎    | 385/723 [00:03\u003c00:02, 116.61it/s]\rLoading weights:  56%|█████▌    | 404/723 [00:03\u003c00:02, 122.65it/s]\rLoading weights:  58%|█████▊    | 422/723 [00:03\u003c00:02, 114.34it/s]\rLoading weights:  71%|███████▏  | 516/723 [00:04\u003c00:00, 239.22it/s]\rLoading weights:  84%|████████▍ | 610/723 [00:04\u003c00:00, 362.69it/s]\rLoading weights:  98%|█████████▊| 706/723 [00:04\u003c00:00, 475.24it/s]\rLoading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 166.93it/s]\n"}
+,{"stream_name":"stderr","time":540.732696385,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stderr","time":541.423362442,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":544.877689085,"data":"identities {'I11_split': 0.0, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":555.518785485,"data":"item 1/300  22s\n"}
+,{"stream_name":"stdout","time":558.939821655,"data":"identities {'I11_split': 0.0, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":569.729442847,"data":"item 2/300  36s\n"}
+,{"stream_name":"stdout","time":573.23003857,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":584.221611407,"data":"item 3/300  51s\n"}
+,{"stream_name":"stdout","time":587.799816319,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":598.848862357,"data":"item 4/300  65s\n"}
+,{"stream_name":"stdout","time":602.401214042,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":613.344049632,"data":"item 5/300  80s\n"}
+,{"stream_name":"stdout","time":616.850183481,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":627.770382717,"data":"item 6/300  94s\n"}
+,{"stream_name":"stdout","time":631.264567633,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":642.130987093,"data":"item 7/300  109s\n"}
+,{"stream_name":"stdout","time":645.628269497,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":656.55217286,"data":"item 8/300  123s\n"}
+,{"stream_name":"stdout","time":660.0912933,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":671.161602811,"data":"item 9/300  138s\n"}
+,{"stream_name":"stdout","time":674.689451226,"data":"identities {'I11_split': 0.046875, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 0.0625, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":685.610167518,"data":"item 10/300  152s\n"}
+,{"stream_name":"stdout","time":696.835422369,"data":"item 11/300  163s\n"}
+,{"stream_name":"stdout","time":708.085226025,"data":"item 12/300  175s\n"}
+,{"stream_name":"stdout","time":719.293810277,"data":"item 13/300  186s\n"}
+,{"stream_name":"stdout","time":730.503109472,"data":"item 14/300  197s\n"}
+,{"stream_name":"stdout","time":741.761617898,"data":"item 15/300  208s\n"}
+,{"stream_name":"stdout","time":753.049358484,"data":"item 16/300  220s\n"}
+,{"stream_name":"stdout","time":764.483761805,"data":"item 17/300  231s\n"}
+,{"stream_name":"stdout","time":775.855772137,"data":"item 18/300  242s\n"}
+,{"stream_name":"stdout","time":787.179244888,"data":"item 19/300  254s\n"}
+,{"stream_name":"stdout","time":798.514042322,"data":"item 20/300  265s\n"}
+,{"stream_name":"stdout","time":809.815028868,"data":"item 21/300  276s\n"}
+,{"stream_name":"stdout","time":821.220077726,"data":"item 22/300  288s\n"}
+,{"stream_name":"stdout","time":832.521684246,"data":"item 23/300  299s\n"}
+,{"stream_name":"stdout","time":843.867646503,"data":"item 24/300  310s\n"}
+,{"stream_name":"stdout","time":855.146955933,"data":"item 25/300  322s\n"}
+,{"stream_name":"stdout","time":866.481444976,"data":"item 26/300  333s\n"}
+,{"stream_name":"stdout","time":877.87931982,"data":"item 27/300  344s\n"}
+,{"stream_name":"stdout","time":889.232153966,"data":"item 28/300  356s\n"}
+,{"stream_name":"stdout","time":900.615341401,"data":"item 29/300  367s\n"}
+,{"stream_name":"stdout","time":911.994332028,"data":"item 30/300  378s\n"}
+,{"stream_name":"stdout","time":923.503133436,"data":"item 31/300  390s\n"}
+,{"stream_name":"stdout","time":934.863043952,"data":"item 32/300  401s\n"}
+,{"stream_name":"stdout","time":946.29076254,"data":"item 33/300  413s\n"}
+,{"stream_name":"stdout","time":957.613966016,"data":"item 34/300  424s\n"}
+,{"stream_name":"stdout","time":968.975565075,"data":"item 35/300  435s\n"}
+,{"stream_name":"stdout","time":980.361459446,"data":"item 36/300  447s\n"}
+,{"stream_name":"stdout","time":991.911138614,"data":"item 37/300  458s\n"}
+,{"stream_name":"stdout","time":1003.179921926,"data":"item 38/300  470s\n"}
+,{"stream_name":"stdout","time":1014.373690494,"data":"item 39/300  481s\n"}
+,{"stream_name":"stdout","time":1025.603780557,"data":"item 40/300  492s\n"}
+,{"stream_name":"stdout","time":1036.779490813,"data":"item 41/300  503s\n"}
+,{"stream_name":"stdout","time":1048.016253295,"data":"item 42/300  514s\n"}
+,{"stream_name":"stdout","time":1059.236912298,"data":"item 43/300  526s\n"}
+,{"stream_name":"stdout","time":1070.379179272,"data":"item 44/300  537s\n"}
+,{"stream_name":"stdout","time":1081.619469872,"data":"item 45/300  548s\n"}
+,{"stream_name":"stdout","time":1092.810463642,"data":"item 46/300  559s\n"}
+,{"stream_name":"stdout","time":1104.066113058,"data":"item 47/300  571s\n"}
+,{"stream_name":"stdout","time":1115.553917186,"data":"item 48/300  582s\n"}
+,{"stream_name":"stdout","time":1127.237833262,"data":"item 49/300  594s\n"}
+,{"stream_name":"stdout","time":1138.847892791,"data":"item 50/300  605s\n"}
+,{"stream_name":"stdout","time":1150.489154699,"data":"item 51/300  617s\n"}
+,{"stream_name":"stdout","time":1162.088382839,"data":"item 52/300  629s\n"}
+,{"stream_name":"stdout","time":1173.663793393,"data":"item 53/300  640s\n"}
+,{"stream_name":"stdout","time":1185.189643757,"data":"item 54/300  652s\n"}
+,{"stream_name":"stdout","time":1196.69944837,"data":"item 55/300  663s\n"}
+,{"stream_name":"stdout","time":1208.04551197,"data":"item 56/300  675s\n"}
+,{"stream_name":"stdout","time":1219.606375587,"data":"item 57/300  686s\n"}
+,{"stream_name":"stdout","time":1231.316492052,"data":"item 58/300  698s\n"}
+,{"stream_name":"stdout","time":1243.019359077,"data":"item 59/300  709s\n"}
+,{"stream_name":"stdout","time":1254.649782166,"data":"item 60/300  721s\n"}
+,{"stream_name":"stdout","time":1266.244218528,"data":"item 61/300  733s\n"}
+,{"stream_name":"stdout","time":1277.869935536,"data":"item 62/300  744s\n"}
+,{"stream_name":"stdout","time":1289.215004816,"data":"item 63/300  756s\n"}
+,{"stream_name":"stdout","time":1300.693605861,"data":"item 64/300  767s\n"}
+,{"stream_name":"stdout","time":1312.16337736,"data":"item 65/300  779s\n"}
+,{"stream_name":"stdout","time":1323.567766524,"data":"item 66/300  790s\n"}
+,{"stream_name":"stdout","time":1334.929579942,"data":"item 67/300  801s\n"}
+,{"stream_name":"stdout","time":1346.414284907,"data":"item 68/300  813s\n"}
+,{"stream_name":"stdout","time":1357.921380586,"data":"item 69/300  824s\n"}
+,{"stream_name":"stdout","time":1369.355002885,"data":"item 70/300  836s\n"}
+,{"stream_name":"stdout","time":1380.805153326,"data":"item 71/300  847s\n"}
+,{"stream_name":"stdout","time":1392.288068703,"data":"item 72/300  859s\n"}
+,{"stream_name":"stdout","time":1403.672038469,"data":"item 73/300  870s\n"}
+,{"stream_name":"stdout","time":1415.097951203,"data":"item 74/300  882s\n"}
+,{"stream_name":"stdout","time":1426.522324408,"data":"item 75/300  893s\n"}
+,{"stream_name":"stdout","time":1437.90615222,"data":"item 76/300  904s\n"}
+,{"stream_name":"stdout","time":1449.430913898,"data":"item 77/300  916s\n"}
+,{"stream_name":"stdout","time":1460.771433938,"data":"item 78/300  927s\n"}
+,{"stream_name":"stdout","time":1472.177244346,"data":"item 79/300  939s\n"}
+,{"stream_name":"stdout","time":1483.497296694,"data":"item 80/300  950s\n"}
+,{"stream_name":"stdout","time":1494.976467419,"data":"item 81/300  961s\n"}
+,{"stream_name":"stdout","time":1506.284584353,"data":"item 82/300  973s\n"}
+,{"stream_name":"stdout","time":1517.610658528,"data":"item 83/300  984s\n"}
+,{"stream_name":"stdout","time":1528.968103825,"data":"item 84/300  995s\n"}
+,{"stream_name":"stdout","time":1540.355637172,"data":"item 85/300  1007s\n"}
+,{"stream_name":"stdout","time":1551.783644802,"data":"item 86/300  1018s\n"}
+,{"stream_name":"stdout","time":1563.213947655,"data":"item 87/300  1030s\n"}
+,{"stream_name":"stdout","time":1574.636453762,"data":"item 88/300  1041s\n"}
+,{"stream_name":"stdout","time":1586.288245857,"data":"item 89/300  1053s\n"}
+,{"stream_name":"stdout","time":1597.726114546,"data":"item 90/300  1064s\n"}
+,{"stream_name":"stdout","time":1609.076896318,"data":"item 91/300  1076s\n"}
+,{"stream_name":"stdout","time":1620.498863918,"data":"item 92/300  1087s\n"}
+,{"stream_name":"stdout","time":1631.921453877,"data":"item 93/300  1098s\n"}
+,{"stream_name":"stdout","time":1643.292060304,"data":"item 94/300  1110s\n"}
+,{"stream_name":"stdout","time":1654.624017762,"data":"item 95/300  1121s\n"}
+,{"stream_name":"stdout","time":1665.905701154,"data":"item 96/300  1132s\n"}
+,{"stream_name":"stdout","time":1677.173390443,"data":"item 97/300  1144s\n"}
+,{"stream_name":"stdout","time":1688.516767789,"data":"item 98/300  1155s\n"}
+,{"stream_name":"stdout","time":1699.701651949,"data":"item 99/300  1166s\n"}
+,{"stream_name":"stdout","time":1711.033171941,"data":"item 100/300  1178s\n"}
+,{"stream_name":"stdout","time":1722.412647161,"data":"item 101/300  1189s\n"}
+,{"stream_name":"stdout","time":1733.666954266,"data":"item 102/300  1200s\n"}
+,{"stream_name":"stdout","time":1744.987802815,"data":"item 103/300  1211s\n"}
+,{"stream_name":"stdout","time":1756.372246121,"data":"item 104/300  1223s\n"}
+,{"stream_name":"stdout","time":1767.71006077,"data":"item 105/300  1234s\n"}
+,{"stream_name":"stdout","time":1779.028378013,"data":"item 106/300  1246s\n"}
+,{"stream_name":"stdout","time":1790.336252597,"data":"item 107/300  1257s\n"}
+,{"stream_name":"stdout","time":1801.669716058,"data":"item 108/300  1268s\n"}
+,{"stream_name":"stdout","time":1813.028878685,"data":"item 109/300  1280s\n"}
+,{"stream_name":"stdout","time":1824.300475134,"data":"item 110/300  1291s\n"}
+,{"stream_name":"stdout","time":1835.60772099,"data":"item 111/300  1302s\n"}
+,{"stream_name":"stdout","time":1846.890142748,"data":"item 112/300  1313s\n"}
+,{"stream_name":"stdout","time":1858.261193633,"data":"item 113/300  1325s\n"}
+,{"stream_name":"stdout","time":1869.560858526,"data":"item 114/300  1336s\n"}
+,{"stream_name":"stdout","time":1880.892336585,"data":"item 115/300  1347s\n"}
+,{"stream_name":"stdout","time":1892.196177173,"data":"item 116/300  1359s\n"}
+,{"stream_name":"stdout","time":1903.5359679,"data":"item 117/300  1370s\n"}
+,{"stream_name":"stdout","time":1915.029594999,"data":"item 118/300  1382s\n"}
+,{"stream_name":"stdout","time":1926.285421624,"data":"item 119/300  1393s\n"}
+,{"stream_name":"stdout","time":1937.532212072,"data":"item 120/300  1404s\n"}
+,{"stream_name":"stdout","time":1948.870424425,"data":"item 121/300  1415s\n"}
+,{"stream_name":"stdout","time":1960.226810422,"data":"item 122/300  1427s\n"}
+,{"stream_name":"stdout","time":1971.547203735,"data":"item 123/300  1438s\n"}
+,{"stream_name":"stdout","time":1982.883561615,"data":"item 124/300  1449s\n"}
+,{"stream_name":"stdout","time":1994.043324203,"data":"item 125/300  1461s\n"}
+,{"stream_name":"stdout","time":2005.3178223,"data":"item 126/300  1472s\n"}
+,{"stream_name":"stdout","time":2016.638187655,"data":"item 127/300  1483s\n"}
+,{"stream_name":"stdout","time":2027.876253449,"data":"item 128/300  1494s\n"}
+,{"stream_name":"stdout","time":2039.159269177,"data":"item 129/300  1506s\n"}
+,{"stream_name":"stdout","time":2050.355410293,"data":"item 130/300  1517s\n"}
+,{"stream_name":"stdout","time":2061.822308803,"data":"item 131/300  1528s\n"}
+,{"stream_name":"stdout","time":2073.140489089,"data":"item 132/300  1540s\n"}
+,{"stream_name":"stdout","time":2084.391507541,"data":"item 133/300  1551s\n"}
+,{"stream_name":"stdout","time":2095.698189687,"data":"item 134/300  1562s\n"}
+,{"stream_name":"stdout","time":2107.03292259,"data":"item 135/300  1574s\n"}
+,{"stream_name":"stdout","time":2118.47981692,"data":"item 136/300  1585s\n"}
+,{"stream_name":"stdout","time":2129.733443014,"data":"item 137/300  1596s\n"}
+,{"stream_name":"stdout","time":2141.09507294,"data":"item 138/300  1608s\n"}
+,{"stream_name":"stdout","time":2152.444813831,"data":"item 139/300  1619s\n"}
+,{"stream_name":"stdout","time":2163.750770011,"data":"item 140/300  1630s\n"}
+,{"stream_name":"stdout","time":2175.100487923,"data":"item 141/300  1642s\n"}
+,{"stream_name":"stdout","time":2186.381318162,"data":"item 142/300  1653s\n"}
+,{"stream_name":"stdout","time":2197.704216114,"data":"item 143/300  1664s\n"}
+,{"stream_name":"stdout","time":2208.9860302,"data":"item 144/300  1675s\n"}
+,{"stream_name":"stdout","time":2220.329214749,"data":"item 145/300  1687s\n"}
+,{"stream_name":"stdout","time":2231.751121782,"data":"item 146/300  1698s\n"}
+,{"stream_name":"stdout","time":2243.069126722,"data":"item 147/300  1710s\n"}
+,{"stream_name":"stdout","time":2254.3845951,"data":"item 148/300  1721s\n"}
+,{"stream_name":"stdout","time":2265.809728808,"data":"item 149/300  1732s\n"}
+,{"stream_name":"stdout","time":2277.195111481,"data":"item 150/300  1744s\n"}
+,{"stream_name":"stdout","time":2288.518745934,"data":"item 151/300  1755s\n"}
+,{"stream_name":"stdout","time":2299.763742364,"data":"item 152/300  1766s\n"}
+,{"stream_name":"stdout","time":2311.161327146,"data":"item 153/300  1778s\n"}
+,{"stream_name":"stdout","time":2322.419098989,"data":"item 154/300  1789s\n"}
+,{"stream_name":"stdout","time":2333.784337997,"data":"item 155/300  1800s\n"}
+,{"stream_name":"stdout","time":2345.107646135,"data":"item 156/300  1812s\n"}
+,{"stream_name":"stdout","time":2356.44808689,"data":"item 157/300  1823s\n"}
+,{"stream_name":"stdout","time":2367.765147028,"data":"item 158/300  1834s\n"}
+,{"stream_name":"stdout","time":2379.084128308,"data":"item 159/300  1846s\n"}
+,{"stream_name":"stdout","time":2390.351879594,"data":"item 160/300  1857s\n"}
+,{"stream_name":"stdout","time":2401.644634382,"data":"item 161/300  1868s\n"}
+,{"stream_name":"stdout","time":2412.851988453,"data":"item 162/300  1879s\n"}
+,{"stream_name":"stdout","time":2424.162141656,"data":"item 163/300  1891s\n"}
+,{"stream_name":"stdout","time":2435.529419736,"data":"item 164/300  1902s\n"}
+,{"stream_name":"stdout","time":2447.014875388,"data":"item 165/300  1913s\n"}
+,{"stream_name":"stdout","time":2458.323244531,"data":"item 166/300  1925s\n"}
+,{"stream_name":"stdout","time":2469.757109148,"data":"item 167/300  1936s\n"}
+,{"stream_name":"stdout","time":2481.352438814,"data":"item 168/300  1948s\n"}
+,{"stream_name":"stdout","time":2493.139141194,"data":"item 169/300  1960s\n"}
+,{"stream_name":"stdout","time":2504.706044148,"data":"item 170/300  1971s\n"}
+,{"stream_name":"stdout","time":2516.287779281,"data":"item 171/300  1983s\n"}
+,{"stream_name":"stdout","time":2527.995735489,"data":"item 172/300  1994s\n"}
+,{"stream_name":"stdout","time":2539.595329143,"data":"item 173/300  2006s\n"}
+,{"stream_name":"stdout","time":2551.020753714,"data":"item 174/300  2018s\n"}
+,{"stream_name":"stdout","time":2562.494502804,"data":"item 175/300  2029s\n"}
+,{"stream_name":"stdout","time":2573.992399264,"data":"item 176/300  2040s\n"}
+,{"stream_name":"stdout","time":2585.41853648,"data":"item 177/300  2052s\n"}
+,{"stream_name":"stdout","time":2596.760977257,"data":"item 178/300  2063s\n"}
+,{"stream_name":"stdout","time":2608.20774332,"data":"item 179/300  2075s\n"}
+,{"stream_name":"stdout","time":2619.690355899,"data":"item 180/300  2086s\n"}
+,{"stream_name":"stdout","time":2631.078340736,"data":"item 181/300  2098s\n"}
+,{"stream_name":"stdout","time":2642.597968521,"data":"item 182/300  2109s\n"}
+,{"stream_name":"stdout","time":2653.942120084,"data":"item 183/300  2120s\n"}
+,{"stream_name":"stdout","time":2665.224094044,"data":"item 184/300  2132s\n"}
+,{"stream_name":"stdout","time":2676.472492505,"data":"item 185/300  2143s\n"}
+,{"stream_name":"stdout","time":2687.857943334,"data":"item 186/300  2154s\n"}
+,{"stream_name":"stdout","time":2699.246164335,"data":"item 187/300  2166s\n"}
+,{"stream_name":"stdout","time":2710.6389961,"data":"item 188/300  2177s\n"}
+,{"stream_name":"stdout","time":2722.137627941,"data":"item 189/300  2189s\n"}
+,{"stream_name":"stdout","time":2733.562730388,"data":"item 190/300  2200s\n"}
+,{"stream_name":"stdout","time":2744.910464288,"data":"item 191/300  2211s\n"}
+,{"stream_name":"stdout","time":2756.26718642,"data":"item 192/300  2223s\n"}
+,{"stream_name":"stdout","time":2767.590276556,"data":"item 193/300  2234s\n"}
+,{"stream_name":"stdout","time":2778.880600587,"data":"item 194/300  2245s\n"}
+,{"stream_name":"stdout","time":2790.170427719,"data":"item 195/300  2257s\n"}
+,{"stream_name":"stdout","time":2801.678100443,"data":"item 196/300  2268s\n"}
+,{"stream_name":"stdout","time":2812.989250392,"data":"item 197/300  2279s\n"}
+,{"stream_name":"stdout","time":2824.226849987,"data":"item 198/300  2291s\n"}
+,{"stream_name":"stdout","time":2835.48827198,"data":"item 199/300  2302s\n"}
+,{"stream_name":"stdout","time":2846.840593032,"data":"item 200/300  2313s\n"}
+,{"stream_name":"stdout","time":2858.390045945,"data":"item 201/300  2325s\n"}
+,{"stream_name":"stdout","time":2869.91749097,"data":"item 202/300  2336s\n"}
+,{"stream_name":"stdout","time":2881.164778446,"data":"item 203/300  2348s\n"}
+,{"stream_name":"stdout","time":2892.48250363,"data":"item 204/300  2359s\n"}
+,{"stream_name":"stdout","time":2903.802283657,"data":"item 205/300  2370s\n"}
+,{"stream_name":"stdout","time":2915.072806332,"data":"item 206/300  2382s\n"}
+,{"stream_name":"stdout","time":2926.456125338,"data":"item 207/300  2393s\n"}
+,{"stream_name":"stdout","time":2937.769464702,"data":"item 208/300  2404s\n"}
+,{"stream_name":"stdout","time":2949.089541678,"data":"item 209/300  2416s\n"}
+,{"stream_name":"stdout","time":2960.463932068,"data":"item 210/300  2427s\n"}
+,{"stream_name":"stdout","time":2971.867741698,"data":"item 211/300  2438s\n"}
+,{"stream_name":"stdout","time":2983.21145285,"data":"item 212/300  2450s\n"}
+,{"stream_name":"stdout","time":2994.602368098,"data":"item 213/300  2461s\n"}
+,{"stream_name":"stdout","time":3005.906215513,"data":"item 214/300  2472s\n"}
+,{"stream_name":"stdout","time":3017.147297141,"data":"item 215/300  2484s\n"}
+,{"stream_name":"stdout","time":3028.477024558,"data":"item 216/300  2495s\n"}
+,{"stream_name":"stdout","time":3039.794689303,"data":"item 217/300  2506s\n"}
+,{"stream_name":"stdout","time":3051.248067064,"data":"item 218/300  2518s\n"}
+,{"stream_name":"stdout","time":3062.58558077,"data":"item 219/300  2529s\n"}
+,{"stream_name":"stdout","time":3073.902665902,"data":"item 220/300  2540s\n"}
+,{"stream_name":"stdout","time":3085.305680063,"data":"item 221/300  2552s\n"}
+,{"stream_name":"stdout","time":3096.689088814,"data":"item 222/300  2563s\n"}
+,{"stream_name":"stdout","time":3108.037286859,"data":"item 223/300  2575s\n"}
+,{"stream_name":"stdout","time":3119.470446468,"data":"item 224/300  2586s\n"}
+,{"stream_name":"stdout","time":3130.791060324,"data":"item 225/300  2597s\n"}
+,{"stream_name":"stdout","time":3142.144271634,"data":"item 226/300  2609s\n"}
+,{"stream_name":"stdout","time":3153.575666716,"data":"item 227/300  2620s\n"}
+,{"stream_name":"stdout","time":3165.074431578,"data":"item 228/300  2632s\n"}
+,{"stream_name":"stdout","time":3176.34583149,"data":"item 229/300  2643s\n"}
+,{"stream_name":"stdout","time":3187.689771492,"data":"item 230/300  2654s\n"}
+,{"stream_name":"stdout","time":3198.981604853,"data":"item 231/300  2665s\n"}
+,{"stream_name":"stdout","time":3210.348160199,"data":"item 232/300  2677s\n"}
+,{"stream_name":"stdout","time":3221.758439246,"data":"item 233/300  2688s\n"}
+,{"stream_name":"stdout","time":3233.119472851,"data":"item 234/300  2700s\n"}
+,{"stream_name":"stdout","time":3244.456995966,"data":"item 235/300  2711s\n"}
+,{"stream_name":"stdout","time":3255.715088962,"data":"item 236/300  2722s\n"}
+,{"stream_name":"stdout","time":3267.022244486,"data":"item 237/300  2734s\n"}
+,{"stream_name":"stdout","time":3278.599774727,"data":"item 238/300  2745s\n"}
+,{"stream_name":"stdout","time":3289.983329825,"data":"item 239/300  2756s\n"}
+,{"stream_name":"stdout","time":3301.381730875,"data":"item 240/300  2768s\n"}
+,{"stream_name":"stdout","time":3312.73961778,"data":"item 241/300  2779s\n"}
+,{"stream_name":"stdout","time":3323.99665215,"data":"item 242/300  2790s\n"}
+,{"stream_name":"stdout","time":3335.304634374,"data":"item 243/300  2802s\n"}
+,{"stream_name":"stdout","time":3346.608849118,"data":"item 244/300  2813s\n"}
+,{"stream_name":"stdout","time":3357.918894583,"data":"item 245/300  2824s\n"}
+,{"stream_name":"stdout","time":3369.326843058,"data":"item 246/300  2836s\n"}
+,{"stream_name":"stdout","time":3380.654931688,"data":"item 247/300  2847s\n"}
+,{"stream_name":"stdout","time":3392.014078,"data":"item 248/300  2858s\n"}
+,{"stream_name":"stdout","time":3403.458526029,"data":"item 249/300  2870s\n"}
+,{"stream_name":"stdout","time":3414.86741239,"data":"item 250/300  2881s\n"}
+,{"stream_name":"stdout","time":3426.36673107,"data":"item 251/300  2893s\n"}
+,{"stream_name":"stdout","time":3437.81688595,"data":"item 252/300  2904s\n"}
+,{"stream_name":"stdout","time":3449.115629202,"data":"item 253/300  2916s\n"}
+,{"stream_name":"stdout","time":3460.457602511,"data":"item 254/300  2927s\n"}
+,{"stream_name":"stdout","time":3471.879188902,"data":"item 255/300  2938s\n"}
+,{"stream_name":"stdout","time":3483.185120369,"data":"item 256/300  2950s\n"}
+,{"stream_name":"stdout","time":3494.693279373,"data":"item 257/300  2961s\n"}
+,{"stream_name":"stdout","time":3506.114670536,"data":"item 258/300  2973s\n"}
+,{"stream_name":"stdout","time":3517.482281864,"data":"item 259/300  2984s\n"}
+,{"stream_name":"stdout","time":3528.935044191,"data":"item 260/300  2995s\n"}
+,{"stream_name":"stdout","time":3540.44320185,"data":"item 261/300  3007s\n"}
+,{"stream_name":"stdout","time":3551.767054502,"data":"item 262/300  3018s\n"}
+,{"stream_name":"stdout","time":3563.118632758,"data":"item 263/300  3030s\n"}
+,{"stream_name":"stdout","time":3574.365710588,"data":"item 264/300  3041s\n"}
+,{"stream_name":"stdout","time":3585.692030071,"data":"item 265/300  3052s\n"}
+,{"stream_name":"stdout","time":3597.03175506,"data":"item 266/300  3064s\n"}
+,{"stream_name":"stdout","time":3608.351480594,"data":"item 267/300  3075s\n"}
+,{"stream_name":"stdout","time":3619.636593409,"data":"item 268/300  3086s\n"}
+,{"stream_name":"stdout","time":3630.942493407,"data":"item 269/300  3097s\n"}
+,{"stream_name":"stdout","time":3642.441830113,"data":"item 270/300  3109s\n"}
+,{"stream_name":"stdout","time":3653.750879593,"data":"item 271/300  3120s\n"}
+,{"stream_name":"stdout","time":3665.018631276,"data":"item 272/300  3131s\n"}
+,{"stream_name":"stdout","time":3676.34570163,"data":"item 273/300  3143s\n"}
+,{"stream_name":"stdout","time":3687.627546306,"data":"item 274/300  3154s\n"}
+,{"stream_name":"stdout","time":3698.919070058,"data":"item 275/300  3165s\n"}
+,{"stream_name":"stdout","time":3710.237890135,"data":"item 276/300  3177s\n"}
+,{"stream_name":"stdout","time":3721.490975678,"data":"item 277/300  3188s\n"}
+,{"stream_name":"stdout","time":3732.79436243,"data":"item 278/300  3199s\n"}
+,{"stream_name":"stdout","time":3744.067730649,"data":"item 279/300  3211s\n"}
+,{"stream_name":"stdout","time":3755.290891668,"data":"item 280/300  3222s\n"}
+,{"stream_name":"stdout","time":3766.550149023,"data":"item 281/300  3233s\n"}
+,{"stream_name":"stdout","time":3777.831813192,"data":"item 282/300  3244s\n"}
+,{"stream_name":"stdout","time":3789.201398691,"data":"item 283/300  3256s\n"}
+,{"stream_name":"stdout","time":3800.591195161,"data":"item 284/300  3267s\n"}
+,{"stream_name":"stdout","time":3811.825276203,"data":"item 285/300  3278s\n"}
+,{"stream_name":"stdout","time":3823.148634357,"data":"item 286/300  3290s\n"}
+,{"stream_name":"stdout","time":3834.340234223,"data":"item 287/300  3301s\n"}
+,{"stream_name":"stdout","time":3845.581951985,"data":"item 288/300  3312s\n"}
+,{"stream_name":"stdout","time":3856.905446745,"data":"item 289/300  3323s\n"}
+,{"stream_name":"stdout","time":3868.286260197,"data":"item 290/300  3335s\n"}
+,{"stream_name":"stdout","time":3879.6606552,"data":"item 291/300  3346s\n"}
+,{"stream_name":"stdout","time":3890.980546462,"data":"item 292/300  3357s\n"}
+,{"stream_name":"stdout","time":3902.324014247,"data":"item 293/300  3369s\n"}
+,{"stream_name":"stdout","time":3913.541940141,"data":"item 294/300  3380s\n"}
+,{"stream_name":"stdout","time":3924.894149639,"data":"item 295/300  3391s\n"}
+,{"stream_name":"stdout","time":3936.171644438,"data":"item 296/300  3403s\n"}
+,{"stream_name":"stdout","time":3947.488737313,"data":"item 297/300  3414s\n"}
+,{"stream_name":"stdout","time":3958.861723575,"data":"item 298/300  3425s\n"}
+,{"stream_name":"stdout","time":3970.190794828,"data":"item 299/300  3437s\n"}
+,{"stream_name":"stdout","time":3981.473605916,"data":"item 300/300  3448s\n"}
+,{"stream_name":"stdout","time":3981.547606186,"data":"done /kaggle/working/out\n"}
+,{"stream_name":"stdout","time":3988.246088766,"data":"EXIT 0\n"}
+,{"stream_name":"stderr","time":3990.567247675,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3990.567292975,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3990.880414896,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3990.880439491,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3991.789987086,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3992.870470822,"data":"[NbConvertApp] Writing 345089 bytes to __results__.html\n"}
+]

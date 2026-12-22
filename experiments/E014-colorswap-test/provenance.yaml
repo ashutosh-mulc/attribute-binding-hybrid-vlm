@@ -10,9 +10,11 @@ planned_vs_executed:
     result_file: "results/qwen/E014/main_08b/g13_summary.json"
     metric: "T0-T5"
   - planned: "4B float16, same items"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: "results/qwen/E014/main_4b/out/g13_summary.json"
     metric: "T0-T5"
-negative_results: []
+negative_results:
+  - "4B: T3 fails (a twin shown first does not capture the last-image answer at 4B), as anticipated in the pre-registration."
+  - "4B run invalid as pre-registered on the split identity (0.047 > 1e-3); valid under the different-route reclassification approved for E012, pending confirmation for E014."
 known_limitations:
   - "Images are diffusion-generated, not photographs; thresholds set from the train-split gate; 0.8B only so far."
