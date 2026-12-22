@@ -1,0 +1,35 @@
+# E017: Does the separation come from pre-training or from instruction tuning? (Qwen3.5 Base models; gate G17)
+
+_Pre-registered 2026-12-22, before any Base-model run. Do not edit the sections above "Results" after a run exists._
+
+## Question
+E012 found in the instruction-tuned Qwen3.5-0.8B and 4B that a later image needs an inherited state that has read an
+image, carried by the early DeltaNet layers. Do the pre-trained checkpoints (`Qwen/Qwen3.5-0.8B-Base`, `-4B-Base`, same
+architecture, same chat template in their tokenizer config) behave the same? If yes, the mechanism is learned in
+pre-training; if not, post-training creates it.
+
+## Setup
+`code/qwen/g12.py` unchanged (the E012 grid: reset, unrelated-image state, blank-image state, early/rest layer rewinds,
+question mask, predicative captions). Kaggle T4; 0.8B-Base float32, 4B-Base float16.
+
+## Gate G17 (dev seeds 2100-2149, 50 scenes, 0.8B-Base)
+| Check | Pass |
+|---|---|
+| valid | identities within DECISIONS.md D17, every score finite |
+| c1 the Base model answers about the first image | recall usual strict >= 0.60 |
+G17 passes iff valid and c1. It checks only that yes/no scoring works for a pre-trained model. Logged: everything else.
+On fail: (human) — the Base model does not follow the yes/no format; the comparison would need another scoring method.
+
+## Test tier (after G17): test seeds 3600-3899, both Base sizes
+The same 300 scenes as E012, so each Base model is compared scene by scene with its instruction-tuned version.
+Rules S0-S6 of E012, unchanged (scripts/e012_rules.py). Logged, not decided: for every condition, the paired difference
+in strict accuracy, Base minus instruction-tuned, with 95% bootstrap intervals.
+Reading: S0, S1 and S4 pass for a Base model -> the mechanism is present after pre-training.
+
+## Cost
+Gate about 15 min; test about 1 h (0.8B-Base) and 1.5 h (4B-Base).
+
+## Disclosure
+Hypotheses and thresholds come from the instruction-tuned results (E009, E012). Nothing was run on a Base model before
+this was written. The test scenes are the E012 scenes, reused on purpose for the paired comparison; no choice for the
+Base models was tuned on them.

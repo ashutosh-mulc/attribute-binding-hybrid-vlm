@@ -228,3 +228,9 @@ gates:
     unlocks:
     - NaturalBench test tier (500 items), both sizes
     status: pending
+  G17:
+    title: Qwen3.5-0.8B-Base answers yes/no about the first image (dev 2100-2149) - yes/no scoring works for a Base model
+    experiment: E017-base-models
+    unlocks:
+    - Base-model test tier (both sizes, E012 scenes)
+    status: pending

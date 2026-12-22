@@ -1,0 +1,13 @@
+experiment: E017-base-models
+tier: gate
+gate: G17
+requires_gates: []
+model: Qwen/Qwen3.5-0.8B-Base
+dtype: float32
+scenes: "dev[100:150] = seeds 2100-2149"
+entry: code/qwen/g12.py
+args: ["--model", "Qwen/Qwen3.5-0.8B-Base", "--dtype", "float32", "--split", "dev", "--start", "100", "--n", "50", "--route-n", "5"]
+kaggle:
+  slug: ab-e017-base-gate
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1"]
