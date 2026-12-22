@@ -80,10 +80,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3.5-0.8B")
     ap.add_argument("--dtype", default="float32")
-    ap.add_argument("--device", default="mps")
-    ap.add_argument("--start", type=int, default=100, help="index into the dev seeds 2000-2149")
+    ap.add_argument("--device", default="cuda", help="E015 dev ran with --device mps")
+    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--start", type=int, default=100, help="index into the split's seeds (dev 2000-2149, test 3000-3899)")
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--route-n", type=int, default=1)
+    ap.add_argument("--readme", default="experiments/E015-order-swap/README.md", help="pre-registration, hashed")
     ap.add_argument("--smoke", action="store_true", help="print identities and timing only")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -91,16 +93,16 @@ def main():
     H = hz.Harness(a.model, a.dtype, a.device)
     R = Runner(H)
     P = Probe(H, R)
-    ids = scenes.DEV[a.start:a.start + a.n]
+    ids = (scenes.DEV if a.split == "dev" else scenes.TEST)[a.start:a.start + a.n]
     assert len(ids) == a.n, (len(ids), a.n)
     root = os.path.join(HERE, "..", "..")
 
     def sha(p):
         p = os.path.join(root, p)
         return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else None
-    res = {"model": a.model, "dtype": a.dtype, "device": a.device, "split": "dev", "scene_ids": ids,
+    res = {"model": a.model, "dtype": a.dtype, "device": a.device, "split": a.split, "scene_ids": ids,
            "env": hz.env_info(__file__), "sha256": {"g15.py": sha("code/qwen/g15.py"), "g10.py": sha("code/qwen/g10.py"),
-                                                    "README": sha("experiments/E015-order-swap/README.md")}}
+                                                    "README": sha(a.readme)}}
     S = collections.defaultdict(list)
     ident = {}
     t0 = time.time()
@@ -146,8 +148,9 @@ def main():
         print(f"scene {k + 1}/{len(ids)}  {time.time() - t0:.0f}s", flush=True)
     res["timing_s"] = time.time() - t0
     res["identity"] = ident
-    res["identity_ok"] = bool(all(v <= LIM15[k.rsplit("_", 1)[0] if k.rsplit("_", 1)[1] in ("U", "L") else k]
-                                  for k, v in ident.items()))
+    # float32 limits of E015; other dtypes are judged from the raw values by the rules script (D17, DECISIONS.md)
+    res["identity_ok"] = (bool(all(v <= LIM15[k.rsplit("_", 1)[0] if k.rsplit("_", 1)[1] in ("U", "L") else k]
+                                   for k, v in ident.items())) if a.dtype == "float32" else None)
     res["finite"] = bool(all(np.all(np.isfinite(np.asarray(v, float))) for v in S.values()))
     if a.smoke:
         print(json.dumps({"identity_ok": res["identity_ok"], "finite": res["finite"], "n_conditions": len(S),

@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E018"
+title: "Order swap on test scenes: do 'first' and 'last' follow the inherited DeltaNet states or the positions?"
+description: "Test tier of E015 (Qwen3.5-0.8B float32 and Qwen3.5-4B float16, Kaggle T4, test seeds 3600-3899): the first image processed from an unrelated image's DeltaNet state and the second from the clean state, token order, positions and attention cache unchanged."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script from a committed bundle)."
+planned_vs_executed:
+  - planned: "0.8B float32, test seeds 3600-3899 (n=300), recall and pair arms, formats U and L, variants usual/rw/markP/swap: code/qwen/g15.py; rules V, O0-O3 by scripts/e018_rules.py"
+    executed: false
+    result_file: null
+    metric: "Reading from O1 (recall U W1 swap) and O2 (pair U W1 swap)"
+  - planned: "4B float16, same scenes and conditions"
+    executed: false
+    result_file: null
+    metric: "Reading from O1 and O2; O3 decides whether the pair arm speaks to the meaning of 'last'"
+negative_results: []
+known_limitations:
+  - "One unrelated image per scene as the marking state; synthetic two-shape scenes; test scenes already used by E012 and E017 in other conditions."
