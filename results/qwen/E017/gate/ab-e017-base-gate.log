@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":17.800105204,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":17.8001628,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.800169076,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":17.800173573,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":18.049859772,"data":"Tue Dec 22 13:11:22 2026       \n"}
+,{"stream_name":"stdout","time":18.049910293,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":18.049915681,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":18.049919324,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":18.049922798,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":18.049926123,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":18.049929493,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":18.049932917,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":18.08080671,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":18.080833632,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":18.08083998,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":18.080845029,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":18.080849784,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":18.080854625,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":18.080858935,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":18.080863335,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":18.081345119,"data":"\n"}
+,{"stream_name":"stdout","time":18.081353677,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":18.081358442,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":18.081363016,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":18.081367194,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":18.081371189,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":18.082757606,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":18.082770139,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stderr","time":34.161645611,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.915438094,"data":"\rLoading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/473 [00:00\u003c06:22,  1.23it/s]\rLoading weights:  80%|███████▉  | 377/473 [00:00\u003c00:00, 563.92it/s]\rLoading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 475.33it/s]\n"}
+,{"stream_name":"stderr","time":57.024974508,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":57.026018586,"data":"  File \"/kaggle/working/src/code/qwen/g12.py\", line 151, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":57.026037124,"data":"    main()\n"}
+,{"stream_name":"stderr","time":57.026040618,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":57.026043693,"data":"  File \"/kaggle/working/src/code/qwen/g12.py\", line 103, in main\n"}
+,{"stream_name":"stderr","time":57.026046885,"data":"    Nblank = img_state(P, blank, H.features([blank])[0])\n"}
+,{"stream_name":"stderr","time":57.026050018,"data":"  File \"/kaggle/working/src/code/qwen/g11.py\", line 58, in img_state\n"}
+,{"stream_name":"stderr","time":57.026053043,"data":"    enc = encode(H, [img], 'Does the input show \"x\"? Please answer yes or no.', False)\n"}
+,{"stream_name":"stderr","time":57.02605618,"data":"  File \"/kaggle/working/src/code/qwen/g10.py\", line 60, in encode\n"}
+,{"stream_name":"stderr","time":57.026059116,"data":"    txt = H.proc.apply_chat_template([{\"role\": \"user\", \"content\": content}], tokenize=False,\n"}
+,{"stream_name":"stderr","time":57.026062373,"data":"                                     add_generation_prompt=True, enable_thinking=False, **kw)\n"}
+,{"stream_name":"stderr","time":57.026065358,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py\", line 2472, in apply_chat_template\n"}
+,{"stream_name":"stderr","time":57.02606854,"data":"    chat_template = self._resolve_chat_template(chat_template)\n"}
+,{"stream_name":"stderr","time":57.026071429,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/processing_utils.py\", line 2276, in _resolve_chat_template\n"}
+,{"stream_name":"stderr","time":57.026074535,"data":"    raise ValueError(\"Cannot use apply_chat_template because this processor does not have a chat template.\")\n"}
+,{"stream_name":"stderr","time":57.026077665,"data":"ValueError: Cannot use apply_chat_template because this processor does not have a chat template.\n"}
+,{"stream_name":"stdout","time":61.952966862,"data":"EXIT 1\n"}
+,{"stream_name":"stderr","time":64.072324523,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":64.072370855,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":64.303968291,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":64.30399744,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":65.118221999,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":66.037728429,"data":"[NbConvertApp] Writing 345868 bytes to __results__.html\n"}
+]

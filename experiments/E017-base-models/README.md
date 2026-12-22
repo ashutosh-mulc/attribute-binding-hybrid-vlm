@@ -33,3 +33,12 @@ Gate about 15 min; test about 1 h (0.8B-Base) and 1.5 h (4B-Base).
 Hypotheses and thresholds come from the instruction-tuned results (E009, E012). Nothing was run on a Base model before
 this was written. The test scenes are the E012 scenes, reused on purpose for the paired comparison; no choice for the
 Base models was tuned on them.
+
+## Results
+### Launch note (2026-12-22)
+The first gate launch (revision 57abef7) stopped after 57 s, before any score: the Base repos have no
+`chat_template.jinja`, so the processor had no chat template. Their tokenizer config carries one, identical character for
+character to the instruction-tuned model's template of the same size (checked for 0.8B and 4B). `harness.py` now falls
+back to the tokenizer's template when the processor has none; instruction-tuned models are unaffected (they have the
+file). Relaunched unchanged otherwise.
+

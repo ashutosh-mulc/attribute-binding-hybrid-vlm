@@ -25,6 +25,8 @@ class Harness:
         self.name, self.device = name, device
         self.dtype = getattr(torch, dtype)
         self.proc = AutoProcessor.from_pretrained(name)
+        if getattr(self.proc, "chat_template", None) is None:  # Base repos keep the template only in tokenizer_config
+            self.proc.chat_template = self.proc.tokenizer.chat_template  # identical to the instruct template (E017)
         attn = {"": "sdpa", "text_config": "eager", "vision_config": "sdpa"}
         self.model = AutoModelForImageTextToText.from_pretrained(
             name, dtype=self.dtype, attn_implementation=attn).to(device).eval()
