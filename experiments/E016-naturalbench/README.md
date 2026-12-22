@@ -54,3 +54,18 @@ About 10 s per item at 0.8B and 15 s at 4B: gate 20 min; test 1.5 h + 2 h.
 Nothing was scored on NaturalBench before this was written. Read before writing: the dataset card, answer patterns,
 question endings, how many questions refer to "the image", and image sizes of the first 40 items; no image was viewed.
 The thresholds follow the ColorSwap results in spirit but use pairing, chosen for the reason above before any output.
+
+## Results
+### Gate G16 (dev, 100 items, 0.8B float32, Kaggle T4, run ab-e016-naturalbench-gate, revision 7d7f4e7)
+`results/qwen/E016/gate/out/g16_summary.json`, computed by `scripts/e016_rules.py` into `results/qwen/E016/gate.json`.
+Valid: identities <= 3.8e-5 (D17), every score finite; 763 s.
+
+| Check | Value | Pass |
+|---|---|---|
+| c1 single photo: pairing | 0.90 (strict 0.40) | yes |
+| c2 first photo, other second: pairing | 0.89 (strict 0.42) | yes |
+
+**Decision: G16 passed.** Logged (dev, not evidence): reset of the inherited state, first-photo pairing 0.89 -> 0.21
+(0.68 [0.56, 0.79]; strict 0.42 -> 0.00), another photo's state 0.85; unrelated earlier photo: no cost (-0.01); the
+other photo shown first does not capture the last-photo answer (pair pairing 0.88 vs alone 0.90).
+

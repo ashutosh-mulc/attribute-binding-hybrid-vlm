@@ -222,14 +222,20 @@ gates:
     decided_by: agent
     decided: '2026-12-22'
   G16:
-    title: NaturalBench yes/no (dev 100, 0.8B) - the model matches single photos to questions and answers about the
-      first of two photos
+    title: NaturalBench yes/no (dev 100, 0.8B) - the model matches single photos to questions and answers
+      about the first of two photos
     experiment: E016-naturalbench
     unlocks:
     - NaturalBench test tier (500 items), both sizes
-    status: pending
+    status: passed
+    evidence: results/qwen/E016/gate.json
+    note: 'NaturalBench yes/no dev n=100, 0.8B fp32, Kaggle. alone pairing 0.90; recall usual pairing
+      0.89; logged: reset 0.89 -> 0.21, other photo''s state 0.85, no harm, no capture.'
+    decided_by: agent
+    decided: '2026-12-22'
   G17:
-    title: Qwen3.5-0.8B-Base answers yes/no about the first image (dev 2100-2149) - yes/no scoring works for a Base model
+    title: Qwen3.5-0.8B-Base answers yes/no about the first image (dev 2100-2149) - yes/no scoring works
+      for a Base model
     experiment: E017-base-models
     unlocks:
     - Base-model test tier (both sizes, E012 scenes)
