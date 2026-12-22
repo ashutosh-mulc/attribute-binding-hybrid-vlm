@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E020"
+title: "Independent block prefill in a hybrid decoder, and a one-state repair"
+description: "Image blocks processed without each other (state and attention), as position-independent caching would; ordinal and content questions; one generic DeltaNet state as repair."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "Gate G20: 0.8B NaturalBench dev 30, 4B NaturalBench dev 20, 4B twins dev 20"
+    executed: false
+    result_file: null
+    metric: "valid, c1, c2"
+  - planned: "Test: 0.8B and 4B NaturalBench fresh 300, 4B twins 300 (seeds 4000-4299); rules F0-F7"
+    executed: false
+    result_file: null
+    metric: "F0-F7"
+negative_results: []
+known_limitations:
+  - "Gate results are never paper numbers."

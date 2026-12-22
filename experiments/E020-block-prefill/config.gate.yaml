@@ -1,0 +1,12 @@
+experiment: E020-block-prefill
+tier: gate
+gate: G20
+requires_gates: []
+scenes: "NaturalBench yes/no dev from index 10 (30 items at 0.8B, 20 at 4B); twin scenes DEV 2000-2019 at 4B"
+entry: code/qwen/g20.py
+args: ["--jobs", "Qwen/Qwen3.5-0.8B:float32:nb:dev:10:30:15,Qwen/Qwen3.5-4B:float16:nb:dev:10:20:10,Qwen/Qwen3.5-4B:float16:twins:dev:0:20:10", "--data", "/kaggle/input", "--route-n", "3"]
+kaggle:
+  slug: ab-e020-block-gate
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1", "pyarrow"]
+  datasets: ["scriech/ab-naturalbench-yn"]

@@ -245,3 +245,9 @@ gates:
       state 0.86, first-third rewind 0.18, rest 0.88.'
     decided_by: agent
     decided: '2026-12-22'
+  G20:
+    title: Independent block prefill (position-independent image blocks) - the full pass resolves order words and reads content, identities hold (dev)
+    experiment: E020-block-prefill
+    unlocks:
+    - E020 test tier (300 items per run, two sizes)
+    status: pending
