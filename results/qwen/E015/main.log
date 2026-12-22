@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:   0%|          | 1/473 [00:01<13:00,  1.65s/it]Loading weights: 100%|██████████| 473/473 [00:01<00:00, 284.82it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I10_split_U': 0.0, 'I10_noop_U': 0.0, 'I10_plain_U': 1.717e-05, 'I10_split_L': 1.717e-05, 'I10_noop_L': 1.717e-05, 'I10_plain_L': 2.289e-05, 'I15_c0split': 2.48e-05}
+scene 1/50  26s
+scene 2/50  47s
+scene 3/50  67s
+scene 4/50  86s
+scene 5/50  107s
+scene 6/50  127s
+scene 7/50  148s
+scene 8/50  168s
+scene 9/50  189s
+scene 10/50  209s
+scene 11/50  229s
+scene 12/50  250s
+scene 13/50  275s
+scene 14/50  297s
+scene 15/50  321s
+scene 16/50  346s
+scene 17/50  370s
+scene 18/50  402s
+scene 19/50  426s
+scene 20/50  448s
+scene 21/50  469s
+scene 22/50  490s
+scene 23/50  513s
+scene 24/50  539s
+scene 25/50  567s
+scene 26/50  596s
+scene 27/50  624s
+scene 28/50  653s
+scene 29/50  682s
+scene 30/50  711s
+scene 31/50  735s
+scene 32/50  762s
+scene 33/50  785s
+scene 34/50  812s
+scene 35/50  841s
+scene 36/50  865s
+scene 37/50  889s
+scene 38/50  913s
+scene 39/50  938s
+scene 40/50  964s
+scene 41/50  989s
+scene 42/50  1011s
+scene 43/50  1033s
+scene 44/50  1056s
+scene 45/50  1080s
+scene 46/50  1102s
+scene 47/50  1126s
+scene 48/50  1152s
+scene 49/50  1177s
+scene 50/50  1212s
+done results/qwen/E015/main
