@@ -15,6 +15,6 @@ planned_vs_executed:
     metric: "T0-T5"
 negative_results:
   - "4B: T3 fails (a twin shown first does not capture the last-image answer at 4B), as anticipated in the pre-registration."
-  - "4B run invalid as pre-registered on the split identity (0.047 > 1e-3); valid under the different-route reclassification approved for E012, pending confirmation for E014."
+  - "4B run invalid as pre-registered on the split identity (0.047 > 1e-3); valid under DECISIONS.md D17 (different-route classification, applied to all experiments)."
 known_limitations:
   - "Images are diffusion-generated, not photographs; thresholds set from the train-split gate; 0.8B only so far."

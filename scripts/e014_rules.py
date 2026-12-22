@@ -13,7 +13,8 @@ sh = json.load(open(sys.argv[2]))
 assert sh["split"] == "test" and len(sh["ids"]) == 300
 S = sh["scores"]
 same, plain = (1e-4, 1e-3) if sh["dtype"] == "float32" else (1e-3, 0.10)
-valid = bool(sh["finite"] and all(v <= (plain if k == "I11_plain" else same) for k, v in sh["identity"].items()))
+CROSS = {"I11_plain", "I11_split"}  # different-route identities (DECISIONS.md D17)
+valid = bool(sh["finite"] and all(v <= (plain if k in CROSS else same) for k, v in sh["identity"].items()))
 dec = lambda k, m="strict": metrics.decisions(np.asarray(S[k], float))[m].astype(float)
 
 

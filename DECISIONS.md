@@ -158,3 +158,17 @@
   paper_v3/make_tables.py). The method subsection on cache swap and object-cell probe is switched off until E008.
 - E009 (experiments/E009-separates) pre-registers N1-N5 on unused test seeds 3300-3599; not launched. E008 (dev-only
   findings) is not yet written; its script changes in code/qwen/g1*.py and g3.py are uncommitted and unverified.
+
+## 2026-12-22 D17. One rule for consistency checks (identities), applied to every experiment
+- Same-route identities (the two sides run the same kernels: no-op state mix, own-state mix, no-op mask, delimiter
+  scaling with lambda 1) must agree to 1e-4 in float32 and 1e-3 in float16. Different-route identities (the two sides
+  run different kernels or chunkings: one chunk vs two chunks, chunked vs the plain forward, all routes closed vs the
+  position shift) must agree to 1e-3 in float32 and 0.10 in float16.
+- The split identity (one chunk vs two chunks of the same tokens) was listed as same-route in E012, E013 and E014. It is
+  different-route. The human approved the reclassification for E012 (2026-12-22) and asked that it be applied
+  consistently across all experiments if harmless. It is harmless: in float32 every split identity is <= 6.1e-5 (inside
+  both limits); in float16 the 4B values (0.039 E012, 0.047 E014) match earlier different-route float16 values (0.031,
+  0.055); the intervention identities are exactly 0; no rule outcome is near enough to the margin to change.
+- Applied in scripts/e012_rules.py, e013_gate.py, e014_rules.py. g10.py, g11.py and g15.py compute float32 validity
+  only (Mac runs) and pass under either classification; a float16 run of g15.py (E015 at 4B) must use this rule.
+- The paper states the rule once in its consistency-check table.

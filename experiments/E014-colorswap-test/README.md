@@ -86,3 +86,6 @@ confirmation. Numbers as computed:
 Logged: pair rw 0.61, rw_R6 0.95, sw_other 0.94; harm usual H 14.05 vs alone 6.25 (margins grow, decisions unchanged,
 as on the synthetic scenes).
 
+**Decision, 4B (2026-12-22):** valid under DECISIONS.md D17 (the split identity is different-route; the human asked that
+the E012 reclassification be applied consistently). T0, T1, T2, T4, T5 pass; T3 fails, as anticipated.
+

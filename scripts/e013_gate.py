@@ -12,7 +12,8 @@ import metrics  # noqa: E402
 sh = json.load(open(sys.argv[2]))
 S = sh["scores"]
 dec = lambda k, m: metrics.decisions(np.asarray(S[k], float))[m].astype(float)
-valid = bool(sh["finite"] and all(v <= (1e-3 if k == "I11_plain" else 1e-4) for k, v in sh["identity"].items()))
+CROSS = {"I11_plain", "I11_split"}  # different-route identities (DECISIONS.md D17); float32 only here
+valid = bool(sh["finite"] and all(v <= (1e-3 if k in CROSS else 1e-4) for k, v in sh["identity"].items()))
 u, r = dec("recall|usual", "strict"), dec("recall|rw", "strict")
 cost, lo, hi = metrics.boot(lambda a, b: np.mean(a - b), u, r)
 g = {"n": len(sh["ids"]), "valid": valid, "identity": sh["identity"],
