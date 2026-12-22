@@ -14,7 +14,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code", "qwen"))
 import metrics  # noqa: E402
 
-LIMITS = {"float32": (1e-4, 1e-3), "float16": (1e-3, 0.10)}  # (same route, plain forward)
+LIMITS = {"float32": (1e-4, 1e-3), "float16": (1e-3, 0.10)}  # (same route, different route)
+# Different-route identities. I11_split was listed as same-route when E012 was pre-registered; the human reclassified it
+# after the run (2026-12-22, README "Amendment"), because one chunk vs two chunks runs different kernel paths.
+CROSS = {"I11_plain", "I11_split"}
 
 
 def strict(S, key):
@@ -30,7 +33,7 @@ def diff(S, a, b):
 def compute(sh):
     S = sh["scores"]
     same, plain = LIMITS[sh["dtype"]]
-    valid = bool(sh["finite"] and all(v <= (plain if k == "I11_plain" else same) for k, v in sh["identity"].items()))
+    valid = bool(sh["finite"] and all(v <= (plain if k in CROSS else same) for k, v in sh["identity"].items()))
     g = {"model": sh["model"], "n": len(sh["scene_ids"]), "valid": valid, "identity": sh["identity"]}
     r = lambda a, b: diff(S, a, b)
     rw = r("recall|prenominal|usual", "recall|prenominal|rw")

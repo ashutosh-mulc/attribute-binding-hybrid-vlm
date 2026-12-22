@@ -77,3 +77,16 @@ different computation route, like the plain forward (limit 0.10, observed 0.047)
 mask) are exactly 0. The limit is not changed here: reclassifying it is the human's decision. Numbers are reported as
 computed for that decision.
 
+## Amendment after the run (human decision, 2026-12-22)
+The split identity (I11_split: one chunk vs two chunks of the same tokens) runs different kernel paths, so it belongs
+with the different-route identities, whose float16 limit is 0.10 (as I5 in E007 and I11_plain here); it had been
+listed with the same-route ones (1e-3). The human approved the reclassification after seeing the run. Evidence that no
+outcome depends on it: the 0.8B float32 value is 3.1e-5; the 4B value 0.039 matches earlier float16 different-route
+values (0.031 in G9, 0.055 in E007); the identities of the interventions themselves are exactly 0; and in every rule's
+conditions at most 10 of 300 scenes have a strict margin within 0.05 of zero, too few to change any outcome.
+`scripts/e012_rules.py` was changed accordingly; the 0.8B outcome is unchanged.
+
+**Decision, 4B (valid after the amendment):** S0, S1, S2, S4, S5, S6 pass; S3 does not apply (mask alone 0.98).
+The pattern of 0.8B holds: an unrelated image's state keeps the first-image answer (1.00 -> 0.99), the reset destroys
+it (0.03), and the first third of the layers carries it (rewinding only them: 0.17; only the rest: 0.96).
+

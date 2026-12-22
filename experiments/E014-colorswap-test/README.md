@@ -59,3 +59,9 @@ image_source sdxl n 149 usual 0.84 rw 0.00 sw_other 0.83
 
 **Decision (0.8B): all rules pass.** 4B not run (pending the human's decision on uploading the data to Kaggle).
 
+### 4B launch note (2026-12-22, before the 4B run)
+The human approved running 4B on Kaggle from a private copy of the 300 test items (`scriech/ab-colorswap-test-448`,
+images pre-resized to 448 px; the local loader gives pixel-identical images from it: max difference 0). `g13.py`'s
+loader now searches the data folder recursively, so it finds the Kaggle mount; nothing else changed. The copy is to be
+deleted after the run.
+

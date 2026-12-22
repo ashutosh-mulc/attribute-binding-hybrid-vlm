@@ -105,7 +105,7 @@ def push(cfg_path):
     meta = {"id": f"{user}/{k['slug']}", "title": k["slug"], "code_file": "run.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_tpu": False,
             "enable_internet": True, "machine_shape": k.get("machine_shape", "NvidiaTeslaT4"),
-            "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}
+            "dataset_sources": list(k.get("datasets", [])), "competition_sources": [], "kernel_sources": [], "model_sources": []}
     with open(os.path.join(d, "kernel-metadata.json"), "w") as f:
         json.dump(meta, f, indent=1)
     print(f"revision {rev[:10]}, bundle {len(tgz)} bytes, kernel {k['slug']}")

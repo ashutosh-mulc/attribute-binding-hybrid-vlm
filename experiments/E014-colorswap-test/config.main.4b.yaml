@@ -1,0 +1,13 @@
+experiment: E014-colorswap-test
+tier: main
+requires_gates: [G9, G13]
+model: Qwen/Qwen3.5-4B
+dtype: float16
+scenes: "ColorSwap test, all 300 items (private Kaggle copy scriech/ab-colorswap-test-448, images pre-resized to 448 px, pixel-identical to the local loader)"
+entry: code/qwen/g13.py
+args: ["--model", "Qwen/Qwen3.5-4B", "--dtype", "float16", "--device", "cuda", "--data", "/kaggle/input", "--split", "test", "--n", "300", "--route-n", "10"]
+kaggle:
+  slug: ab-e014-colorswap-4b
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1", "pyarrow"]
+  datasets: ["scriech/ab-colorswap-test-448"]

@@ -1,7 +1,7 @@
 {
  "model": "Qwen/Qwen3.5-4B",
  "n": 300,
- "valid": false,
+ "valid": true,
  "identity": {
   "I11_split": 0.0390625,
   "I11_noop": 0.0,

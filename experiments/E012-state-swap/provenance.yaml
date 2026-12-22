@@ -15,6 +15,6 @@ planned_vs_executed:
     metric: "S0-S6"
 negative_results:
   - "0.8B: S2 and S3 failed (state swap does not repair the last image beyond the question mask)."
-  - "4B run invalid as pre-registered: split-chunk identity 0.039 above the 1e-3 float16 limit (limit mis-assigned; pending human decision)."
+  - "4B run invalid as pre-registered (split-chunk identity 0.039 > the 1e-3 limit it was mis-assigned); valid after a human-approved post-run reclassification as a different-route identity (limit 0.10)."
 known_limitations:
   - "Hypotheses and thresholds formed from E009 and E011 results; rendered two-object scenes; one model family."

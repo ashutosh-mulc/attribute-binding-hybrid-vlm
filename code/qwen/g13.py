@@ -37,7 +37,9 @@ HARM = ["usual", "rw"]
 
 def load(root, split):
     rows = []
-    for f in sorted(glob.glob(os.path.join(root, "data", f"{split}-*.parquet"))):
+    files = sorted(glob.glob(os.path.join(root, "**", f"{split}-*.parquet"), recursive=True))
+    assert files, f"no {split} parquet under {root}"
+    for f in files:
         rows += pq.read_table(f).to_pylist()
     return sorted(rows, key=lambda r: r["id"])
 
