@@ -42,3 +42,15 @@ character to the instruction-tuned model's template of the same size (checked fo
 back to the tokenizer's template when the processor has none; instruction-tuned models are unaffected (they have the
 file). Relaunched unchanged otherwise.
 
+### Gate G17 (dev 2100-2149, 50 scenes, 0.8B-Base float32, Kaggle T4, run ab-e017-base-gate v2, revision 2c2d7f6)
+`results/qwen/E017/gate/out/g12_summary.json`, computed by `scripts/e017_gate.py` into `results/qwen/E017/gate.json`.
+Valid: identities <= 5.7e-6, every score finite; 545 s.
+
+| Check | Value | Pass |
+|---|---|---|
+| c1 recall usual strict | 0.88 | yes |
+
+**Decision: G17 passed.** Logged (dev, not evidence), E012 rules computed on these scenes: reset 0.88 -> 0.10;
+unrelated-image state 0.86; first-third rewind 0.18, the rest 0.88; predicative frame reset 0.84 -> 0.06. The pattern of
+the instruction-tuned model is already there in the pre-trained checkpoint.
+

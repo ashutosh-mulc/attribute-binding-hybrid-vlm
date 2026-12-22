@@ -1,0 +1,244 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B-Base",
+ "n": 50,
+ "valid": true,
+ "identity": {
+  "I11_split": 5.7220458984375e-06,
+  "I11_noop": 0.0,
+  "I11_selfstate": 0.0,
+  "I11_plain": 5.7220458984375e-06,
+  "I12_nomask": 0.0
+ },
+ "S0_reset_costs": {
+  "a": 0.88,
+  "b": 0.1,
+  "diff": 0.78,
+  "ci": [
+   0.66,
+   0.88
+  ],
+  "pass": true
+ },
+ "S1_swap_keeps": {
+  "a": 0.88,
+  "b": 0.86,
+  "diff": 0.02,
+  "ci": [
+   -0.04,
+   0.1
+  ],
+  "pass": true
+ },
+ "S2_swap_mask_restores": {
+  "strict": 0.84,
+  "pass": true
+ },
+ "S3_swap_adds_to_mask": {
+  "a": 0.84,
+  "b": 0.74,
+  "diff": 0.1,
+  "ci": [
+   0.02,
+   0.2
+  ],
+  "mask_alone": 0.74,
+  "pass": false
+ },
+ "S4_early_carries": {
+  "a": 0.88,
+  "b": 0.18,
+  "diff": 0.7,
+  "ci": [
+   0.56,
+   0.82
+  ],
+  "pass": true
+ },
+ "S5_rest_not_needed": {
+  "a": 0.88,
+  "b": 0.88,
+  "diff": 0.0,
+  "ci": [
+   -0.1,
+   0.1
+  ],
+  "pass": true
+ },
+ "S6_paraphrase": {
+  "reset": {
+   "a": 0.84,
+   "b": 0.06,
+   "diff": 0.78,
+   "ci": [
+    0.66,
+    0.88
+   ]
+  },
+  "swap": {
+   "a": 0.84,
+   "b": 0.82,
+   "diff": 0.02,
+   "ci": [
+    0.0,
+    0.06
+   ]
+  },
+  "pass": true
+ },
+ "describe": {
+  "recall|prenominal|usual": {
+   "H": 1.6816822433471679,
+   "pairing": 0.98,
+   "strict": 0.88,
+   "answer_acc": 0.81,
+   "yes_rate": 0.43,
+   "auc": 0.8644
+  },
+  "recall|prenominal|rw": {
+   "H": 0.009029350280761718,
+   "pairing": 0.5,
+   "strict": 0.1,
+   "answer_acc": 0.49,
+   "yes_rate": 0.63,
+   "auc": 0.4997
+  },
+  "recall|prenominal|sw_other": {
+   "H": 1.578189353942871,
+   "pairing": 0.96,
+   "strict": 0.86,
+   "answer_acc": 0.825,
+   "yes_rate": 0.385,
+   "auc": 0.8633
+  },
+  "recall|prenominal|sw_blank": {
+   "H": 1.0543707275390626,
+   "pairing": 0.9,
+   "strict": 0.72,
+   "answer_acc": 0.735,
+   "yes_rate": 0.335,
+   "auc": 0.7729
+  },
+  "recall|prenominal|rw_early": {
+   "H": 0.07030710220336914,
+   "pairing": 0.72,
+   "strict": 0.18,
+   "answer_acc": 0.495,
+   "yes_rate": 0.625,
+   "auc": 0.516
+  },
+  "recall|prenominal|rw_rest": {
+   "H": 1.6586805152893067,
+   "pairing": 1.0,
+   "strict": 0.88,
+   "answer_acc": 0.74,
+   "yes_rate": 0.63,
+   "auc": 0.8737
+  },
+  "pair|prenominal|usual": {
+   "H": -1.1585598373413086,
+   "pairing": 0.02,
+   "strict": 0.0,
+   "answer_acc": 0.215,
+   "yes_rate": 0.435,
+   "auc": 0.1514
+  },
+  "pair|prenominal|rw": {
+   "H": -0.022335758209228517,
+   "pairing": 0.4,
+   "strict": 0.0,
+   "answer_acc": 0.5,
+   "yes_rate": 0.59,
+   "auc": 0.4931
+  },
+  "pair|prenominal|sw_other": {
+   "H": -0.9726802253723145,
+   "pairing": 0.02,
+   "strict": 0.0,
+   "answer_acc": 0.235,
+   "yes_rate": 0.375,
+   "auc": 0.1738
+  },
+  "pair|prenominal|sw_blank": {
+   "H": -0.5917008781433105,
+   "pairing": 0.06,
+   "strict": 0.0,
+   "answer_acc": 0.43,
+   "yes_rate": 0.59,
+   "auc": 0.3176
+  },
+  "pair|prenominal|rw_early": {
+   "H": -0.05963493347167969,
+   "pairing": 0.3,
+   "strict": 0.0,
+   "answer_acc": 0.49,
+   "yes_rate": 0.57,
+   "auc": 0.4813
+  },
+  "pair|prenominal|rw_rest": {
+   "H": -1.2311577606201172,
+   "pairing": 0.0,
+   "strict": 0.0,
+   "answer_acc": 0.25,
+   "yes_rate": 0.6,
+   "auc": 0.1422
+  },
+  "pair|prenominal|usual_R6": {
+   "H": 1.1673199844360351,
+   "pairing": 0.98,
+   "strict": 0.74,
+   "answer_acc": 0.71,
+   "yes_rate": 0.25,
+   "auc": 0.809
+  },
+  "pair|prenominal|rw_R6": {
+   "H": 2.543691387176514,
+   "pairing": 1.0,
+   "strict": 0.96,
+   "answer_acc": 0.855,
+   "yes_rate": 0.365,
+   "auc": 0.943
+  },
+  "pair|prenominal|sw_other_R6": {
+   "H": 1.4202305030822755,
+   "pairing": 0.94,
+   "strict": 0.84,
+   "answer_acc": 0.735,
+   "yes_rate": 0.245,
+   "auc": 0.8543
+  },
+  "pair|prenominal|sw_blank_R6": {
+   "H": 2.0083998107910155,
+   "pairing": 1.0,
+   "strict": 0.88,
+   "answer_acc": 0.825,
+   "yes_rate": 0.385,
+   "auc": 0.9052
+  },
+  "recall|predicative|usual": {
+   "H": 2.173616771697998,
+   "pairing": 0.94,
+   "strict": 0.84,
+   "answer_acc": 0.845,
+   "yes_rate": 0.355,
+   "auc": 0.9323
+  },
+  "recall|predicative|rw": {
+   "H": 0.08149507522583008,
+   "pairing": 0.68,
+   "strict": 0.06,
+   "answer_acc": 0.49,
+   "yes_rate": 0.51,
+   "auc": 0.5172
+  },
+  "recall|predicative|sw_other": {
+   "H": 2.1383294677734375,
+   "pairing": 0.94,
+   "strict": 0.82,
+   "answer_acc": 0.825,
+   "yes_rate": 0.335,
+   "auc": 0.9299
+  }
+ },
+ "c1": true,
+ "G17_pass": true
+}
