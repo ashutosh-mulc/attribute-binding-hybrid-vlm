@@ -1,0 +1,19 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E017"
+title: "Qwen3.5 Base models on the E012 scenes"
+description: "The E012 conditions on the pre-trained checkpoints, paired by scene with the instruction-tuned models."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "0.8B-Base float32, test 3600-3899; rules S0-S6 by scripts/e012_rules.py"
+    executed: true
+    result_file: "results/qwen/E017/main_08b/out/g12_summary.json"
+    metric: "S0-S6"
+  - planned: "4B-Base float16, same scenes"
+    executed: false
+    result_file: null
+    metric: "S0-S6"
+negative_results:
+  - "0.8B-Base: S2 and S3 fail, as for the instruction-tuned 0.8B."
+known_limitations:
+  - "Test scenes reused from E012 on purpose (paired comparison). First launch stopped before any score (missing chat template)."

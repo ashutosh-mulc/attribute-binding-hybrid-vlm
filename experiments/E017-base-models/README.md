@@ -54,3 +54,21 @@ Valid: identities <= 5.7e-6, every score finite; 545 s.
 unrelated-image state 0.86; first-third rewind 0.18, the rest 0.88; predicative frame reset 0.84 -> 0.06. The pattern of
 the instruction-tuned model is already there in the pre-trained checkpoint.
 
+### Test tier, 0.8B-Base float32 (scenes 3600-3899, Kaggle T4, run ab-e017-base-08b, revision 6812f45)
+`results/qwen/E017/main_08b/out/g12_summary.json`; rules in `results/qwen/E017/rules_08b.json`, paired comparison by
+`scripts/e017_paired.py` in `results/qwen/E017/paired_08b.json`. Valid: identities <= 1.4e-5, every score finite.
+
+| Rule | Value [95% CI] | Pass |
+|---|---|---|
+| S0 reset costs | 0.84 -> 0.09, 0.75 [0.70, 0.80] | yes |
+| S1 another image's state keeps | 0.82, cost 0.02 [-0.01, 0.04] | yes |
+| S2 state plus question mask restores the last image | 0.75 (limit 0.80) | **no** |
+| S3 the state adds to the mask | 0.05 [0.02, 0.09] over 0.70 (limit 0.10) | **no** |
+| S4 the first third of the layers carries it | 0.15, cost 0.69 [0.64, 0.74] | yes |
+| S5 the other layers are not needed | 0.85, cost -0.01 [-0.04, 0.01] | yes |
+| S6 paraphrase | reset 0.86 -> 0.09, swap 0.84 | yes |
+
+Same pass/fail pattern as the instruction-tuned 0.8B (E012). Reading fixed in advance: S0, S1 and S4 pass, so the
+mechanism is present after pre-training. Paired by scene, Base minus instruction-tuned is within 0.07 in strict accuracy
+in every first-image condition; its contrasts H are less than half as large (1.56 vs 3.64 usual).
+

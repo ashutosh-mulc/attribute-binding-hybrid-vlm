@@ -1,0 +1,105 @@
+[{"stream_name":"stderr","time":19.352795264,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":19.352861856,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.352867202,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":19.352870029,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":19.601440985,"data":"Tue Dec 22 13:52:33 2026       \n"}
+,{"stream_name":"stdout","time":19.601467512,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":19.601470867,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":19.601473321,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":19.601475828,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":19.601478257,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":19.601481137,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":19.601499621,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":19.632689849,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":19.632707611,"data":"| N/A   44C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":19.632711979,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":19.632716795,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":19.632722053,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":19.632727307,"data":"| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":19.632732302,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":19.632737604,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":19.633469098,"data":"\n"}
+,{"stream_name":"stdout","time":19.633483226,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":19.633487131,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":19.633490906,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":19.633495062,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":19.633500291,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":19.635033878,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":19.635048552,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stderr","time":37.892814161,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":54.742036881,"data":"\rLoading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/473 [00:00\u003c06:13,  1.26it/s]\rLoading weights:  96%|█████████▋| 456/473 [00:00\u003c00:00, 693.75it/s]\rLoading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 520.40it/s]\n"}
+,{"stream_name":"stderr","time":570.410745217,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stderr","time":570.474393386,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":572.42287995,"data":"identities {'I11_split': 1.526e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 1.91e-06, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":578.64011038,"data":"item 1/500  15s\n"}
+,{"stream_name":"stdout","time":580.445658391,"data":"identities {'I11_split': 1.526e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 7.63e-06, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":586.751898682,"data":"item 2/500  23s\n"}
+,{"stream_name":"stdout","time":588.578507835,"data":"identities {'I11_split': 1.526e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 1.335e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":594.785645359,"data":"item 3/500  31s\n"}
+,{"stream_name":"stdout","time":596.605976872,"data":"identities {'I11_split': 1.526e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 1.907e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":604.880783731,"data":"identities {'I11_split': 1.526e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 1.907e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":613.026385934,"data":"identities {'I11_split': 1.526e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 1.907e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":621.167324765,"data":"identities {'I11_split': 1.907e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.098e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":629.40387868,"data":"identities {'I11_split': 1.907e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.098e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":637.605132621,"data":"identities {'I11_split': 1.907e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.098e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":645.728610919,"data":"identities {'I11_split': 3.052e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 4.578e-05, 'I12_nomask': 0.0}\n"}
+,{"stream_name":"stdout","time":652.035325094,"data":"item 10/500  88s\n"}
+,{"stream_name":"stdout","time":716.643191388,"data":"item 20/500  153s\n"}
+,{"stream_name":"stdout","time":781.952400996,"data":"item 30/500  218s\n"}
+,{"stream_name":"stdout","time":846.52759816,"data":"item 40/500  283s\n"}
+,{"stream_name":"stdout","time":912.242875616,"data":"item 50/500  348s\n"}
+,{"stream_name":"stdout","time":977.12100777,"data":"item 60/500  413s\n"}
+,{"stream_name":"stdout","time":1041.907080368,"data":"item 70/500  478s\n"}
+,{"stream_name":"stdout","time":1107.200285716,"data":"item 80/500  543s\n"}
+,{"stream_name":"stdout","time":1173.214468821,"data":"item 90/500  609s\n"}
+,{"stream_name":"stdout","time":1238.141252069,"data":"item 100/500  674s\n"}
+,{"stream_name":"stdout","time":1303.304135381,"data":"item 110/500  739s\n"}
+,{"stream_name":"stdout","time":1370.051252157,"data":"item 120/500  806s\n"}
+,{"stream_name":"stdout","time":1435.045586121,"data":"item 130/500  871s\n"}
+,{"stream_name":"stdout","time":1500.365224881,"data":"item 140/500  936s\n"}
+,{"stream_name":"stdout","time":1564.860031451,"data":"item 150/500  1001s\n"}
+,{"stream_name":"stdout","time":1630.100353185,"data":"item 160/500  1066s\n"}
+,{"stream_name":"stdout","time":1694.54064904,"data":"item 170/500  1131s\n"}
+,{"stream_name":"stdout","time":1759.033539717,"data":"item 180/500  1195s\n"}
+,{"stream_name":"stdout","time":1823.96894173,"data":"item 190/500  1260s\n"}
+,{"stream_name":"stdout","time":1888.392140654,"data":"item 200/500  1324s\n"}
+,{"stream_name":"stdout","time":1952.959060489,"data":"item 210/500  1389s\n"}
+,{"stream_name":"stdout","time":2018.70894886,"data":"item 220/500  1455s\n"}
+,{"stream_name":"stdout","time":2084.085309784,"data":"item 230/500  1520s\n"}
+,{"stream_name":"stdout","time":2148.945517921,"data":"item 240/500  1585s\n"}
+,{"stream_name":"stdout","time":2213.533983129,"data":"item 250/500  1650s\n"}
+,{"stream_name":"stdout","time":2278.461451044,"data":"item 260/500  1715s\n"}
+,{"stream_name":"stdout","time":2342.700707449,"data":"item 270/500  1779s\n"}
+,{"stream_name":"stdout","time":2406.997856869,"data":"item 280/500  1843s\n"}
+,{"stream_name":"stdout","time":2472.155016768,"data":"item 290/500  1908s\n"}
+,{"stream_name":"stdout","time":2537.220264117,"data":"item 300/500  1973s\n"}
+,{"stream_name":"stdout","time":2602.057755689,"data":"item 310/500  2038s\n"}
+,{"stream_name":"stdout","time":2666.396956214,"data":"item 320/500  2102s\n"}
+,{"stream_name":"stdout","time":2731.293211629,"data":"item 330/500  2167s\n"}
+,{"stream_name":"stdout","time":2796.85065671,"data":"item 340/500  2233s\n"}
+,{"stream_name":"stdout","time":2861.876050982,"data":"item 350/500  2298s\n"}
+,{"stream_name":"stdout","time":2926.593778093,"data":"item 360/500  2363s\n"}
+,{"stream_name":"stdout","time":2991.791183522,"data":"item 370/500  2428s\n"}
+,{"stream_name":"stdout","time":3057.180068619,"data":"item 380/500  2493s\n"}
+,{"stream_name":"stdout","time":3122.584529206,"data":"item 390/500  2559s\n"}
+,{"stream_name":"stdout","time":3187.659053111,"data":"item 400/500  2624s\n"}
+,{"stream_name":"stdout","time":3252.433867465,"data":"item 410/500  2689s\n"}
+,{"stream_name":"stdout","time":3317.94897784,"data":"item 420/500  2754s\n"}
+,{"stream_name":"stdout","time":3382.936501199,"data":"item 430/500  2819s\n"}
+,{"stream_name":"stdout","time":3447.139866159,"data":"item 440/500  2883s\n"}
+,{"stream_name":"stdout","time":3511.718617464,"data":"item 450/500  2948s\n"}
+,{"stream_name":"stdout","time":3576.7765725,"data":"item 460/500  3013s\n"}
+,{"stream_name":"stdout","time":3641.058483594,"data":"item 470/500  3077s\n"}
+,{"stream_name":"stdout","time":3705.832189096,"data":"item 480/500  3142s\n"}
+,{"stream_name":"stdout","time":3770.530985048,"data":"item 490/500  3207s\n"}
+,{"stream_name":"stdout","time":3835.711941476,"data":"item 500/500  3272s\n"}
+,{"stream_name":"stdout","time":3835.841031839,"data":"identity {'I11_split': 3.0517578125e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 4.57763671875e-05, 'I12_nomask': 0.0} finite True s/item 6.5\n"}
+,{"stream_name":"stdout","time":3835.841065636,"data":"done /kaggle/working/out\n"}
+,{"stream_name":"stdout","time":3841.434978834,"data":"EXIT 0\n"}
+,{"stream_name":"stderr","time":3843.60612969,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3843.606162502,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3843.882140398,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3843.882165596,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3844.72004886,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3845.717602565,"data":"[NbConvertApp] Writing 347836 bytes to __results__.html\n"}
+]

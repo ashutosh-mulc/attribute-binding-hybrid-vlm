@@ -69,3 +69,18 @@ Valid: identities <= 3.8e-5 (D17), every score finite; 763 s.
 (0.68 [0.56, 0.79]; strict 0.42 -> 0.00), another photo's state 0.85; unrelated earlier photo: no cost (-0.01); the
 other photo shown first does not capture the last-photo answer (pair pairing 0.88 vs alone 0.90).
 
+### Test tier, 0.8B float32 (500 items, Kaggle T4, run ab-e016-naturalbench-08b, revision 2ac0c80)
+`results/qwen/E016/main_08b/out/g16_summary.json`, rules by `scripts/e016_rules.py` into `results/qwen/E016/rules_08b.json`.
+Valid: identities <= 4.6e-5 (D17), every score finite.
+
+| Rule | Value [95% CI] | Verdict |
+|---|---|---|
+| N0 | alone pairing 0.918 (strict 0.48) | readable |
+| N1 | first-photo pairing 0.910 -> 0.174 after the reset, cost 0.736 [0.686, 0.784] | **costs** |
+| N2 | another photo's state 0.906, cost 0.004 [-0.012, 0.020] | **keeps** |
+| N3 | unrelated earlier photo: cost -0.002 [-0.016, 0.012] | no cost |
+| N4 | last-photo pairing with the other photo first 0.876 vs alone 0.918 | no capture |
+
+The separation finding extends to real photos that do not look alike. After the reset pairing is below 0.5: the answer
+follows the last photo whichever photo is asked about (last-photo pairing stays 0.82).
+

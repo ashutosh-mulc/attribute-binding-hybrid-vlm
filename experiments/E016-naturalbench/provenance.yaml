@@ -1,0 +1,19 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E016"
+title: "Inherited-state interventions on real photo pairs (NaturalBench yes/no)"
+description: "500 NaturalBench yes/no items (two photos, two questions with opposite answers): reset, state swap, earlier photo."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "0.8B float32, 500 test items; rules N0-N4 by scripts/e016_rules.py"
+    executed: true
+    result_file: "results/qwen/E016/main_08b/out/g16_summary.json"
+    metric: "N0-N4"
+  - planned: "4B float16, same items"
+    executed: false
+    result_file: null
+    metric: "N0-N4"
+negative_results:
+  - "0.8B: no cost of an unrelated earlier photo (N3) and no capture by the other photo shown first (N4)."
+known_limitations:
+  - "Not a binding benchmark: the two questions of an item ask about different things. Prompts name the image, which the benchmark does not."
