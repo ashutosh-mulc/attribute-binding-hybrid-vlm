@@ -1,0 +1,14 @@
+experiment: E016-naturalbench
+tier: gate
+gate: G16
+requires_gates: []
+model: Qwen/Qwen3.5-0.8B
+dtype: float32
+scenes: "NaturalBench yes/no dev (100 items, private Kaggle copy scriech/ab-naturalbench-yn)"
+entry: code/qwen/g16.py
+args: ["--model", "Qwen/Qwen3.5-0.8B", "--dtype", "float32", "--split", "dev", "--n", "100", "--route-n", "5"]
+kaggle:
+  slug: ab-e016-naturalbench-gate
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1", "pyarrow"]
+  datasets: ["scriech/ab-naturalbench-yn"]

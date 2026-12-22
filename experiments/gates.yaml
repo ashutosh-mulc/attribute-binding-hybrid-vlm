@@ -206,3 +206,25 @@ gates:
       0.75.
     decided_by: agent
     decided: '2026-12-21'
+  G15:
+    title: Order swap - first image from an unrelated image's DeltaNet state, second from the clean state;
+      does the first-image answer follow the state or the position? (dev 2100-2149, 0.8B, Mac GPU)
+    experiment: E015-order-swap
+    unlocks:
+    - test-tier order-swap run at both sizes
+    status: passed
+    evidence: results/qwen/E015/gate.json
+    note: 'Dev 2100-2149 (n=50), 0.8B fp32, MPS. c1 usual 0.92, rw 0.04. Primary (recall U W1 swap: first
+      image from an unrelated image''s state, second from the clean state): H -3.75 [-4.38,-3.10], pairing
+      0.00 -> state; same with Picture labels (L W1/W2 pairing 0.00). markP -> position (pairing 0.92-0.96).
+      Pair arm: swap answers the last image (strict 0.78 vs usual 0.00): 0.8B answers from the image whose
+      state has read no image.'
+    decided_by: agent
+    decided: '2026-12-22'
+  G16:
+    title: NaturalBench yes/no (dev 100, 0.8B) - the model matches single photos to questions and answers about the
+      first of two photos
+    experiment: E016-naturalbench
+    unlocks:
+    - NaturalBench test tier (500 items), both sizes
+    status: pending

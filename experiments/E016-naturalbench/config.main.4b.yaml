@@ -1,0 +1,13 @@
+experiment: E016-naturalbench
+tier: main
+requires_gates: [G9, G16]
+model: Qwen/Qwen3.5-4B
+dtype: float16
+scenes: "NaturalBench yes/no test (500 items, private Kaggle copy scriech/ab-naturalbench-yn)"
+entry: code/qwen/g16.py
+args: ["--model", "Qwen/Qwen3.5-4B", "--dtype", "float16", "--split", "test", "--n", "500", "--route-n", "10"]
+kaggle:
+  slug: ab-e016-naturalbench-4b
+  machine_shape: NvidiaTeslaT4
+  pip: ["transformers==5.27.1", "pyarrow"]
+  datasets: ["scriech/ab-naturalbench-yn"]
