@@ -3,6 +3,9 @@
 _Pre-registered 2026-12-23, before any execution of `code/qwen/g22.py`. Do not edit the sections above "Results" after a
 run exists._
 
+_Amended 2026-12-23 12:30, before any run: two labelled phrasings (`picture_label`, `first_last_labelled`) and their
+claim rule added._
+
 ## Question
 Every earlier run named an image with the words "first" and "last". Resetting the DeltaNet states at the second image's
 block start stops those two words from selecting an image (E019, E021). The effect could be a quirk of the two words. Do
@@ -13,7 +16,7 @@ Prompt [chat prefix][image block P][image block Q][question], as E021. Two condi
 matrices and the convolution buffer of every DeltaNet layer are set, at Q's block start, to the state after the chat
 prefix). The attention cache is never touched. Score s = logit(Yes) - logit(No), one forward per question.
 
-Six phrasings, each with a question that names P and one that names Q:
+Eight phrasings, each with a question that names P and one that names Q:
 
 | Name | Twins (rendered scenes, `c` = a caption) | NaturalBench (`c` = the item's question) |
 |---|---|---|
@@ -23,9 +26,15 @@ Six phrasings, each with a question that names P and one that names Q:
 | `numbers` | Does image 1 / image 2 show "c"? | Answer about image 1 / image 2 only. c |
 | `word_after` | Is "c" shown in the first / last image? | c Answer about the first / last image only. |
 | `chinese` | 第一张 / 最后一张图片里是否显示了“c”？ | 请只根据第一张 / 最后一张图片回答。c |
+| `picture_label` (labelled) | Does Picture 1 / Picture 2 show "c"? | Answer about Picture 1 / Picture 2 only. c |
+| `first_last_labelled` (labelled) | as `first_last` | as `first_last` |
 
 English questions end with "Please answer yes or no.", the Chinese ones ask for "Yes" or "No" so that the score is the
-same. Exact strings are in the script and are copied into every output file. No image labels are added to the prompt.
+same. Exact strings are in the script and are copied into every output file. No labels are added to the prompt, except for
+the two labelled phrasings, where the chat template writes "Picture 1: " and "Picture 2: " before the images. There the
+states are set at the start of the second label, so that the label and the image are both read from the edited state.
+An earlier development run (E010) found that labels did not remove the cost of the reset on the answer about the first
+image.
 
 ## Data
 - Gate (dev): twin scenes 2100-2129 and NaturalBench yes/no dev items 60-89, at 4B.
@@ -56,12 +65,16 @@ revision, recorded below. On fail of c1 for a job: that job is dropped from the 
 | T0 the model follows the wording | usual both >= 0.60 and sensitivity CI lower > 0. If not, that wording is reported as not followed and nothing else is read for it |
 | R0 (only if T0) | the reset **removes** / **keeps** it, or **partial** |
 
-**Claim rule.** "The dependence on the inherited state is not tied to the words first and last" is written only if, in
-every test job, every followed phrasing other than `first_last` is **removes**, and at least one such phrasing is followed.
-Otherwise the paper says which wordings kept working after the reset and narrows the claim to the others.
+**Claim rules.** "The dependence on the inherited state is not tied to the words first and last" is written only if, in
+every test job, every followed unlabelled phrasing other than `first_last` is **removes**, and at least one such phrasing
+is followed. Otherwise the paper says which wordings kept working after the reset and narrows the claim to the others.
+"Labels written before the images do not make up for the inherited state" is written only if, in every test job, every
+followed labelled phrasing is **removes** and at least one is followed. "Labels make up for it" is written only if every
+followed labelled phrasing is **keeps**. Otherwise each is reported as it is.
 
 ## Predictions
-The reset removes it for every phrasing the model follows. Least confident for `numbers` and `chinese`.
+The reset removes it for every phrasing the model follows. Least confident for `numbers`, `chinese` and
+`picture_label`.
 
 ## Cost
 E021's gate took 13 to 14 s per item at 4B for 11 conditions. Gate: about 20 minutes. Test: about 3 hours.

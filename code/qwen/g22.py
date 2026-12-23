@@ -6,6 +6,8 @@ edited at Q's block start, the attention cache never. Conditions: usual, rw (mat
 after the chat prefix). Each phrasing has one question that names the earlier image (P) and one that names the later
 image (Q). Quadruple rows = the image asked about, columns = the item's two captions or questions, correct on the
 diagonal, both image orders. As in E021, "first" in a score key means the question about P and "last" the one about Q.
+The last two phrasings write "Picture 1: " and "Picture 2: " before the images (the chat template's add_vision_id). The
+edit is then at the start of Q's label, so that the label and the image block are both read from the edited state.
 Identities (first --route-n items): I22_noop (own state written back; same route), I22_plain (against one plain forward;
 different route).
 """
@@ -50,6 +52,8 @@ PHRASINGS = {
         "numbers": pairs("1", "2", 'Does image {o} show "{c}"?' + END),
         "word_after": pairs("first", "last", 'Is "{c}" shown in the {o} image?' + END),
         "chinese": pairs("第一张", "最后一张", "{o}图片里是否显示了“{c}”？请用Yes或No回答。"),
+        "picture_label": pairs("1", "2", 'Does Picture {o} show "{c}"?' + END),
+        "first_last_labelled": pairs("first", "last", _TW),
     },
     "nb": {
         "first_last": pairs("first", "last", _NB),
@@ -58,8 +62,11 @@ PHRASINGS = {
         "numbers": pairs("1", "2", "Answer about image {o} only. {c}" + END),
         "word_after": pairs("first", "last", "{c} Answer about the {o} image only." + END),
         "chinese": pairs("第一张", "最后一张", "请只根据{o}图片回答。{c} 请用Yes或No回答。"),
+        "picture_label": pairs("1", "2", "Answer about Picture {o} only. {c}" + END),
+        "first_last_labelled": pairs("first", "last", _NB),
     },
 }
+LABELLED = ("picture_label", "first_last_labelled")  # asked with "Picture n: " written before each image
 
 
 def items_of(kind, split, start, n, root):
@@ -85,35 +92,36 @@ def empty_quad():
 def one_item(H, R, P, ims, fs, phrasings, qs, route):
     m = collections.defaultdict(empty_quad)
     ident = {}
-    names = list(phrasings)
+    groups = [(False, [n for n in phrasings if n not in LABELLED]), (True, [n for n in phrasings if n in LABELLED])]
     for r in (0, 1):
         p, q = r, 1 - r
-        texts = [phrasings[n][slot].format(c=qs[j]) for n in names for slot in (0, 1) for j in (0, 1)]
-        encs = [encode(H, [ims[p], ims[q]], t, False) for t in texts]
-        (ps, pe), (vs, ve) = H.image_spans(encs[0])
-        lq, s_q, e_q = pe + 1, vs - 1, ve + 1
-        assert ps - 1 == C0 and s_q == lq
-        for e_ in encs:
-            assert torch.equal(e_["input_ids"][0][:e_q], encs[0]["input_ids"][0][:e_q])
-        E = [H.embed(e_, [fs[p], fs[q]]) for e_ in encs]
-        emb, pos = E[0]
-        S0 = R.run(None, emb, pos, 0, C0)[0]
-        A = R.run(None, emb, pos, 0, lq)[0]
-        for c in CONDS:
-            sc = P.cont(A if c == "usual" else mix_part(H, A, S0, "all"), E, s_q, e_q)
-            k = 0
-            for n in names:
-                for slot, word, row in ((0, "first", p), (1, "last", q)):
-                    for j in (0, 1):
-                        m[f"{n}|{word}|{c}"][row][j] = sc[k]
-                        k += 1
-            if route and c == "usual":
-                usual = sc
-        if route:
-            v = P.cont(mix_part(H, A, A, "all"), E[:4], s_q, e_q)
-            ident["I22_noop"] = max(ident.get("I22_noop", 0.0), max(abs(a - b) for a, b in zip(v, usual[:4])))
-            plain = H.score_feats(encs[0], [fs[p], fs[q]])
-            ident["I22_plain"] = max(ident.get("I22_plain", 0.0), abs(plain - usual[0]))
+        for label, names in groups:
+            texts = [phrasings[n][slot].format(c=qs[j]) for n in names for slot in (0, 1) for j in (0, 1)]
+            encs = [encode(H, [ims[p], ims[q]], t, label) for t in texts]
+            (ps, pe), (vs, ve) = H.image_spans(encs[0])
+            lq, s_q, e_q = pe + 1, vs - 1, ve + 1  # lq: end of P's block, where Q's label (if any) starts
+            assert ps - 1 == C0 + (5 if label else 0) and s_q - lq == (5 if label else 0)
+            for e_ in encs:
+                assert torch.equal(e_["input_ids"][0][:e_q], encs[0]["input_ids"][0][:e_q])
+            E = [H.embed(e_, [fs[p], fs[q]]) for e_ in encs]
+            emb, pos = E[0]
+            S0 = R.run(None, emb, pos, 0, C0)[0]
+            A = R.run(None, emb, pos, 0, lq)[0]
+            for c in CONDS:
+                sc = P.cont(A if c == "usual" else mix_part(H, A, S0, "all"), E, lq, e_q)
+                k = 0
+                for n in names:
+                    for slot, word, row in ((0, "first", p), (1, "last", q)):
+                        for j in (0, 1):
+                            m[f"{n}|{word}|{c}"][row][j] = sc[k]
+                            k += 1
+                if route and c == "usual":
+                    usual = sc
+            if route:
+                v = P.cont(mix_part(H, A, A, "all"), E[:4], lq, e_q)
+                ident["I22_noop"] = max(ident.get("I22_noop", 0.0), max(abs(a - b) for a, b in zip(v, usual[:4])))
+                plain = H.score_feats(encs[0], [fs[p], fs[q]])
+                ident["I22_plain"] = max(ident.get("I22_plain", 0.0), abs(plain - usual[0]))
     return m, ident
 
 
