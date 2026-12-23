@@ -221,8 +221,6 @@
 \citation{li2024naturalbench}
 \citation{lin2024vqascore}
 \citation{anudeep2026shared}
-\citation{thrush2022winoground}
-\citation{zhu2026matching}
 \def\@LN@column{1}
 \@LN{167}{2}
 \@LN{168}{2}
@@ -276,15 +274,17 @@
 \@LN{213}{2}
 \@LN{214}{2}
 \def\@LN@column{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The first scene of the twin test set, Qwen3.5-4B. Entries are the logit difference $\ell _{\texttt  {Yes}}-\ell _{\texttt  {No}}$ for each question, bold for the caption the model favours. In the usual state and with another image's state, \emph  {first} favours A and \emph  {last} favours B. After the reset both favour B, the caption of the second image.}}{3}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:example}{{2}{3}{The first scene of the twin test set, Qwen3.5-4B. Entries are the logit difference $\ell _{\yes }-\ell _{\no }$ for each question, bold for the caption the model favours. In the usual state and with another image's state, \emph {first} favours A and \emph {last} favours B. After the reset both favour B, the caption of the second image}{figure.caption.8}{}}
 \@LN{215}{2}
 \@LN{216}{2}
-\@writefile{toc}{\contentsline {paragraph}{ColorSwap.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{ColorSwap.}{3}{section*.9}\protected@file@percent }
 \@LN{217}{2}
 \@LN{218}{2}
 \@LN{219}{2}
 \@LN{220}{2}
 \@LN{221}{2}
-\@writefile{toc}{\contentsline {paragraph}{NaturalBench.}{3}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{NaturalBench.}{3}{section*.10}\protected@file@percent }
 \@LN{222}{2}
 \@LN{223}{2}
 \@LN{224}{2}
@@ -308,27 +308,29 @@
 \@LN{238}{2}
 \@LN{239}{2}
 \@LN{240}{2}
-\@LN{241}{2}
-\@LN{242}{2}
-\@LN{243}{2}
-\@LN{244}{2}
-\@LN{245}{2}
-\@LN{246}{2}
-\@LN{247}{2}
-\@LN{248}{2}
-\@LN{249}{2}
-\@LN{250}{2}
-\@LN{251}{2}
-\@LN{252}{2}
-\@LN{253}{2}
-\@LN{254}{2}
-\@LN{255}{2}
-\@LN{256}{2}
-\@LN{257}{2}
-\@LN{258}{2}
-\@LN{259}{2}
+\citation{thrush2022winoground}
+\citation{zhu2026matching}
 \citation{geva2023dissecting,zhang2024patching}
 \def\@LN@column{1}
+\@LN{241}{3}
+\@LN{242}{3}
+\@LN{243}{3}
+\@LN{244}{3}
+\@LN{245}{3}
+\@LN{246}{3}
+\@LN{247}{3}
+\@LN{248}{3}
+\@LN{249}{3}
+\@LN{250}{3}
+\@LN{251}{3}
+\@LN{252}{3}
+\@LN{253}{3}
+\@LN{254}{3}
+\@LN{255}{3}
+\@LN{256}{3}
+\@LN{257}{3}
+\@LN{258}{3}
+\@LN{259}{3}
 \@LN{260}{3}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Splits, rules and statistics}{4}{subsection.3.5}\protected@file@percent }
 \newlabel{sec:stats}{{3.5}{4}{Splits, rules and statistics}{subsection.3.5}{}}
@@ -364,6 +366,7 @@
 \@LN{286}{3}
 \@LN{287}{3}
 \@LN{288}{3}
+\def\@LN@column{2}
 \@LN{289}{3}
 \@LN{290}{3}
 \@LN{291}{3}
@@ -383,7 +386,6 @@
 \@LN{305}{3}
 \@LN{306}{3}
 \@LN{307}{3}
-\def\@LN@column{2}
 \@LN{308}{3}
 \@LN{309}{3}
 \@LN{310}{3}
@@ -418,34 +420,32 @@
 \@LN{333}{3}
 \@LN{334}{3}
 \@LN{335}{3}
-\@LN{336}{3}
-\@LN{337}{3}
-\@LN{338}{3}
-\@LN{339}{3}
-\@LN{340}{3}
-\@LN{341}{3}
-\@writefile{toc}{\contentsline {paragraph}{Where the answers go.}{4}{section*.12}\protected@file@percent }
-\@LN{342}{3}
-\@LN{343}{3}
-\@LN{344}{3}
-\@LN{345}{3}
-\@LN{346}{3}
-\@LN{347}{3}
-\@LN{348}{3}
-\@LN{349}{3}
-\@LN{350}{3}
-\@LN{351}{3}
-\@LN{352}{3}
-\@LN{353}{3}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}An unrelated image's state restores the words}{4}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:other}{{5.2}{4}{An unrelated image's state restores the words}{subsection.5.2}{}}
-\@LN{354}{3}
-\@LN{355}{3}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Do the words \emph  {first} and \emph  {last} still pick the right image? \emph  {Right for both words}: share of items answered correctly when asked about the first and about the last image. \emph  {Word sensitivity}: how far the two words move the answer toward the named image, relative to the usual state. \emph  {Both from second}: share of items where, after the reset, both questions are answered from the second image (descriptive). \emph  {Usual}: the second image inherits the state the first image left. \emph  {Reset}: that state is replaced at the second image by the state after the chat prefix. \emph  {Other state}: it is replaced by the state left by an unrelated image. $^{\ast }$The model does not follow the words even in the usual state, so the two tests of Section~\ref {sec:stats} do not apply. $^{\ddagger }$Runs scored after those tests were written. Intervals are in Appendix~\ref {app:full}.}}{5}{table.caption.10}\protected@file@percent }
-\newlabel{tab:ordinal}{{1}{5}{Do the words \emph {first} and \emph {last} still pick the right image? \emph {Right for both words}: share of items answered correctly when asked about the first and about the last image. \emph {Word sensitivity}: how far the two words move the answer toward the named image, relative to the usual state. \emph {Both from second}: share of items where, after the reset, both questions are answered from the second image (descriptive). \emph {Usual}: the second image inherits the state the first image left. \emph {Reset}: that state is replaced at the second image by the state after the chat prefix. \emph {Other state}: it is replaced by the state left by an unrelated image. $^{\ast }$The model does not follow the words even in the usual state, so the two tests of Section~\ref {sec:stats} do not apply. $^{\ddagger }$Runs scored after those tests were written. Intervals are in Appendix~\ref {app:full}}{table.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Do the words \emph  {first} and \emph  {last} still pick the right image? \emph  {Right for both words}: share of items answered correctly when asked about the first and about the last image. \emph  {Word sensitivity}: how far the two words move the answer toward the named image, relative to the usual state. \emph  {Both from second}: share of items where, after the reset, both questions are answered from the second image (descriptive). \emph  {Usual}: the second image inherits the state the first image left. \emph  {Reset}: that state is replaced at the second image by the state after the chat prefix. \emph  {Other state}: it is replaced by the state left by an unrelated image. $^{\ast }$The model does not follow the words even in the usual state, so the two tests of Section~\ref {sec:stats} do not apply. $^{\ddagger }$Runs scored after those tests were written. Intervals are in Appendix~\ref {app:full}.}}{5}{table.caption.11}\protected@file@percent }
+\newlabel{tab:ordinal}{{1}{5}{Do the words \emph {first} and \emph {last} still pick the right image? \emph {Right for both words}: share of items answered correctly when asked about the first and about the last image. \emph {Word sensitivity}: how far the two words move the answer toward the named image, relative to the usual state. \emph {Both from second}: share of items where, after the reset, both questions are answered from the second image (descriptive). \emph {Usual}: the second image inherits the state the first image left. \emph {Reset}: that state is replaced at the second image by the state after the chat prefix. \emph {Other state}: it is replaced by the state left by an unrelated image. $^{\ast }$The model does not follow the words even in the usual state, so the two tests of Section~\ref {sec:stats} do not apply. $^{\ddagger }$Runs scored after those tests were written. Intervals are in Appendix~\ref {app:full}}{table.caption.11}{}}
 \def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Strict accuracy (\%) of the answer about the \emph  {first} image on the twin scenes when the second image is the colour-swapped twin, under edits of the state the second image inherits (300 test scenes). Base: the checkpoint before instruction tuning.}}{5}{table.caption.13}\protected@file@percent }
-\newlabel{tab:layers}{{2}{5}{Strict accuracy (\%) of the answer about the \emph {first} image on the twin scenes when the second image is the colour-swapped twin, under edits of the state the second image inherits (300 test scenes). Base: the checkpoint before instruction tuning}{table.caption.13}{}}
+\@LN{336}{4}
+\@LN{337}{4}
+\@LN{338}{4}
+\@LN{339}{4}
+\@LN{340}{4}
+\@LN{341}{4}
+\@writefile{toc}{\contentsline {paragraph}{Where the answers go.}{5}{section*.13}\protected@file@percent }
+\@LN{342}{4}
+\@LN{343}{4}
+\@LN{344}{4}
+\@LN{345}{4}
+\@LN{346}{4}
+\@LN{347}{4}
+\@LN{348}{4}
+\@LN{349}{4}
+\@LN{350}{4}
+\@LN{351}{4}
+\@LN{352}{4}
+\@LN{353}{4}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}An unrelated image's state restores the words}{5}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:other}{{5.2}{5}{An unrelated image's state restores the words}{subsection.5.2}{}}
+\@LN{354}{4}
+\@LN{355}{4}
 \@LN{356}{4}
 \@LN{357}{4}
 \@LN{358}{4}
@@ -456,6 +456,9 @@
 \@LN{363}{4}
 \@LN{364}{4}
 \@LN{365}{4}
+\def\@LN@column{2}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Strict accuracy (\%) of the answer about the \emph  {first} image on the twin scenes when the second image is the colour-swapped twin, under edits of the state the second image inherits (300 test scenes). Base: the checkpoint before instruction tuning.}}{5}{table.caption.14}\protected@file@percent }
+\newlabel{tab:layers}{{2}{5}{Strict accuracy (\%) of the answer about the \emph {first} image on the twin scenes when the second image is the colour-swapped twin, under edits of the state the second image inherits (300 test scenes). Base: the checkpoint before instruction tuning}{table.caption.14}{}}
 \@LN{366}{4}
 \@LN{367}{4}
 \@LN{368}{4}
@@ -466,7 +469,6 @@
 \newlabel{sec:layers}{{5.3}{5}{The early layers carry it}{subsection.5.3}{}}
 \@LN{372}{4}
 \@LN{373}{4}
-\def\@LN@column{2}
 \@LN{374}{4}
 \@LN{375}{4}
 \@LN{376}{4}
@@ -478,42 +480,38 @@
 \@LN{380}{4}
 \@LN{381}{4}
 \@LN{382}{4}
-\@LN{383}{4}
-\@LN{384}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Independent image prefill}{5}{subsection.5.5}\protected@file@percent }
-\newlabel{sec:prefill}{{5.5}{5}{Independent image prefill}{subsection.5.5}{}}
-\@LN{385}{4}
-\@LN{386}{4}
-\@LN{387}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The same state also carries interference}{5}{subsection.5.6}\protected@file@percent }
-\newlabel{sec:harm}{{5.6}{5}{The same state also carries interference}{subsection.5.6}{}}
-\@LN{388}{4}
-\@LN{389}{4}
-\@LN{390}{4}
-\@LN{391}{4}
-\@LN{392}{4}
-\@LN{393}{4}
-\@LN{394}{4}
-\@LN{395}{4}
-\@LN{396}{4}
-\@LN{397}{4}
-\@LN{398}{4}
-\@LN{399}{4}
-\@LN{400}{4}
-\@LN{401}{4}
-\@LN{402}{4}
 \bibdata{refs}
 \bibcite{afendulev2026recalls}{{1}{2026}{{Afendulev et~al.}}{{Afendulev, Dontsov, Tutubalina, and Korznikov}}}
 \bibcite{anudeep2026shared}{{2}{2026}{{Anudeep and Poddar}}{{}}}
 \bibcite{assouel2025symbolic}{{3}{2026}{{Assouel et~al.}}{{Assouel, Campbell, Bengio, and Webb}}}
-\bibcite{burapacheep2024colorswap}{{4}{2024}{{Burapacheep et~al.}}{{Burapacheep, Gaur, Bhatia, and Thrush}}}
-\bibcite{campbell2024binding}{{5}{2024}{{Campbell et~al.}}{{Campbell, Rane, Giallanza, Sabbata, Ghods, Joshi, Ku, Frankland, Griffiths, Cohen, and Webb}}}
-\bibcite{chen2026critical}{{6}{2026}{{Chen et~al.}}{{Chen, Lin, Polyanskiy, and Rigollet}}}
-\bibcite{cheng2026labor}{{7}{2026}{{Cheng et~al.}}{{Cheng, Xu, Chen, Wang, Liu, Zhang, Jiang, and Lin}}}
-\bibcite{dai2024ordering}{{8}{2024}{{Dai et~al.}}{{Dai, Heinzerling, and Inui}}}
 \def\@LN@column{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Which image each of the two questions is answered from, in every run whose model follows the words in the usual state. With the usual state or with another image's state, \emph  {first} and \emph  {last} pick their own images. After the reset, both questions mostly go to the second image.}}{6}{figure.caption.11}\protected@file@percent }
-\newlabel{fig:which}{{2}{6}{Which image each of the two questions is answered from, in every run whose model follows the words in the usual state. With the usual state or with another image's state, \emph {first} and \emph {last} pick their own images. After the reset, both questions mostly go to the second image}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Which image each of the two questions is answered from, in every run whose model follows the words in the usual state. With the usual state or with another image's state, \emph  {first} and \emph  {last} pick their own images. After the reset, both questions mostly go to the second image.}}{6}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:which}{{3}{6}{Which image each of the two questions is answered from, in every run whose model follows the words in the usual state. With the usual state or with another image's state, \emph {first} and \emph {last} pick their own images. After the reset, both questions mostly go to the second image}{figure.caption.12}{}}
+\@LN{383}{5}
+\@LN{384}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Independent image prefill}{6}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:prefill}{{5.5}{6}{Independent image prefill}{subsection.5.5}{}}
+\@LN{385}{5}
+\@LN{386}{5}
+\@LN{387}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The same state also carries interference}{6}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:harm}{{5.6}{6}{The same state also carries interference}{subsection.5.6}{}}
+\@LN{388}{5}
+\@LN{389}{5}
+\@LN{390}{5}
+\@LN{391}{5}
+\@LN{392}{5}
+\@LN{393}{5}
+\@LN{394}{5}
+\@LN{395}{5}
+\@LN{396}{5}
+\@LN{397}{5}
+\@LN{398}{5}
+\@LN{399}{5}
+\@LN{400}{5}
+\@LN{401}{5}
+\@LN{402}{5}
+\def\@LN@column{2}
 \@LN{403}{5}
 \@LN{404}{5}
 \@LN{405}{5}
@@ -536,7 +534,6 @@
 \@LN{420}{5}
 \@LN{421}{5}
 \@LN{422}{5}
-\def\@LN@column{2}
 \@LN{423}{5}
 \@LN{424}{5}
 \@LN{425}{5}
@@ -550,7 +547,7 @@
 \@LN{433}{5}
 \@LN{434}{5}
 \@LN{435}{5}
-\@writefile{toc}{\contentsline {paragraph}{Release.}{6}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Release.}{6}{section*.16}\protected@file@percent }
 \@LN{436}{5}
 \@LN{437}{5}
 \@LN{438}{5}
@@ -566,30 +563,11 @@
 \@LN{448}{5}
 \@LN{449}{5}
 \@LN{450}{5}
-\@LN{451}{5}
-\@LN{452}{5}
-\@LN{453}{5}
-\@LN{454}{5}
-\@LN{455}{5}
-\@LN{456}{5}
-\@LN{457}{5}
-\@LN{458}{5}
-\@LN{459}{5}
-\@LN{460}{5}
-\@LN{461}{5}
-\@LN{462}{5}
-\@LN{463}{5}
-\@LN{464}{5}
-\@LN{465}{5}
-\@LN{466}{5}
-\@LN{467}{5}
-\@LN{468}{5}
-\@LN{469}{5}
-\@LN{470}{5}
-\@LN{471}{5}
-\@LN{472}{5}
-\@LN{473}{5}
-\@LN{474}{5}
+\bibcite{burapacheep2024colorswap}{{4}{2024}{{Burapacheep et~al.}}{{Burapacheep, Gaur, Bhatia, and Thrush}}}
+\bibcite{campbell2024binding}{{5}{2024}{{Campbell et~al.}}{{Campbell, Rane, Giallanza, Sabbata, Ghods, Joshi, Ku, Frankland, Griffiths, Cohen, and Webb}}}
+\bibcite{chen2026critical}{{6}{2026}{{Chen et~al.}}{{Chen, Lin, Polyanskiy, and Rigollet}}}
+\bibcite{cheng2026labor}{{7}{2026}{{Cheng et~al.}}{{Cheng, Xu, Chen, Wang, Liu, Zhang, Jiang, and Lin}}}
+\bibcite{dai2024ordering}{{8}{2024}{{Dai et~al.}}{{Dai, Heinzerling, and Inui}}}
 \bibcite{dubovikov2026memory}{{9}{2026}{{Dubovikov et~al.}}{{Dubovikov, Takáč, and Lahlou}}}
 \bibcite{feng2023bind}{{10}{2024}{{Feng and Steinhardt}}{{}}}
 \bibcite{geva2023dissecting}{{11}{2023}{{Geva et~al.}}{{Geva, Bastings, Filippova, and Globerson}}}
@@ -609,12 +587,31 @@
 \bibcite{schlag2021fast}{{25}{2021}{{Schlag et~al.}}{{Schlag, Irie, and Schmidhuber}}}
 \bibcite{shin2026locating}{{26}{2026}{{Shin}}{{}}}
 \bibcite{tamir2026shuffle}{{27}{2026}{{Tamir et~al.}}{{Tamir, Green, Tzachor, Shimshi, Samuel, Patashnik, and Ben-Ari}}}
-\bibcite{thrush2022winoground}{{28}{2022}{{Thrush et~al.}}{{Thrush, Jiang, Bartolo, Singh, Williams, Kiela, and Ross}}}
-\bibcite{tian2025position}{{29}{2025}{{Tian et~al.}}{{Tian, Zou, Yang, and Zhang}}}
-\bibcite{uselis2026bind}{{30}{2026}{{Uselis et~al.}}{{Uselis, Koishigarina, and Oh}}}
-\bibcite{yang2025gated}{{31}{2025}{{Yang et~al.}}{{Yang, Kautz, and Hatamizadeh}}}
-\bibcite{yang2024delta}{{32}{2024}{{Yang et~al.}}{{Yang, Wang, Zhang, Shen, and Kim}}}
 \def\@LN@column{1}
+\@LN{451}{6}
+\@LN{452}{6}
+\@LN{453}{6}
+\@LN{454}{6}
+\@LN{455}{6}
+\@LN{456}{6}
+\@LN{457}{6}
+\@LN{458}{6}
+\@LN{459}{6}
+\@LN{460}{6}
+\@LN{461}{6}
+\@LN{462}{6}
+\@LN{463}{6}
+\@LN{464}{6}
+\@LN{465}{6}
+\@LN{466}{6}
+\@LN{467}{6}
+\@LN{468}{6}
+\@LN{469}{6}
+\@LN{470}{6}
+\@LN{471}{6}
+\@LN{472}{6}
+\@LN{473}{6}
+\@LN{474}{6}
 \@LN{475}{6}
 \@LN{476}{6}
 \@LN{477}{6}
@@ -645,6 +642,7 @@
 \@LN{502}{6}
 \@LN{503}{6}
 \@LN{504}{6}
+\def\@LN@column{2}
 \@LN{505}{6}
 \@LN{506}{6}
 \@LN{507}{6}
@@ -671,7 +669,6 @@
 \@LN{528}{6}
 \@LN{529}{6}
 \@LN{530}{6}
-\def\@LN@column{2}
 \@LN{531}{6}
 \@LN{532}{6}
 \@LN{533}{6}
@@ -702,30 +699,11 @@
 \@LN{558}{6}
 \@LN{559}{6}
 \@LN{560}{6}
-\@LN{561}{6}
-\@LN{562}{6}
-\@LN{563}{6}
-\@LN{564}{6}
-\@LN{565}{6}
-\@LN{566}{6}
-\@LN{567}{6}
-\@LN{568}{6}
-\@LN{569}{6}
-\@LN{570}{6}
-\@LN{571}{6}
-\@LN{572}{6}
-\@LN{573}{6}
-\@LN{574}{6}
-\@LN{575}{6}
-\@LN{576}{6}
-\@LN{577}{6}
-\@LN{578}{6}
-\@LN{579}{6}
-\@LN{580}{6}
-\@LN{581}{6}
-\@LN{582}{6}
-\@LN{583}{6}
-\@LN{584}{6}
+\bibcite{thrush2022winoground}{{28}{2022}{{Thrush et~al.}}{{Thrush, Jiang, Bartolo, Singh, Williams, Kiela, and Ross}}}
+\bibcite{tian2025position}{{29}{2025}{{Tian et~al.}}{{Tian, Zou, Yang, and Zhang}}}
+\bibcite{uselis2026bind}{{30}{2026}{{Uselis et~al.}}{{Uselis, Koishigarina, and Oh}}}
+\bibcite{yang2025gated}{{31}{2025}{{Yang et~al.}}{{Yang, Kautz, and Hatamizadeh}}}
+\bibcite{yang2024delta}{{32}{2024}{{Yang et~al.}}{{Yang, Wang, Zhang, Shen, and Kim}}}
 \bibcite{yuksekgonul2023aro}{{33}{2023}{{Yuksekgonul et~al.}}{{Yuksekgonul, Bianchi, Kalluri, Jurafsky, and Zou}}}
 \bibcite{zeng2026query}{{34}{2026}{{Zeng et~al.}}{{Zeng, Feng, and Chen}}}
 \bibcite{zhang2024patching}{{35}{2024}{{Zhang and Nanda}}{{}}}
@@ -733,6 +711,30 @@
 \bibcite{zhu2026matching}{{37}{2026}{{Zhu et~al.}}{{Zhu, Zhang, and Tang}}}
 \citation{lee2026delim}
 \def\@LN@column{1}
+\@LN{561}{7}
+\@LN{562}{7}
+\@LN{563}{7}
+\@LN{564}{7}
+\@LN{565}{7}
+\@LN{566}{7}
+\@LN{567}{7}
+\@LN{568}{7}
+\@LN{569}{7}
+\@LN{570}{7}
+\@LN{571}{7}
+\@LN{572}{7}
+\@LN{573}{7}
+\@LN{574}{7}
+\@LN{575}{7}
+\@LN{576}{7}
+\@LN{577}{7}
+\@LN{578}{7}
+\@LN{579}{7}
+\@LN{580}{7}
+\@LN{581}{7}
+\@LN{582}{7}
+\@LN{583}{7}
+\@LN{584}{7}
 \@LN{585}{7}
 \@LN{586}{7}
 \@LN{587}{7}
@@ -764,13 +766,14 @@
 \@LN{611}{7}
 \@LN{612}{7}
 \@LN{613}{7}
+\def\@LN@column{2}
 \@LN{614}{7}
 \@LN{615}{7}
 \@LN{616}{7}
 \@LN{617}{7}
 \@LN{618}{7}
 \@LN{619}{7}
-\@writefile{toc}{\contentsline {paragraph}{One change after a run.}{8}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{One change after a run.}{8}{section*.19}\protected@file@percent }
 \@LN{620}{7}
 \@LN{621}{7}
 \@LN{622}{7}
@@ -790,7 +793,6 @@
 \@LN{632}{7}
 \@LN{633}{7}
 \@LN{634}{7}
-\def\@LN@column{2}
 \@LN{635}{7}
 \@LN{636}{7}
 \@LN{637}{7}
@@ -820,35 +822,35 @@
 \@LN{661}{7}
 \@LN{662}{7}
 \@LN{663}{7}
-\@LN{664}{7}
-\@LN{665}{7}
-\@LN{666}{7}
-\@LN{667}{7}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Hypotheses That Did Not Hold}{8}{appendix.C}\protected@file@percent }
-\newlabel{app:negative}{{C}{8}{Hypotheses That Did Not Hold}{appendix.C}{}}
-\@LN{668}{7}
-\@LN{669}{7}
-\@LN{670}{7}
-\@LN{671}{7}
-\@LN{672}{7}
-\@LN{673}{7}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Softmax dilution}{8}{subsection.C.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Hypothesis.}{8}{section*.23}\protected@file@percent }
-\@LN{674}{7}
-\@LN{675}{7}
-\@LN{676}{7}
-\@LN{677}{7}
-\@writefile{toc}{\contentsline {paragraph}{Test.}{8}{section*.24}\protected@file@percent }
-\@LN{678}{7}
-\@LN{679}{7}
-\@LN{680}{7}
-\@LN{681}{7}
-\@LN{682}{7}
 \citation{nakanishi2025ssmax,chen2026critical}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Claims fixed before each test run and their outcomes. The question mask stops the question from attending to the first image. The last two rows are the tests on both words, fixed after the other six runs had been scored.}}{9}{table.caption.17}\protected@file@percent }
-\newlabel{tab:outcomes}{{3}{9}{Claims fixed before each test run and their outcomes. The question mask stops the question from attending to the first image. The last two rows are the tests on both words, fixed after the other six runs had been scored}{table.caption.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Claims fixed before each test run and their outcomes. The question mask stops the question from attending to the first image. The last two rows are the tests on both words, fixed after the other six runs had been scored.}}{9}{table.caption.18}\protected@file@percent }
+\newlabel{tab:outcomes}{{3}{9}{Claims fixed before each test run and their outcomes. The question mask stops the question from attending to the first image. The last two rows are the tests on both words, fixed after the other six runs had been scored}{table.caption.18}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {paragraph}{Outcome.}{9}{section*.26}\protected@file@percent }
+\@LN{664}{8}
+\@LN{665}{8}
+\@LN{666}{8}
+\@LN{667}{8}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Hypotheses That Did Not Hold}{9}{appendix.C}\protected@file@percent }
+\newlabel{app:negative}{{C}{9}{Hypotheses That Did Not Hold}{appendix.C}{}}
+\@LN{668}{8}
+\@LN{669}{8}
+\@LN{670}{8}
+\@LN{671}{8}
+\@LN{672}{8}
+\@LN{673}{8}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Softmax dilution}{9}{subsection.C.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hypothesis.}{9}{section*.24}\protected@file@percent }
+\@LN{674}{8}
+\@LN{675}{8}
+\@LN{676}{8}
+\@LN{677}{8}
+\@writefile{toc}{\contentsline {paragraph}{Test.}{9}{section*.25}\protected@file@percent }
+\@LN{678}{8}
+\@LN{679}{8}
+\@LN{680}{8}
+\@LN{681}{8}
+\@LN{682}{8}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{9}{section*.27}\protected@file@percent }
 \@LN{683}{8}
 \@LN{684}{8}
 \@LN{685}{8}
@@ -857,25 +859,26 @@
 \@LN{688}{8}
 \@LN{689}{8}
 \@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Length-aware query scaling}{9}{subsection.C.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Hypothesis.}{9}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hypothesis.}{9}{section*.28}\protected@file@percent }
 \@LN{690}{8}
 \@LN{691}{8}
 \@LN{692}{8}
 \@LN{693}{8}
-\@writefile{toc}{\contentsline {paragraph}{Test.}{9}{section*.28}\protected@file@percent }
+\def\@LN@column{2}
+\@writefile{toc}{\contentsline {paragraph}{Test.}{9}{section*.29}\protected@file@percent }
 \@LN{694}{8}
 \@LN{695}{8}
 \@LN{696}{8}
 \@LN{697}{8}
 \@LN{698}{8}
-\@writefile{toc}{\contentsline {paragraph}{Outcome.}{9}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{9}{section*.31}\protected@file@percent }
 \@LN{699}{8}
 \@LN{700}{8}
 \@LN{701}{8}
 \@LN{702}{8}
 \@LN{703}{8}
 \@writefile{toc}{\contentsline {subsection}{\numberline {C.3}Probes that could not find binding}{9}{subsection.C.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Pooled visual tokens.}{9}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pooled visual tokens.}{9}{section*.32}\protected@file@percent }
 \@LN{704}{8}
 \@LN{705}{8}
 \@LN{706}{8}
@@ -887,24 +890,23 @@
 \@LN{712}{8}
 \@LN{713}{8}
 \@LN{714}{8}
-\def\@LN@column{2}
-\@writefile{toc}{\contentsline {paragraph}{DeltaNet state.}{9}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{DeltaNet state.}{9}{section*.33}\protected@file@percent }
 \@LN{715}{8}
 \@LN{716}{8}
 \@LN{717}{8}
 \@LN{718}{8}
 \@LN{719}{8}
 \@LN{720}{8}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces The measures of Table~\ref {tab:ordinal} with 95\% paired-bootstrap intervals. Sensitivity is $(H_{\text  {first}}+H_{\text  {last}})/2$.}}{10}{table.caption.19}\protected@file@percent }
-\newlabel{tab:full}{{4}{10}{The measures of Table~\ref {tab:ordinal} with 95\% paired-bootstrap intervals. Sensitivity is $(H_{\text {first}}+H_{\text {last}})/2$}{table.caption.19}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces What can reach the later image and the question from the earlier image. ``--'' means the route is closed.}}{10}{table.caption.20}\protected@file@percent }
-\newlabel{tab:routes}{{5}{10}{What can reach the later image and the question from the earlier image. ``--'' means the route is closed}{table.caption.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces The measures of Table~\ref {tab:ordinal} with 95\% paired-bootstrap intervals. Sensitivity is $(H_{\text  {first}}+H_{\text  {last}})/2$.}}{10}{table.caption.20}\protected@file@percent }
+\newlabel{tab:full}{{4}{10}{The measures of Table~\ref {tab:ordinal} with 95\% paired-bootstrap intervals. Sensitivity is $(H_{\text {first}}+H_{\text {last}})/2$}{table.caption.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces What can reach the later image and the question from the earlier image. ``--'' means the route is closed.}}{10}{table.caption.21}\protected@file@percent }
+\newlabel{tab:routes}{{5}{10}{What can reach the later image and the question from the earlier image. ``--'' means the route is closed}{table.caption.21}{}}
 \def\@LN@column{2}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces An earlier image and the later image's binding, 300 test scenes. $H$: mean interaction with 95\% CI. Strict: percentage of scenes with all four comparisons correct.}}{11}{table.caption.21}\protected@file@percent }
-\newlabel{tab:before}{{6}{11}{An earlier image and the later image's binding, 300 test scenes. $H$: mean interaction with 95\% CI. Strict: percentage of scenes with all four comparisons correct}{table.caption.21}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Decision rules fixed before the test runs, and their outcomes.}}{11}{table.caption.22}\protected@file@percent }
-\newlabel{tab:rules}{{7}{11}{Decision rules fixed before the test runs, and their outcomes}{table.caption.22}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Mean $H$ as visual tokens are added (development scenes). The canvas rows use a different question template from the blank rows, so compare within rows only.}}{11}{table.caption.25}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Query scaling with a 3{,}136-token blank image before the scene (development scenes).}}{11}{table.caption.29}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces An earlier image and the later image's binding, 300 test scenes. $H$: mean interaction with 95\% CI. Strict: percentage of scenes with all four comparisons correct.}}{11}{table.caption.22}\protected@file@percent }
+\newlabel{tab:before}{{6}{11}{An earlier image and the later image's binding, 300 test scenes. $H$: mean interaction with 95\% CI. Strict: percentage of scenes with all four comparisons correct}{table.caption.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Decision rules fixed before the test runs, and their outcomes.}}{11}{table.caption.23}\protected@file@percent }
+\newlabel{tab:rules}{{7}{11}{Decision rules fixed before the test runs, and their outcomes}{table.caption.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Mean $H$ as visual tokens are added (development scenes). The canvas rows use a different question template from the blank rows, so compare within rows only.}}{11}{table.caption.26}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Query scaling with a 3{,}136-token blank image before the scene (development scenes).}}{11}{table.caption.30}\protected@file@percent }
 \def\@LN@column{2}
 \gdef \@abspage@last{11}
