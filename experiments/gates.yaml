@@ -283,3 +283,9 @@ gates:
     unlocks:
     - E023 test tier (three jobs)
     status: pending
+  G24:
+    title: Natural documents - identities hold and the model follows "first"/"last" (30 SQuAD pairs)
+    experiment: E024-documents
+    unlocks:
+    - E024 test tier (300 items per size)
+    status: pending

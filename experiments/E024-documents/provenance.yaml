@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E024"
+title: "Do two natural documents depend on the inherited state too?"
+description: "Two SQuAD paragraphs, asked which mentions a phrase; DeltaNet states reset, split or swapped at the second."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "Gate G24: 30 items at 0.8B and 4B"
+    executed: false
+    result_file: null
+    metric: "valid, c1"
+  - planned: "Test: 300 items at 0.8B and 4B; rules T0, R0, R1, R1b"
+    executed: false
+    result_file: null
+    metric: "R0-R1b"
+negative_results: []
+known_limitations:
+  - "Gate results are never paper numbers."

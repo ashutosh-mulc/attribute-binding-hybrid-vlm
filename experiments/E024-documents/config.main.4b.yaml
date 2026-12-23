@@ -1,0 +1,21 @@
+experiment: E024-documents
+entry: code/qwen/g24.py
+tier: main
+requires_gates:
+- G24
+scenes: SQuAD pairs, test 300
+args:
+- --jobs
+- Qwen/Qwen3.5-4B:float16:squad_test:0:300
+- --data
+- /kaggle/input
+- --route-n
+- '3'
+kaggle:
+  slug: ab-e024-docs-4b
+  machine_shape: NvidiaTeslaT4
+  pip:
+  - transformers==5.27.1
+  - pyarrow
+  datasets:
+  - scriech/ab-squad-pairs
