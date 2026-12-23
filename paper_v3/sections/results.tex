@@ -36,7 +36,8 @@ The state left by an unrelated image restores the behaviour (Table~\ref{tab:ordi
 returns to \FollowOtherMin--\FollowOtherMax\% and the sensitivity to \FollowOtherRatioMin--\FollowOtherRatioMax\% of its
 usual value. In all \AllRuns{} runs the rule that another image's state keeps the first-image answer also passes. That
 state holds nothing about the first image, so what the first image shows reaches the question through the attention
-cache. The DeltaNet state does not need to carry that content. It only needs to mark that an earlier image was there.
+cache. The DeltaNet state does not need to carry that content. What it needs
+is a trace of the kind an earlier image leaves, not that image itself.
 
 A blank image's state does less. It keeps most of the answer about the first image (strict accuracy
 \TwinLargeFirstBlank\% at 4B, against \TwinLargeFirstOther\% with another image's state), but it moves the words far less:

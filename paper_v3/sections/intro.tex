@@ -13,7 +13,7 @@ for each attention layer.
 
 We ask which of these memories tells a hybrid vision--language model which image is which. Our test is causal
 (Figure~\ref{fig:routes}). At the first token of the second image we replace the DeltaNet state with the state the
-model had after the chat prefix alone. Nothing else changes: the attention layers still hold both images, and every
+model had after the chat prefix alone. We edit nothing else: the first image's attention entries stay as they were, and every
 token keeps its position. If order were read from positions and recovered by attention, the answers should not change.
 
 Instead, \emph{first} and \emph{last} stop selecting an image (Table~\ref{tab:ordinal}). In all \FollowRuns{} model and
@@ -26,8 +26,8 @@ image. Our contributions are:
 \emph{last} lose almost all their effect in every pair of model and task where they had one, on rendered scenes,
 ColorSwap \citep{burapacheep2024colorswap} and NaturalBench \citep{li2024naturalbench}.
 \item \textbf{It marks order rather than storing the first image.} The state left by an unrelated image restores the
-behaviour although it holds nothing about the first image, and the first third of the DeltaNet layers carries most of
-the effect. \todo{E021, E018.}
+behaviour although it holds nothing about the first image. On rendered scenes, resetting only the first third of the
+DeltaNet layers loses most correct answers about the first image. \todo{E021, E018.}
 \item \textbf{The mark has a price.} Through the same state, an unrelated earlier image lowers strict binding accuracy
 in the 0.8B model from \HarmSceneCleanStrict\% to \HarmSceneStrict\%, so resetting the state is no remedy.
 \todo{E020: what independent image caching does to order words.}
@@ -51,6 +51,6 @@ in the 0.8B model from \HarmSceneCleanStrict\% to \HarmSceneStrict\%, so resetti
 \end{tikzpicture}
 \caption{The intervention. An earlier image reaches later tokens through the DeltaNet state and through attention. At
 the first token of the second image, the reset replaces the inherited state with the one saved after the chat prefix.
-The attention cache and every token position are left as they were.}
+The attention cache is not edited and every token keeps its position.}
 \label{fig:routes}
 \end{figure}
