@@ -1,16 +1,16 @@
 \begin{abstract}
 Hybrid vision--language models read long inputs with a few softmax-attention layers, which keep a key and value for
 every token, and many linear-attention layers, which compress the past into a state of fixed size. We ask which of the
-two tells such a model which image is which. In Qwen3.5, at the start of a second image we replace the state of the
-Gated DeltaNet layers with the state that a single-image prompt would start from, and leave the attention cache and
-every token position unchanged. The words \emph{first} and \emph{last} then stop selecting an image. Wherever the
-model follows them to begin with, the share of items answered correctly for both words falls from
-\FollowUsualMin--\FollowUsualMax\% to at most \FollowResetMax\%, and both questions are mostly answered from the second
-image. This holds on rendered scenes, ColorSwap and NaturalBench, at two model sizes and in a base checkpoint. The
-state does not need to contain the first image: the state
-left by an unrelated image restores the behaviour. On rendered scenes, resetting only the first third of the layers already
-loses most correct answers about the first image. \todo{E021: recurrent matrices or convolution buffer, what the state must
-have read, and text passages.} \todo{E020: independent image prefill and its repair.} The same state also lets an
+two tells such a model which input came first. In Qwen3.5, at the start of a second input we replace the state of the
+Gated DeltaNet layers with the state that a single-input prompt starts from, and leave the attention cache and every
+token position unchanged. The words \emph{first} and \emph{last} then stop selecting an input. Wherever the model
+follows them to begin with, the share of items answered correctly for both words falls from
+\FollowUsualMin--\FollowUsualMax\% to at most \FollowResetMax\%. This holds on rendered scenes, ColorSwap and
+NaturalBench, at two model sizes and in a base checkpoint, and for pairs of text passages. Moving two images further
+apart in position does not help. The state left by another input of the same kind restores the words although it holds
+nothing about the first input, while a blank image, neutral text or the image delimiters alone restore only part of
+their effect. For passages the recurrent matrices carry most of this signal, and for rendered images a small
+convolution buffer shares it. \todo{E020: independent image prefill and its repair.} The same state also lets an
 unrelated earlier image cost correct answers in the smaller model, so resetting it is not a safe remedy. Positions and
-attention over stored tokens are not enough for these models to order their images.
+attention over stored tokens are not enough for these models to order their inputs.
 \end{abstract}

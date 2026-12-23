@@ -49,6 +49,8 @@ $448{\times}448$.
 question is answered \emph{yes} on one photograph and \emph{no} on the other. We use 500 of the 1{,}450 yes/no items,
 drawn by a fixed random permutation, with the longest image side shrunk to 448 pixels.
 
+A further test replaces the two images by two short passages of text (Section~\ref{sec:interventions}).
+
 \subsection{Asking about the first and the last image}
 \label{sec:scoring}
 
@@ -100,5 +102,7 @@ the words} if, in the usual state, at least 60\% of items are right for both wor
 lies above zero. For such a model, the reset \emph{removes} this if at most 10\% of items are right for both words and
 the sensitivity is within 10\% of zero relative to the usual state (interval within 15\%). Another image's state
 \emph{restores} it if the sensitivity reaches 75\% of the usual value (interval above 65\%) and the share right for both
-words is at most 10 points below the usual one. All intervals are 95\% paired bootstrap intervals over items (5{,}000
+words is at most 10 points below the usual one. It \emph{does not restore} it if the sensitivity reaches at most 25\%
+(interval below 35\%), and counts as \emph{partial} in between. A further run on unused twin scenes and on passages
+(Table~\ref{tab:carrier}) had these measures and its rules fixed in advance. All intervals are 95\% paired bootstrap intervals over items (5{,}000
 resamples).

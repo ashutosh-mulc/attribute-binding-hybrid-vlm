@@ -22,7 +22,7 @@ a lottery and may be desk rejected.
 
 ## In the paper
 
-- [ ] At most 8 content pages (now 6).
+- [ ] At most 8 content pages (now about 7.2 with the E021 results).
 - [x] A section titled "Limitations" before the references. Required, or desk rejected.
 - [x] Official ACL review style, anonymous.
 - [x] No author, timestamps or paths in the PDF.

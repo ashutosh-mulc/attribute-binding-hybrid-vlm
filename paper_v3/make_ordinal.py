@@ -158,7 +158,7 @@ for key, task, model, _, _, _ in RUNS:
                     f"{ci(m[c]['sens'])} & {ci(m[c]['ratio'])} \\\\")
     body.append("\\addlinespace[2pt]")
 write("tab_full.tex",
-      "\\begin{table*}[h]\n\\centering\\small\n\\begin{tabular}{@{}llccc@{}}\n\\toprule\n"
+      "\\begin{table*}[h!]\n\\centering\\small\n\\begin{tabular}{@{}llccc@{}}\n\\toprule\n"
       "Run & state & both (\\%) & sensitivity (logits) & ratio to usual \\\\\n\\midrule\n"
       + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n"
       "\\caption{The measures of Table~\\ref{tab:ordinal} with 95\\% paired-bootstrap intervals. Sensitivity is "

@@ -1,20 +1,23 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-In Qwen3.5, what sets a later image apart from an earlier one is written into the Gated DeltaNet state that the later
-image inherits. Without it, attention over both images, at distinct positions, does not let the model follow
-\emph{first} and \emph{last}, and the answers drift to the second image. The state left by an unrelated image will do,
-so it marks order rather than storing what came first. \todo{E021, E018, E020.} Systems that reset, cache or share this state
-change what ordinal words refer to, and should be tested on such references.
+In Qwen3.5, what sets a later input apart from an earlier one is written into the Gated DeltaNet state that the later
+input inherits. Without it, attention over both inputs, at distinct positions, does not let the model follow
+\emph{first} and \emph{last}, and the answers drift to the second input. The state left by another input of the same kind
+will do, so it marks order rather than storing what came first, for images and for text passages alike.
+\todo{E018, E020.} Systems that reset, cache or share this state change what ordinal words refer to, and should be
+tested on such references.
 
 \section*{Limitations}
 
-We study one model family at two sizes, with two images and the words \emph{first} and \emph{last}. Other hybrid
+We study one model family at two sizes, with two inputs and the words \emph{first} and \emph{last}. Other hybrid
 designs, longer contexts, other ordinal expressions and explicit labels such as \emph{Picture 1} are not covered by the
-test runs. Two of the three tasks use rendered or generated images, and NaturalBench is the only test on photographs.
-The 0.8B models do not follow the words on every task, which limits what they can show. The measures over both words
-were added after several runs had been scored, so only two runs confirm them, although the rule on the first-image
-answer, fixed before each run, points the same way in every run. The edits locate what the model reads. They are a
+test runs. Two of the three image tasks use rendered or generated images, and NaturalBench is the only test on
+photographs. The text passages are short and built from scene captions, and the parts and sources of the state were
+tested on rendered scenes and passages only. The 0.8B models do not follow the words on every image task, which limits
+what they can show. The measures over both words were added after several runs had been scored, so they are
+confirmatory only in the two runs marked $\ddagger$ and in the further run of Table~\ref{tab:carrier}, although the
+rule on the first-image answer, fixed before each run, points the same way in all eight runs that had it. The edits locate what the model reads. They are a
 diagnosis, not a proposed method, and they do not show that other training could not make positions and attention
 enough.
 

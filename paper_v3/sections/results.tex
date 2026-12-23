@@ -20,6 +20,10 @@ runs. At 4B it takes strict accuracy from \TwinLargeRecallUsual\% to \TwinLargeR
 from \SwapLargeRecallUsual\% to \SwapLargeRecallReset\% on ColorSwap, and pairing from \BenchLargeRecallUsual\% to
 \BenchLargeRecallReset\% on NaturalBench.
 
+A further run, with rules written beforehand, repeats the reset on 300 twin scenes that no earlier run had used
+(Table~\ref{tab:carrier}). The share right for both words falls from \CTwinLUsualBoth\% to \CTwinLRwBoth\% at 4B,
+and both questions are answered from the second image in \CTwinLRwSecond\% of items.
+
 \input{sections/fig_which}
 
 \paragraph{Where the answers go.} After the reset the models do not answer at random. In
@@ -29,7 +33,15 @@ size, against \UsualMarginMin--\UsualMarginMax{} in the usual state. The second 
 confident reading. Attention has both images and their distinct positions throughout, and neither is enough to pick
 the first one.
 
-\subsection{An unrelated image's state restores the words}
+\paragraph{Positions alone are not enough.} Qwen3.5 gives an image of $h \times w$ visual tokens only $\max(h,w)$
+positions, so the two images sit close together, and the reset might fail only because their positions are compressed.
+We therefore moved the second image to where it would be if the first had taken one position per token. With the usual
+state this changes little (sensitivity ratio \CTwinLWideRatio). With the reset it does not bring the words back:
+\CTwinLRwWideBoth\% of items are right for both, at a ratio of \CTwinLRwWideRatio{} (twin scenes, 4B).
+
+\input{sections/tab_carrier}
+
+\subsection{What restores the words}
 \label{sec:other}
 
 The state left by an unrelated image restores the behaviour (Table~\ref{tab:ordinal}). The share right for both words
@@ -42,17 +54,46 @@ is a trace of the kind an earlier image leaves, not that image itself.
 A blank image's state does less. It keeps most of the answer about the first image (strict accuracy
 \TwinLargeFirstBlank\% at 4B, against \TwinLargeFirstOther\% with another image's state), but it moves the words far less:
 at 4B the sensitivity is \TwinLargeBlankRatio{} of its usual value, and \TwinLargeBaseBlankRatio{} in the base model.
-\todo{E021: what the source of the state must have read.}
+
+The further run narrows down what the source must have read (Table~\ref{tab:carrier}, twin scenes at 4B). The state
+after the two image delimiters alone gives back \CTwinLSwDelimRatio{} of the sensitivity, another image's tokens
+without its delimiters \CTwinLSwNakedRatio, and neutral prose as long as the image \CTwinLSwTextRatio, against
+\CTwinLSwImageRatio{} for a whole image. All of these, like the blank image (\CTwinLSwBlankRatio), count as partial by
+the rule fixed before the run. They still get \CTwinLSwTextBoth\% to \CTwinLSwDelimBoth\% of items right for both
+words, so the margin shrinks more than the number of correct answers. The full effect needs both the delimiters and the image tokens, but not
+any particular image.
 
 \input{sections/tab_layers}
 
-\subsection{The early layers carry it}
+\subsection{Which layers and which part carry it}
 \label{sec:layers}
 
 Resetting only the first third of the layers takes most of the answer about the first image away
 (Table~\ref{tab:layers}): strict accuracy falls to \TwinLargeFirstEarly\% at 4B and \TwinSmallFirstEarly\% at 0.8B.
 Resetting the other two thirds changes it little (\TwinLargeFirstRest\% and \TwinSmallFirstRest\%). Both localisation
-rules pass in all four twin-scene runs. \todo{E021: recurrent matrix or convolution buffer.}
+rules pass in all four twin-scene runs.
+
+\paragraph{Matrices or buffer.} A DeltaNet layer keeps its recurrent matrices and the last inputs of a causal
+convolution, and at the second image this buffer holds the end of the first block, closing delimiter included. On twin
+scenes at 4B, resetting only the matrices leaves \CTwinLRwRecRatio{} of the word sensitivity, and resetting only the
+buffer leaves \CTwinLRwConvRatio. Either part alone still gets most items right for both words
+(\CTwinLRwRecBoth\% with the buffer only, \CTwinLRwConvBoth\% with the matrices only), but at a fraction of the
+margin. We had predicted that the matrices would carry the signal alone, and for images that prediction failed.
+
+\subsection{Text passages depend on it too}
+\label{sec:passages}
+
+The same holds when both inputs are text. Each prompt holds two passages built from the twin captions, and the question
+asks whether the first or the last passage mentions one of them (Section~\ref{sec:interventions}). Text takes one
+position per token, so here the two inputs lie far apart in position. In the usual state both models are right for both
+words on every item. After the reset both answer every item from the second passage (sensitivity ratio
+\CTextSRwRatio{} at 0.8B and \CTextLRwRatio{} at 4B), and another passage's state restores the words. Here the signal
+sits mostly in the recurrent matrices: resetting only the buffer leaves \CTextSRwConvRatio{} and
+\CTextLRwConvRatio{} of the sensitivity, and resetting only the matrices \CTextSRwRecRatio{} and
+\CTextLRwRecRatio. An image's state does not stand in at 0.8B (\CTextSSwImageRatio) and only partly at 4B
+(\CTextLSwImageRatio). One-sentence passages at 4B behave the same way, except that an image's state restores more
+(\CTextLShortSwImageRatio). At 0.8B with one sentence, the reset slightly reverses the words (ratio
+\CTextSShortRwRatioFine), just outside the bound of 0.1 fixed in advance, so by our rule that case does not pass.
 
 \subsection{Moving the state moves \emph{first}}
 \label{sec:swap}
