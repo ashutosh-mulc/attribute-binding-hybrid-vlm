@@ -6,10 +6,10 @@ Hybrid models interleave a few softmax-attention layers with many linear-attenti
 state \citep{yang2024delta,yang2025gated}. Cache-level interventions on open hybrids find that exact recall, including
 picking an item by its position in a list, runs through the key--value (KV) cache of the attention layers, while the
 recurrent state carries broader properties such as output language and persona
-\citep{afendulev2026recalls,dubovikov2026memory}. The linear-attention layers also help to build the query that
+\citep{afendulev2026recalls,dubovikov2026memory}. The linear-attention layers also help to build the queries and keys that
 attention then uses \citep{zeng2026query,cheng2026labor}. \citet{dubovikov2026memory} caution that zeroing the
 recurrent buffers damages behaviour that states taken from real contexts preserve, which is why we compare the reset
-with states taken from other inputs. For vision, \citet{shin2026locating} alters one memory of Qwen3.5 right after the
+with states taken from other inputs. For vision, \citet{shin2026locating} alters one memory of Qwen3.5-0.8B right after the
 last image token and finds that removing the visual KV rows removes almost all of the image's benefit on reading
 tasks. These studies change what a later question reads. We change what a later input inherits while it is being
 processed, and that is where its place relative to earlier inputs turns out to be set.
@@ -25,8 +25,8 @@ images when the DeltaNet state is reset, although every position is unchanged.
 \paragraph{Caching inputs independently.}
 Serving systems avoid repeated work by caching documents or images. Position-independent caching computes a block once
 and reuses it wherever it appears: image KV entries in attention-only multimodal models \citep{zhao2025mpic}, and, for
-hybrid models, recurrent states computed from zero for each block and then composed or recomputed
-\citep{liu2026hypic,liu2026linearkv}. Prefix caching of hybrid states keeps the real preceding context instead
+hybrid models, recurrent states computed from an empty start for each block, then composed
+\citep{liu2026hypic} or taken from the last block and replayed over selected tokens \citep{liu2026linearkv}. Prefix caching of hybrid states keeps the real preceding context instead
 \citep{pan2025marconi}. We are not aware of an evaluation of whether a hybrid model can still tell which of two
 independently cached blocks came first. \todo{E020: block-wise prefill and the one-state repair.}
 

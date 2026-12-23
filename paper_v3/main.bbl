@@ -125,7 +125,7 @@ Zhiqiu Lin, Deepak Pathak, Baiqi Li, Jiayao Li, Xide Xia, Graham Neubig,
   Pengchuan Zhang, and Deva Ramanan. 2024.
 \newblock \href {https://arxiv.org/abs/2404.01291} {{Evaluating Text-to-Visual
   Generation with Image-to-Text Generation}}.
-\newblock \emph{arXiv preprint arXiv:2404.01291}.
+\newblock In \emph{Proceedings of the European Conference on Computer Vision}.
 
 \bibitem[{Liu et~al.(2026{\natexlab{a}})Liu, Wu, Liu, Hu, Li, Chen, and
   Chen}]{liu2026hypic}
@@ -134,7 +134,7 @@ Yifei Liu, Juntong Wu, Yang Liu, Junhao Hu, Minghao Li, Xiaoxu Chen, and
 \newblock \href {https://doi.org/10.1145/3828523.3857127} {{HYPIC:
   Position-Independent Caching for Hybrid-Attention LLM Serving}}.
 \newblock In \emph{Proceedings of the 2026 ACM SIGOPS Annual Technical
-  Conference}.
+  Conference}, pages 1990--2005.
 
 \bibitem[{Liu et~al.(2026{\natexlab{b}})Liu, Qi, Wang, Wu, Chen, Jin, Shao, and
   Li}]{liu2026linearkv}
@@ -150,20 +150,23 @@ Ken~M. Nakanishi. 2025.
   Superior for Attention}}.
 \newblock \emph{arXiv preprint arXiv:2501.19399}.
 
-\bibitem[{Pan et~al.(2025)Pan, Wang, Jia, Karakus, Zancato, Dao, Netravali, and
-  Wang}]{pan2025marconi}
-Rui Pan, Zhuang Wang, Zhen Jia, Can Karakus, Luca Zancato, Tri Dao, Ravi
-  Netravali, and Yida Wang. 2025.
+\bibitem[{Pan et~al.(2025)Pan, Wang, Jia, Karakus, Zancato, Dao, Wang, and
+  Netravali}]{pan2025marconi}
+Rui Pan, Zhuang Wang, Zhen Jia, Can Karakus, Luca Zancato, Tri Dao, Yida Wang,
+  and Ravi Netravali. 2025.
 \newblock \href {https://arxiv.org/abs/2411.19379} {{Marconi: Prefix Caching
   for the Era of Hybrid LLMs}}.
 \newblock In \emph{Proceedings of Machine Learning and Systems}.
 
 \bibitem[{Park et~al.(2026)Park, Lee, Chun, and Choe}]{park2025leakage}
 Yeji Park, Minyoung Lee, Sanghyuk Chun, and Junsuk Choe. 2026.
-\newblock \href {https://aclanthology.org/2026.aacl-short.42/} {{Mitigating
+\newblock \href {https://aclanthology.org/2026.aacl-long.303/} {{Mitigating
   Cross-Image Information Leakage in Multi-Image Understanding with Large
   Vision-Language Models}}.
-\newblock In \emph{Proceedings of AACL-IJCNLP 2026}, pages 645--663.
+\newblock In \emph{Proceedings of the 15th International Joint Conference on
+  Natural Language Processing and the 5th Conference of the Asia-Pacific
+  Chapter of the Association for Computational Linguistics (Volume 1: Long
+  Papers)}, pages 6658--6676.
 
 \bibitem[{Qiu et~al.(2025)Qiu, Wang, Zheng, Huang, Wen, Yang, Men, Yu, Huang,
   Huang, Liu, Zhou, and Lin}]{qiu2025gated}
@@ -172,7 +175,7 @@ Zihan Qiu, Zekun Wang, Bo~Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men,
   2025.
 \newblock \href {https://arxiv.org/abs/2505.06708} {{Gated Attention for Large
   Language Models: Non-linearity, Sparsity, and Attention-Sink-Free}}.
-\newblock \emph{arXiv preprint arXiv:2505.06708}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
 
 \bibitem[{{Qwen Team}(2026)}]{qwen2026qwen35}
 {Qwen Team}. 2026.
@@ -181,9 +184,10 @@ Zihan Qiu, Zekun Wang, Bo~Zheng, Zeyu Huang, Kaiyue Wen, Songlin Yang, Rui Men,
 
 \bibitem[{Schlag et~al.(2021)Schlag, Irie, and Schmidhuber}]{schlag2021fast}
 Imanol Schlag, Kazuki Irie, and Jürgen Schmidhuber. 2021.
-\newblock \href {https://arxiv.org/abs/2102.11174} {{Linear Transformers Are
-  Secretly Fast Weight Programmers}}.
-\newblock \emph{arXiv preprint arXiv:2102.11174}.
+\newblock \href {https://proceedings.mlr.press/v139/schlag21a.html} {{Linear
+  Transformers Are Secretly Fast Weight Programmers}}.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, pages 9355--9366.
 
 \bibitem[{Shin(2026)}]{shin2026locating}
 Minseok Shin. 2026.
@@ -233,7 +237,7 @@ Songlin Yang, Jan Kautz, and Ali Hatamizadeh. 2025.
 Songlin Yang, Bailin Wang, Yu~Zhang, Yikang Shen, and Yoon Kim. 2024.
 \newblock \href {https://arxiv.org/abs/2406.06484} {{Parallelizing Linear
   Transformers with the Delta Rule over Sequence Length}}.
-\newblock \emph{arXiv preprint arXiv:2406.06484}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
 
 \bibitem[{Yuksekgonul et~al.(2023)Yuksekgonul, Bianchi, Kalluri, Jurafsky, and
   Zou}]{yuksekgonul2023aro}
@@ -265,6 +269,6 @@ Shiju Zhao, Junhao Hu, Rongxiao Huang, Jiaqi Zheng, and Guihai Chen. 2025.
 Yinglun Zhu, Jiancheng Zhang, and Fuzhi Tang. 2026.
 \newblock \href {https://arxiv.org/abs/2510.07632} {{Test-Time Matching:
   Unlocking Compositional Reasoning in Multimodal Models}}.
-\newblock \emph{arXiv preprint arXiv:2510.07632}.
+\newblock In \emph{International Conference on Learning Representations}.
 
 \end{thebibliography}

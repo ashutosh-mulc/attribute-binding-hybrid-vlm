@@ -525,8 +525,6 @@ INPUT ./sections/tab_layers.tex
 INPUT ./sections/tab_layers.tex
 INPUT sections/tab_layers.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmbi8t.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmbi8t.vf
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmbi8r.tfm
 INPUT ./sections/conclusion.tex
 INPUT ./sections/conclusion.tex
 INPUT ./sections/conclusion.tex
@@ -537,6 +535,8 @@ INPUT ./main.bbl
 INPUT main.bbl
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmbi8t.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmbi8r.tfm
 INPUT ./sections/appendix_rules.tex
 INPUT ./sections/appendix_rules.tex
 INPUT ./sections/appendix_rules.tex
