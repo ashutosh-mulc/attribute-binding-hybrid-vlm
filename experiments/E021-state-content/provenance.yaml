@@ -6,8 +6,8 @@ repro_lock: null
 repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
 planned_vs_executed:
   - planned: "Gate G21: five dev jobs at 0.8B and 4B"
-    executed: false
-    result_file: null
+    executed: true
+    result_file: "results/qwen/E021/gate/rules.json (passed, 2026-12-23)"
     metric: "valid, c1"
   - planned: "Test: twins 4B, NaturalBench 4B and 0.8B, passages 4B and 0.8B, 300 items each; rules T0, R0-R3"
     executed: false

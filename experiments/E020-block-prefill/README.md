@@ -80,3 +80,45 @@ The hypothesis comes from E009 to E019, some of it post hoc (see E019). `g20.py`
 compiled), and `scripts/e020_rules.py` was tested on constructed inputs only. No output of any of these conditions has
 been seen. The nearest earlier condition is the rewind of E012 (`rw`), in which the second block's attention could still
 see the first; `prefix` also cuts that.
+
+## Results (gate run 1, 2026-12-23, dev items; never a paper number)
+
+Kernel `ab-e020-block-gate` (T4, about 25 min). Raw files in `results/qwen/E020/gate/`. **c1 and c2 pass on all three
+jobs. `valid` fails on the two 4B jobs**: I20_assemble differs by 0.0156 (one float16 step), over the 1e-3 limit for
+computations on the same route. Cause: the check joined the block entries of the full pass to prefix entries computed
+in a separate pass over the prefix alone, so it was not the check described ("slices of the full pass"). Dev values
+below are descriptive. Entries are `both` / sensitivity ratio (2 images), and `both` for 3 images.
+
+| condition | 0.8B nb (n=30) | 4B nb (n=20) | 4B twins (n=20) |
+|---|---|---|---|
+| full | 0.87 / 1.00 | 0.90 / 1.00 | 0.95 / 1.00 |
+| empty | 0.10 / -0.00 | 0.00 / -0.00 | 0.20 / 0.01 |
+| prefix | 0.00 / -0.02 | 0.00 / -0.00 | 0.10 / 0.00 |
+| warm | 0.83 / 0.74 | 0.90 / 0.59 | 0.90 / 1.06 |
+| chain | 0.83 / 0.76 | 0.80 / 0.47 | 0.15 / 0.33 |
+
+Content reading (`content`): 0.8B nb full 0.87, empty 0.87, prefix 0.90; 4B nb full 1.00, empty 1.00, prefix 1.00; 4B twins full 1.00, empty 1.00, prefix 1.00.
+
+Three images, `both` (pairs of slots):
+
+| pair / condition | 0.8B nb (n=15) | 4B nb (n=10) | 4B twins (n=10) |
+|---|---|---|---|
+| 12 full | 0.80 | 0.90 | 1.00 |
+| 12 prefix | 0.00 | 0.00 | 0.00 |
+| 12 warm | 0.87 | 0.90 | 1.00 |
+| 12 count | 0.80 | 0.90 | 1.00 |
+| 13 full | 0.73 | 1.00 | 1.00 |
+| 13 prefix | 0.00 | 0.00 | 0.10 |
+| 13 warm | 0.80 | 0.80 | 0.40 |
+| 13 count | 0.80 | 0.80 | 1.00 |
+| 23 full | 0.80 | 1.00 | 1.00 |
+| 23 prefix | 0.00 | 0.00 | 0.00 |
+| 23 warm | 0.00 | 0.10 | 0.00 |
+| 23 count | 0.40 | 0.40 | 0.50 |
+
+## Gate decision (G20)
+
+Run 1: **failed** on `valid` (above). Following the rule fixed before the run (fix the harness
+and rerun at a new revision), `g20.py` now cuts the prefix entries from the full pass for I20_assemble, and reports
+the separately computed prefix as a new identity, I20_prefix, under the looser different-route limit. No experimental
+condition changes. Rerun recorded below.

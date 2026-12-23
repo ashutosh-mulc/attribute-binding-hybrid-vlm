@@ -23,9 +23,10 @@ Arms (quadruple rows = the image asked about, columns = the item's two questions
   ref3     N = 3, the item's two images at slots (i, j), a filler at the third slot; asked slot i or j. Format U.
   alone    the single image, "first".
 Identities (first --route-n items): I20_ids (spliced question ids equal the processor's, 0), I20_assemble (the cache put
-together from slices of the full pass scores as the full pass; same route), I20_batch (batched vs one question at a
-time), I20_plain (vs the plain forward), I20_rwmask (`prefix` for N = 2 vs the rewind plus image mask of E006's
-machinery) - the last three compare different routes (DECISIONS.md D17).
+together from slices of the full pass, the prefix included, scores as the full pass; same route), I20_prefix (the same
+with the prefix computed in its own pass, as the block conditions do), I20_batch (batched vs one question at a time),
+I20_plain (vs the plain forward), I20_rwmask (`prefix` for N = 2 vs the rewind plus image mask of E006's machinery) -
+the last four compare different routes (DECISIONS.md D17).
 """
 import argparse
 import collections
@@ -228,13 +229,18 @@ def identities(B, g, donors, imgs, feats, text, label, caches, pre):
     full = caches["full"]
     v_full = B.ask([full], q, g["p0"], single=True)[0, 0]
     parts = [B.slice_block(full, s, e) for s, e in g["blocks"]]
-    v_as = B.ask([B.assemble(pre, parts, full)], q, g["p0"], single=True)[0, 0]
+    head = B.row(full, 0)  # the chat prefix's entries, cut from the full pass as the blocks are
+    for i in B.att:
+        head.layers[i].keys, head.layers[i].values = head.layers[i].keys[:, :, :C0], head.layers[i].values[:, :, :C0]
+    v_as = B.ask([B.assemble(head, parts, full)], q, g["p0"], single=True)[0, 0]
+    v_pre = B.ask([B.assemble(pre, parts, full)], q, g["p0"], single=True)[0, 0]  # prefix computed on its own
     v_pl = H.score_feats(g["enc"], feats)
     (s1, e1), (s2, e2) = g["blocks"][:2]
     A = R.run(None, g["emb"], g["pos"], 0, e1)[0]
     m = R.mask(e1, e2 - s2, rows=list(range(e2 - s2)), cols=(C0, e1))
     c = R.run(H.mix_cache(A, pre, "gdn"), g["emb"], g["pos"], s2, e2, mask=m)[0]
-    out = {"I20_ids": 0.0, "I20_assemble": abs(v_full - v_as), "I20_plain": abs(v_full - v_pl)}
+    out = {"I20_ids": 0.0, "I20_assemble": abs(v_full - v_as), "I20_prefix": abs(v_full - v_pre),
+           "I20_plain": abs(v_full - v_pl)}
     if len(g["blocks"]) == 2:
         out["I20_rwmask"] = abs(B.ask([c], q, g["p0"], single=True)[0, 0]
                                 - B.ask([caches["prefix"]], q, g["p0"], single=True)[0, 0])

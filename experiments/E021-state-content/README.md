@@ -72,3 +72,56 @@ Gate about 0.4 h on a T4. Test about 3 h, to be re-estimated from the gate's sec
 Known before writing: E009 to E019 (the joint reset removes it; another image's state restores it; a blank image's state
 restores it partly). No experiment has separated the two states, used a state that read text, shifted positions, or
 tested passages. `g21.py` has only been compiled; `scripts/e021_rules.py` was tested on constructed inputs only.
+
+## Results (gate, 2026-12-23, dev items; never a paper number)
+
+Kernel `ab-e021-state-gate` (T4, about 26 min). Raw files in `results/qwen/E021/gate/`. **G21 passed** on all five
+jobs: identities within D17 limits (worst: 0.047 in float16, different route), every score finite, the model follows
+the words on every job. Entries are `both / sensitivity ratio`.
+
+Images:
+
+| condition | nb 0.8B (n=30) | nb 4B (n=20) | twins 4B (n=20) |
+|---|---|---|---|
+| usual | 0.73 / 1.00 | 0.90 / 1.00 | 0.90 / 1.00 |
+| rw | 0.03 / -0.00 | 0.00 / -0.00 | 0.05 / -0.02 |
+| rw_rec | 0.43 / 0.43 | 0.65 / 0.27 | 0.70 / 0.24 |
+| rw_conv | 0.60 / 0.62 | 0.70 / 0.31 | 0.90 / 0.41 |
+| sw_image | 0.73 / 0.94 | 1.00 / 1.00 | 0.95 / 1.03 |
+| sw_blank | 0.67 / 0.51 | 0.95 / 0.55 | 0.90 / 0.39 |
+| sw_text | 0.03 / 0.12 | 0.80 / 0.58 | 0.40 / 0.29 |
+| sw_delim | 0.10 / 0.11 | 0.80 / 0.30 | 0.90 / 0.35 |
+| sw_naked | 0.70 / 0.61 | 0.85 / 0.38 | 0.95 / 0.50 |
+| wide | 0.73 / 1.02 | 0.90 / 1.01 | 1.00 / 1.00 |
+| rw_wide | 0.00 / 0.00 | 0.00 / -0.00 | 0.00 / -0.01 |
+
+Text passages (`long` is primary):
+
+| condition | text 0.8B long (n=30) | text 0.8B short (n=30) | text 4B long (n=20) | text 4B short (n=20) |
+|---|---|---|---|---|
+| usual | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| rw | 0.00 / 0.02 | 0.00 / -0.09 | 0.00 / -0.05 | 0.00 / -0.01 |
+| rw_rec | 0.03 / 0.07 | 0.00 / -0.03 | 0.55 / 0.24 | 0.00 / 0.07 |
+| rw_conv | 1.00 / 0.87 | 1.00 / 0.79 | 1.00 / 1.00 | 1.00 / 0.95 |
+| sw_passage | 1.00 / 1.26 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.10 |
+| sw_image | 0.57 / 0.19 | 0.80 / 0.21 | 1.00 / 0.53 | 1.00 / 0.77 |
+
+Verdicts the test rules would give on dev (descriptive; the rules apply to the test tier):
+
+| job | R0 reset removes | R1 carrier | R1b another restores | R2 sources | R3 rw_wide |
+|---|---|---|---|---|---|
+| nb 0.8B image | True | mixed | restores | blank partial, text does not restore, delim does not restore, naked partial | does not restore |
+| nb 4B image | True | mixed | restores | blank partial, text partial, delim partial, naked partial | does not restore |
+| text 0.8B long | True | recurrent | restores | image does not restore |  |
+| text 0.8B short | True | recurrent | restores | image does not restore |  |
+| text 4B long | True | mixed | restores | image partial |  |
+| text 4B short | True | recurrent | restores | image restores |  |
+| twins 4B image | True | mixed | restores | blank partial, text partial, delim partial, naked partial | does not restore |
+
+## Gate decision (G21)
+
+Passed on all five jobs (2026-12-23). The test tier runs on fresh data: twin scenes
+4300-4599, their passages, and NaturalBench `order[900:1200]`. Jobs are launched one per kernel (text first), so that
+a quota cut-off loses at most the job in flight. Cost from the gate: 13 to 15 s per item at 4B, about 9 s at 0.8B,
+so about 5 h in all. Note for the paper: dev already shows that the carrier is **mixed** for images and mostly
+**recurrent** for passages, so no wording may say "recurrent state" alone for images.
