@@ -144,3 +144,29 @@ and passes the -0.10 bound by 0.001, so by the fixed rule R0 is not passed and n
 
 The prediction for R1 (recurrent) held. The mark depends on the kind of input: an image's state does not bring the word
 effect back for passages.
+
+### Passages and twins, 4B (runs `ab-e021-text-4b` and `ab-e021-twins-4b`, 2026-12-23, 300 held-out items each, float16)
+Fetched and judged 2026-12-24 with the unchanged `scripts/e021_rules.py`. Both valid: identities 0.0 (same route), at most
+0.078 (different route), every score finite. Raw files in `main_text4b/` and `main_twins4b/`.
+
+| job | T0 | R0 reset removes | R1 carrier | R1b another restores | R2 sources | R3 rw_wide |
+|---|---|---|---|---|---|---|
+| passages long (primary) | pass | **pass** | **mixed** | restores | image partial | |
+| passages short | pass | **pass** | **recurrent** | restores | image restores | |
+| twin images | pass | **pass** | **mixed** | restores | blank, text, delimiters, naked: all partial | does not restore |
+
+Both / sensitivity ratio [95% CI]:
+
+| condition | passages long | passages short | twin images |
+|---|---|---|---|
+| rw | 0.00 / -0.04 [-0.05, -0.04] | 0.00 / -0.04 [-0.04, -0.03] | 0.02 / -0.02 [-0.02, -0.02] |
+| rw_rec | 0.56 / 0.24 [0.24, 0.25] | 0.00 / 0.07 [0.07, 0.08] | 0.86 / 0.27 [0.25, 0.28] |
+| rw_conv | 1.00 / 0.99 [0.99, 0.99] | 1.00 / 0.96 [0.95, 0.96] | 0.97 / 0.43 [0.41, 0.44] |
+| another of the same kind | 1.00 / 1.00 [1.00, 1.01] | 1.00 / 1.10 [1.09, 1.11] | 0.99 / 1.03 [1.01, 1.05] |
+| sw_image (passages) | 1.00 / 0.53 [0.52, 0.54] | 1.00 / 0.79 [0.78, 0.80] | |
+
+Twin images only: sw_blank 0.92 / 0.41, sw_text 0.63 / 0.31, sw_delim 0.97 / 0.35, sw_naked 0.95 / 0.54, wide 0.97 / 0.97,
+rw_wide 0.01 / -0.01. The prediction for R1 (recurrent) failed for images and for long passages at 4B. By the consequence
+fixed above, "mixed" is reported as it is, and the paper may not say "recurrent state" alone for images.
+
+Not run yet: the two NaturalBench jobs (`ab-e021-nb-4b`, `ab-e021-nb-08b`).

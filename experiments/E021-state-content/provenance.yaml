@@ -11,9 +11,10 @@ planned_vs_executed:
     metric: "valid, c1"
   - planned: "Test: twins 4B, NaturalBench 4B and 0.8B, passages 4B and 0.8B, 300 items each; rules T0, R0-R3"
     executed: false
-    result_file: "partly: results/qwen/E021/main_text08b/rules.json (passages 0.8B, 2026-12-23)"
+    result_file: "partly: results/qwen/E021/{main_text08b,main_text4b,main_twins4b}/rules.json (NaturalBench 4B and 0.8B not run)"
     metric: "R0-R3"
 negative_results:
+  - "R1 predicted recurrent. Verdict mixed for twin images and long passages at 4B (test, judged 2026-12-24)."
   - "Passages 0.8B, short format: R0 not passed (sensitivity ratio -0.101, just past the -0.10 bound; no item right for both words)."
 known_limitations:
   - "Gate results are never paper numbers."
