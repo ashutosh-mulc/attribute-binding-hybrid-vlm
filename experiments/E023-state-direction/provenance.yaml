@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E023"
+title: "Is the order mark one common direction in the state?"
+description: "The average change that images, scenes or passages make to the DeltaNet states, added to the reset state."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "Gate G23: two dev jobs at 4B"
+    executed: false
+    result_file: null
+    metric: "valid, c1, c2"
+  - planned: "Test: twins 4B (300), NaturalBench 4B and 0.8B (250 items each); rules T0, R0, V"
+    executed: false
+    result_file: null
+    metric: "R0, V"
+negative_results: []
+known_limitations:
+  - "Gate results are never paper numbers."

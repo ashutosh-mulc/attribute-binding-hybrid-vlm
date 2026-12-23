@@ -270,3 +270,16 @@ gates:
       word effect on images and passages (2026-12-23)'
     decided_by: agent
     decided: '2026-12-23'
+  G22:
+    title: Order wordings - identities hold and the model follows "first"/"last" (dev)
+    experiment: E022-phrasings
+    unlocks:
+    - E022 test tier (three jobs)
+    status: pending
+  G23:
+    title: State direction - identities hold, the reset removes the word effect and another image's state
+      restores it (dev)
+    experiment: E023-state-direction
+    unlocks:
+    - E023 test tier (three jobs)
+    status: pending

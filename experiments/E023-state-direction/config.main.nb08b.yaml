@@ -1,0 +1,22 @@
+experiment: E023-state-direction
+tier: main
+requires_gates:
+- G23
+scenes: NaturalBench yes/no items order[1200:1450] (never scored before)
+entry: code/qwen/g23.py
+args:
+- --jobs
+- nb:Qwen/Qwen3.5-0.8B:float32:e022:0:250
+- --data
+- /kaggle/input
+- --route-n
+- '3'
+kaggle:
+  slug: ab-e023-nb-08b
+  machine_shape: NvidiaTeslaT4
+  pip:
+  - transformers==5.27.1
+  - pyarrow
+  datasets:
+  - scriech/ab-naturalbench-yn
+  - scriech/ab-nb-e022

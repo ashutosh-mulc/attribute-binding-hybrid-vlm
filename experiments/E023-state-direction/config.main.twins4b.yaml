@@ -1,0 +1,21 @@
+experiment: E023-state-direction
+tier: main
+requires_gates:
+- G23
+scenes: twin scenes 5200-5499 (never used before)
+entry: code/qwen/g23.py
+args:
+- --jobs
+- twins:Qwen/Qwen3.5-4B:float16:test:0:300
+- --data
+- /kaggle/input
+- --route-n
+- '3'
+kaggle:
+  slug: ab-e023-twins-4b
+  machine_shape: NvidiaTeslaT4
+  pip:
+  - transformers==5.27.1
+  - pyarrow
+  datasets:
+  - scriech/ab-naturalbench-yn

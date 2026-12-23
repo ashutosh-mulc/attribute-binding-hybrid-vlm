@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E022"
+title: "Do other wordings of first and last also need the inherited state?"
+description: "Six ways of naming an image by its order, asked with and without the reset of the DeltaNet states."
+repro_lock: null
+repro_lock_reason: "Experiment run outside ARS (Kaggle script kernel)."
+planned_vs_executed:
+  - planned: "Gate G22: two dev jobs at 4B"
+    executed: false
+    result_file: null
+    metric: "valid, c1"
+  - planned: "Test: twins 4B (300), NaturalBench 4B and 0.8B (250 items each); rules T0, R0"
+    executed: false
+    result_file: null
+    metric: "R0"
+negative_results: []
+known_limitations:
+  - "Gate results are never paper numbers."

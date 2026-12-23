@@ -1,0 +1,22 @@
+experiment: E023-state-direction
+tier: gate
+gate: G23
+requires_gates:
+- G21
+scenes: twin scenes 2100-2129, NaturalBench yes/no dev items 60-89
+entry: code/qwen/g23.py
+args:
+- --jobs
+- twins:Qwen/Qwen3.5-4B:float16:dev:100:30,nb:Qwen/Qwen3.5-4B:float16:dev:60:30
+- --data
+- /kaggle/input
+- --route-n
+- '3'
+kaggle:
+  slug: ab-e023-gate
+  machine_shape: NvidiaTeslaT4
+  pip:
+  - transformers==5.27.1
+  - pyarrow
+  datasets:
+  - scriech/ab-naturalbench-yn
