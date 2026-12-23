@@ -172,3 +172,11 @@
 - Applied in scripts/e012_rules.py, e013_gate.py, e014_rules.py. g10.py, g11.py and g15.py compute float32 validity
   only (Mac runs) and pass under either classification; a float16 run of g15.py (E015 at 4B) must use this rule.
 - The paper states the rule once in its consistency-check table.
+
+## 2026-12-23 D18. Follow-ups for the order-word result: E022 (wordings), E023 (state direction), E024 (documents)
+- paper_v3 session. Three gaps a reviewer would raise, each pre-registered before any run of its script: the effect could
+  be a quirk of "first" and "last" (E022), "the state marks order" says nothing about what the mark is (E023), and the
+  passages are templated captions (E024, SQuAD paragraph pairs, CC BY-SA 4.0).
+- Gates G22, G23, G24 pending. Twin test seeds: 4900-5199 (E022), 5200-5499 (E023). NaturalBench order[1200:1450] is shared
+  by E022 and E023 and is the last unused range.
+- These add evidence to whichever empirical paper is submitted (paper_v3 or paper_merged, user to choose).
