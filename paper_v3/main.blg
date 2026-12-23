@@ -9,44 +9,44 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Database file #1: refs.bib
-You've used 30 entries,
+You've used 37 entries,
             3782 wiz_defined-function locations,
-            887 strings with 12775 characters,
-and the built_in function-call counts, 23074 in all, are:
-= -- 1785
-> -- 1498
-< -- 6
-+ -- 596
-- -- 448
-* -- 1622
-:= -- 3571
-add.period$ -- 120
-call.type$ -- 30
-change.case$ -- 325
-chr.to.int$ -- 31
-cite$ -- 30
-duplicate$ -- 1326
-empty$ -- 1511
-format.name$ -- 537
-if$ -- 4929
-int.to.chr$ -- 1
+            922 strings with 14371 characters,
+and the built_in function-call counts, 29396 in all, are:
+= -- 2331
+> -- 1803
+< -- 12
++ -- 717
+- -- 538
+* -- 2045
+:= -- 4444
+add.period$ -- 148
+call.type$ -- 37
+change.case$ -- 408
+chr.to.int$ -- 40
+cite$ -- 37
+duplicate$ -- 1724
+empty$ -- 1971
+format.name$ -- 648
+if$ -- 6341
+int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 323
-newline$ -- 154
-num.names$ -- 120
-pop$ -- 904
+missing$ -- 410
+newline$ -- 189
+num.names$ -- 148
+pop$ -- 1152
 preamble$ -- 1
-purify$ -- 269
+purify$ -- 327
 quote$ -- 0
-skip$ -- 1193
+skip$ -- 1511
 stack$ -- 0
-substring$ -- 330
-swap$ -- 690
-text.length$ -- 0
+substring$ -- 578
+swap$ -- 921
+text.length$ -- 5
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 270
+type$ -- 333
 warning$ -- 0
-while$ -- 90
+while$ -- 123
 width$ -- 0
-write$ -- 363
+write$ -- 451

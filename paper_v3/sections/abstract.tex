@@ -1,12 +1,15 @@
 \begin{abstract}
-Hybrid vision--language models process images with a few softmax-attention layers and many linear-attention layers
-whose memory has a fixed size. We ask what that memory does when one image follows another. In Qwen3.5-0.8B, an
-irrelevant earlier image shrinks the margin by which the model prefers the correct colour--shape assignment, and
-strict accuracy falls from 94\% to 73\% after an unrelated scene. Interventions on 300 held-out scenes show that the damage travels through the
-recurrent state of the Gated DeltaNet layers: rewinding that state at the image boundary restores the margin, while
-blocking attention between the images does not. In Qwen3.5-4B, the same earlier images change no decision on this
-task, although they still move the score margin through the same state. Rewinding is not a repair. When two images differ only in which object has which colour, removing the state inherited by the second
-image leaves both model sizes unable to answer about the first; we confirmed this at both sizes on fresh scenes under rules
-fixed in advance. The memory that carries one image into the next is also what
-keeps them apart.
+Hybrid vision--language models read long inputs with a few softmax-attention layers, which keep a key and value for
+every token, and many linear-attention layers, which compress the past into a state of fixed size. We ask which of the
+two tells such a model which image is which. In Qwen3.5, at the start of a second image we replace the state of the
+Gated DeltaNet layers with the state that a single-image prompt would start from, and leave the attention cache and
+every token position unchanged. The words \emph{first} and \emph{last} then stop selecting an image. Wherever the
+model follows them to begin with, the share of items answered correctly for both words falls from
+\FollowUsualMin--\FollowUsualMax\% to at most \FollowResetMax\%, and both questions are mostly answered from the second
+image. This holds on rendered scenes, ColorSwap and NaturalBench, at two model sizes and in a base checkpoint. The
+state does not need to contain the first image: the state left by an unrelated image restores the behaviour, and the
+first third of the layers carries most of it. \todo{E021: recurrent matrices or convolution buffer, what the state must
+have read, and text passages.} \todo{E020: independent image prefill and its repair.} The same state also lets an
+unrelated earlier image cost correct answers in the smaller model, so resetting it is not a safe remedy. Positions and
+attention over stored tokens are not enough for these models to order their images.
 \end{abstract}

@@ -1,33 +1,46 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Memory in hybrid language models.}
+\paragraph{Two memories in hybrid models.}
 Hybrid models interleave a few softmax-attention layers with many linear-attention layers that keep a fixed-size
-state \citep{yang2024delta,yang2025gated}. Cache-level interventions on open hybrids find that exact retrieval
-depends on the key--value (KV) cache of the attention layers, while the recurrent state carries broader properties
-such as output language and persona \citep{afendulev2026recalls,dubovikov2026memory}. The linear-attention layers
-also contribute to retrieval by building the query that attention then uses
-\citep{zeng2026query,cheng2026labor}. \citet{dubovikov2026memory} further caution that zeroing the recurrent buffers
-damages behaviour that patching in states from real contexts preserves. For vision, \citet{shin2026locating} alters
-one memory of Qwen3.5 right after the last image token: removing the visual KV rows removes almost all of the
-image's benefit on reading tasks, while removing the recurrent state leaves most of it. These studies ask which
-memory a later question reads. We also ask what an image inherits from the memory while it is being processed, and
-we measure the effect on attribute binding.
+state \citep{yang2024delta,yang2025gated}. Cache-level interventions on open hybrids find that exact recall, including
+picking an item by its position in a list, runs through the key--value (KV) cache of the attention layers, while the
+recurrent state carries broader properties such as output language and persona
+\citep{afendulev2026recalls,dubovikov2026memory}. The linear-attention layers also help to build the query that
+attention then uses \citep{zeng2026query,cheng2026labor}. \citet{dubovikov2026memory} caution that zeroing the
+recurrent buffers damages behaviour that states taken from real contexts preserve, which is why we compare the reset
+with states taken from other inputs. For vision, \citet{shin2026locating} alters one memory of Qwen3.5 right after the
+last image token and finds that removing the visual KV rows removes almost all of the image's benefit on reading
+tasks. These studies change what a later question reads. We change what a later input inherits while it is being
+processed, and that is where its place relative to earlier inputs turns out to be set.
+
+\paragraph{Order and reference.}
+Language models bind entities to their attributes with identifiers \citep{feng2023bind}, part of which encodes the
+order in which the entities appear \citep{dai2024ordering}, and vision--language models use a related spatial index
+within an image \citep{assouel2025symbolic}. Across images, the position of an image in the prompt biases the answers
+of multi-image models \citep{tian2025position}. These studies concern attention-based models, where order can be read
+from token positions. We show that in a hybrid model the words \emph{first} and \emph{last} stop selecting between two
+images when the DeltaNet state is reset, although every position is unchanged.
+
+\paragraph{Caching inputs independently.}
+Serving systems avoid repeated work by caching documents or images. Position-independent caching computes a block once
+and reuses it wherever it appears: image KV entries in attention-only multimodal models \citep{zhao2025mpic}, and, for
+hybrid models, recurrent states computed from zero for each block and then composed or recomputed
+\citep{liu2026hypic,liu2026linearkv}. Prefix caching of hybrid states keeps the real preceding context instead
+\citep{pan2025marconi}. We are not aware of an evaluation of whether a hybrid model can still tell which of two
+independently cached blocks came first. \todo{E020: block-wise prefill and the one-state repair.}
 
 \paragraph{Interference between images.}
 Large vision--language models lose accuracy when given several images, and content from one image leaks into answers
 about another \citep{park2025leakage}. Proposed training-free remedies mask the other images with noise and combine
 the resulting predictions \citep{park2025leakage}, or scale the hidden states of the tokens that delimit each image
-to strengthen separation \citep{lee2026delim}. In a hybrid model a second channel exists: the recurrent state at the
-start of an image already summarises whatever preceded it. We separate that channel from attention between images,
-and include delimiter scaling \citep{lee2026delim} as a baseline.
+to strengthen separation \citep{lee2026delim}. In a hybrid model the recurrent state is a second channel between
+images, and we include delimiter scaling \citep{lee2026delim} as a baseline for the interference it carries.
 
-\paragraph{Binding in vision--language models.}
+\paragraph{Binding.}
 Assigning attributes to the right objects is a long-standing weakness of vision--language models
 \citep{thrush2022winoground,yuksekgonul2023aro,campbell2024binding,tamir2026shuffle}. For contrastive encoders,
 binding information is often recoverable within each modality but lost in the cross-modal comparison
 \citep{koishigarina2026bow,uselis2026bind}, and vision transformers encode which patches and features belong
-together \citep{li2025binding,huang2026formalizing}. Language models bind entities to attributes with identifier
-vectors \citep{feng2023bind}, and vision--language models use a related spatial indexing scheme
-\citep{assouel2025symbolic}. These studies mostly consider one image in context. We ask how binding in an image
-changes with what came before it.
+together \citep{li2025binding,huang2026formalizing}. We use binding items because their correct answers swap between
+the two images, so each answer shows which image the model used.

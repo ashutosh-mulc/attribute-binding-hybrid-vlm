@@ -1,85 +1,76 @@
 \section{Results}
 \label{sec:results}
 
-All numbers are on the 300 test scenes. Rules M1--M8 were fixed before these runs (Appendix~\ref{app:rules}); strict
-accuracy was recorded but was not part of these rules. Rules N1--N5 for the twin result (Section~\ref{sec:separate})
-were fixed after these runs and tested on 300 further test scenes. Analyses that no rule covers are marked \emph{exploratory}.
+\input{sections/tab_ordinal}
 
-\input{sections/tab_before}
+\subsection{Without the inherited state, the words no longer select}
+\label{sec:reset}
 
-\subsection{An irrelevant earlier image costs correct decisions in 0.8B}
+In the usual state the models follow the words in \FollowRuns{} of the \AllRuns{} pairs of model and task
+(Table~\ref{tab:ordinal}). The two 0.8B models on twin scenes mostly answer from the first image whatever the word
+says, and the 0.8B model on ColorSwap falls just short of the threshold, so these runs cannot show what the words
+depend on. In the other \FollowRuns, the reset removes the effect of the words. At most \FollowResetMax\% of items are
+right for both, and the word sensitivity is within \FollowResetRatioMax\% of zero relative to the usual state. Both runs
+that were unseen when these tests were fixed pass them: the share right for both falls from \BenchLargeUsual\% to
+\BenchLargeReset\% on NaturalBench at 4B, and from \TwinLargeBaseUsual\% to \TwinLargeBaseReset\% on the twin scenes in
+the 4B base model.
+
+The rule fixed before each run, that the reset destroys the answer about the first image, passes in all \AllRuns{}
+runs. At 4B it takes strict accuracy from \TwinLargeRecallUsual\% to \TwinLargeRecallReset\% on the twin scenes and
+from \SwapLargeRecallUsual\% to \SwapLargeRecallReset\% on ColorSwap, and pairing from \BenchLargeRecallUsual\% to
+\BenchLargeRecallReset\% on NaturalBench.
+
+\input{sections/fig_which}
+
+\paragraph{Where the answers go.} After the reset the models do not answer at random. In
+\FollowSecondMin--\FollowSecondMax\% of items, both the first-image and the last-image question are answered from the
+second image (Figure~\ref{fig:which}). The margins are small: the mean contrast is at most \ResetMarginMax{} logits in
+size, against \UsualMarginMin--\UsualMarginMax{} in the usual state. The second image is thus a default rather than a
+confident reading. Attention has both images and their distinct positions throughout, and neither is enough to pick
+the first one.
+
+\subsection{An unrelated image's state restores the words}
+\label{sec:other}
+
+The state left by an unrelated image restores the behaviour (Table~\ref{tab:ordinal}). The share right for both words
+returns to \FollowOtherMin--\FollowOtherMax\% and the sensitivity to \FollowOtherRatioMin--\FollowOtherRatioMax\% of its
+usual value. In all \AllRuns{} runs the rule that another image's state keeps the first-image answer also passes. That
+state holds nothing about the first image, so what the first image shows reaches the question through the attention
+cache. The DeltaNet state does not need to carry that content. It only needs to mark that an earlier image was there.
+
+A blank image's state does less. It keeps most of the answer about the first image (strict accuracy
+\TwinLargeFirstBlank\% at 4B, against \TwinLargeFirstOther\% with another image's state), but it moves the words far less:
+at 4B the sensitivity is \TwinLargeBlankRatio{} of its usual value, and \TwinLargeBaseBlankRatio{} in the base model.
+\todo{E021: what the source of the state must have read.}
+
+\input{sections/tab_layers}
+
+\subsection{The early layers carry it}
+\label{sec:layers}
+
+Resetting only the first third of the layers takes most of the answer about the first image away
+(Table~\ref{tab:layers}): strict accuracy falls to \TwinLargeFirstEarly\% at 4B and \TwinSmallFirstEarly\% at 0.8B.
+Resetting the other two thirds changes it little (\TwinLargeFirstRest\% and \TwinSmallFirstRest\%). Both localisation
+rules pass in all four twin-scene runs. \todo{E021: recurrent matrix or convolution buffer.}
+
+\subsection{Moving the state moves \emph{first}}
+\label{sec:swap}
+\todo{E018, order swap on test scenes: the first image is processed from another image's state and the second from the
+chat prefix, with token order, positions and attention unchanged.}
+
+\subsection{Independent image prefill}
+\label{sec:prefill}
+\todo{E020: every image prefilled on its own, the loss of order words, and the one-state repair.}
+
+\subsection{The same state also carries interference}
 \label{sec:harm}
 
-In Qwen3.5-0.8B, a blank image before the scene lowers the mean interaction by 1.93 [1.80, 2.06], from 6.23 to 4.30
-(M1), and strict accuracy falls from 93\% to 81\% (Table~\ref{tab:before}).
-Pairing stays at 97\%: comparing all four scores, the model usually still prefers the correct assignment, but the
-smaller margin no longer covers its caption and image biases. An unrelated scene does more damage: $H$
-falls by 2.09 [1.88, 2.31] and strict accuracy from 94\% to 73\% (M7). Neither earlier image shows the
-scene that the question is about.
-
-\subsection{The damage travels through the DeltaNet state}
-\label{sec:route}
-
-Rewinding the DeltaNet state at the later image's opening delimiter removes the loss of margin: recovery is 1.20
-[1.17, 1.23] after a blank image (M2) and 1.06 [0.99, 1.14] after an unrelated scene (M7). After a blank image strict
-accuracy returns to 92\%. After an unrelated scene it returns only to 85\%: the mean margin is restored, but the
-caption and image biases stay larger than without the earlier image.
-
-The other routes do not explain the loss. Blocking the later image's attention to the blank lowers $H$ further
-(recovery $-0.29$ [$-0.32$, $-0.26$]; M3). Positions alone reproduce 2\% of the loss, and masking the question from
-the blank recovers 8\%. Colour recognition is unaffected by the rewind (replacement accuracy 100\%; M4).
-
-Two other interventions do not restore the margin. Zeroing the state instead of rewinding it recovers none of it
-($-0.01$ [$-0.07$, 0.05]) and, with no earlier image at all, lowers $H$ to 80\% of its value, because the state also
-carries the chat prefix. Delimiter scaling \citep{lee2026delim} lowers $H$ further (recovery $-0.47$ and $-0.68$ for
-$\lambda=4,8$). Both raise strict accuracy (to 95\% and 85\%), because they shrink the caption and image biases more
-than the interaction. Margin and accuracy therefore disagree for these two, and only the rewind restores both.
-
-\subsection{At 4B the same route moves margins but no decisions}
-\label{sec:size}
-
-In Qwen3.5-4B, strict accuracy is 100\% in every condition without a twin, so no earlier image costs a decision, and
-rules M1--M3 and M7 fail. The mean interaction moves the other way: it rises from 7.53 to 9.18 after a blank image and
-from 7.92 to 15.97 after an unrelated scene. The route is the same as at 0.8B: the rewind brings $H$ back near its
-single-image value (7.98 and 7.18), while positions (7.54) and the question mask (8.72) do not explain the change.
-We do not read the higher margin as better binding. Accuracy is already at ceiling, and relative to the caption and
-image biases the interaction after an unrelated scene is smaller, not larger (exploratory).
-
-\input{sections/tab_twin}
-
-\subsection{The same state keeps images apart}
-\label{sec:separate}
-
-A twin of the scene, shown first, carries the opposite assignment, so the question's \emph{first} or \emph{last} is the
-only thing that picks the right image. In 0.8B the answer about the last image then follows the first: $H=-2.51$
-[$-2.68$, $-2.35$], with 2\% correct pairing (M5). With the twin second and a question about the first image, the
-same model answers correctly (Table~\ref{tab:twin}). In both orders it answers from whichever image came first, so
-this is better described as a failure to select by order than as damaged binding. Rule M6
-passes, since the rewind and the question mask together account for the reversal, but the rewind alone only brings
-$H$ to about zero (0.15): it does not bring back the right answer.
-
-The following results were first seen in these runs. When asked about the first image with its twin shown second, both models
-answer correctly (strict 89\% and 100\%). Rewinding the state at the second image reduces this to 4\% in both, with
-$H$ at or below zero. In 4B, which handles the last-image question (90\%), the rewind lowers that to 31\%. The later
-image's own binding is intact: rewinding \emph{and} masking the question from the first image gives 93\% and 100\%.
-What the rewind destroys is the ability to choose between two look-alike images. With an unrelated second scene,
-where the caption's shapes already pick the image, the first-image question stays largely correct (81\% and 98\%).
-Our reading, which we have not tested further, is that the state an image inherits marks it as coming after something,
-and later attention needs that mark to tell two similar images apart.
-
-\paragraph{Confirmation on fresh scenes.} We then fixed rules N1--N5 and ran 300 new test scenes (seeds
-3300--3599). In 0.8B all applicable rules pass. Asked about the first image with its twin second, strict accuracy is
-90\%, and the rewind lowers it by 87 points [83, 90] (N1), 82 points [76, 87] more than with an unrelated second
-scene (N3). With the twin first, pairing for the last image is 4\% [2, 6] while pairing for the first image with the
-twin second is 98\% [96, 99] (N5), and rewinding with the question mask restores the last image to 93\% strict, 88
-points [84, 92] above the rewind alone (N2). Rule N4 does not apply to 0.8B, which fails the last-image question
-without any intervention. In 4B all four of its rules pass. The first-image question is answered perfectly with the
-twin second, and the rewind lowers strict accuracy by 97 points [95, 99] (N1), 95 points [93, 98] more than with an
-unrelated second scene (N3). The last-image question, answered at 89\% with the twin first, falls by 55 points
-[49, 61] under the rewind (N4), and rewinding with the question mask restores it to 100\%, 66 points [61, 71] above
-the rewind alone (N2).
-
-\paragraph{The rewind is not a free fix.} Even with an unrelated second scene it costs access to the first image. In
-0.8B the first image's $H$ is retained (ratio 0.94), but rejecting a wrong-colour caption about it drops from 99.2\%
-to 91.7\%, failing our limit (M8). In 4B the first image's $H$ falls to 0.33 of its value and replacement accuracy
-from 100\% to 93.8\%. We therefore use the rewind to locate the route, not to repair the model.
+The state that orders the images also carries the first image's content into the second, where it can hurt. With an
+unrelated scene shown first and a question about the last image, strict accuracy of Qwen3.5-0.8B falls from
+\HarmSceneCleanStrict\% to \HarmSceneStrict\%, and the mean contrast $H$ by \HarmSceneLoss. After a large blank image it
+falls from \HarmCleanStrict\% to \HarmBlankStrict\%, and $H$ by \HarmLoss. Resetting the state restores the mean
+contrast, with recovery \HarmSceneRecovery{} and \HarmRecovery, where 1 is the value without the earlier image. The
+other routes do not explain the loss: blocking the second image's attention to the first lowers $H$ further, and the
+shifted positions alone reproduce \HarmPositionShare\% of it (Appendix~\ref{app:harm}). In the 4B model the same earlier
+images change no decision on this task. Resetting memory at image boundaries would thus win back part of the small model's
+accuracy at the price of telling its images apart.

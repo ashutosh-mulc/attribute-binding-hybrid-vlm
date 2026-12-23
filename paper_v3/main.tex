@@ -3,6 +3,7 @@
 
 % ACL Rolling Review submission. Keep "review" for the anonymous version.
 \usepackage[review]{acl}
+\setcitestyle{citesep={,}}
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage[T1]{fontenc}
@@ -14,14 +15,18 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\yes}{\texttt{Yes}}
 \newcommand{\no}{\texttt{No}}
 
-\title{The Memory That Leaks Also Separates:\\Carrying One Image into the Next in Hybrid Vision--Language Models}
+\title{Position Is Not Enough:\\How Hybrid Vision--Language Models Tell the First Image from the Last}
 \author{Anonymous ACL submission}
+
+\input{sections/numbers}
 
 \begin{document}
 \maketitle
@@ -38,6 +43,7 @@
 
 \appendix
 \input{sections/appendix_rules}
+\input{sections/appendix_harm}
 \input{sections/appendix_negative}
 
 \end{document}

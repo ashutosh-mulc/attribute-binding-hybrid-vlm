@@ -1,21 +1,22 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-In Qwen3.5, what one image leaves in the Gated DeltaNet state shapes how the next image is read. In the 0.8B model an
-irrelevant earlier image costs correct decisions through this route; in the 4B model it moves margins
-without changing decisions. The obvious remedy, resetting the state at image boundaries, removes information the model
-uses to tell images apart. For hybrid models, isolating images and distinguishing them are not separate problems.
+In Qwen3.5, what sets a later image apart from an earlier one is written into the Gated DeltaNet state that the later
+image inherits. Without it, attention over both images, at distinct positions, does not let the model follow
+\emph{first} and \emph{last}, and the answers drift to the second image. The state left by an unrelated image will do,
+so it marks order rather than storing what came first. \todo{E021, E018, E020.} Systems that reset, cache or share this state
+change what ordinal words refer to, and should be tested on such references.
 
 \section*{Limitations}
 
-Scenes are rendered, with two coloured shapes and fixed caption and question forms. In 4B the task is at ceiling, so
-it cannot show whether harm appears on harder inputs. We study two sizes of one model family, with images placed one
-after another and no text between them, and our claims concern routes inside a hybrid model, not differences between
-hybrid and all-attention models. The 4B model runs in float16. The result that the state keeps images apart was found in the first test run and confirmed at both sizes under
-rules fixed in advance on fresh scenes. The rewind locates a route; it is not a proposed repair. Each
-intervention needs a separate forward pass per condition (about 10 seconds per scene for 0.8B and 27 for 4B on one
-T4 GPU), which limits how many conditions can be run at larger scale. Diagnosing where binding is lost in this
-controlled task does not by itself make the model safer to use on real multi-image inputs.
+We study one model family at two sizes, with two images and the words \emph{first} and \emph{last}. Other hybrid
+designs, longer contexts, other ordinal expressions and explicit labels such as \emph{Picture 1} are not covered by the
+test runs. Two of the three tasks use rendered or generated images, and NaturalBench is the only test on photographs.
+The 0.8B models do not follow the words on every task, which limits what they can show. The measures over both words
+were added after several runs had been scored, so only two runs confirm them, although the rule on the first-image
+answer, fixed before each run, points the same way in every run. The edits locate what the model reads. They are a
+diagnosis, not a proposed method, and they do not show that other training could not make positions and attention
+enough.
 
-\paragraph{Release.} We will release the scene renderer, the intervention code, run configurations, seed lists, model
-revision identifiers and all per-scene scores.
+\paragraph{Release.} We will release the scene generator, the intervention code, run configurations, item lists, model
+revision identifiers and all per-item scores.

@@ -1,0 +1,47 @@
+\section{The Cost of an Earlier Image}
+\label{app:harm}
+
+This appendix reports the experiment behind Section~\ref{sec:harm}, on 300 test scenes (seeds 3000--3299) at both
+sizes. An earlier image, either a blank one of $1792{\times}1792$ pixels (3{,}136 visual tokens) or an unrelated scene,
+is placed before the scene that the question is about. Table~\ref{tab:routes} lists what can still reach the later image
+and the question from the earlier one in each condition. Zero reset sets the DeltaNet state to zero. Delimiter scaling
+\citep{lee2026delim} multiplies the residual stream at every image delimiter by $\lambda$ after decoder layers 0 to 3.
+The position shift removes the blank image but keeps the positions it would have caused. The questions name ``the
+input'' after a blank and ``the last image'' after an unrelated scene. Recovery is the share of the loss that a condition
+wins back, with 0 for the earlier image as it is and 1 for no earlier image.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{later image gets} & posi- & question \\
+\cmidrule(lr){2-3}
+Condition & state & attn. & tions & attends \\
+\midrule
+no earlier image & -- & -- & -- & -- \\
+earlier image & yes & yes & shifted & yes \\
+\quad reset & -- & yes & shifted & yes \\
+\quad image mask & yes & -- & shifted & yes \\
+\quad question mask & yes & yes & shifted & -- \\
+position shift only & -- & -- & shifted & -- \\
+\bottomrule
+\end{tabular}
+\caption{What can reach the later image and the question from the earlier image. ``--'' means the route is closed.}
+\label{tab:routes}
+\end{table}
+
+\input{sections/tab_before}
+
+In Qwen3.5-0.8B, blocking the later image's attention to the blank lowers $H$ further (recovery \HarmAttnRecovery),
+positions alone reproduce \HarmPositionShare\% of the loss, and masking the question recovers \HarmMaskShare\%. Zeroing
+the state instead of resetting it recovers none of the loss (\HarmZeroRecovery) and, with no earlier image at all,
+lowers $H$ to \HarmZeroCleanPercent\% of its value, because the state also carries the chat prefix. Delimiter scaling
+lowers $H$ further (recovery \HarmScaleFourRecovery{} and \HarmScaleEightRecovery{} for $\lambda=4$ and 8). Zeroing and
+scaling still raise strict accuracy, to \HarmZeroStrict\% and \HarmScaleEightStrict\%, because they shrink the caption
+and image preferences more than the interaction, so only the reset restores both. In the 4B model strict accuracy is
+100\% in every condition without a twin and the rules on harm fail. The mean contrast there rises with an earlier image,
+which we do not read as better binding because accuracy is already at its ceiling.
+
+\input{sections/tab_rules}

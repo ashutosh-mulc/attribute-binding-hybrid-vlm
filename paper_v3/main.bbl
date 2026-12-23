@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{37}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Afendulev et~al.(2026)Afendulev, Dontsov, Tutubalina, and
@@ -15,21 +15,29 @@ Chimata Anudeep and Harsh~Vardhan Poddar. 2026.
   Hides: Shared-Content Interference in Vision-Language Retrieval}}.
 \newblock \emph{arXiv preprint arXiv:2611.30538}.
 
-\bibitem[{Assouel et~al.(2025)Assouel, Campbell, Bengio, and
+\bibitem[{Assouel et~al.(2026)Assouel, Campbell, Bengio, and
   Webb}]{assouel2025symbolic}
-Rim Assouel, Declan Campbell, Yoshua Bengio, and Taylor Webb. 2025.
+Rim Assouel, Declan Campbell, Yoshua Bengio, and Taylor Webb. 2026.
 \newblock \href {https://arxiv.org/abs/2506.15871} {{Visual symbolic
   mechanisms: Emergent symbol processing in vision language models}}.
-\newblock \emph{arXiv preprint arXiv:2506.15871}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Burapacheep et~al.(2024)Burapacheep, Gaur, Bhatia, and
+  Thrush}]{burapacheep2024colorswap}
+Jirayu Burapacheep, Ishan Gaur, Agam Bhatia, and Tristan Thrush. 2024.
+\newblock \href {https://aclanthology.org/2024.findings-acl.99} {{ColorSwap: A
+  Color and Word Order Dataset for Multimodal Evaluation}}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}, pages 1716--1726.
 
 \bibitem[{Campbell et~al.(2024)Campbell, Rane, Giallanza, Sabbata, Ghods,
   Joshi, Ku, Frankland, Griffiths, Cohen, and Webb}]{campbell2024binding}
-Declan Campbell, Sunayana Rane, Tyler Giallanza, Nicolò~De Sabbata, Kia Ghods,
-  Amogh Joshi, Alexander Ku, Steven~M. Frankland, Thomas~L. Griffiths,
+Declan Campbell, Sunayana Rane, Tyler Giallanza, Nicol{\`o}~De Sabbata, Kia
+  Ghods, Amogh Joshi, Alexander Ku, Steven~M. Frankland, Thomas~L. Griffiths,
   Jonathan~D. Cohen, and Taylor~W. Webb. 2024.
 \newblock \href {https://arxiv.org/abs/2411.00238} {{Understanding the Limits
   of Vision Language Models Through the Lens of the Binding Problem}}.
-\newblock \emph{arXiv preprint arXiv:2411.00238}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
 
 \bibitem[{Chen et~al.(2026)Chen, Lin, Polyanskiy, and
   Rigollet}]{chen2026critical}
@@ -46,6 +54,13 @@ Ke~Cheng, Xin Xu, Yixiao Chen, Yuan Wang, Yue Liu, Jun Zhang, Jie Jiang, and
   Attention Layers Divide Labor in Hybrid Language Models?}}
 \newblock \emph{arXiv preprint arXiv:2612.01267}.
 
+\bibitem[{Dai et~al.(2024)Dai, Heinzerling, and Inui}]{dai2024ordering}
+Qin Dai, Benjamin Heinzerling, and Kentaro Inui. 2024.
+\newblock \href {https://aclanthology.org/2024.emnlp-main.967/}
+  {{Representational Analysis of Binding in Language Models}}.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 17468--17493.
+
 \bibitem[{Dubovikov et~al.(2026)Dubovikov, Takáč, and
   Lahlou}]{dubovikov2026memory}
 Kirill Dubovikov, Martin Takáč, and Salem Lahlou. 2026.
@@ -53,11 +68,11 @@ Kirill Dubovikov, Martin Takáč, and Salem Lahlou. 2026.
   Use Attention and Recurrent State for In-Context Memory}}.
 \newblock \emph{arXiv preprint arXiv:2612.28608}.
 
-\bibitem[{Feng and Steinhardt(2023)}]{feng2023bind}
-Jiahai Feng and Jacob Steinhardt. 2023.
+\bibitem[{Feng and Steinhardt(2024)}]{feng2023bind}
+Jiahai Feng and Jacob Steinhardt. 2024.
 \newblock \href {https://arxiv.org/abs/2310.17191} {{How do Language Models
   Bind Entities in Context?}}
-\newblock \emph{arXiv preprint arXiv:2310.17191}.
+\newblock In \emph{International Conference on Learning Representations}.
 
 \bibitem[{Geva et~al.(2023)Geva, Bastings, Filippova, and
   Globerson}]{geva2023dissecting}
@@ -90,6 +105,14 @@ Minyoung Lee, Yeji Park, Dongjun Hwang, Yejin Kim, Seong~Joon Oh, and Junsuk
   Understanding through Delimiter Token Scaling}}.
 \newblock In \emph{International Conference on Learning Representations}.
 
+\bibitem[{Li et~al.(2024)Li, Lin, Peng, de~Dieu~Nyandwi, Jiang, Ma, Khanuja,
+  Krishna, Neubig, and Ramanan}]{li2024naturalbench}
+Baiqi Li, Zhiqiu Lin, Wenxuan Peng, Jean de~Dieu~Nyandwi, Daniel Jiang, Zixian
+  Ma, Simran Khanuja, Ranjay Krishna, Graham Neubig, and Deva Ramanan. 2024.
+\newblock \href {https://arxiv.org/abs/2410.14669} {{NaturalBench: Evaluating
+  Vision-Language Models on Natural Adversarial Samples}}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
 \bibitem[{Li et~al.(2025)Li, Salehi, Ungar, and Kording}]{li2025binding}
 Yihao Li, Saeed Salehi, Lyle Ungar, and Konrad~P. Kording. 2025.
 \newblock \href {https://arxiv.org/abs/2510.24709} {{Does Object Binding
@@ -104,18 +127,43 @@ Zhiqiu Lin, Deepak Pathak, Baiqi Li, Jiayao Li, Xide Xia, Graham Neubig,
   Generation with Image-to-Text Generation}}.
 \newblock \emph{arXiv preprint arXiv:2404.01291}.
 
+\bibitem[{Liu et~al.(2026{\natexlab{a}})Liu, Wu, Liu, Hu, Li, Chen, and
+  Chen}]{liu2026hypic}
+Yifei Liu, Juntong Wu, Yang Liu, Junhao Hu, Minghao Li, Xiaoxu Chen, and
+  Weihang Chen. 2026{\natexlab{a}}.
+\newblock \href {https://doi.org/10.1145/3828523.3857127} {{HYPIC:
+  Position-Independent Caching for Hybrid-Attention LLM Serving}}.
+\newblock In \emph{Proceedings of the 2026 ACM SIGOPS Annual Technical
+  Conference}.
+
+\bibitem[{Liu et~al.(2026{\natexlab{b}})Liu, Qi, Wang, Wu, Chen, Jin, Shao, and
+  Li}]{liu2026linearkv}
+Yirui Liu, Ruoling Qi, Longwen Wang, Xuaner Wu, Jian Chen, Yuxin Jin, Jiawei
+  Shao, and Xuelong Li. 2026{\natexlab{b}}.
+\newblock \href {https://arxiv.org/abs/2608.11231} {{LinearKV: One Cached State
+  Suffices for Position-Independent Caching in Hybrid LLMs}}.
+\newblock \emph{arXiv preprint arXiv:2608.11231}.
+
 \bibitem[{Nakanishi(2025)}]{nakanishi2025ssmax}
 Ken~M. Nakanishi. 2025.
 \newblock \href {https://arxiv.org/abs/2501.19399} {{Scalable-Softmax Is
   Superior for Attention}}.
 \newblock \emph{arXiv preprint arXiv:2501.19399}.
 
-\bibitem[{Park et~al.(2025)Park, Lee, Chun, and Choe}]{park2025leakage}
-Yeji Park, Minyoung Lee, Sanghyuk Chun, and Junsuk Choe. 2025.
-\newblock \href {https://arxiv.org/abs/2508.13744} {{Mitigating Cross-Image
-  Information Leakage in Multi-Image Understanding with Large Vision-Language
-  Models}}.
-\newblock In \emph{Proceedings of AACL-IJCNLP 2026}.
+\bibitem[{Pan et~al.(2025)Pan, Wang, Jia, Karakus, Zancato, Dao, Netravali, and
+  Wang}]{pan2025marconi}
+Rui Pan, Zhuang Wang, Zhen Jia, Can Karakus, Luca Zancato, Tri Dao, Ravi
+  Netravali, and Yida Wang. 2025.
+\newblock \href {https://arxiv.org/abs/2411.19379} {{Marconi: Prefix Caching
+  for the Era of Hybrid LLMs}}.
+\newblock In \emph{Proceedings of Machine Learning and Systems}.
+
+\bibitem[{Park et~al.(2026)Park, Lee, Chun, and Choe}]{park2025leakage}
+Yeji Park, Minyoung Lee, Sanghyuk Chun, and Junsuk Choe. 2026.
+\newblock \href {https://aclanthology.org/2026.aacl-short.42/} {{Mitigating
+  Cross-Image Information Leakage in Multi-Image Understanding with Large
+  Vision-Language Models}}.
+\newblock In \emph{Proceedings of AACL-IJCNLP 2026}, pages 645--663.
 
 \bibitem[{Qiu et~al.(2025)Qiu, Wang, Zheng, Huang, Wen, Yang, Men, Yu, Huang,
   Huang, Liu, Zhou, and Lin}]{qiu2025gated}
@@ -161,22 +209,19 @@ Tristan Thrush, Ryan Jiang, Max Bartolo, Amanpreet Singh, Adina Williams, Douwe
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
   and Pattern Recognition}.
 
+\bibitem[{Tian et~al.(2025)Tian, Zou, Yang, and Zhang}]{tian2025position}
+Xinyu Tian, Shu Zou, Zhaoyuan Yang, and Jing Zhang. 2025.
+\newblock \href {https://arxiv.org/abs/2503.13792} {{Identifying and Mitigating
+  Position Bias of Multi-image Vision-Language Models}}.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 10599--10609.
+
 \bibitem[{Uselis et~al.(2026)Uselis, Koishigarina, and Oh}]{uselis2026bind}
 Arnas Uselis, Darina Koishigarina, and Seong~Joon Oh. 2026.
 \newblock \href {https://arxiv.org/abs/2605.31503} {{How can embedding models
   bind concepts?}}
 \newblock In \emph{Proceedings of the International Conference on Machine
   Learning}.
-
-\bibitem[{Wang et~al.(2024)Wang, Bai, Tan, Wang, Fan, Bai, Chen, Liu, Wang, Ge,
-  Fan, Dang, Du, Ren, Men, Liu, Zhou, Zhou, and Lin}]{wang2024qwen2vl}
-Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin
-  Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Yang Fan, Kai Dang, Mengfei Du,
-  Xuancheng Ren, Rui Men, Dayiheng Liu, Chang Zhou, Jingren Zhou, and Junyang
-  Lin. 2024.
-\newblock \href {https://arxiv.org/abs/2409.12191} {{Qwen2-VL: Enhancing
-  Vision-Language Model's Perception of the World at Any Resolution}}.
-\newblock \emph{arXiv preprint arXiv:2409.12191}.
 
 \bibitem[{Yang et~al.(2025)Yang, Kautz, and Hatamizadeh}]{yang2025gated}
 Songlin Yang, Jan Kautz, and Ali Hatamizadeh. 2025.
@@ -209,6 +254,12 @@ Fred Zhang and Neel Nanda. 2024.
 \newblock \href {https://arxiv.org/abs/2309.16042} {{Towards Best Practices of
   Activation Patching in Language Models: Metrics and Methods}}.
 \newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhao et~al.(2025)Zhao, Hu, Huang, Zheng, and Chen}]{zhao2025mpic}
+Shiju Zhao, Junhao Hu, Rongxiao Huang, Jiaqi Zheng, and Guihai Chen. 2025.
+\newblock \href {https://arxiv.org/abs/2502.01960} {{MPIC: Position-Independent
+  Multimodal Context Caching System for Efficient MLLM Serving}}.
+\newblock \emph{arXiv preprint arXiv:2502.01960}.
 
 \bibitem[{Zhu et~al.(2026)Zhu, Zhang, and Tang}]{zhu2026matching}
 Yinglun Zhu, Jiancheng Zhang, and Fuzhi Tang. 2026.
