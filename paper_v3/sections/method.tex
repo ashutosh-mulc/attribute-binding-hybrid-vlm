@@ -14,14 +14,29 @@ position changes. We base claims on such changes to what the model reads
 \item \textbf{usual}: no edit, the second image inherits what the first one left.
 \item \textbf{reset}: the states are replaced by those saved after the chat prefix, the states a single-image prompt
 starts from.
-\item \textbf{other state}: by those after the chat prefix and an unrelated image, the first image of the next item.
+\item \textbf{other state}: replaced by those after the chat prefix and an unrelated image, the first image of the next item.
 \item \textbf{blank state}: the same with a blank $256{\times}256$ image.
 \item \textbf{layer subsets}: the reset only in the first third of the decoder layers (layers 0--7 at 0.8B, 0--9 at
 4B), or only in the others.
 \end{itemize}
 
-\todo{E021: the matrix or the buffer alone, states that have read a text, the two delimiters alone or the image tokens
-without them, passages in place of images, and widely separated positions.}
+A second run on new items splits the state and changes what it was built from:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{matrix only}, \textbf{buffer only}: the reset applied to the recurrent matrices alone or to the
+convolution buffer alone.
+\item \textbf{delimiters' state}, \textbf{bare image}, \textbf{text's state}: the state after the chat prefix and then
+only the two image delimiters, the other image's tokens without their delimiters, or neutral prose with as many tokens as
+the first image.
+\item \textbf{wide positions}: the second image and everything after it move up in position, as if the first image had
+taken one position per visual token. The model's multimodal position embedding
+\citep{qwen2026qwen35} gives an image of $h \times w$ tokens only
+$\max(h,w)$ positions.
+\end{itemize}
+The same run replaces the two images by two text passages, with the reset at the second passage's first token. Each
+passage holds one of the two twin captions, in three sentences (\emph{This picture was taken indoors against a plain
+light background. It shows} \{c\}\emph{. The lighting is even, and there is no writing anywhere in the frame.}) or in
+one (\emph{There is} \{c\}\emph{.}), between \texttt{<passage>} tags. The question is \texttt{Does the \{first|last\}
+passage mention "\{c\}"?}
 
 \subsection{Consistency checks}
 \label{sec:checks}

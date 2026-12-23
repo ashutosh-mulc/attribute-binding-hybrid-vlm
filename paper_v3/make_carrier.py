@@ -27,7 +27,7 @@ JOBS = [("twins4b", "twins", "Qwen/Qwen3.5-4B", "Twins 4B"),
 ROWS = [("usual", "usual"), ("rw", "reset"), ("rw_rec", "reset, matrix only"), ("rw_conv", "reset, buffer only"),
         ("another", "another input's state"), ("sw_image_text", "an image's state (passages)"),
         ("sw_blank", "blank image's state"), ("sw_text", "a text's state (images)"),
-        ("sw_delim", "delimiters' state"), ("sw_naked", "image without delimiters"),
+        ("sw_delim", "delimiters' state"), ("sw_naked", "bare image's state"),
         ("wide", "wide positions"), ("rw_wide", "reset, wide positions")]
 
 
@@ -94,8 +94,8 @@ def main():
               "\\caption{Share of items (\\%) right for both words, with the word sensitivity relative to the usual state in "
               "parentheses, when the second input starts from each state. \\emph{Matrix} and \\emph{buffer}: the two parts of "
               "the DeltaNet state. \\emph{Another input}: an unrelated image for images, an unrelated passage for passages. "
-              "\\emph{Wide}: the first image takes as many positions as it has tokens. Passages are about as long as an image; "
-              "intervals and the short passages are in Appendix~\\ref{app:carrier}.}", "\\label{tab:carrier}",
+              "\\emph{Wide}: the first image takes as many positions as it has tokens. Passages are the three-sentence version. "
+              "Intervals and the one-sentence passages are in Appendix~\\ref{app:carrier}.}", "\\label{tab:carrier}",
               "\\end{table*}"]
     open(os.path.join(out, "tab_carrier.tex"), "w").write("\n".join(lines) + "\n")
 
