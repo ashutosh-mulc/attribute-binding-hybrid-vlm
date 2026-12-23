@@ -125,3 +125,22 @@ Passed on all five jobs (2026-12-23). The test tier runs on fresh data: twin sce
 a quota cut-off loses at most the job in flight. Cost from the gate: 13 to 15 s per item at 4B, about 9 s at 0.8B,
 so about 5 h in all. Note for the paper: dev already shows that the carrier is **mixed** for images and mostly
 **recurrent** for passages, so no wording may say "recurrent state" alone for images.
+
+## Results (test tier)
+
+### Passages, 0.8B (run `ab-e021-text-08b`, 2026-12-23, 300 held-out items, float32)
+Identities 0.0 (same route), 3.2e-5 (different route). Raw files in `results/qwen/E021/main_text08b/`.
+
+| format | T0 | R0 reset removes | R1 carrier | R1b another passage | R2 another image |
+|---|---|---|---|---|---|
+| long (primary) | pass | **pass** | **recurrent** | restores | does not restore |
+| short | pass | **fail** | not read | not read | not read |
+
+Long format, both / sensitivity ratio [95% CI]: usual 1.00 / 1; rw 0.00 / 0.03 [0.02, 0.03]; rw_rec 0.05 / 0.08
+[0.08, 0.09]; rw_conv 1.00 / 0.87 [0.87, 0.88]; sw_passage 1.00 / 1.30 [1.29, 1.32]; sw_image 0.48 / 0.19 [0.18, 0.19].
+
+Short format: rw 0.00 / -0.10 [-0.11, -0.09]. No item is right for both words, but the sensitivity is slightly negative
+and passes the -0.10 bound by 0.001, so by the fixed rule R0 is not passed and nothing below it is read for this format.
+
+The prediction for R1 (recurrent) held. The mark depends on the kind of input: an image's state does not bring the word
+effect back for passages.
