@@ -47,6 +47,7 @@ These go to a new GPU machine, not to Kaggle. Setup, the check to run first and 
 | [experiments/](experiments/) | E000-E024: one folder each with its registration, configs and results. Gate ledger in `gates.yaml` |
 | [results/qwen/](results/qwen/) | Stored result summaries |
 | [paper_empirical/](paper_empirical/), [paper_math/](paper_math/) | The two papers. The math folder also holds its Lean project, registered tests and related-work search |
+| [notes/](notes/) | Theory direction and the reasoning behind planned experiments. The checklist is in [TODO.md](TODO.md) |
 | [archive/](archive/) | Old but useful material, with a note on each item |
 
 Files written before 24 Dec use the old names: `paper_v3` is now `paper_empirical`, `paper_v4_math` is now `paper_math`.
