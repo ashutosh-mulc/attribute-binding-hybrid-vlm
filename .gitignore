@@ -18,17 +18,14 @@ data/
 # local environment
 .venv/
 
-# LaTeX build intermediates of the drafts (PDFs stay tracked)
-paper*/**/*.aux
-paper*/**/*.fdb_latexmk
-paper*/**/*.fls
-paper*/**/*.blg
-paper_merged/*.log
-paper_merged/*.out
-paper_v4_math/*.log
-paper_v4_math/*.out
-paper_v4_math/paper*/*.log
-paper_v4_math/paper*/*.out
+# LaTeX build intermediates (PDFs stay tracked)
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+**/main.log
+**/main.out
+paper_math/paper/build.log
 
 # a figure from another paper, kept locally as a style reference only
-paper_v3/figures/teaser_inputs/1_style_reference.png
+paper_empirical/figures/teaser_inputs/1_style_reference.png
