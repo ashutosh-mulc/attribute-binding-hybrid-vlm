@@ -1,0 +1,41 @@
+[project]
+name = "attribute-binding-hybrid-vlm"
+version = "0.0.0"
+description = "Image order and attribute binding in vision-language models: experiments, proofs and paper drafts"
+requires-python = "==3.13.*"
+# torch, torchvision and transformers are the versions the recorded GPU runs used (see project.yaml).
+# The other versions were not recorded by those runs, so uv.lock holds the releases current on 24 Dec 2026.
+dependencies = [
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "transformers==5.27.1",
+    "numpy",
+    "pillow",
+    "pyarrow",
+    "pyyaml",
+    "scikit-learn",
+    "scipy",
+]
+
+[dependency-groups]
+# Figures and slides for the drafts
+paper = ["matplotlib", "reportlab", "python-pptx"]
+# The earlier CLIP analyses in code/*.py (their data paths are hard-coded and need editing)
+clip = ["pandas", "spacy"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu130", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
