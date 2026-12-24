@@ -21,6 +21,8 @@ wanted, split as in [paper_v4_math/CLAIMS.md](paper_v4_math/CLAIMS.md).
 
 ## Open before any submission
 
+ColorSwap removal, file by file: [TODO.md](TODO.md).
+
 - [ ] Choose paper_v3 or paper_merged.
 - [ ] Remove ColorSwap from the chosen draft. It is not approved for use (DECISIONS D23).
 - [ ] Decide on NaturalBench (only the DOCCI photos cleared the licence review) and SugarCrepe (not cleared).
