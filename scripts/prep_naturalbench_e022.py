@@ -44,6 +44,6 @@ open(os.path.join(OUT, "LICENSE.txt"), "w").write(
     "shrunk to a longest side of 448 px. NaturalBench is released under the Apache License 2.0 "
     "(https://www.apache.org/licenses/LICENSE-2.0). Its images come from Flickr30K and DOCCI and remain under their "
     "original terms. Private copy for evaluation only.\n")
-json.dump({"title": "ab-nb-e022", "id": "scriech/ab-nb-e022", "licenses": [{"name": "apache-2.0"}]},
+json.dump({"title": "ab-nb-e022", "id": "ashumulchandani/ab-nb-e022", "licenses": [{"name": "apache-2.0"}]},
           open(os.path.join(OUT, "dataset-metadata.json"), "w"), indent=1)
 print("e022", len(items), "items,", round(os.path.getsize(os.path.join(OUT, "e022.parquet")) / 2 ** 20, 1), "MB")

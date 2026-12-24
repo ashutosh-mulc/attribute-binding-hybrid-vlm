@@ -71,11 +71,13 @@ def kaggle_env():
 
 
 def owner(env):
-    out = sh(KAGGLE + ["kernels", "list", "--mine", "--page-size", "1", "--csv"], env=env)
-    rows = [r for r in out.splitlines() if r and not r.startswith("ref")]
-    if not rows:
-        sys.exit("could not determine Kaggle username (no kernels listed)")
-    return rows[0].split(",")[0].split("/")[0]
+    # The token's own account. A notebook listing is no use here: a new account has no notebooks yet.
+    for line in sh(KAGGLE + ["config", "view"], env=env).splitlines():
+        if line.strip().startswith("- username:"):
+            name = line.split(":", 1)[1].strip()
+            if name and name != "None":
+                return name
+    sys.exit("could not determine Kaggle username (kaggle config view)")
 
 
 def push(cfg_path):

@@ -18,5 +18,5 @@ kaggle:
   - transformers==5.27.1
   - pyarrow
   datasets:
-  - scriech/ab-naturalbench-yn
-  - scriech/ab-nb-e022
+  - ashumulchandani/ab-naturalbench-yn
+  - ashumulchandani/ab-nb-e022

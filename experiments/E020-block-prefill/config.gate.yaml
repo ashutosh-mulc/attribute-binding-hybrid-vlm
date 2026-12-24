@@ -9,4 +9,4 @@ kaggle:
   slug: ab-e020-block-gate
   machine_shape: NvidiaTeslaT4
   pip: ["transformers==5.27.1", "pyarrow"]
-  datasets: ["scriech/ab-naturalbench-yn"]
+  datasets: ["ashumulchandani/ab-naturalbench-yn"]

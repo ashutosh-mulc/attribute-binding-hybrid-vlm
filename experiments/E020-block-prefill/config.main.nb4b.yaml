@@ -8,4 +8,4 @@ kaggle:
   slug: ab-e020-nb-4b
   machine_shape: NvidiaTeslaT4
   pip: ["transformers==5.27.1", "pyarrow"]
-  datasets: ["scriech/ab-naturalbench-yn", "scriech/ab-nb-fresh"]
+  datasets: ["ashumulchandani/ab-naturalbench-yn", "ashumulchandani/ab-nb-fresh"]

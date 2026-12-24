@@ -180,3 +180,10 @@
 - Gates G22, G23, G24 pending. Twin test seeds: 4900-5199 (E022), 5200-5499 (E023). NaturalBench order[1200:1450] is shared
   by E022 and E023 and is the last unused range.
 - These add evidence to whichever empirical paper is submitted (paper_v3 or paper_merged, user to choose).
+
+## 2026-12-24 D19. Remaining runs use the new Kaggle token
+- User's direction: the old account has no compute left, use the token now in .env and upload the data there.
+- The four private datasets (NaturalBench subsets, SQuAD pairs) are re-uploaded with the same files and licence notices.
+  Nothing else changes: same scripts, rules and seeds, transformers 5.27.1, T4. The copies on the old account are still
+  to be deleted.
+- kaggle_run.py now reads the account name from the token (`kaggle config view`), not from the notebook list.

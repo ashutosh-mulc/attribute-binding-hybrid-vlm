@@ -85,7 +85,7 @@ def main():
         "Paragraph pairs from SQuAD v1.1 (Rajpurkar et al., 2016; Hugging Face rajpurkar/squad), validation split. "
         "SQuAD is released under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); its paragraphs come "
         "from Wikipedia. Changes: paragraphs paired and one answer phrase chosen for each. Private copy for evaluation.\n")
-    json.dump({"title": "ab-squad-pairs", "id": "scriech/ab-squad-pairs", "licenses": [{"name": "CC-BY-SA-4.0"}]},
+    json.dump({"title": "ab-squad-pairs", "id": "ashumulchandani/ab-squad-pairs", "licenses": [{"name": "CC-BY-SA-4.0"}]},
               open(os.path.join(OUT, "dataset-metadata.json"), "w"), indent=1)
     words = [len(it[k].split()) for it in items for k in ("passage_0", "passage_1")]
     print("items", len(items), "words per passage", min(words), int(np.median(words)), max(words))
