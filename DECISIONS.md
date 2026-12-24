@@ -187,3 +187,6 @@
   Nothing else changes: same scripts, rules and seeds, transformers 5.27.1, T4. The copies on the old account are still
   to be deleted.
 - kaggle_run.py now reads the account name from the token (`kaggle config view`), not from the notebook list.
+- First launches on the new account (E024 gate, E021 nb4b, 24 Dec) stopped at pip install: no internet. A diagnostic
+  notebook showed no GPU either, though the datasets mount. No experiment code ran, so G24 stays pending and nothing is
+  a result. Cause to fix: phone verification of the account. Then rerun both.
