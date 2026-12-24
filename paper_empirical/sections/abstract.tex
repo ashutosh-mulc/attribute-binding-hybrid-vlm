@@ -12,7 +12,7 @@ nothing about the first input, while a blank image, neutral text or the image de
 their effect. For passages the recurrent matrices carry most of this signal, and for rendered images a small
 convolution buffer shares it. \todo{E020: independent image prefill and its repair.} The same state also lets an
 unrelated earlier image cost correct answers in the smaller model, so resetting it is not a safe remedy. A partial reset
-fitted on 50 scenes wins back part of these answers and keeps those about the first image, at a cost in yes/no accuracy
-and at one model size. Positions and
+fitted on 50 scenes wins back part of the strict accuracy lost this way and keeps that about the first image, but it
+loses more yes/no accuracy than it gains and is shown at one model size only. Positions and
 attention over stored tokens are not enough for these models to order their inputs.
 \end{abstract}

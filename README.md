@@ -10,7 +10,7 @@ Target: the ACL main track through ARR January 2027, deadline **4 Jan 2027 AoE**
 
 | Folder | Aim | What the draft says today |
 |---|---|---|
-| [paper_empirical/](paper_empirical/) | Where the Gated DeltaNet layers of Qwen3.5 lose attribute binding, and a new fix | "Position Is Not Enough". It leads with how the words *first* and *last* depend on the DeltaNet state. The loss of binding is one subsection and one appendix. It has a partial fix, the fitted partial reset, shown at 0.8B only |
+| [paper_empirical/](paper_empirical/) | Where the Gated DeltaNet layers of Qwen3.5 lose attribute binding, and a new fix | "Position Is Not Enough". It leads with how the words *first* and *last* depend on the DeltaNet state. The loss of binding is one subsection and one appendix. It has a partial fix, the fitted partial reset, shown at 0.8B only and with a net loss in yes/no accuracy |
 | [paper_math/](paper_math/) | Mathematics of the attribute binding problem, with a closed form if there is one | "Which Image Came First?". Lean-checked results about image order, and a criterion for when an edit can repair the harm of an earlier image |
 
 The drafts do not match their aims yet. The gap is written down in DECISIONS D27 and D28.

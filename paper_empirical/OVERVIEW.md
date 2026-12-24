@@ -23,6 +23,8 @@ Share of items right for both words (%), usual / state reset / another image's s
 
 - The first third of the DeltaNet layers carries most of it (first-image strict accuracy at 4B: 100 → 17).
 - The same state also lets an unrelated earlier image hurt the 0.8B model (strict 94 → 73), so resetting it is no fix.
+- A fitted partial reset (Section 5.8) raises that strict accuracy from 74 to 86 on other scenes and keeps the first image, but
+  over the two questions it loses more yes/no accuracy than it gains. 0.8B only.
 
 ## Added on 24 Dec (E021 test, in the draft)
 
@@ -52,4 +54,3 @@ summary (`project.yaml`). On a Kaggle T4 these runs were estimated at 14 to 19 h
 
 1. A second model family (for example OLMo-Hybrid on the passage task) is the largest remaining gain in breadth.
    It needs your approval, since the plan is Qwen3.5 only.
-2. Which paper owns the fix (DECISIONS D27, `paper_math/CLAIMS.md`).

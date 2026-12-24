@@ -23,6 +23,11 @@ held, and in the paraphrase, which failed. We also predicted that it raises stri
 (\PartialGain{} points), that no uniform strength passes, and that the fit beats every uniform strength, its layer means
 and the mean of the three shuffles in the sum of the two strict accuracies. These held in both wordings.
 
+\paragraph{Yes/no accuracy.} The registration asked to report it next to every edit that passes, without a prediction. The
+changes below and their sums are post hoc. In the first wording the fitted edit changes it by \PartialYesSceneGain{} points
+after an unrelated scene and by \PartialYesFirstChange{} about the first image, which sum to \PartialYesNet. In the
+paraphrase the changes are \PartialParaYesSceneGain{} and \PartialParaYesFirstChange, which sum to \PartialParaYesNet.
+
 \paragraph{Editing attention entries instead.} Taking the second image's keys and values from the reset pass, with the
 state left as it is, also recovers the loss at 0.8B (\PartialKvSmallRec) at a price of \PartialKvSmallLoss{} points about the
 first image. We predicted a recovery of at least one half at 2B as well, and that failed (\PartialKvTwoRec). In that model

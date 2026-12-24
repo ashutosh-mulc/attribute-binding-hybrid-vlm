@@ -269,4 +269,7 @@ Details and tables: paper_v4_math/experiments/README.md. Consequences were fixed
 - paper_math/ keeps Theorem 4 (when an edit can exist) and its first-order check on the network (R5.1).
 - Corrected on the way: the 200 test scenes were called "fresh". The edit had not seen them, but E012 had scored the usual and
   reset states on them. The math paper's GPU time was 3.8 h, from before the S battery, and is now about 7.5 h.
+- Added after a check against the raw scores: the fitted partial reset gains 5 points of yes/no accuracy after an unrelated scene
+  and loses 11 about the first image, so over the two questions it loses more than it gains. The text now says so. A better
+  fix has to protect yes/no accuracy as well.
 - Still open: the math paper is about image order, and a closed form about attribute binding would be new work (D25, notes/).

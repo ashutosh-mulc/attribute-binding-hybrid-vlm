@@ -124,16 +124,18 @@ accuracy at the price of telling its images apart.
 
 Choosing layers does not avoid this trade. On development scenes, resetting layers 0--7 alone recovers the whole loss
 (\PartialEarlyRec) and costs \PartialEarlyLoss{} points of strict accuracy about the first image, and later layers recover
-at most \PartialLaterRecMax. The fitted partial reset does avoid it at 0.8B (Table~\ref{tab:partial}). On 200 test scenes
+at most \PartialLaterRecMax. The fitted partial reset does avoid it at 0.8B, in strict accuracy (Table~\ref{tab:partial}). On 200 test scenes
 that played no part in the fit, it raises strict accuracy after an unrelated scene from \PartialUsual\% to
 \PartialFit\%, against \PartialAlone\% for one image alone, while strict accuracy about the first image goes from
 \PartialFirstUsual\% to \PartialFirstFit\%. An earlier test on 100 other scenes agrees (recovery
 \PartialFirstTestRec), although we had predicted, with low confidence, that no such edit would pass.
 
-The result has limits. Yes/no accuracy about the first image falls from \PartialYesUsual\% to \PartialYesFit\%. On twins
+The result has limits. In yes/no accuracy the edit loses more than it gains: after the unrelated scene it rises from
+\PartialYesSceneUsual\% to \PartialYesSceneFit\%, and about the first image it falls from \PartialYesUsual\% to
+\PartialYesFit\%. The two changes sum to \PartialYesNet{} points, a post hoc measure. On twins
 the 0.8B model mostly answers from the first image whatever the word says, so the edit keeps that answer and does not make the
 model follow the words: strict accuracy about the last twin stays at or below \PartialLastFit\%. In a paraphrased question strict accuracy after the
-unrelated scene also rises, from \PartialParaUsual\% to \PartialParaFit\%, but the edit fails the rule with a recovery of
-\PartialParaRec. The full reset reaches only \PartialParaResetRec{} there, because recovery is measured against a single
+unrelated scene also rises, from \PartialParaUsual\% to \PartialParaFit\%, but the gain in yes/no accuracy cannot be told from zero (\PartialParaYesSceneGain{} points), and the edit fails the
+rule with a recovery of \PartialParaRec. The full reset reaches only \PartialParaResetRec{} there, because recovery is measured against a single
 image asked about in the first wording. No uniform strength we tried passes, but the layer means of the fit and one of
 three shuffles of its coefficients do, so we do not claim that particular heads matter (Appendix~\ref{app:partial}).
