@@ -1,5 +1,5 @@
 """Write the paper's result tables (tables/*.tex) from the saved summaries; no number in the tables is typed by hand.
-  uv run -q --no-project --with numpy python paper_v4_math/paper/make_tables.py
+  uv run -q --no-project --with numpy python paper_math/paper/make_tables.py
 """
 import json
 import os
@@ -9,7 +9,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-EXP = os.path.join(ROOT, "paper_v4_math", "experiments")
+EXP = os.path.join(ROOT, "paper_math", "experiments")
 sys.path.insert(0, os.path.join(ROOT, "code", "qwen"))
 import metrics  # noqa: E402
 

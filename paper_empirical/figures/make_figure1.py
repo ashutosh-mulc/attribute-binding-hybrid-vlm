@@ -1,6 +1,6 @@
 """Figure 1: the problem and our solution. No metrics. Writes figure1.svg and figure1.pdf.
 
-  uv run -q --no-project --with reportlab -- python paper_v3/figures/make_figure1.py
+  uv run -q --no-project --with reportlab -- python paper_empirical/figures/make_figure1.py
 
 Left panel: an earlier image's memory carries over into the next image.
 Right panel: resetting the memory at each image fixes the next answer, but two look-alike images can no longer be told apart.

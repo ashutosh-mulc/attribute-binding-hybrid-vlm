@@ -1,6 +1,6 @@
 """Write the paper's result figures (figures/fig_t1.pdf, figures/fig_t2.pdf) from the saved summaries.
 No number in a figure is typed by hand.
-  uv run -q --no-project --with matplotlib --with numpy python paper_v4_math/paper/make_figures.py
+  uv run -q --no-project --with matplotlib --with numpy python paper_math/paper/make_figures.py
 
 Colours are slots 1 and 2 of the validated categorical palette of the dataviz skill (light surface). The two series also
 differ in marker shape, so the figures stay readable in grayscale print."""

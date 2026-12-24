@@ -42,7 +42,7 @@ setup:
   - install uv (https://docs.astral.sh/uv/)
   - git clone this repository
   - uv sync --locked                  # experiments
-  - uv sync --locked --all-groups     # also figures, slides and the old CLIP analyses
+  - uv sync --locked --all-groups     # also figures, slides and the archived CLIP analyses
   - nvidia-smi                        # check the driver version
   - uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 
@@ -71,10 +71,10 @@ data:                    # nothing under data/ is committed
   naturalbench: scripts/prep_naturalbench.py. Licence review cleared only the DOCCI photos.
   squad_passages: scripts/prep_squad_pairs.py (CC BY-SA 4.0)
   colorswap: not approved for use (24 Dec 2026). Do not download or run.
-  licence_note: paper_v4_math/related_work_search/dataset_licences.md
+  licence_note: paper_math/related_work_search/dataset_licences.md
 
 outside_uv:
   latex: latexmk and pdflatex, for the paper drafts
-  lean: toolchain in paper_v4_math/BindingTheory/lean-toolchain (elan), Mathlib pinned in lake-manifest.json
+  lean: toolchain in paper_math/BindingTheory/lean-toolchain (elan), Mathlib pinned in lake-manifest.json
   kaggle_cli: run through uvx by scripts/kaggle_run.py, not pinned
   secrets: KAGGLE_API_TOKEN in .env (never committed)

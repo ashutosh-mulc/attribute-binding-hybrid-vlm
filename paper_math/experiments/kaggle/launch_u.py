@@ -1,13 +1,13 @@
 """U battery on Kaggle: the 2B repair, fit seed 0 (registered) and fit seed 1 (descriptive), one T4 each.
 
-  uv run -q --no-project --with pyyaml python paper_v4_math/experiments/kaggle/launch_u.py push|status|fetch smoke|main
+  uv run -q --no-project --with pyyaml python paper_math/experiments/kaggle/launch_u.py push|status|fetch smoke|main
 """
 import sys
 
 import launch as L
 import launch_s as LS
 
-U = "paper_v4_math/experiments/u_repair.py"
+U = "paper_math/experiments/u_repair.py"
 
 
 def jobs(smoke):
@@ -17,7 +17,7 @@ def jobs(smoke):
 
 LS.jobs = jobs
 LS.SLUGS = {"smoke": "ab-math-u-smoke", "main": "ab-math-u-main"}
-L.EXTRA = ["paper_v4_math/experiments/" + f for f in
+L.EXTRA = ["paper_math/experiments/" + f for f in
            ("u_repair.py", "u_rules.py", "s_battery.py", "s_rules.py", "s_theta.json", "r_battery.py", "r_repair.py",
             "README.md")]
 

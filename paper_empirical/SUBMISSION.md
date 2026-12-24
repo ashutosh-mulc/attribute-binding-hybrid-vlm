@@ -45,5 +45,5 @@ contributor must know the submission and confirm that it is of the expected qual
 - [ ] Code and data as anonymised supplementary material (no Dropbox or personal links). Remove the Kaggle user name from the
   configs.
 - [ ] Concurrent submissions by the same authors: no overlap in stated contributions, each cites the other as
-  "Anonymous (2026). Title. Under review." and uploads an anonymised copy. This covers the math paper (paper_v4_math).
-- [ ] **Submit only one of paper_v3 and paper_merged.** They report the same results.
+  "Anonymous (2026). Title. Under review." and uploads an anonymised copy. This covers the math paper (paper_math).
+- [x] Only one empirical paper is submitted. paper_merged, which reported the same results, is archived (DECISIONS D27).

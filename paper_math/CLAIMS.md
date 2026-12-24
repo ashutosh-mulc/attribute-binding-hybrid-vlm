@@ -1,11 +1,11 @@
-# Who claims what: the merged empirical paper and this theory paper
+# Who claims what: the empirical paper and this theory paper
 
-Status: applied to the theory paper on 23 Dec 2026 (DECISIONS D20). Basis: the user's decision, as relayed by the paper_v4_math session, to merge the empirical
-drafts and keep the theory paper separate. ARR allows no overlap in stated contributions, so each claim has one owner. The
+Status: applied to the theory paper on 23 Dec 2026 (DECISIONS D20). Since 24 Dec the empirical paper is `paper_empirical/`
+(D27), and the merged draft is archived. ARR allows no overlap in stated contributions, so each claim has one owner. The
 other paper may use the result only as a cited premise, never in its abstract or contribution list.
 This file is not part of any registration. The registered sections of experiments/README.md stay as they are.
 
-## Merged empirical paper: what the inherited state does
+## Empirical paper: what the inherited state does
 | Claim | Evidence |
 |---|---|
 | An unrelated earlier image harms the next one at 0.8B, through the inherited state | E006, E007 |
@@ -29,10 +29,11 @@ This file is not part of any registration. The registered sections of experiment
 - The contrasts H, A, B and "strict iff H > max(|A|, |B|)" come from Anudeep and Poddar (arXiv 2611.30538, Appendix J).
   Pairing is GroupMatch (Zhu et al. 2026), strict is Winoground's group score. Both papers cite all three.
 - The usual and rewound rows of S and R (scenes, photos, 2B, harm arm) are reference rows here. They repeat claims of the
-  merged paper and are cited to it.
-- The harm of an earlier image and "one state does both" are premises here, cited to the merged paper.
+  empirical paper and are cited to it.
+- The harm of an earlier image and "one state does both" are premises here, cited to the empirical paper.
 
 ## Open
+- The user wants the fix in the empirical paper (24 Dec, D27). The repair row above still gives it to this paper. Not changed yet.
 - E021 (24 Dec): the carrier is "mixed" for images, so both papers say "inherited state", not "recurrent state" (D24).
 - Rows above that cite ColorSwap lose that evidence: it is not approved for use (D23).
 - If S rule P1 fails, the repair is reported as not replicated. If P3 or P4 fails, no claim about heads is made.

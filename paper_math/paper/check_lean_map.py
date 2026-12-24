@@ -1,5 +1,5 @@
 """Check that every declaration named in lean_map.tex exists in the Lean file listed beside it.
-  python3 paper_v4_math/paper/check_lean_map.py   (exit status 1 on any missing name)"""
+  python3 paper_math/paper/check_lean_map.py   (exit status 1 on any missing name)"""
 import glob
 import os
 import re

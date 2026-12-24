@@ -1,14 +1,17 @@
-# paper_v3: the Qwen3.5 paper (ARR January 2027, deadline 4 Jan 2027 AoE)
+# paper_empirical: the Qwen3.5 paper (ARR January 2027, deadline 4 Jan 2027 AoE)
 
 Build: `latexmk -pdf main.tex`.
 
 Generated files, never edited by hand:
 - `sections/tab_ordinal.tex`, `tab_layers.tex`, `tab_full.tex`, `fig_which.tex`, `numbers.tex`: from the repo root,
-  `uv run -q --no-project --with numpy --with pillow -- python paper_v3/make_ordinal.py` (8 test-run summaries).
+  `uv run -q --no-project --with numpy --with pillow -- python paper_empirical/make_ordinal.py` (8 test-run summaries).
 - `sections/tab_before.tex`, `tab_rules.tex`: `make_tables.py` (command in its docstring, E007 summaries).
 - `sections/tab_carrier*.tex`, `numbers_carrier.tex`: `make_carrier.py` (E021 test summaries).
 
 Story: the words "first" and "last" pick an image only through the DeltaNet state the second image inherits.
+
+The aim since 24 Dec is wider: where the Gated DeltaNet layers lose attribute binding, and a fix (DECISIONS D27). The draft
+does not do that yet. The folder was `paper_v3/` until 24 Dec.
 
 ## Open points (24 Dec)
 

@@ -242,3 +242,21 @@ Details and tables: paper_v4_math/experiments/README.md. Consequences were fixed
 - torch 2.11.0+cu130 and transformers 5.27.1 are what the recorded T4 runs used. Other package versions were not recorded
   by those runs.
 - Before numbers from a new GPU are used, rerun the E007 gate there and compare with the stored T4 summary (project.yaml).
+
+## 2026-12-24 D27. Two papers, one folder each; older drafts archived
+- User: skip Kaggle, the remaining runs go to a new GPU machine. The goal is two papers: (1) an empirical one that finds
+  where the Gated DeltaNet layers lose attribute binding and gives a new fix, (2) a mathematical one that proves something
+  about the attribute binding problem, ideally a closed form. Archive what is old but important, remove the rest.
+- (1) is paper_empirical/ (was paper_v3/) and (2) is paper_math/ (was paper_v4_math/). This settles D20: of the two empirical
+  drafts, paper_v3 is the one about DeltaNet layers only. That is Claude's reading of the user's description.
+- Archived: paper/, overleaf_newwriteup/, paper_merged/, and the CLIP code and results that only they use (archive/README.md).
+- Removed, all tracked ones still in commit d0a1012: the math paper's first draft, its 23 Dec backup and its copy from
+  before the restyle, 193 source copies in its run outputs, PNG previews of draft 1, code/runq.sh, LaTeX build files.
+- Records written before today keep the old folder names. No registered text or script was edited.
+- Open, for the user. Neither draft matches its aim yet:
+  - (1) leads with the words "first" and "last". Binding lost through the state is one subsection: at 0.8B an unrelated
+    earlier image takes strict accuracy from 94% to 73%. At 2B the contrast drops too. At 4B no decision changes.
+  - The only fix with positive evidence is the head-level edit (S battery). It was fitted and tested at 0.8B only, passed
+    its test in one of two wordings, and lowered yes/no accuracy for telling images apart from 0.79 to 0.68. CLAIMS.md gives
+    it to (2), so it has to move to (1) or (1) needs its own fix.
+  - (2) proves results about image order. A closed form for attribute binding would be new work. D25 has one idea.

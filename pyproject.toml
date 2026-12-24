@@ -20,7 +20,7 @@ dependencies = [
 [dependency-groups]
 # Figures and slides for the drafts
 paper = ["matplotlib", "reportlab", "python-pptx"]
-# The earlier CLIP analyses in code/*.py (their data paths are hard-coded and need editing)
+# The earlier CLIP analyses in archive/clip_code (their data paths are hard-coded and need editing)
 clip = ["pandas", "spacy"]
 
 [tool.uv]

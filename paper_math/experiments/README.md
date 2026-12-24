@@ -550,3 +550,9 @@ last image, yes-no accuracy, layer means and shuffles.
 What follows. U1 holds: the repair exists at two sizes. If the layer means or a shuffle also meet the rule, no claim about
 heads is made, as in S. U1 fails: the paper says that the repair is shown at 0.8B only and was not found at 2B, in the
 main text. If the two seeds disagree on U1, the result at 2B is reported as unstable, and seed 0 stays the registered one.
+
+## Note on paths (24 Dec 2026)
+
+After all runs above, the folder `paper_v4_math/` was renamed to `paper_math/`. No registered text or script was edited, so
+paths in them use the old name. Source files under `kaggle/output/*/src/` that git already held were removed. Their blob ids
+are in `kaggle/output/SRC_MANIFEST.txt`, and every run's copy of this README, as registered before that run, is kept.

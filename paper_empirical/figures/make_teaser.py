@@ -1,6 +1,6 @@
 """Teaser figure: one layout, three outputs (teaser.pptx with native shapes, teaser.svg, teaser.pdf).
 
-  uv run -q --no-project --with python-pptx --with reportlab -- python paper_v3/figures/make_teaser.py
+  uv run -q --no-project --with python-pptx --with reportlab -- python paper_empirical/figures/make_teaser.py
 
 Numbers are strict accuracy of Qwen3.5-0.8B on test seeds 3000-3299 (E007); panel (b) is exploratory.
 """

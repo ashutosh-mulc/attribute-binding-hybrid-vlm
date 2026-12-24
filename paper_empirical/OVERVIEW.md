@@ -1,6 +1,6 @@
 # Paper overview (state on 2026-12-24, early morning)
 
-Venue: ACL Rolling Review, January 2027 cycle (deadline 4 Jan 2027 AoE). Draft: `paper_v3/main.pdf`, "Position Is Not
+Venue: ACL Rolling Review, January 2027 cycle (deadline 4 Jan 2027 AoE). Draft: `paper_empirical/main.pdf`, "Position Is Not
 Enough: How Hybrid Vision–Language Models Tell the First Input from the Last". Models: Qwen3.5 0.8B and 4B, instruct
 and base.
 
@@ -45,13 +45,11 @@ Share of items right for both words (%), usual / state reset / another image's s
 
 ## GPU
 
-About 65 min are left on the account used so far until Sat 26 Dec 05:30 IST, then 30 h. A second key was added on
-24 Dec and has not been used: Kaggle does not allow alternate accounts, so whose account is whose is an open question.
-The remaining runs need about 14 h.
+The remaining runs move to a new GPU machine (DECISIONS D27). Rerun the E007 gate there first and compare it with the stored
+summary (`project.yaml`). On a Kaggle T4 these runs were estimated at 14 to 19 hours in total.
 
 ## Decisions that are yours
 
 1. A second model family (for example OLMo-Hybrid on the passage task) is the largest remaining gain in breadth.
    It needs your approval, since the plan is Qwen3.5 only.
-2. `paper_merged/` (another session) and this draft share results, so only one of them can be submitted. My view is that
-   this focused draft has the better chance in the main track.
+2. Which paper owns the fix (DECISIONS D27, `paper_math/CLAIMS.md`).

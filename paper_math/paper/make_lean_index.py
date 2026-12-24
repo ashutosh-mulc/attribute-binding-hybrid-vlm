@@ -1,5 +1,5 @@
 """Write lean_index.tex (Table of Lean files, Appendix B) and lean_numbers.tex from the Lean sources.
-  python3 paper_v4_math/paper/make_lean_index.py
+  python3 paper_math/paper/make_lean_index.py
 
 The theorem-to-declaration map (lean_map.tex) is written by hand. Check it with check_lean_map.py.
 LEAN_DECLS is the number of declarations reported by BindingTheory/Audit.lean (run it after any change to the sources)."""
