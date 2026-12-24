@@ -9,8 +9,7 @@ In the implementation of Qwen3.5 the recurrent state of a head is stored transpo
 A 256-pixel image is a block of 66 tokens, 64 visual tokens and two delimiters.
 Rewinding a set of layers replaces the state an image inherits by the prefix state in those DeltaNet layers only, and a rewind or swap replaces both the DeltaNet matrix and the convolution buffer.
 Attention key-value entries are replaced only in the mediator cells of the R battery, which take them from another pass.
-T2 uses the DeltaNet layers among the layers 0--7, 8--15, 16--23 and 8--23 of the 24 decoder layers, and ``all'' rewinds every DeltaNet layer.
-In the harm arm the unrelated scene is the first image of the next scene in the list of seeds, and the last scene takes the first.
+In the harm arm of R5.1 the unrelated scene is the first image of the next scene in the list of seeds, and the last scene takes the first.
 
 \subsection{Test Bed, Prompts and Compute}
 \label{app:testbed}
@@ -29,15 +28,14 @@ The paraphrase W3 is \texttt{Look at the image that comes first. Does it show "}
 
 \paragraph{Models, software and compute.}
 We use the public checkpoints Qwen/Qwen3.5-0.8B (listed under the Apache 2.0 licence) and Qwen/Qwen3.5-4B without any training, with the reference PyTorch implementation of the gated delta rule in transformers 5.27.1 and no custom kernels.
-T1 and T2 ran on an Apple GPU, and T1b, T3, the R and S batteries and R5 on one Kaggle T4 GPU (Python 3.13, PyTorch 2.11, CUDA 13.0).
-The R battery took 53 minutes at 0.8B and 68 minutes at 4B and R5 took 64 minutes, and all scored runs of this paper together took about 3.8 GPU hours.
+T1 ran on an Apple GPU, and T1b, T3, the R and S batteries and R5.1 on Kaggle T4 GPUs (Python 3.13, PyTorch 2.11, CUDA 13.0).
+The R battery took 53 minutes at 0.8B and 68 minutes at 4B, and all scored runs reported in this paper together took about 7.5 GPU hours.
 Scene seeds, code and the registration record accompany the submission.
 
 \subsection{Predictions and Outcomes}
 
-Table~\ref{tab:registered} lists every prediction of the registration record with its criterion and outcome.
-The predictions of T1 to T3 and T1b were registered before those tests ran.
-The state-swap predictions of the earlier version of this study belong to the companion paper and are not listed here.
+Table~\ref{tab:registered} lists the predictions of T1, T1b and T3 with their criteria and outcomes, all registered before those tests ran.
+The same record holds registered tests that the companion paper reports with their outcomes, including the failed ones: the state swaps, the layer resets on harm (T2), the edits fitted or chosen to remove the harm (R5.2, R5.3 and P1 to P4), and the harm cells of the S battery (L4 and L5).
 T3.a to T3.c are implementation checks that follow from the update rule if the code is right, and only T3.d is a prediction about the trained network.
 The first part of T3.d held only nominally, because the difference is smaller than the spread across layers.
 
@@ -51,7 +49,6 @@ T1.0 & exact null & order asymmetry at most $10^{-4}$ for every scene, caption a
 T1.1 & the inherited state carries order & recall arm, only $y$ open: $H\ge\tfrac12\Hdec$ and interval above 0 & failed \\
 T1.2 & the other channels carry little & recall arm: $|H|\le0.25\Hdec$ for $p$, $a$ and $z$ alone & held \\
 T1.3 & the 0.8B model prefers the unmarked image & pair arm, only $y$ open: $H<0$ & held \\
-T2 & readings: layer-decoupled, shared or mixed & decoupled if some later subset has $\rho\ge0.5$ (interval lower end $\ge0.25$) and cost $\le0.10$ (upper end $\le0.20$), shared if layers 0--7 have $\rho\ge0.5$ (lower end $\ge0.25$) and every later subset has $\rho\le0.25$ & shared \\
 T1b.0 & determinism across devices & the seven T1 configurations reproduce T1 in mean $H$ within $0.05$ (observed $2.4\times10^{-5}$, and the original per-score criterion of $10^{-4}$ would have failed at $4.5\times10^{-4}$) & held \\
 T1b.1 & no order without $y$ & recall arm: every open set without $y$ has $|H|\le0.25\,H(\text{all})=0.86$ (observed maximum $0.40$) & held \\
 T1b.2 & minimal sufficient set is $\{y,z\}$ (low confidence) & $H(\{y,z\})\ge\tfrac12H(\text{all})$ with interval above 0, while $\{y,a\}$ and $\{y,p\}$ are below (observed $3.46$ $[2.68,4.28]$, and $0.44$ for both) & held \\
@@ -62,7 +59,7 @@ T3.c & what an image cannot erase & key rank below 128 in every head, and $\Phi=
 T3.d & where the mark lives & the states written by different images are more alike in DeltaNet layers 0--7 than in layers 16--23, and a blank image has lower effective rank (observed $0.873$ against $0.864$, and $6.85$ against $7.94$) & held nominally \\
 \bottomrule
 \end{tabular}
-\caption{Predictions and outcomes. T1 to T3 and T1b were registered before they ran. Thresholds are those fixed before the scores were read. Pairing is the share of scenes with $H>0$. The criterion of T1b.0 is the amended one of Appendix~\ref{app:timeline}. T1b.2 held on the development scenes, and Section~\ref{sec:heldout} shows that its interaction is not specific to order at 0.8B.}
+\caption{Predictions and outcomes. T1, T1b and T3 were registered before they ran. Thresholds are those fixed before the scores were read. Pairing is the share of scenes with $H>0$. The criterion of T1b.0 is the amended one of Appendix~\ref{app:timeline}. T1b.2 held on the development scenes, and Section~\ref{sec:heldout} shows that its interaction is not specific to order at 0.8B.}
 \label{tab:registered}
 \end{table*}
 
@@ -70,17 +67,13 @@ Table~\ref{tab:rrules} lists the rules of the R battery, which was registered be
 The wordings are W1 (the wording of T1) and W3 (a paraphrase), and ``usual'' always means the usual cell of the same arm and size.
 Intervals and the 16 mediator cells are in Appendix~\ref{app:tables}.
 
-The repair experiment R5 (0.8B, edits fitted on development scenes 2100--2149 and judged on test scenes 3600--3699 in wording W1) was registered before any run.
-An edit is a repair by the thresholds of T2: recovery $\rho\ge0.5$ (interval lower end $\ge0.25$) and separation cost $\le0.10$ (upper end $\le0.20$).
-R5.1, the cosine of the gradients of harm and separation and the cross-fitted first-order effect of the first-order direction, had no prediction.
-R5.2 predicted that none of the six single early layers and none of the six leave-one-out sets is a repair, with medium confidence, and it held.
-R5.3 predicted with low confidence that neither the first-order direction (at 0.25, 0.5 and 1 of its length) nor the fitted edit is a repair, and it failed: the fitted edit and the first-order direction at 0.25 and 0.5 are repairs.
-The cross-fitted first-order effect of the direction is $+4.01$ $[3.18,4.85]$ on harm and $+0.75$ $[0.44,1.07]$ on separation.
-Table~\ref{tab:rfive} lists all 16 edits, which were judged without correction for multiple tests.
-The S battery (test scenes 3700--3799, and 3700--3899 for the repair) registered rules F1 to F7 for the factorial, L1 to L6 for the key-value cells, N1 for photos and P1 to P4 for the repair.
-F1 to F3, F6 and F7 held at both sizes, F4 and F5 are readable only at 4B because the last-image strict accuracy is 0.01 at 0.8B, and L1, L3 (at 0.8B and 2B), N1, L6 and P2 to P4 held.
-P1 held in wording W1 and failed in W3, L4 failed at 2B ($\rho=-0.29$ [$-0.45$, $-0.17$], where harm is readable but the full rewind recovers only 0.40 of it), and L5 found no read-time repair among edits of keys or values alone.
-Table~\ref{tab:s-repair} gives the repair with its controls.
+R5.1 (0.8B, development scenes 2100--2149, wording W1) was registered before any run and without a prediction.
+Gradients are taken in the 306 coefficients at the unedited network.
+Autograd agrees with extrapolated central differences within 1.3\% in all eight registered checks.
+The first-order direction maximises the first-order gain of $H$ in the harm arm subject to no first-order loss of $H$ in the recall arm, with every coefficient in $[0,1]$.
+Computed on the scenes of one half and evaluated on those of the other, both ways, it gains $\RfiveHarm$ in the harm arm and $\RfiveSep$ in the recall arm.
+The S battery (test scenes 3700--3799) registered rules F1 to F7 for the factorial, L1 to L6 for the key-value cells and N1 for photos.
+F1 to F3, F6 and F7 held at both sizes, F4 and F5 are readable only at 4B because the last-image strict accuracy is 0.01 at 0.8B, and L1, L3 (at 0.8B and 2B), N1 and L6 held.
 
 \begin{table*}[t]
 \centering\small
@@ -97,11 +90,11 @@ Sections of a record above its results were never edited after a run existed, an
 \begin{itemize}
 \item T1 to T3 were registered at 12:20 (\texttt{ec226758\ldots}). An addendum at 12:30 fixed implementation details of T2 and T3 before any T2 or T3 run.
 \item T1b was registered at 17:29, after T1's results and before any T1b run. An addendum at 17:37 moved T3 and T1b to a Kaggle T4 GPU and replaced the per-score tolerance of T1b.0 by a tolerance of $0.05$ on the mean, because T1 had run on another device.
-\item The S battery was registered at 02:09 on 23 December, after the R battery and R5 results and before any S run (the smoke test on dev scenes 2000 and 2001 printed identities and timing only). It adds the 16-cell factorial and the localisation on new test scenes, a 2B run of the R core cells, key-value cells on real photos, and the repair with controls on 200 fresh scenes. All nine jobs ran with the registered scripts (equal hashes), and the checks of its second addendum passed. No correction for multiple tests was applied.
-\item The R battery was registered at 22:42 on 22 December, after T1b's results and after two external reviews of an earlier draft, and before any R run (the smoke test on unscored scenes 2000 and 2001 printed only identities, finiteness and timing). The scores of an earlier experiment (E012) on the same test scenes had been seen for the usual, rewound and other-state cells in W1 at both sizes, so the base effect of R0 and the W1 version of R4.4 are checks and not predictions. No mediator, $z_M$, $z_C$, single-image, swap$_z$, swap$_a$, swap$_{\mathrm{full}}$ or W3 score had been seen on any scene. The results were written at 01:08 on 23 December. No correction for multiple tests was applied. The repair experiment R5 was registered at 22:49. Its first smoke test failed the registered 5\% agreement between the gradient and finite differences (6.1\% for separation), and no score was read. An addendum at 23:29 replaced the estimator before any run, with the limit unchanged. The results were written at 02:09 on 23 December.
+\item The S battery was registered at 02:09 on 23 December, after the R battery and R5 results and before any S run (the smoke test on dev scenes 2000 and 2001 printed identities and timing only). It adds the 16-cell factorial and the localisation on 100 further test scenes, a 2B run of the R core cells and key-value cells on real photos, besides the edits that the companion paper reports. The usual and rewound cells of these scenes had been scored before at 0.8B and 4B (E012), and no other cell of this battery had. All nine jobs ran with the registered scripts (equal hashes), and the checks of its second addendum passed. No correction for multiple tests was applied.
+\item The R battery was registered at 22:42 on 22 December, after T1b's results and after two external reviews of an earlier draft, and before any R run (the smoke test on unscored scenes 2000 and 2001 printed only identities, finiteness and timing). The scores of an earlier experiment (E012) on the same test scenes had been seen for the usual, rewound and other-state cells in W1 at both sizes, so the base effect of R0 and the W1 version of R4.4 are checks and not predictions. No mediator, $z_M$, $z_C$, single-image, swap$_z$, swap$_a$, swap$_{\mathrm{full}}$ or W3 score had been seen on any scene. The results were written at 01:08 on 23 December. No correction for multiple tests was applied. R5 was registered at 22:49. Its first smoke test failed the registered 5\% agreement between the gradient and finite differences (6.1\% for separation), and no score was read. An addendum at 23:29 replaced the estimator before any run, with the limit unchanged. The results were written at 02:09 on 23 December.
 \end{itemize}
 T1 to T3 were registered after the results of the companion study's earlier experiments were known.
-T1's \textsc{rw} and usual configurations, and the recall arm of T2 with layer thirds, repeat conditions measured before, and the record says so.
+T1's \textsc{rw} and usual configurations repeat conditions measured before, and the record says so.
 The record also discloses three deviations.
 First, a smoke test of T1 on an unscored scene also printed the null asymmetry ($1.9\times10^{-5}$), a premise check of T1.0.
 Second, a first local run of T3 crashed on a dtype bug before writing any output, and after the fix the full code path was run once on unscored scene 2000 with only its exit status read.
@@ -120,7 +113,7 @@ Result & Premises & Intervention in the test & What the test can establish \\
 Theorem~\ref{thm:order} (order symmetry) & all four channels closed, question mask off, image blocks of equal length & T1.0 runs exactly this configuration & symmetry of this implementation in the closed configuration on these scenes. It excludes routes outside the four channels that act in that configuration, and not routes that need an open channel or that miss the readout \\
 Theorem~\ref{thm:mirror} (mirror) & tied positions, image mask on, question rewound, donor layout & R2.1 runs the premise configuration at 0.8B & agreement to $1.7\times10^{-5}$ in the premise configuration \\
 Theorem~\ref{thm:mobius} (Möbius) & an effect defined on every set of open channels & T1 and T1b measure all 16 sets & an exact accounting of the measured means. It locates interactions and does not say how the network computes them \\
-Theorem~\ref{thm:decouple} (decoupling) & first-order gradients of the leak and the binding margin & T2 rewinds subsets of layers, and R5 fits head-level edits & whether a decoupling exists at the resolution of layer subsets (T2) and of heads (R5, with the first-order effect measured on held-out scenes) \\
+Theorems~\ref{thm:decouple} and~\ref{thm:repair} (repair) & gradients of the two contrasts at the unedited network & R5.1 takes them in one coefficient per head and per convolution buffer & whether the first-order condition holds at the resolution of heads on these scenes. It does not show that a finite edit works \\
 Proposition~\ref{prop:delta} (delta rule) & the exact update rule with unit keys & T3 on the recorded kernel inputs & T3.a to T3.c check the implementation. T3.d is a prediction about the trained network and held nominally \\
 \bottomrule
 \end{tabular}

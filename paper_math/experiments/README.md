@@ -556,3 +556,20 @@ main text. If the two seeds disagree on U1, the result at 2B is reported as unst
 After all runs above, the folder `paper_v4_math/` was renamed to `paper_math/`. No registered text or script was edited, so
 paths in them use the old name. Source files under `kaggle/output/*/src/` that git already held were removed. Their blob ids
 are in `kaggle/output/SRC_MANIFEST.txt`, and every run's copy of this README, as registered before that run, is kept.
+
+### U addendum 1 (24 Dec 2026, before any U run)
+
+The run moves from Kaggle to the new GPU machine (DECISIONS D27). `kaggle/launch_u.py` was never used. Scripts, scenes, cells,
+rules and predictions are unchanged. The environment is the locked one (project.yaml), dtype float32 as registered, and it
+starts only after the E007 rerun on the new machine agrees with its stored summary. From the repository root:
+
+```
+uv run python paper_math/experiments/u_repair.py --smoke --out /tmp/u_smoke
+CUDA_VISIBLE_DEVICES=0 uv run python paper_math/experiments/u_repair.py --fit-seed 0 --out paper_math/experiments/results/U/U2s0
+CUDA_VISIBLE_DEVICES=1 uv run python paper_math/experiments/u_repair.py --fit-seed 1 --out paper_math/experiments/results/U/U2s1
+uv run python paper_math/experiments/u_rules.py paper_math/experiments/results/U/U2s0 paper_math/experiments/results/U/U2s1
+```
+
+The smoke test must print `path_ok` true and `finite` true. On one GPU the two fits run one after the other. Seed 0 is the
+registered fit, seed 1 is descriptive.
+The toy check quoted in the registration can be repeated with `uv run python paper_math/experiments/u_test_toy.py` (no model).

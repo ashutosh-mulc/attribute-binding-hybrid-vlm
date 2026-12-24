@@ -26,7 +26,7 @@ contributor must know the submission and confirm that it is of the expected qual
 
 ## In the paper
 
-- [ ] At most 8 content pages (now about 7.2 with the E021 results).
+- [ ] At most 8 content pages (now about 7.8 with the partial reset, before E018 and E020).
 - [x] A section titled "Limitations" before the references. Required, or desk rejected.
 - [x] Official ACL review style, anonymous.
 - [x] No author, timestamps or paths in the PDF.

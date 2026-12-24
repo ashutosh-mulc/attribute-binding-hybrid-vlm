@@ -54,27 +54,6 @@ def t1():
     write("t1_null.tex", f"{max(m['max_order_asym'].values()):.1e}".replace("e-0", "\\times10^{-") + "}")
 
 
-def t2():
-    p = os.path.join(EXP, "results", "T2", "t2_summary.json")
-    if not os.path.exists(p):
-        return
-    d = json.load(open(p))
-    r = d["rules"]
-    lab = {"rw": "all (0--23)", "rw_early": "0--7", "rw_mid": "8--15", "rw_late": "16--23", "rw_rest": "8--23"}
-    rows = []
-    for X, l in lab.items():
-        rows.append(f"{l} & {ci(r['rho'][X])} & {ci(r['rho_R6'][X])} & {ci(r['sep_cost'][X])} \\\\")
-    s = ("\\begin{tabular}{lrrr}\n\\toprule\nlayers rewound & $\\rho$ (harm removed) & $\\rho$ with question mask & "
-         "separation cost \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
-    write("t2.tex", s)
-    D = d["describe"]
-    write("t2_numbers.tex",
-          f"\\newcommand{{\\TtwoHarm}}{{{ci(r['harm'])}}}\n\\newcommand{{\\TtwoAlone}}{{{D['alone']['H']:.2f}}}\n"
-          f"\\newcommand{{\\TtwoUsual}}{{{D['harm|usual']['H']:.2f}}}\n"
-          f"\\newcommand{{\\TtwoRecallUsual}}{{{D['recall|usual']['strict']:.2f}}}\n"
-          f"\\newcommand{{\\TtwoRecallEarly}}{{{D['recall|rw_early']['strict']:.2f}}}\n")
-
-
 def t1b():
     p = os.path.join(EXP, "results", "T1b", "t1b_summary.json")
     if not os.path.exists(p):
@@ -314,36 +293,17 @@ def rbattery():
 
 
 def r5():
-    """R5: edits of the second image's inherited state, fitted on development scenes, judged on test scenes (0.8B)."""
-    q = os.path.join(EXP, "results", "R5", "r5_summary.json")
-    if not os.path.exists(q):
-        return
-    j = json.load(open(q))
-    R, D = j["rules"], j["describe"]
-    lab = [("rw", "rewind of every layer"), ("early", "all early layers (0 to 7)")]
-    lab += [(f"only{l}", f"layer {l} alone") for l in (0, 1, 2, 4, 5, 6)]
-    lab += [(f"early_not{l}", f"early except layer {l}") for l in (0, 1, 2, 4, 5, 6)]
-    lab += [("lp25", "first-order direction, 0.25"), ("lp50", "first-order direction, 0.5"),
-            ("lp100", "first-order direction, 1"), ("fit", "fitted head-level edit")]
-    rows = []
-    for k, name in lab:
-        r = R[k]
-        rows.append(f"{name} & {ci(r['rho'])} & {ci(r['cost'])} & {r['strict_harm']:.2f} & {r['strict_sep']:.2f} & "
-                    f"{D['harm|' + k]['answer_acc']:.3f} / {D['sep|' + k]['answer_acc']:.3f} & {'yes' if r['repair'] else 'no'} \\\\")
-    u = R["usual"]
-    base = (f"usual wiring & & & {u['strict_harm']:.2f} & {u['strict_sep']:.2f} & "
-            f"{D['harm|usual']['answer_acc']:.3f} / {D['sep|usual']['answer_acc']:.3f} & \\\\\n"
-            f"second image alone & & & {u['strict_alone']:.2f} & & {D['alone']['answer_acc']:.3f} / & \\\\")
-    s = ("\\begin{tabular}{@{}lrrrrrc@{}}\n\\toprule\nedit & $\\rho$ [95\\% CI] & cost [95\\% CI] & strict, harm & "
-         "strict, recall & answer acc. & repair \\\\\n\\midrule\n" + base + "\n\\midrule\n" + "\n".join(rows) +
-         "\n\\bottomrule\n\\end{tabular}\n")
-    write("r5_edits.tex", s)
+    """R5.1: the first-order quantities of Theorem repair (0.8B, 50 development scenes). The edits are in paper_empirical."""
+    j = json.load(open(os.path.join(EXP, "results", "R5", "r5_summary.json")))
+    assert j["checks"]["ok"]
     fo = j["first_order"]
-    write("r5_numbers.tex", "\\newcommand{\\RfiveCos}{" + f"{fo['cos']:.2f}" + "}\n")
+    M = {"RfiveCos": num(fo["cos"]), "RfiveViol": num(fo["certificate"]["max_violation"]),
+         "RfiveHarm": "+" + ci(fo["crossfit_harm"]), "RfiveSep": "+" + ci(fo["crossfit_sep"])}
+    write("r5_numbers.tex", "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in M.items()))
 
 
 def stables():
-    """S battery (test scenes, n = 100 or 200): null, channel shares, localisation, repair with controls."""
+    """S battery (test scenes, n = 100 or 200): null, channel shares, localisation."""
     S = os.path.join(EXP, "results", "S")
     if not os.path.exists(os.path.join(S, "SF08", "s_rules.json")):
         return
@@ -385,27 +345,10 @@ def stables():
     s2 = ("\\begin{tabular}{@{}lrrrrrrrr@{}}\n\\toprule\n & $n$ & \\multicolumn{4}{c}{share of the first-image contrast restored by} & \\multicolumn{3}{c}{share of the sensitivity returned by}\\\\\n"
           "\\cmidrule(lr){3-6}\\cmidrule(lr){7-9}\n & & $K$ & states & keys alone & values alone & $K$ & keys & values \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
     write("s_local.tex", s2)
-    # repair with controls (0.8B, 200 new scenes, wording W1)
-    r = J("SR08")["W1"]["cells"]
-    lab = [("usual", "no edit"), ("rw", "full rewind"), ("fit", "fitted head-level edit"), ("lp25", "first-order direction, 0.25"),
-           ("lp50", "first-order direction, 0.5"), ("uni25", "uniform reset 0.25"), ("uni50", "uniform reset 0.5"),
-           ("uni75", "uniform reset 0.75"), ("unim", "uniform reset, fit's mean"), ("lmean", "fit's layer means"),
-           ("permA", "head shuffle A"), ("permB", "head shuffle B"), ("permC", "head shuffle C")]
-    rows = []
-    for k, nm in lab:
-        c = r[k]
-        rho = ci(c["rho"]) if "rho" in c else ""
-        cost = ci(c["cost"]) if "cost" in c else ""
-        rep = ("yes" if c["repair"] else "no") if "repair" in c else ""
-        rows.append(f"{nm} & {rho} & {cost} & {c['strict_harm'][0]:.2f} & {c['acc_recall'][0]:.2f} & {rep} \\\\")
-    s3 = ("\\begin{tabular}{@{}lrrrrc@{}}\n\\toprule\nedit & $\\rho$ [95\\% CI] & cost [95\\% CI] & strict, harm & answer acc., recall & repair \\\\\n\\midrule\n"
-          + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
-    write("s_repair.tex", s3)
 
 
 if __name__ == "__main__":
     t1()
-    t2()
     t1b()
     t3()
     posthoc()

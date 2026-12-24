@@ -4,7 +4,8 @@
 In Qwen3.5, what sets a later input apart from an earlier one is written into the Gated DeltaNet state that the later
 input inherits. Without it, attention over both inputs, at distinct positions, does not let the model follow
 \emph{first} and \emph{last}, and the answers drift to the second input. The state left by another input of the same kind
-will do, so it marks order rather than storing what came first, for images and for text passages alike.
+will do, so it marks order rather than storing what came first, for images and for text passages alike. A partial reset,
+fitted on a few scenes, can lower what the state costs at 0.8B without losing the answers about the first image.
 \todo{E018, E020.} Systems that reset, cache or share this state change what ordinal words refer to, and should be
 tested on such references.
 
@@ -17,9 +18,10 @@ photographs. The text passages are short and built from scene captions, and the 
 tested on rendered scenes and passages only. The 0.8B models do not follow the words on every image task, which limits
 what they can show. The measures over both words were added after several runs had been scored, so they are
 confirmatory only in the two runs marked $\ddagger$ and in the further run of Table~\ref{tab:carrier}, although the
-rule on the first-image answer, fixed before each run, points the same way in all eight runs that had it. The edits locate what the model reads. They are a
+rule on the first-image answer, fixed before each run, points the same way in all eight runs that had it. The edits locate what the model reads. Most are a
 diagnosis, not a proposed method, and they do not show that other training could not make positions and attention
-enough.
+enough. The fitted partial reset was fitted and tested at 0.8B only and on rendered scenes, fails its rule in a
+paraphrased question, and lowers yes/no accuracy about the first image.
 
 \paragraph{Release.} We will release the scene generator, the intervention code, run configurations, item lists, model
 revision identifiers and all per-item scores.

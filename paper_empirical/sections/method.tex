@@ -38,6 +38,19 @@ light background. It shows} \{c\}\emph{. The lighting is even, and there is no w
 one (\emph{There is} \{c\}\emph{.}), between \texttt{<passage>} tags. The question is \texttt{Does the \{first|last\}
 passage mention "\{c\}"?}
 
+\subsection{Fitting a partial reset}
+\label{sec:partialedit}
+
+The reset replaces the whole state. We also ask whether a weaker edit can remove what an unrelated image costs and keep
+what the state does for the first image. With $S$ the usual state and $S_0$ the reset one, the edit is
+$S + \theta\,(S_0 - S)$, with one coefficient $\theta \in [0,1]$ for the matrix of each head and one for the buffer of
+each layer, 306 in the 0.8B model. We fit them by gradient descent on 50 development scenes, so that the margin
+$H-\max(|A|,|B|)$ is positive for two questions at once: the one about the last image after an unrelated scene, and the
+one about the first of two twins. The edit is then frozen and tested on other scenes. By a rule fixed in advance it
+\emph{passes} if it recovers at least half of the contrast lost to the unrelated scene (interval above 0.25) and costs at
+most 10 points of strict accuracy about the first image (interval below 20). A companion paper \citep{anonymous2027theory}
+proves when, to first order, such an edit can exist.
+
 \subsection{Consistency checks}
 \label{sec:checks}
 

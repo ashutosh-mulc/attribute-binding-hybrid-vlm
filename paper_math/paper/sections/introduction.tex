@@ -34,7 +34,7 @@ Our contributions are as follows.
 \item \textbf{A null as a check on intervention studies (RQ2).} With the four channels closed, $|H|$ is at most \SnullA{} at 0.8B and \SnullB{} at 4B on 100 test scenes, so we find no further route in that configuration (Section~\ref{sec:null}).
 \item \textbf{Which channels carry the contrast (RQ2).} A factorial over all 16 channel sets shows that order needs the inherited state and not the positions, and needs attention between the images only at 4B. The dominant interaction is not specific to order at 0.8B and 2B (Section~\ref{sec:channels}).
 \item \textbf{What the question reads (RQ3).} The second image's attention key-value entries alone restore the first-image contrast at three sizes and on real photos, but return only 38 to 80\% of the sensitivity to the words \emph{first} and \emph{last} (Section~\ref{sec:heldout}).
-\item \textbf{When a repair is possible (RQ4).} A criterion and a certificate decide, to first order, whether an edit can remove the harm and keep the separation. None of the whole-layer resets we tested is a repair, and a fitted head-level edit is at 0.8B on two sets of scenes, with limits (Section~\ref{sec:layers}).
+\item \textbf{When a repair is possible (RQ4).} A criterion and a certificate decide, to first order, whether an edit can remove the harm and keep the separation (Theorem~\ref{thm:repair}). In Qwen3.5-0.8B no certificate rules it out, and a direction computed on half of the scenes improves both quantities to first order on the other half (Section~\ref{sec:layers}).
 \end{itemize}
 Whether Qwen3.5 is an instance of the formal model is an empirical question that we test directly (Section~\ref{sec:null}).
-The harm, reset and early-layer results are reported in the companion paper, and we use them as premises.
+The harm, reset and early-layer results, and the fit and test of an actual edit, are reported in the companion paper. We use the first three as premises.

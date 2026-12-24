@@ -1,7 +1,7 @@
 \section{Full Result Tables}
 \label{app:tables}
 
-Tables~\ref{tab:t1} to~\ref{tab:t3} give the full results behind Figures~\ref{fig:t1} and~\ref{fig:t2} and Section~\ref{sec:null}, Tables~\ref{tab:posthoc} to~\ref{tab:bias} the post hoc checks of Section~\ref{sec:channels}, Tables~\ref{tab:rcells} to~\ref{tab:rtiers} the held-out results of Section~\ref{sec:heldout}, and Table~\ref{tab:rfive} the repair of Section~\ref{sec:layers}.
+Tables~\ref{tab:t1} to~\ref{tab:shapley} and~\ref{tab:t3} give the full results behind Figure~\ref{fig:t1} and Section~\ref{sec:null}, Tables~\ref{tab:posthoc} to~\ref{tab:bias} the post hoc checks of Section~\ref{sec:channels}, and Tables~\ref{tab:rcells} to~\ref{tab:rtiers} and~\ref{tab:s-local} the held-out results of Section~\ref{sec:heldout}.
 
 \begin{figure*}[t]
 \centering
@@ -82,40 +82,11 @@ Tables~\ref{tab:t1} to~\ref{tab:t3} give the full results behind Figures~\ref{fi
 \label{tab:rtiers}
 \end{table*}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_t2}
-\caption{T2: rewinding the second image's inherited state in a subset of DeltaNet layers (30 scenes, 95\% bootstrap intervals). Left: the share $\rho$ of the unrelated-scene harm removed. Right: the strict accuracy lost on the recall arm. The early layers do both and the other subsets do neither.}
-\label{fig:t2}
-\end{figure}
-
-
-\begin{table*}[t]
-\centering\small
-\input{tables/t2}
-\caption{T2 (0.8B, scenes 2100--2129). $\rho$ is the share of the unrelated-scene harm removed by rewinding the second image's inherited state in the listed DeltaNet layers, and the third column repeats it with the question mask on the unrelated image as well. Separation cost is the strict accuracy lost on the recall arm. Figure~\ref{fig:t2} plots the first and last columns.}
-\label{tab:t2}
-\end{table*}
-
 \begin{table*}[t]
 \centering\small
 \input{tables/t3}
 \caption{T3 (0.8B, 61 images, Kaggle T4), per DeltaNet layer. Median $\Gamma$ is the total decay of the 66-token block. $\perp$ share is the share of an inherited offset's energy on the complement of the block's key span before the block, and survival is the share of that energy kept after the block, along the span and along the complement. Shared is the mean cosine between the state changes written by images of different scenes, and erank is the effective rank of the state change for a scene and for the blank image.}
 \label{tab:t3}
-\end{table*}
-
-\begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{4pt}
-\input{tables/r5_edits}
-\caption{R5 (0.8B, test scenes 3600--3699, 95\% bootstrap intervals). Recovery $\rho$ is the share of the unrelated-scene harm removed, separation cost is the strict accuracy lost in the recall arm, and a repair has $\rho\ge0.5$ with lower end $\ge0.25$ and cost $\le0.10$ with upper end $\le0.20$. The fitted edit has one coefficient per DeltaNet head and per convolution buffer, fitted on 50 development scenes by minimising a strictness loss over the harm and recall arms. The first-order direction maximises the first-order removal of harm subject to no first-order loss of separation, and is taken at the listed share of its length. Answer accuracy is the share of correct yes or no answers. All 16 edits were judged without correction for multiple tests, and no control edit (a uniform partial reset, a shuffled edit) was run.}
-\label{tab:rfive}
-\end{table*}
-
-\begin{table*}[t]
-\centering\small\setlength{\tabcolsep}{4pt}
-\input{tables/s_repair}
-\caption{The repair on 200 fresh scenes with its controls (S battery, 0.8B, wording W1, 95\% bootstrap intervals). Recovery $\rho$ is the share of the harm removed, cost is the strict accuracy lost in the recall arm, and a repair has $\rho\ge0.5$ with lower end $\ge0.25$ and cost $\le0.10$ with upper end $\le0.20$. Uniform resets scale every coefficient by the same factor, the layer means replace each coefficient by its layer's mean, and the shuffles permute the fitted coefficients across heads. Answer accuracy is the share of correct yes or no answers.}
-\label{tab:s-repair}
 \end{table*}
 
 \begin{figure*}[t]

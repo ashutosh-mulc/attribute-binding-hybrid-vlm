@@ -260,3 +260,13 @@ Details and tables: paper_v4_math/experiments/README.md. Consequences were fixed
     its test in one of two wordings, and lowered yes/no accuracy for telling images apart from 0.79 to 0.68. CLAIMS.md gives
     it to (2), so it has to move to (1) or (1) needs its own fix.
   - (2) proves results about image order. A closed form for attribute binding would be new work. D25 has one idea.
+
+## 2026-12-24 D28. The repair moves to the empirical paper
+- Closes the open point of D27 about the fix. The user left the choice to Claude ("Do whatever makes the most sense").
+- paper_empirical/ now reports the head-level edit as the **fitted partial reset** (Sections 4.2 and 5.8, Appendix C), with T2, R5.2,
+  R5.3, P1 to P4, L4 and L5, failures included. Every number comes from `make_partial.py`. The word "repair" is not used
+  for it there, because E020 uses it for one generic state after independent prefill.
+- paper_math/ keeps Theorem 4 (when an edit can exist) and its first-order check on the network (R5.1).
+- Corrected on the way: the 200 test scenes were called "fresh". The edit had not seen them, but E012 had scored the usual and
+  reset states on them. The math paper's GPU time was 3.8 h, from before the S battery, and is now about 7.5 h.
+- Still open: the math paper is about image order, and a closed form about attribute binding would be new work (D25, notes/).

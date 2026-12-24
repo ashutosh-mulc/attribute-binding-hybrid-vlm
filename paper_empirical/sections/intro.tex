@@ -39,6 +39,9 @@ must cover both.
 \item \textbf{The mark has a price.} Through the same state, an unrelated earlier image lowers strict binding accuracy
 in the 0.8B model from \HarmSceneCleanStrict\% to \HarmSceneStrict\%, so resetting the state is no remedy.
 \todo{E020: what independent image caching does to order words.}
+\item \textbf{A partial reset can lower that price.} An edit fitted on 50 scenes, which moves each part of the state only
+some way towards the reset, raises that accuracy from \PartialUsual\% to \PartialFit\% on 200 test scenes and keeps the
+answers about the first image. It is tested at 0.8B only and costs yes/no accuracy.
 \end{itemize}
 
 \begin{figure}[t]

@@ -1,0 +1,34 @@
+\section{The Fitted Partial Reset}
+\label{app:partial}
+
+This appendix gives the details behind Section~\ref{sec:partial}. All runs use Qwen3.5-0.8B in float32.
+
+\paragraph{Fit.} The 306 coefficients start at 0.5 and take 80 steps of Adam (learning rate 0.05, batches of 8 scenes),
+clipped to $[0,1]$, on development scenes 2100--2149. The loss is the softplus of the negative margin, summed over the two
+questions of Section~\ref{sec:partialedit}. We also test the \emph{first-order direction}, which maximises the
+first-order gain in $H$ after an unrelated scene without a first-order loss in $H$ for the first image, at a quarter, half
+and all of its length.
+
+\paragraph{Tests.} The layer subsets were run on 30 development scenes (Table~\ref{tab:partiallayers}). A first test used
+scenes 3600--3699 (Table~\ref{tab:partialedits}). A second test used scenes 3700--3899, with two wordings and with
+controls: the same strength everywhere, the layer means of the fit, and three shuffles of its head coefficients within
+each layer (Table~\ref{tab:partialfull}). The usual state and the full reset had been scored on these test scenes in an
+earlier run, and no partial reset had. The paraphrase is \texttt{Look at the image that comes \{first|last\}. Does it
+show "\{c\}"?}
+
+\paragraph{Predictions.} All rules were written before the runs. For the first test we predicted that no reset of single
+layers and no reset of layers 0--7 without one of them would pass, which held, and, with low confidence, that no fitted
+edit would pass, which failed. For the second test we predicted that the fitted edit passes in the first wording, which
+held, and in the paraphrase, which failed. We also predicted that it raises strict accuracy after an unrelated scene
+(\PartialGain{} points), that no uniform strength passes, and that the fit beats every uniform strength, its layer means
+and the mean of the three shuffles in the sum of the two strict accuracies. These held in both wordings.
+
+\paragraph{Editing attention entries instead.} Taking the second image's keys and values from the reset pass, with the
+state left as it is, also recovers the loss at 0.8B (\PartialKvSmallRec) at a price of \PartialKvSmallLoss{} points about the
+first image. We predicted a recovery of at least one half at 2B as well, and that failed (\PartialKvTwoRec). In that model
+an unrelated scene lowers $H$ by \PartialTwoLoss, and even the full reset recovers only \PartialTwoResetRec{} of it. No
+exchange of keys alone or of values alone passes at either size. These cells use 100 scenes (3700--3799).
+
+\input{sections/tab_partial_layers}
+\input{sections/tab_partial_edits}
+\input{sections/tab_partial_full}

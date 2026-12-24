@@ -6,16 +6,15 @@ The order-symmetry theorems need tied positions, which deployed inputs never hav
 They describe a closed configuration that we use as a null, not a deployed model.
 
 Our scenes are rendered, with two coloured shapes, fixed caption and question forms and English wording, and the real-photo runs test selecting one of two photos and not colour-object binding.
-T1 to T3 use Qwen3.5-0.8B on 30 development scenes, R5 is fitted on 50 and judged on 100 test scenes, and the held-out batteries use 100 or 200 scenes at 0.8B, 2B and 4B.
+T1, T1b and T3 use Qwen3.5-0.8B on 30 development scenes, R5.1 uses 50, and the held-out batteries use 100 scenes or 200 photo pairs at up to three sizes.
 Intervals are not corrected for multiple tests.
-In the 4B model the harm of an earlier image is absent, so the repair is tested at 0.8B only, and the 2B model shows harm that even the full rewind recovers only 0.40 of.
+The repair condition is evaluated at 0.8B only, on development scenes and to first order, and it does not show that a finite edit works.
 
 A prediction is confirmatory only if it was registered before the run.
 The Möbius reading of T1, the observation that image marks are shared, and the three-tier ordering and the order-word sensitivity on the development scenes and in the R battery were made after seeing the data and are exploratory, whereas the S battery registered the tiers and the sensitivity before its run and both held, and the single-image control was registered as well.
-Several registered predictions failed and we report them (Appendix~\ref{app:details} lists their codes): that the inherited state alone carries the contrast, that closing the question's state is specific to order at 0.8B and 2B, that order needs the inherited state in strict accuracy, that the interaction of the inherited state with the question's state also shows in strict accuracy at 4B, that the swap needs the question's state at 4B, that taking the second image's key-value entries from the rewound pass removes the harm at 2B ($\rho=-0.29$), that no edit is a repair, and the repair rule in the paraphrased question.
-We also found no read-time edit of keys or values that is a repair.
+Several registered predictions failed and we report them (Appendix~\ref{app:details} lists their codes): that the inherited state alone carries the contrast, that closing the question's state is specific to order at 0.8B and 2B, that order needs the inherited state in strict accuracy, that the interaction of the inherited state with the question's state also shows in strict accuracy at 4B, and that the swap needs the question's state at 4B.
+The registered predictions about edits that remove the harm, three of which failed, are reported in the companion paper.
 The percentages in the abstract describe the logit contrast and sensitivity, and strict accuracy spreads the effect differently (Section~\ref{sec:channels}).
 The key-value result shows that these entries are needed and not sufficient for the words, and it localises nothing to keys or to values.
-The repair is partial: yes-no accuracy in the separation arm falls, last-image questions stay at strict accuracy 0.00 to 0.01, the layer means and one head shuffle also meet the rule, and only 0.8B was tested.
 The flag hypothesis and its refinement are modelling hypotheses, and only their consequences are proved.
 Finally, the theory says what a wiring permits and not what training produces, so it cannot explain why Qwen3.5 uses the channels as it does.

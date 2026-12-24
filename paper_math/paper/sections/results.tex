@@ -53,19 +53,15 @@ Keys alone restore 1.28, 0.81 and 0.41 of the contrast at 0.8B, 2B and 4B (value
 \citet{liang2026compute} find the content of text retrieval in the values of a few deep heads, and our order result differs, but the task differs too.
 A single attention layer (layer 7) restores all of the contrast at 0.8B and most of it at 2B (1.07 and 0.77 on the half of the scenes not used to choose the layer), but not at 4B, where the best layer (11) restores 0.36, and it returns about 0.3 of the sensitivity.
 
-\subsection{When Can an Edit Remove the Harm Without Losing Separation?}
+\subsection{Does the Network Allow a Repair?}
 \label{sec:layers}
 
-A companion paper \citep{anonymous2027companion} shows that an unrelated earlier image can harm the later one in the small model through the inherited state, and that resetting that state at the second image destroys the answer about the first of two look-alike images.
-We take both as premises and ask the question of Theorem~\ref{thm:repair} of the network, since the theorem says when an edit can remove the harm and keep the separation and not whether a good one exists.
-Whole-layer resets are the baseline.
-On 30 development scenes, rewinding layers 0--7 removes all of the harm ($\rho\approx1$) and costs $0.83$ of strict accuracy, from \TtwoRecallUsual{} to \TtwoRecallEarly, whereas layers 8--15, 16--23 and 8--23 remove at most 13\% of it, so none of the layer subsets we tested is a repair.
+A companion paper \citep{anonymous2027companion} shows that an unrelated earlier image can harm the later one in the small model through the inherited state, and that resetting that state at the second image, in all layers or in the early ones, destroys the answer about the first of two look-alike images.
+We take both as premises and ask whether Theorem~\ref{thm:repair} leaves room for an edit that removes the harm and keeps the separation.
+The edits have one coefficient per DeltaNet head and per convolution buffer, between 0 (the usual state) and 1 (the rewind), 306 in all at 0.8B.
+We take the gradients of the contrast $H$ for the last image after an unrelated scene (the harm arm) and of $H$ in the recall arm at the unedited network, averaged over 50 development scenes (R5.1, registered without a prediction).
 
-The R5 experiment tries edits with one coefficient per DeltaNet head and per convolution buffer between 0 (the usual state) and 1 (the rewind), fitted on 50 development scenes and judged on test scenes at 0.8B.
-No single early layer and no leave-one-out set is a repair, as predicted, but the fitted edit is, against our low-confidence prediction.
-The gradients of harm and separation are nearly orthogonal (cosine $\RfiveCos$, no registered prediction), as part (i) needs, and on the 50 development scenes no certificate exists (the best price leaves a violation of $0.28$), so a first-order repair direction exists.
-On 200 further scenes it replicates: recovery $1.26$ $[1.11,1.44]$ at a cost of $0.02$ $[-0.01,0.06]$, and strict accuracy in the harm arm rises from $0.74$ to $0.86$.
-No uniform reset is a repair, and the fit beats them, its layer means and the mean of three head shuffles, but the layer means and one shuffle also meet the repair rule, so the head pattern makes the edit better and is not required for one (Table~\ref{tab:s-repair}).
-The repair is partial.
-Yes-no accuracy in the separation arm falls by $0.11$ $[0.08,0.14]$, last-image strict accuracy stays at $0.00$ to $0.01$, the harm arm stays below one image alone ($0.86$ against $0.95$), and only 0.8B is tested.
-It also fails its registered rule in the paraphrased question W3 ($\rho=0.38$), where the full rewind itself reaches only $0.21$ because $\rho$ divides by a single-image score from the other wording, so the rule cannot separate edits there.
+The two gradients are nearly orthogonal (cosine $\RfiveCos$), so the condition of part (i) holds, and no certificate exists (the best price leaves a violation of $\RfiveViol$), so a first-order repair exists for these scenes.
+With 306 coefficients this is expected in almost any sample, so the informative number is the cross-fitted one: a direction computed on one half of the scenes and evaluated on the other gains $\RfiveHarm$ in the harm arm and $\RfiveSep$ in the recall arm to first order.
+These are effects of gradients and not of an edit.
+Whether a finite edit works, and at what cost, is an empirical question, and the companion paper fits one, tests it and reports where it fails.

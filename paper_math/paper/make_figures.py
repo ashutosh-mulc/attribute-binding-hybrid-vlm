@@ -1,4 +1,4 @@
-"""Write the paper's result figures (figures/fig_t1.pdf, figures/fig_t2.pdf) from the saved summaries.
+"""Write the paper's result figures (figures/fig_t1.pdf, fig_r.pdf, fig_s.pdf) from the saved summaries.
 No number in a figure is typed by hand.
   uv run -q --no-project --with matplotlib --with numpy python paper_math/paper/make_figures.py
 
@@ -86,35 +86,6 @@ def fig_t1():
     plt.close(fig)
 
 
-def fig_t2():
-    d = json.load(open(os.path.join(EXP, "T2", "t2_summary.json")))["rules"]
-    rows = [("rw", "all (0–23)"), ("rw_early", "0–7"), ("rw_mid", "8–15"), ("rw_late", "16–23"), ("rw_rest", "8–23")]
-    n = len(rows)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(3.05, 1.6), sharey=True, gridspec_kw={"width_ratios": [1.15, 1]})
-    for i, (k, _) in enumerate(rows):
-        y = n - 1 - i
-        point(a1, y + 0.16, d["rho"][k], BLUE, "o", "no mask" if i == 0 else None)
-        point(a1, y - 0.16, d["rho_R6"][k], ORANGE, "s", "question mask" if i == 0 else None)
-        point(a2, y, d["sep_cost"][k], INK, "D")
-    for ax in (a1, a2):
-        ax.axvline(0, color=INK2, linewidth=0.7, zorder=2)
-        style(ax)
-        ax.set_ylim(-0.6, n - 0.4)
-    a1.axvline(1, color=INK2, linewidth=0.7, linestyle=(0, (3, 2)), zorder=2)
-    a1.set_yticks(range(n))
-    a1.set_yticklabels([lab for _, lab in rows][::-1])
-    a1.set_xlim(-0.2, 1.4)
-    a2.set_xlim(-0.2, 1.05)
-    a1.set_xlabel(r"harm removed, $\rho$")
-    a2.set_xlabel("separation lost")
-    a1.set_ylabel("DeltaNet layers rewound", fontsize=7.5)
-    a1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handletextpad=0.2, columnspacing=0.8,
-              borderaxespad=0.1)
-    fig.tight_layout(pad=0.3, w_pad=0.6)
-    fig.savefig(os.path.join(OUT, "fig_t2.pdf"))
-    plt.close(fig)
-
-
 def fig_r():
     """R battery (held-out scenes, 0.8B and 4B): which part of the second image carries the mark, and what closing z removes."""
     R = {sz: json.load(open(os.path.join(EXP, d, "r_rules.json"))) for sz, d in (("0.8B", "R08"), ("4B", "R4"))}
@@ -189,7 +160,6 @@ def fig_s():
 
 if __name__ == "__main__":
     fig_t1()
-    fig_t2()
     fig_r()
     fig_s()
-    print("wrote figures/fig_t1.pdf, fig_t2.pdf and fig_r.pdf")
+    print("wrote figures/fig_t1.pdf, fig_r.pdf and fig_s.pdf")

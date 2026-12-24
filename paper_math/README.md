@@ -21,8 +21,9 @@ Details, rules and intervals are in [experiments/README.md](experiments/README.m
 - **Withdrawn.** "Order needs both recurrent links" failed its registered test (R).
 - **Carrier.** The second image's attention key-value entries carry the first-image contrast (0.8B, 2B, 4B, photos), but only
   38 to 80% of the order-word sensitivity (S).
-- **Repair.** No layer reset tested separates harm from separation. A fitted head-level edit does at 0.8B in one wording,
-  replicated on 200 new scenes. It failed in a second wording, and yes/no accuracy on the separation arm fell by 0.11.
+- **Repair.** The paper keeps the theorem and its first-order check (R5.1). The fitted edit and its tests are recorded here but
+  reported in `paper_empirical/` as the "fitted partial reset" (DECISIONS D28): it works at 0.8B in one wording, failed in a
+  second one, and yes/no accuracy on the separation arm fell by 0.11.
 - **Not run.** The U battery (repair at 2B) is registered. Scenes 4600-4799 are reserved for it.
 
 Prior work that limits the claims (DECISIONS D22): order invariance by isolating the recurrent state (arXiv 2612.17970), and

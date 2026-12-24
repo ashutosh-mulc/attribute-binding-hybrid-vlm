@@ -10,17 +10,18 @@ Target: the ACL main track through ARR January 2027, deadline **4 Jan 2027 AoE**
 
 | Folder | Aim | What the draft says today |
 |---|---|---|
-| [paper_empirical/](paper_empirical/) | Where the Gated DeltaNet layers of Qwen3.5 lose attribute binding, and a new fix | "Position Is Not Enough". It leads with how the words *first* and *last* depend on the DeltaNet state. The loss of binding is one subsection and one appendix, and the draft has no fix |
+| [paper_empirical/](paper_empirical/) | Where the Gated DeltaNet layers of Qwen3.5 lose attribute binding, and a new fix | "Position Is Not Enough". It leads with how the words *first* and *last* depend on the DeltaNet state. The loss of binding is one subsection and one appendix. It has a partial fix, the fitted partial reset, shown at 0.8B only |
 | [paper_math/](paper_math/) | Mathematics of the attribute binding problem, with a closed form if there is one | "Which Image Came First?". Lean-checked results about image order, and a criterion for when an edit can repair the harm of an earlier image |
 
-The drafts do not match their aims yet. The gap is written down in DECISIONS D27.
+The drafts do not match their aims yet. The gap is written down in DECISIONS D27 and D28.
 
 ARR allows no overlap in stated contributions, so each claim has one owner: [paper_math/CLAIMS.md](paper_math/CLAIMS.md).
 Older drafts, all about CLIP or merged from the others, are in [archive/](archive/).
 
 ## Open before any submission
 
-- [ ] Bring each draft in line with its aim, and decide which paper owns the fix (D27).
+- [ ] Bring each draft in line with its aim (D27, D28): paper_empirical still leads with order words, and paper_math has no
+  closed form for attribute binding.
 - [ ] paper_empirical: remove ColorSwap, file by file in [TODO.md](TODO.md). It is not approved for use (D23).
 - [ ] paper_empirical: decide on NaturalBench (only the DOCCI photos cleared the licence review).
 - [ ] paper_empirical: cite Rao and Callison-Burch (arXiv 2612.17970), and fill the TODOs.
@@ -43,7 +44,7 @@ These go to a new GPU machine, not to Kaggle. Setup, the check to run first and 
 | Path | What |
 |---|---|
 | [code/](code/) | Scene renderer (`synth.py`), twin probe (`bprobe.py`) and the Qwen3.5 harness and experiments (`qwen/`) |
-| [scripts/](scripts/) | Gate ledger, decision rules per experiment, data preparation, Kaggle launcher |
+| [scripts/](scripts/) | Data setup, local launcher, gate ledger, decision rules per experiment, Kaggle launcher |
 | [experiments/](experiments/) | E000-E024: one folder each with its registration, configs and results. Gate ledger in `gates.yaml` |
 | [results/qwen/](results/qwen/) | Stored result summaries |
 | [paper_empirical/](paper_empirical/), [paper_math/](paper_math/) | The two papers. The math folder also holds its Lean project, registered tests and related-work search |
@@ -55,8 +56,12 @@ Files written before 24 Dec use the old names: `paper_v3` is now `paper_empirica
 ## Setup
 
 ```sh
-uv sync --locked                # experiments
-uv sync --locked --all-groups   # also figures, slides and the archived CLIP analyses
+uv sync --locked                       # experiments
+uv sync --locked --all-groups          # also figures, slides and the archived CLIP analyses
+uv run python scripts/setup_data.py    # download pinned sources, rebuild the evaluation items, check them
 ```
+
+Run a config: `uv run python scripts/run_local.py <config> <results folder>`. It checks the gates and that the code is
+committed. Working rules: [CLAUDE.md](CLAUDE.md).
 
 Nothing under `data/` and no secrets are committed.

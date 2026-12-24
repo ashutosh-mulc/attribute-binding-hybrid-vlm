@@ -3,12 +3,12 @@
 
 Each test instantiates one result of Section~\ref{sec:framework}.
 T1.0, T1, T1b and the S factorial test Theorem~\ref{thm:order} and the decomposition of Theorem~\ref{thm:mobius}, a donor-mirror check tests Theorem~\ref{thm:mirror}, and T3 tests Proposition~\ref{prop:delta}.
-T2, R5 and the S repair apply Theorem~\ref{thm:repair} at the resolution of layer subsets and of heads, and the R and S batteries ask on held-out scenes what carries the effect that T1b locates.
+R5.1 evaluates the condition of Theorem~\ref{thm:repair} at the resolution of heads, and the R and S batteries ask on held-out scenes what carries the effect that T1b locates.
 
 \paragraph{Models and scenes.}
-T1 to T3 use Qwen3.5-0.8B in float32 (Section~\ref{sec:gdr}) on 30 development scenes (seeds 2100--2129), each a pair of twin images rendered at 256 pixels with two coloured shapes, and R5 fits its edit on 50 development scenes (seeds 2100--2149).
+T1, T1b and T3 use Qwen3.5-0.8B in float32 (Section~\ref{sec:gdr}) on 30 development scenes (seeds 2100--2129), each a pair of twin images rendered at 256 pixels with two coloured shapes, and R5.1 takes gradients on 50 development scenes (seeds 2100--2149).
 The R battery uses 100 test scenes (seeds 3600--3699) at 0.8B and at Qwen3.5-4B in float16, with a new paraphrase of the question (W3) for the key configurations.
-The S battery uses 100 further test scenes (seeds 3700--3799) at 0.8B, 2B and 4B, 200 NaturalBench photo pairs at 0.8B and 4B, and 200 scenes (seeds 3700--3899) for the repair.
+The S battery uses 100 further test scenes (seeds 3700--3799) at 0.8B, 2B and 4B, and 200 NaturalBench photo pairs at 0.8B and 4B.
 In the \emph{recall} arm the question asks about the first image with its twin second, and in the \emph{pair} arm about the last image with its twin first.
 
 \paragraph{Interventions and statistics.}
@@ -18,4 +18,4 @@ Every configuration carries exact identity checks (for example, rewinding no lay
 Confidence intervals are 95\% paired bootstraps over scenes with 5000 resamples, without correction for multiple tests.
 
 \paragraph{Registration and compute.}
-For T1 to T3, the R and S batteries and R5, predictions, rules and thresholds were time-stamped and hashed in the registration record that accompanies this paper before any run, and Appendix~\ref{app:details} lists each registered prediction under its code, all amendments and the hardware.
+For T1, T1b, T3, R5 and the R and S batteries, predictions, rules and thresholds were time-stamped and hashed in the registration record that accompanies this paper before any run, and Appendix~\ref{app:details} lists each registered prediction under its code, all amendments, the hardware and the registered predictions that the companion paper reports.

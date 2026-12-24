@@ -1,4 +1,4 @@
-\begin{thebibliography}{37}
+\begin{thebibliography}{38}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Afendulev et~al.(2026)Afendulev, Dontsov, Tutubalina, and
@@ -8,6 +8,12 @@ Kirill Afendulev, Alexey Dontsov, Elena Tutubalina, and Anton Korznikov. 2026.
   Recurrence Controls in Hybrid Language Models}}.
 \newblock In \emph{Findings of the Association for Computational Linguistics:
   EMNLP 2026}.
+
+\bibitem[{Anonymous(2027)}]{anonymous2027theory}
+Anonymous. 2027.
+\newblock {Which Image Came First? A Theory of Image Order in Hybrid
+  Vision-Language Models}.
+\newblock Under review.
 
 \bibitem[{Anudeep and Poddar(2026)}]{anudeep2026shared}
 Chimata Anudeep and Harsh~Vardhan Poddar. 2026.
