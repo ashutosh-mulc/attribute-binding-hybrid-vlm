@@ -12,6 +12,13 @@ Story: the words "first" and "last" pick an image only through the DeltaNet stat
 
 ## Open points (24 Dec)
 
-- `\todo` markers wait for E020, E018 and the E021 NaturalBench jobs.
+- **ColorSwap must come out** (not approved for use, DECISIONS D23). It appears in the abstract, introduction, setup,
+  results, `tab_ordinal`, `tab_full`, `fig_which` and the rules appendix. The last two tables and the figure are generated,
+  so change `make_ordinal.py`, not the files.
+- NaturalBench: only the DOCCI photos cleared the licence review (D23).
+- Cite Rao and Callison-Burch (arXiv 2612.17970), found by the related-work scan (D22).
+- Write "inherited state", not "recurrent state", for images (D24).
+- `\todo` markers wait for E020 (gate rerun pending), E018 (not run) and the E021 NaturalBench jobs (not run).
+- E022, E023 and E024 are registered and not run.
 - Appendix "negative results" uses development scenes. Keep it labelled as such or cut it.
 - Before submission: citation check, simulated review, ARR responsible-research checklist, anonymous code release.

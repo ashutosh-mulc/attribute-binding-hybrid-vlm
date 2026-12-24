@@ -14,3 +14,21 @@ results/**/*.npz
 
 # third-party datasets (gated; never commit or redistribute)
 data/
+
+# local environment
+.venv/
+
+# LaTeX build intermediates of the drafts (PDFs stay tracked)
+paper*/**/*.aux
+paper*/**/*.fdb_latexmk
+paper*/**/*.fls
+paper*/**/*.blg
+paper_merged/*.log
+paper_merged/*.out
+paper_v4_math/*.log
+paper_v4_math/*.out
+paper_v4_math/paper*/*.log
+paper_v4_math/paper*/*.out
+
+# a figure from another paper, kept locally as a style reference only
+paper_v3/figures/teaser_inputs/1_style_reference.png

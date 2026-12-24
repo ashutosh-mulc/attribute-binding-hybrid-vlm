@@ -89,3 +89,7 @@ as on the synthetic scenes).
 **Decision, 4B (2026-12-22):** valid under DECISIONS.md D17 (the split identity is different-route; the human asked that
 the E012 reclassification be applied consistently). T0, T1, T2, T4, T5 pass; T3 fails, as anticipated.
 
+## Note, 24 Dec 2026 (added after the runs, nothing above is changed)
+
+ColorSwap is not approved for use (DECISIONS.md D23). These results stay as a record. No draft may report them at submission, and no new ColorSwap
+run is to be made.

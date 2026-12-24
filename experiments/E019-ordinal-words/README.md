@@ -50,3 +50,8 @@ used first in `paper_v4_math` (R battery). Validity follows the parent experimen
 **W0, W1 and W2 pass on both unseen runs.** The prediction held. In words: with the usual state the answer moves with
 "first" and "last"; after the reset it does not move at all; the state left by another image moves it as much as the
 right one.
+
+## Note, 24 Dec 2026 (added after the runs, nothing above is changed)
+
+ColorSwap is not approved for use (DECISIONS.md D23). The ColorSwap rows here stay as a record. No draft may report them at submission, and no new ColorSwap
+run is to be made.

@@ -190,3 +190,55 @@
 - First launches on the new account (E024 gate, E021 nb4b, 24 Dec) stopped at pip install: no internet. A diagnostic
   notebook showed no GPU either, though the datasets mount. No experiment code ran, so G24 stays pending and nothing is
   a result. Cause to fix: phone verification of the account. Then rerun both.
+
+## 2026-12-23 D20. Two submissions: one empirical paper and one theory paper (logged 24 Dec)
+- The user asked to merge the empirical drafts (paper/, overleaf_newwriteup/, paper_v3/) into paper_merged/ and to keep the
+  theory paper (paper_v4_math/) separate. paper_v3 continues as the focused alternative. paper_merged widens the one-family
+  scope of D11 and D15.
+- Only one of paper_v3 and paper_merged can be submitted, since they report the same results. NOT YET CHOSEN.
+- Claim split between the empirical and theory papers: paper_v4_math/CLAIMS.md, applied to the theory paper on 23 Dec.
+- Target: the ACL main track through ARR January 2027, deadline 4 Jan 2027 AoE (user, 23 Dec).
+
+## 2026-12-23 D21. Theory paper after the R and S test batteries (logged 24 Dec)
+Details and tables: paper_v4_math/experiments/README.md. Consequences were fixed before each run.
+- R: the claim "order needs both recurrent links" is WITHDRAWN (rules R1 and R4.1 failed).
+- S: the second image's attention key-value entries carry the first-image contrast at 0.8B, 2B, 4B and on photos, but only
+  38 to 80% of the order-word sensitivity.
+- Repair: no layer reset tested is one. A fitted head-level edit is one at 0.8B in wording W1, replicated on 200 new scenes.
+  It failed in wording W3 and was tested at 0.8B only.
+- U (the repair at 2B) is registered and not run. Scenes 4600-4799 are reserved for it. The paper does not mention it
+  until it has run.
+
+## 2026-12-23 D22. Prior work found after the drafts were written (logged 24 Dec)
+- Rao and Callison-Burch (arXiv 2612.17970) show order invariance by isolating the recurrent state, for text options on
+  Qwen3.5. Order invariance is therefore not a headline claim. paper_merged and paper_v4_math cite it. paper_v3 does not yet.
+- Proposed, not decided: an outside two-image test in the style of SceneOne (arXiv 2612.01895), rebuilt on cleared photos.
+- Details: paper_v4_math/related_work_search/deep_scan.md.
+
+## 2026-12-24 D23. Data use
+- Rule (user, 23 Dec): datasets must be usable at large technology companies, at least for research.
+- ColorSwap is NOT APPROVED for use (user, 24 Dec). No new ColorSwap runs. E013, E014, the ColorSwap part of E019 and
+  every draft that reports them have to drop it before any submission. The stored results stay as a record.
+- NaturalBench: the licence review cleared only the DOCCI photos. The Flickr30K half is non-commercial. Using DOCCI items
+  only is a recommendation that no draft applies yet.
+- SugarCrepe (COCO photos): not cleared by the review.
+- NaturalBench, SQuAD and SugarCrepe still have to be checked against the approved list.
+- Review notes: paper_v4_math/related_work_search/dataset_licences.md. It is not legal advice.
+
+## 2026-12-24 D24. E021 outcome: write "inherited state", not "recurrent state"
+- For twin images and long passages at 4B the carrier is "mixed" (delta-rule matrices and convolution buffer). By the
+  consequence fixed in the E021 registration, no draft says "recurrent state" alone for images.
+- E021 NaturalBench jobs have not run.
+
+## 2026-12-24 D25. Theory direction
+- User: analyse the finished runs first, then run experiments to find the theory, then do the mathematics. Prefer general
+  methods for explaining existing models over hand-built probes, and ask whether binding loss holds for every embedding
+  dimension.
+- Cite before claiming anything about dimension: Kin Ian Lo, The Limits of Binding in Dual Encoders (arXiv 2608.15971).
+- Proposed, not yet accepted: decompose the k! x k! score matrix by the irreducible representations of S_k.
+
+## 2026-12-24 D26. Environment locked for new GPU hardware
+- Future runs will use a new GPU (user). Added pyproject.toml, uv.lock, .python-version and project.yaml.
+- torch 2.11.0+cu130 and transformers 5.27.1 are what the recorded T4 runs used. Other package versions were not recorded
+  by those runs.
+- Before numbers from a new GPU are used, rerun the E007 gate there and compare with the stored T4 summary (project.yaml).

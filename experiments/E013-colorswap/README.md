@@ -65,3 +65,7 @@ captures the last-image answer, the question mask alone repairs that about as we
 unrelated first image costs little strict accuracy at 0.8B.
 Limits: 60 development items, 0.8B only, generated images, captions of mixed origin.
 
+## Note, 24 Dec 2026 (added after the runs, nothing above is changed)
+
+ColorSwap is not approved for use (DECISIONS.md D23). These results stay as a record. No draft may report them at submission, and no new ColorSwap
+run is to be made.

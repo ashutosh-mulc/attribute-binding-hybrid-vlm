@@ -31,6 +31,8 @@ contributor must know the submission and confirm that it is of the expected qual
 - [x] Official ACL review style, anonymous.
 - [x] No author, timestamps or paths in the PDF.
 - [ ] No red TODOs left.
+- [ ] No ColorSwap results (not approved for use, DECISIONS D23).
+- [ ] Every dataset used is on the approved list and its licence allows the use (D23).
 - [ ] Every citation checked (done 23 Dec for the current list, recheck any added later).
 
 ## In the submission form
