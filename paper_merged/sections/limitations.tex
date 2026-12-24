@@ -1,0 +1,27 @@
+\section*{Limitations}
+
+The two halves of this paper diagnose different failures.
+The encoder experiments ask which attribute belongs to which object, and the hybrid experiments ask which image an ordinal word selects.
+They share a measurement and a signature, and we do not claim a common mechanism.
+
+Our scenes are rendered, with two coloured shapes, fixed caption forms and English wording.
+Binding with more objects, relations or other attributes is tested only through patterns and size in the encoders and through natural benchmarks in the appendix.
+
+For the encoders, we study seven base-size checkpoints, and probes measure decodability and not use.
+A scene and its twin stay in one probe split but we do not hold out colour-shape combinations, so decodability may include memorised combinations.
+The subspace analysis uses eight directions and one rank, and the patch vectors are contextualised, so a selected patch need not hold all the relevant evidence or lie on the annotated object.
+The additive cue-agreement control is shown on rendered colour scenes.
+The ColorSwap gains use full-phrase queries and a lexical filter that applies to 689 of 1,000 pairs, we do not report them separately for the filtered and fallback pairs, and they cover the whole collection and not the official split.
+We do not compare with ConstraintBind, ABE-CLIP or BindCLIP on a common backbone and subset.
+The exposure account of the prenominal advantage is untested, since the training mixtures were not measured.
+
+For the hybrid models, we study two sizes of one family that differ in numerical precision, with images placed one after another, a fixed yes-no readout and only the words \emph{first} and \emph{last}.
+We did not test other ordinal expressions, a third image or text between the images.
+In the 4B model the task is at ceiling, which cannot show whether harm appears on harder inputs.
+The rewind replaces the recurrent matrices and the convolution buffers together, so we name the whole memory the \dstate{} and cannot say which part matters.
+The donor-state result is compatible with the first image's content staying readable through the untouched attention cache, and it does not show an image-order code.
+The 0.8B model prefers the first image on twin scenes whatever the question says, and the real-photo experiment tests selecting one of two photos and not colour-object binding.
+The finding that the state selects look-alike images was made in the first test run and confirmed on fresh scenes under rules fixed in advance.
+The rewind locates a route and is not a proposed repair, and diagnosing the loss in a controlled task does not by itself make a model safer on real multi-image inputs.
+
+We will release the scene renderer, the intervention code, the seeds and split assignments, the prompt and intervention configurations, the model revisions and all per-scene scores with the per-condition $H$, $A$ and $B$.

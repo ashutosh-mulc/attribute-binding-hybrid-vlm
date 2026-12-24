@@ -1,0 +1,17 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The two paradigms fail in different places and share one pattern.
+In contrastive encoders the assignment is encoded in both towers and the failure sits at the comparison: a cosine between pooled vectors does not compare the directions in which the towers write it, and shared preferences swamp the interaction.
+Changing only the scoring operation, so that a colour word and a shape word must support the same patch, recovers colour assignments without retraining.
+In hybrid models the information that distinguishes an image from its look-alike is carried by what the image inherits, and a model that is denied it can no longer pick an image by order.
+In both, a probe or a margin would show the information, and only an intervention on the route shows whether the decision uses it.
+
+The two halves do not show one mechanism.
+Binding within an image and selecting an image by order are different tasks, and what they share is a measurement, a decomposition of the four scores, and the lesson that a decodable signal does not imply a used one.
+The benchmark gains of the full-phrase rule on ColorSwap, and the real-photo result, support the usefulness of local scoring and of the memory route, and they do not isolate the cue-agreement and binding mechanisms tested on rendered scenes.
+
+Three consequences follow for evaluation.
+First, strict accuracy and the interaction should be reported together, since a change that moves only a shared preference can raise group accuracy without a stronger binding signal (Section~\ref{sec:joint}), and in the hybrid models margin and accuracy disagreed for two baselines (Section~\ref{sec:harm}).
+Second, the answer depends on the attribute and the wording, so a result for colour in one construction should not be read as binding in general (Section~\ref{sec:limits-enc}).
+Third, a reset that cleans the memory between images is not a safe fix, because the same memory separates look-alike images (Section~\ref{sec:separate}).

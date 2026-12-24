@@ -1,0 +1,71 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{The Formal Model Holds in the Network}
+\label{sec:null}
+
+Theorem~\ref{thm:order} is a statement about the formal wiring, and the exact null asks whether Qwen3.5 obeys it.
+With all four channels closed, exchanging the two images should leave every score unchanged.
+The registered prediction on the development scenes was an asymmetry $|s_c(u,v)-s_c(v,u)|$ of at most $10^{-4}$ for every scene, caption and arm, and it held: the largest asymmetry was $\input{tables/t1_null.tex}$, which is float32 noise.
+On 100 test scenes, $|H|$ in the closed configuration is at most \SnullA{} at 0.8B and \SnullB{} at 4B, where the float16 rounding of the logits sets the floor.
+A route outside the four channels (a global token, a cross-image normalisation, position leakage through the vision encoder) would break this symmetry, so none carries order when the channels are closed, although a route that acts only jointly with an open channel, or that does not reach the readout, would escape the check.
+The donor mirror theorem (Theorem~\ref{thm:mirror}) also holds in its own regime, to $1.7\times10^{-5}$ at 0.8B.
+T3 checks the delta rule on the recorded inputs of every DeltaNet kernel (Appendix~\ref{app:t3}): the formal rule reproduces the kernel's state to $1.8\times10^{-6}$ and its affine response to $2.2\times10^{-6}$, and every head leaves 62 key directions unwritten, although 84 to 94\% of what survives a block lies on the key span.
+
+\subsection{Which Channels Carry the Order Contrast}
+\label{sec:channels}
+
+On 30 development scenes the registered prediction that the inherited state $y$ alone carries at least half of the logit contrast $\Hdec$ (the flag hypothesis, Section~\ref{sec:calculus}) failed: $H=0.37$ $[0.22,0.53]$ against $\Hdec=3.43$, which is 11\%, yet closing $y$ alone removes the whole effect, so interactions carry the rest (Theorem~\ref{thm:mobius}(iv)), and the full factorial T1b puts 96\% of $H$ in the dividend of $\{y,z\}$.
+Held-out scenes show that this interaction is not specific to order in the two smaller models: closing $z$ leaves $0.10$ $[0.09,0.12]$ (0.8B) and $0.17$ $[0.15,0.19]$ (2B) of the contrast for a single image alone, less than the $0.19$ $[0.16,0.22]$ and $0.23$ $[0.19,0.27]$ it leaves for order (the opposite of our prediction), so the interaction of $y$ and $z$ is what a gain on every contrast would also give.
+At 4B the reading is specific ($0.54$ against $0.44$), by a gap of only $0.10$.
+Order gets through without $y$ in strict accuracy when only $a$ and $p$ are open ($0.23$ at 0.8B, $0.51$ at 4B against the registered limit of $0.20$), but not in the sensitivity to the words (Proposition~\ref{prop:routes}), which is at most 3.5\% of its usual value in each of the four sets without $y$ that this battery ran (post hoc), so strict accuracy there reflects a preference for the first image (a position bias that text decision models also show \citep{rao2026position}) and not a reading of the word.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/s_channels}}
+\caption{Share of the usual sensitivity to the words \emph{first} and \emph{last} that remains after closing one channel (16-cell factorial, 100 test scenes at each size, 95\% intervals), and where the dominant dividend lies. Closing $z$ also hurts a single image alone.}
+\label{tab:s-channels}
+\end{table}
+
+The 16-cell factorial on 100 further test scenes confirms and sharpens this at both sizes (Table~\ref{tab:s-channels}).
+Without $y$ the sensitivity vanishes in all eight sets (the largest share in magnitude is $0.07$ at 0.8B and $0.02$ at 4B).
+Positions are not needed at either size, and attention between the images matters only at 4B, where closing it leaves 0.28 of the sensitivity.
+The dominant channel depends on the metric, as Theorem~\ref{thm:ordinal} allows: the largest dividend in $H$ is $\{y,z\}$ (0.93 and 0.54 of the total), whereas in strict accuracy it is $y$ alone (0.64 and 1.00).
+
+\subsection{What the Question Reads}
+\label{sec:heldout}
+
+We split what the second image hands on into the key-value entries it writes into the attention layers ($K$), its fresh writes ($W$), the pass-through of the inherited state ($T$, Proposition~\ref{prop:delta}(i)) and the convolution buffers ($C$), and take each from the usual pass or the rewound one (Figure~\ref{fig:r}).
+Taking only $K$ from the usual pass restores the first-image contrast to $1.13$ of its usual value at 0.8B and $0.82$ at 4B (registered as a low-confidence guess), and the rest of what the second image hands on ($W$, $T$ and $C$) restores none.
+The S battery repeats this on new scenes at three sizes and on real photos: $K$ alone restores 1.13, 1.20 and 0.83 of the contrast at 0.8B, 2B and 4B and 0.83 and 0.54 on 200 NaturalBench photo pairs, while the states alone restore at most 0.05 on scenes and 0.21 and 0.05 on photos (Figure~\ref{fig:s}).
+So for a question about the first image, inheriting a state changes how the second image is written into attention memory, and the question reads that, the same kind of route that \citet{liang2026compute} report for text retrieval (Section~\ref{sec:related}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_s}
+\caption{What restores the first-image contrast (left) and the sensitivity to the words \emph{first} and \emph{last} (right) when only that part of the second image comes from the usual pass (test scenes and 200 NaturalBench photo pairs, 95\% bootstrap intervals). In the left panel zero is the rewind and one the usual pass, and the right panel is the ratio to the usual sensitivity. The key-value entries restore most of the contrast (0.54 to 1.20) but only part of the sensitivity (0.38 to 0.80), and keys alone mostly give a preference for the first image. Appendix~\ref{app:tables} gives the table.}
+\label{fig:s}
+\end{figure*}
+
+The entries are needed but not sufficient for the words \emph{first} and \emph{last}.
+$K$ alone returns only 0.61, 0.80 and 0.47 of the sensitivity on scenes and 0.67 and 0.38 on photos.
+Keys alone restore 1.28, 0.81 and 0.41 of the contrast at 0.8B, 2B and 4B (values alone 0.28, 0.38 and 0.19) but return at most 0.22 of the sensitivity in all five runs, so in the two small models keys mostly give a preference for the first image and not a reading of the words, and the registered reading is mixed, so we localise nothing to keys or to values.
+\citet{liang2026compute} find the content of text retrieval in the values of a few deep heads, and our order result differs, but the task differs too.
+A single attention layer (layer 7) restores all of the contrast at 0.8B and most of it at 2B (1.07 and 0.77 on the half of the scenes not used to choose the layer), but not at 4B, where the best layer (11) restores 0.36, and it returns about 0.3 of the sensitivity.
+
+\subsection{When Can an Edit Remove the Harm Without Losing Separation?}
+\label{sec:layers}
+
+A companion paper \citep{anonymous2027companion} shows that an unrelated earlier image can harm the later one in the small model through the inherited state, and that resetting that state at the second image destroys the answer about the first of two look-alike images.
+We take both as premises and ask the question of Theorem~\ref{thm:repair} of the network, since the theorem says when an edit can remove the harm and keep the separation and not whether a good one exists.
+Whole-layer resets are the baseline.
+On 30 development scenes, rewinding layers 0--7 removes all of the harm ($\rho\approx1$) and costs $0.83$ of strict accuracy, from \TtwoRecallUsual{} to \TtwoRecallEarly, whereas layers 8--15, 16--23 and 8--23 remove at most 13\% of it, so none of the layer subsets we tested is a repair.
+
+The R5 experiment tries edits with one coefficient per DeltaNet head and per convolution buffer between 0 (the usual state) and 1 (the rewind), fitted on 50 development scenes and judged on test scenes at 0.8B.
+No single early layer and no leave-one-out set is a repair, as predicted, but the fitted edit is, against our low-confidence prediction.
+The gradients of harm and separation are nearly orthogonal (cosine $\RfiveCos$, no registered prediction), as part (i) needs, and on the 50 development scenes no certificate exists (the best price leaves a violation of $0.28$), so a first-order repair direction exists.
+On 200 further scenes it replicates: recovery $1.26$ $[1.11,1.44]$ at a cost of $0.02$ $[-0.01,0.06]$, and strict accuracy in the harm arm rises from $0.74$ to $0.86$.
+No uniform reset is a repair, and the fit beats them, its layer means and the mean of three head shuffles, but the layer means and one shuffle also meet the repair rule, so the head pattern makes the edit better and is not required for one (Table~\ref{tab:s-repair}).
+The repair is partial.
+Yes-no accuracy in the separation arm falls by $0.11$ $[0.08,0.14]$, last-image strict accuracy stays at $0.00$ to $0.01$, the harm arm stays below one image alone ($0.86$ against $0.95$), and only 0.8B is tested.
+It also fails its registered rule in the paraphrased question W3 ($\rho=0.38$), where the full rewind itself reaches only $0.21$ because $\rho$ divides by a single-image score from the other wording, so the rule cannot separate edits there.

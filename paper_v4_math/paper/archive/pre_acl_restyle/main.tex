@@ -1,0 +1,539 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}{Prediction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Lean pointer: \lean{File}{name}
+\newcommand{\lean}[2]{\textup{[\texttt{\small #1.lean}: \texttt{\small #2}]}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Hs}{H}
+\newcommand{\As}{A}
+\newcommand{\Bs}{B}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\input{tables/t2_numbers}
+\input{lean_numbers}
+
+\title{Which Image Came First?\\[2pt]
+\large A Machine-Checked Theory of How a Hybrid Vision--Language Model Keeps Two Images Apart}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Hybrid vision--language models such as Qwen3.5 \citep{qwen2026qwen35} interleave a few softmax-attention layers with
+many Gated DeltaNet layers \citep{yang2025gated}, whose memory is a fixed-size matrix that every token updates. When two
+images are shown, the second image is processed from whatever state the first one left. A companion empirical study
+found that this inherited state does two things at once. It lets an irrelevant earlier image harm the binding of
+colours to shapes in a later one. It is also what keeps two look-alike images apart: when the state inherited by the
+second image is reset to the state the first image started from (a \emph{rewind}), Qwen3.5 can no longer answer a
+question about ``the first image'' of a pair that differ only in which object has which colour. Strict accuracy falls
+from about 0.9 to below 0.05 at both 0.8B and 4B parameters.
+
+That study is empirical and so cannot say which of its findings follow from the network's wiring alone and which
+reflect something the network learned. This paper separates the two, and every argument is checked by a proof
+assistant.
+
+\paragraph{Approach.} We model a hybrid decoder as a \emph{wiring}: for every token, the token whose recurrent state it
+receives, the tokens it may attend to, and its position. Every intervention of the empirical work is a rewiring.
+Theorems about rewirings hold for \emph{every} choice of layer functions, so for any weights. We formalise this model,
+the gated delta rule, and the decision measures used on twin scenes in Lean~4 with Mathlib
+\citep{moura2021lean4,mathlib2020}. The development has \LeanLines{} lines, \LeanThms{} named theorems and 605 declarations, contains
+no \texttt{sorry}, and depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} (Appendix~\ref{app:lean}). Each theorem is then turned into a measurement on Qwen3.5-0.8B, with the
+prediction written down and time-stamped before the run (Section~\ref{sec:tests}).
+
+\paragraph{Results.}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Exact order symmetry} (Theorem~\ref{thm:order}). There are four channels by which a question can learn
+which of two images came first: the state the second image inherits ($y$), the second image's attention to the first
+($a$), the state the question inherits ($z$), and positions ($p$). If all four are closed, exchanging the images
+changes no hidden state of the question. For twin images this forces the pairing score $\Hs$ and the image bias $\As$
+to be exactly zero, so no decision rule on the scores is strict or even correctly paired
+(Corollary~\ref{cor:blind}). In the real network the closed configuration reproduces this null to
+$\input{tables/t1_null.tex}$ in the logit difference: the formal wiring is the implementation's wiring.
+\item \textbf{Order is a conjunction.} We predicted that the inherited state alone carries most of the order signal.
+That prediction failed. With only $y$ open the effect is 11\% of the full effect, yet closing $y$ alone removes all of
+it. By an exact Möbius decomposition over the channels (Theorem~\ref{thm:mobius}), 94\% of the effect lies in
+interactions between channels. A full $2^4$ factorial (T1b) locates the interaction \pending{T1b}.
+\item \textbf{The harm and the separation share layers.} A rewind restricted to DeltaNet layers 0--7 removes the
+harm of an unrelated earlier scene completely ($\rho=1.04$) and destroys separation. Rewinds in layers 8--23 do
+neither. The first-order decoupling criterion (Theorem~\ref{thm:decouple}) therefore has no layer-level solution here.
+\item \textbf{The delta rule in the wild.} \pending{T3}.
+\item \textbf{A mirror law, predicted and observed.} Giving the inherited image state to the first image instead of the
+second negates $\Hs$ (Theorem~\ref{thm:mirror}). Six predictions about this state swap were registered before the run,
+and all six held; for example $\Hs=-3.41$ against the predicted $\approx-3.19$.
+\end{itemize}
+
+\paragraph{What is proved and what is measured.} The theorems are exact statements about the formal model. Whether
+Qwen3.5 is an instance of the model is an empirical question, and we test it directly (T1.0, T3.a). The
+numbers that quantify the model's behaviour are measurements; the paper keeps them apart from the theorems.
+
+%======================================================================
+\section{Decisions on twin quadruples}
+\label{sec:quad}
+
+A twin pair consists of two images $I_A, I_B$ that differ only in which object has which colour, with captions $c_A,
+c_B$ true of exactly one of them. A score $s(I,c)\in\R$ (the yes-minus-no logit of ``Does the image show $c$?'') gives
+a quadruple
+\[
+(a,b,c,d)=\bigl(s(I_A,c_A),\,s(I_A,c_B),\,s(I_B,c_A),\,s(I_B,c_B)\bigr).
+\]
+\begin{definition}
+$\Hs=\tfrac12(a-b-c+d)$ (pairing interaction), $\As=\tfrac12(a+b-c-d)$ (image bias), $\Bs=\tfrac12(a-b+c-d)$
+(caption bias). The quadruple is \emph{strict} if $b<a$, $c<d$, $c<a$ and $b<d$ (every comparison right), and
+\emph{paired} if $\Hs>0$ (the correct assignment has the larger total score).
+\end{definition}
+
+\begin{proposition}[Decision geometry]\label{prop:strict}
+(i) $a=M+\tfrac12(\Hs+\As+\Bs)$ and similarly for $b,c,d$, with $M$ the mean score \lean{Quadruple}{decomp}.
+(ii) Strict $\iff \Hs>\max(|\As|,|\Bs|)$ \lean{Quadruple}{strict\_iff}; strict $\Rightarrow$ both caption choices
+right $\Rightarrow$ paired \lean{Quadruple}{Strict.choices, Choices.pairing}.
+(iii) The smallest of the four margins equals $\Hs-\max(|\As|,|\Bs|)$ \lean{Quadruple}{min\_margins}. If every
+score moves by at most $\varepsilon$, then $\Hs$ moves by at most $2\varepsilon$; if moreover the smallest margin
+exceeds $2\varepsilon$, the moved quadruple is still strict. Conversely, a strict decision flips only if some score
+moves by at least half the smallest margin \lean{Quadruple}{abs\_H\_sub\_le, strict\_stable, flip\_needs\_shift}.
+\end{proposition}
+
+For two images shown in both orders and a question about one of them (``the first image''), the rows of the quadruple
+are the two orders. Write $s(u,v;c)$ for the score of caption $c$ when image $u$ is shown first and $v$ second, and
+$e(c)=s(u,v;c)-s(v,u;c)$ for the order effect on $c$.
+\begin{proposition}[Order quadruples]\label{prop:orderquad}
+(i) $\Hs=\tfrac12\bigl(e(c_u)-e(c_v)\bigr)$ and $\As=\tfrac12\bigl(e(c_u)+e(c_v)\bigr)$
+\lean{Quadruple}{order\_H\_A}.
+(ii) If the scores do not depend on the order, then $\Hs=\As=0$ and the quadruple is neither strict nor paired
+\lean{Quadruple}{order\_blind}. If $|e(c)|\le\varepsilon$ for both captions, then $|\Hs|,|\As|\le\varepsilon$, and a
+strict quadruple has $|\Bs|<\varepsilon$ \lean{Quadruple}{order\_approx}.
+(iii) If $s'(u,v;c)=s(v,u;c)$, then $\Hs'=-\Hs$, $\As'=-\As$ and $\Bs'=\Bs$ \lean{Quadruple}{mirror\_quad}.
+\end{proposition}
+So for twins, the ability to answer ``the first image'' \emph{is} the order effect. A model can bind colours to shapes
+perfectly inside each image and still score $\Hs=0$ if it cannot tell which image came first.
+
+%======================================================================
+\section{A formal hybrid decoder}
+\label{sec:hybrid}
+
+\begin{definition}[Wiring and layers]\label{def:wiring}
+A \emph{wiring} on a finite set of tokens $\iota$ consists of positions $\mathrm{pos}:\iota\to P$, a recurrent source
+$\mathrm{src}:\iota\to\iota\cup\{\bot\}$, visible sets $\mathrm{vis}:\iota\to 2^\iota$, and a rank that strictly
+decreases along sources. A \emph{layer} is either recurrent, $\mathsf{recur}(s_0,\mathrm{step})$ with
+$\mathrm{step}:S\times H\to S\times H$, or attention, $\mathsf{attn}(f)$ with $f:H\times P\times\mathcal{M}(H\times
+P)\to H$, where $\mathcal M$ denotes finite multisets. A recurrent layer gives token $t$ the output of
+$\mathrm{step}(\sigma,h_t)$, where $\sigma$ is the state passed on by $\mathrm{src}(t)$ ($s_0$ if there is none). An
+attention layer gives $t$ the value $f\bigl(h_t,\mathrm{pos}(t),\{\!\{(h_s,\mathrm{pos}(s)):s\in\mathrm{vis}(t)\}\!\}
+\bigr)$. The forward pass applies a list of layers in order \lean{Hybrid/Basic}{forward}.
+\end{definition}
+
+The model makes no assumption about what the layers compute. Softmax attention with rotary positions is an
+$f$ of this form, because it is invariant to the order of its keys. A Gated DeltaNet layer is a recurrent layer whose
+state is the delta-rule matrix together with the short-convolution buffer. Per-token maps (MLPs, norms, gates) can be
+folded into either kind of layer. In Qwen3.5 positions enter only through attention.
+
+\begin{theorem}[Simulation]\label{thm:sim}
+Let $W_A$ on $\iota$ and $W_B$ on $\kappa$ be wirings and $\varphi:\kappa\to\iota$. Suppose that on a set $D\subseteq\kappa$
+closed under sources and visibility, $\varphi$ preserves inputs, positions and sources, and maps the visible set of
+$i$ onto that of $\varphi(i)$ as multisets. Then for every list of layers and every depth, the hidden state of
+$\varphi(i)$ under $W_A$ equals that of $i$ under $W_B$, for all $i\in D$
+\lean{Hybrid/Basic}{forward\_sim\_gen}. A variant allows some tokens of $D$ to be \emph{fixed}, i.e.\ known to
+correspond at every depth, and drops the closure conditions for them. For a stack of recurrent layers only, visibility
+and positions can be dropped altogether \lean{Hybrid/Basic}{forward\_sim\_recur}.
+\end{theorem}
+\begin{proof}[Proof sketch]
+For a recurrent layer, use strong induction on the rank along source chains \lean{Hybrid/Basic}{recOut\_sim}. For an
+attention layer, the visible multisets correspond under $\varphi$ and $f$ sees only the multiset. Then induct on the
+number of layers \lean{Hybrid/Basic}{applyLayer\_sim}.
+\end{proof}
+
+%======================================================================
+\section{Two images and four channels}
+\label{sec:layout}
+
+The input is a chat prefix $P$, a first image $X$, a second image $Y$ and a question $Z$ (caption and answer
+prompt), each a nonempty block processed in this order. The usual wiring chains the recurrent state through
+$P\to X\to Y\to Z$, lets every token attend to every earlier token, and gives every token its own position. Four
+switches each close one channel through which $Z$ could learn which image came first (Figure~\ref{fig:layout}):
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+channel & open (usual wiring) & closed \\
+\midrule
+$y$: state inherited by $Y$ & $Y_0$ receives the state left by $X$ & $Y_0$ receives the state left by $P$ (rewind)\\
+$a$: $Y$'s attention to $X$ & $Y$ may attend to $X$ & image mask: $Y$ cannot attend to $X$\\
+$z$: state inherited by $Z$ & $Z_0$ receives the state left by $Y$ & $Z_0$ receives the state left by $P$\\
+$p$: positions & $Y$ has its own positions & $Y$ has the positions of $X$ (tie)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, >={Stealth[length=1.8mm]},
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, minimum width=17mm, align=center}]
+\node[box, fill=black!5] (p) {prefix $P$};
+\node[box, fill=blue!7, right=10mm of p] (x) {image $X$};
+\node[box, fill=blue!7, right=10mm of x] (y) {image $Y$};
+\node[box, fill=orange!10, right=10mm of y] (z) {question $Z$};
+\draw[->, thick] (p) -- (x);
+\draw[->, thick, red!70!black] (x) -- node[above] {$y$} (y);
+\draw[->, thick, red!70!black] (y) -- node[above] {$z$} (z);
+\draw[->, dashed, red!70!black] ([xshift=3mm]p.north) to[out=50, in=130] node[pos=0.5, above, font=\scriptsize] {rewind of $y$} ([xshift=-3mm]y.north);
+\draw[->, dashed, red!70!black] ([xshift=-3mm]p.north) to[out=65, in=115, looseness=0.9] node[pos=0.5, above, font=\scriptsize] {rewind of $z$} (z.north);
+\draw[->, blue!60!black] ([xshift=-3mm]y.south) to[out=-130, in=-50] node[below, font=\scriptsize] {$a$} ([xshift=3mm]x.south);
+\draw[->, blue!60!black, densely dotted] (z.south) to[out=-135, in=-45, looseness=0.8] node[below, font=\scriptsize] {question mask (R6)} ([xshift=-3mm]x.south);
+\end{tikzpicture}
+\caption{The two-image layout. Solid red arrows carry the recurrent state (channels $y$, $z$). A rewind replaces the
+incoming state by the prefix state (dashed). Blue arrows are attention reads ($a$: $Y$ reading $X$; the question mask
+removes $Z$'s reads of $X$). The fourth channel, $p$, is whether $Y$ has its own positions or those of $X$.}
+\label{fig:layout}
+\end{figure}
+
+A fifth switch, the \emph{question mask}, hides $X$ from $Z$ (the ``R6'' repair of the empirical work)
+\lean{Hybrid/Layout}{Iv}.
+
+\begin{theorem}[The rewound, masked second image is a first image]\label{thm:laf}
+With $y$ and $a$ closed, every hidden state of $Y$, at every depth, equals the hidden state it has when $Y$ directly
+follows the prefix (at the same positions). This holds whatever is done at the question
+\lean{Hybrid/Layout}{later\_as\_first}. For a stack of recurrent layers, closing $y$ alone suffices, with any
+positions \lean{Hybrid/Layout}{later\_as\_first\_recur}.
+\end{theorem}
+
+\begin{theorem}[A fully cut-off image acts only through positions]\label{thm:cutoff}
+With $y$ closed, the image mask on and the question mask on, every hidden state of $P$, $Y$ and $Z$ equals the one
+computed on the input without $X$, with every token keeping its position \lean{Hybrid/Layout}{allClosed\_eq\_positionShift}.
+\end{theorem}
+This is the formal reason why the empirical work could attribute an earlier image's effect to the state route.
+Once that route and both attention reads are cut, the earlier image is equivalent to a shift of positions, and
+position shifts were measured separately.
+
+\begin{theorem}[Order symmetry]\label{thm:order}
+Close all four channels. Then exchanging the two images leaves every hidden state of the question unchanged:
+$\mathrm{forward}(x\circ\sigma)(Z_j)=\mathrm{forward}(x)(Z_j)$, where $\sigma$ exchanges the two image blocks
+\lean{Hybrid/Layout}{order\_symmetry}.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Apply Theorem~\ref{thm:sim} with $\varphi=\sigma$. With $y$ closed both image blocks receive the prefix state, with $a$
+closed neither sees the other, and with $p$ closed their positions coincide. With $z$ closed the question's recurrent
+source does not depend on the order, and the question's visible multiset is invariant under $\sigma$.
+\end{proof}
+
+\begin{theorem}[Separation requires a channel]\label{thm:slotfree}
+Suppose the question is rewound and unmasked and the positions are tied. If each image's representation at every depth
+is the same in either slot (``slot-free''), the question is order-blind. This holds for any setting of $y$ and $a$
+\lean{Hybrid/Layout}{order\_symmetry\_of\_slot\_free}.
+\end{theorem}
+Contrapositively, a model that answers ``the first image'' correctly under a rewound question and tied positions must
+store the slot inside the image representations.
+
+\paragraph{Donor states.} The empirical work also replaced the inherited state by the state left by an unrelated image
+$O$ (a \emph{donor}). In a layout $P,O,X,Y,Z$, where no image or question token sees $O$ and $Y$ does not see $X$, each
+image block may start from the prefix state (\emph{clean}), from $O$'s state (\emph{donor}), or from its predecessor's
+state (\emph{chain}). In this layout the question always starts from the prefix state ($z$ closed) and the image
+mask is on ($a$ closed).
+\begin{theorem}[Mirror and equal starts]\label{thm:mirror}
+With tied positions, the configuration ``$X$ donor, $Y$ clean'' on images $(v,u)$ computes the same question states as
+``$X$ clean, $Y$ donor'' on $(u,v)$ \lean{Hybrid/Donor}{mirror}. If both images start from the same non-chained state,
+the question is order-blind \lean{Hybrid/Donor}{equal\_start\_symmetric}.
+\end{theorem}
+
+\begin{corollary}[Decisions]\label{cor:blind}
+Let a score be any readout of the last question token. Then for any twin images, captions and readout:
+(i) with all four channels closed, $\Hs=\As=0$ and the quadruple is neither strict nor paired
+\lean{Twin}{closed\_order\_blind}; the same holds for slot-free images \lean{Twin}{slot\_free\_order\_blind} and for
+equal starts \lean{Twin}{equal\_start\_order\_blind};
+(ii) moving the donor state from the second image to the first negates $\Hs$ and $\As$ and leaves $\Bs$ unchanged
+\lean{Twin}{donor\_mirror}.
+\end{corollary}
+
+\begin{remark}
+These results concern the wiring alone, so they hold for every weight setting. They say nothing about which
+channel a trained network uses. That is the empirical question of Section~\ref{sec:tests}, where the channels are
+opened one set at a time.
+\end{remark}
+
+%======================================================================
+\section{The gated delta rule}
+\label{sec:delta}
+
+Let $E=\R^{d_k}$ (keys) and $F=\R^{d_v}$ (values); a state is a linear map $S:E\to F$. A token carries a unit key $k$, a
+value $v$, a decay $\alpha\ge0$ and a write strength $\beta\in[0,2]$; in Qwen3.5, $\alpha=e^{g}\in(0,1)$ and
+$\beta=\mathrm{sigmoid}(b)\in(0,1)$. The gated delta rule \citep{yang2025gated,schlag2021fast} is
+\[
+S\;\mapsto\;S A_t+\beta\,v k^\top,\qquad A_t=\alpha\,(I-\beta\,kk^\top).
+\]
+For a block of tokens $t_1,\dots,t_n$ write $\Phi=A_1A_2\cdots A_n$ (the transfer operator) and $\Gamma=\prod_i\alpha_i$
+(the total decay) \lean{DeltaRule}{step, transfer, decay}. In the implementation (Qwen3.5 0.8B: $d_k=d_v=128$, 16
+heads per layer, 18 DeltaNet layers) the state is stored transposed, and keys are $\ell_2$-normalised inside the
+kernel.
+
+\begin{proposition}[Affine response]\label{prop:affine}
+$\mathrm{run}(S)=S\Phi+\mathrm{run}(0)$, hence $\mathrm{run}(S)-\mathrm{run}(S')=(S-S')\Phi$
+\lean{DeltaRule}{run\_affine, run\_sub}.
+\end{proposition}
+
+\begin{proposition}[Energy identity and contraction]\label{prop:energy}
+$\|A_tx\|^2=\alpha^2\bigl(\|x\|^2-\beta(2-\beta)\ip{k}{x}^2\bigr)$ \lean{DeltaRule}{norm\_trans\_sq}. Hence
+$\|\Phi x\|\le\Gamma\|x\|$ for admissible gates \lean{DeltaRule}{norm\_transfer\_le}. With $0<\beta<2$, equality holds
+iff $x$ is orthogonal to every key of the block \lean{DeltaRule}{norm\_transfer\_eq\_iff}.
+\end{proposition}
+
+\begin{proposition}[What a block cannot erase]\label{prop:untouched}
+If $x\perp k_i$ for all $i$, then $\Phi x=\Gamma x$ and $\mathrm{run}(S)x=\Gamma\,Sx$
+\lean{DeltaRule}{transfer\_apply\_of\_orth, run\_apply\_of\_orth}. The span of the keys is invariant under $\Phi$
+\lean{DeltaRule}{transfer\_mem\_span}, and its orthogonal complement has dimension at least $d_k-n$
+\lean{DeltaRule}{finrank\_untouched}. For a query split as $q_1+q_2$ with $q_2$ orthogonal to the keys,
+$\mathrm{run}(S)q-\mathrm{run}(S')q=\Gamma(S-S')q_2+(S-S')\Phi q_1$ \lean{DeltaRule}{readout\_split}.
+\end{proposition}
+
+A 256-pixel image is a block of 66 tokens (64 visual tokens and two delimiters). With $d_k=128$, every head therefore has
+at least 62 directions that the image never writes to. Along those directions, whatever the image inherited survives
+exactly, scaled by $\Gamma$. An image cannot wipe the state it starts from; it can only decay it.
+
+Transfer operators compose: two consecutive blocks have $\Phi_{12}=\Phi_1\Phi_2$ \lean{DeltaRule}{transfer\_append}.
+On directions orthogonal to the keys of both blocks, the state the first image started from is therefore scaled by
+$\Gamma_1\Gamma_2$ after two images and by $\Gamma_1$ after one. The prefix's trace thus acts as a graded counter of
+how many images have been read. This fits an observation of E015 that we had not predicted: a state that has read two
+images still reads as ``later'' than one that has read a single image (Section~\ref{sec:tests}).
+
+\begin{proposition}[Overwrite by repetition]\label{prop:overwrite}
+For a token repeated $n$ times, $\mathrm{run}(S)k-\mathrm{run}(S')k=(\alpha(1-\beta))^n(Sk-S'k)$
+\lean{DeltaRule}{replicate\_overwrite}, while orthogonal directions decay as $\alpha^n$
+\lean{DeltaRule}{run\_replicate\_orth}. The readout along $k$ is $(\alpha(1-\beta))^nSk+\beta\sum_{j<n}(\alpha(1-\beta))^jv$
+\lean{DeltaRule}{run\_replicate\_key}, so for $0<\alpha(1-\beta)<1$ it tends to $\beta v/(1-\alpha(1-\beta))$ whatever the
+inherited state was. If all keys of a block are either $e$ or
+orthogonal to $e$, then $\Phi e$ is $e$ times a product of the factors $\alpha_i(1-\beta_i)$ and $\alpha_i$
+\lean{DeltaRule}{transfer\_codebook}.
+\end{proposition}
+
+%======================================================================
+\section{Channels, routes, decoupling and selection}
+\label{sec:calculus}
+
+\paragraph{Exact decomposition over channels.}
+Let $v(T)$ be an effect (here the mean $\Hs$) measured with exactly the channels in $T\subseteq C$ open.
+\begin{theorem}[Möbius decomposition]\label{thm:mobius}
+Define the dividend $m(T)=\sum_{S\subseteq T}(-1)^{|T|-|S|}v(S)$ \citep{harsanyi1963simplified}. Then
+$\sum_{S\subseteq T}m(S)=v(T)$ for all $T$, and $m$ is the unique function with this property
+\lean{Channels}{sum\_dividend, dividend\_unique}. The Shapley shares \citep{shapley1953value}
+$\phi_i=\sum_{T\ni i}m(T)/|T|$ satisfy $\sum_i\phi_i=v(C)-v(\emptyset)$ \lean{Channels}{shapley\_efficiency}. The
+dividends that contain $i$ sum to the leave-one-out drop $v(C)-v(C\setminus i)$ \lean{Channels}{sum\_dividend\_mem}.
+Finally,
+\[
+\sum_{|T|\ge2}m(T)=\bigl(v(C)-v(\emptyset)\bigr)-\sum_i\bigl(v(\{i\})-v(\emptyset)\bigr)
+\]
+\lean{Channels}{sum\_dividend\_two\_le}: whatever the single channels do not carry is carried by interactions.
+A pure conjunction of two channels has a single nonzero dividend, which the two share equally
+\lean{Channels}{conjunction\_dividend, conjunction\_shapley}.
+\end{theorem}
+
+\paragraph{Routes and recovery.}
+For an effect that moves from $\Hs_0$ (clean) to $\Hs_1$ (harmed), an intervention reaching $\Hs_R$ has recovery
+$\rho=(\Hs_R-\Hs_1)/(\Hs_0-\Hs_1)$. Then $\rho=1$ iff $\Hs_R=\Hs_0$, and $\rho>1$ iff the remaining effect opposes the
+total effect \lean{Routes}{recovery\_eq\_one\_iff, one\_lt\_recovery\_iff}. For a question about the first image and
+one about the last, with margins $m_f,m_l$, write bias $=(m_f-m_l)/2$ and sensitivity $=(m_f+m_l)/2$. Both are
+answered correctly iff $|\text{bias}|<$ sensitivity \lean{Routes}{both\_correct\_iff}. A model whose margins do not
+follow the word (sensitivity $0$) cannot answer both \lean{Routes}{not\_both\_of\_sens\_eq\_zero}.
+
+\paragraph{Decoupling.}
+To first order, an edit $\Delta$ of the state changes the leak by $\ip{a}{\Delta}$ and the binding margin by
+$\ip{c}{\Delta}$, where $a$ and $c$ are the two gradients.
+\begin{theorem}[Decoupling criterion]\label{thm:decouple}
+Every pair of target changes is reachable iff $a$ and $c$ are linearly independent
+\lean{Decoupling}{effects\_surjective\_iff}; if $c=\kappa a$, the two are locked
+\lean{Decoupling}{collinear\_locked}. Among leak-free edits of norm $R$ the largest gain in margin is
+$R\|c\|\sin\angle(a,c)$, and it is attained \lean{Decoupling}{leakfree\_gain\_le, leakfree\_gain\_attained,
+norm\_perp\_eq\_sin}. If $a$ is supported on a subspace $U$ and the edit on $U^\perp$, the edit does not change the
+leak \lean{Decoupling}{orthogonal\_supports}.
+\end{theorem}
+With layers as coordinates, a training-free repair exists if the harm is carried by layers that separation does not
+use. Experiment T2 tests exactly this.
+
+\paragraph{Selection.}
+If a question token attends to two blocks whose keys carry block terms $f_1,f_2$ on top of their content logits, the
+odds of attending to block 1 are $e^{f_1-f_2}$ times the content odds \lean{Selection}{flag\_odds}. Exchanging the
+flags of blocks with equal content mass inverts the odds \lean{Selection}{swap\_flags\_odds}. With $N$ identical
+distractors, the log-log elasticity of the target's weight is minus the distractors' share of the attention mass, and
+so lies in $(-1,0]$ \lean{Selection}{dilution\_log\_elasticity, share\_mem}. This is the formal content of the
+\emph{flag hypothesis}: an image leaves a content-free mark in the state, and ``the first image'' is read as the
+unmarked block. Experiment T1 tests whether the mark is read this way.
+
+%======================================================================
+\section{Pre-registered tests}
+\label{sec:tests}
+
+\paragraph{Protocol.} Each test instantiates one theorem on Qwen3.5-0.8B (float32), on 30 dev scenes
+(seeds 2100--2129, 256-px renders of two coloured shapes), and was registered before it ran. Predictions, analysis
+rules and thresholds were time-stamped and hashed in \texttt{experiments/README.md} before any scored run. Later
+amendments were appended, never edited, and are disclosed below. Each script records the sha256 of itself and of the
+registration. Every configuration carries exact identity checks: for example, rewinding an empty set of layers equals
+no rewind, and a mask that blocks nothing equals no mask. All held to $0$. Confidence intervals are 95\% paired
+bootstraps over scenes (5000 resamples). Tables are generated from the saved results by a script. T1 and T2 ran on a
+laptop GPU (Apple MPS) as registered. T1b and T3 ran on a Kaggle T4 after the user asked that no further
+experiments run on the laptop (Addendum~3).
+
+\subsection{E015: the state swap and the mirror law}
+Before the empirical study's experiment E015 ran (50 dev scenes), we registered six predictions from the flag
+hypothesis and Theorem~\ref{thm:mirror}. All six held (Table~\ref{tab:e015}). In particular, giving the first image
+the state of an unrelated image and rewinding the second inverts the decision ($\Hs=-3.75$, pairing $0.00$). On the 30
+scenes shared with the earlier ``other-state'' condition, $\Hs_{\rm swap}=-3.41$ against the mirror prediction
+$-\Hs_{\rm other}=-3.19$, with a per-scene correlation of $0.89$. The theorem needs tied positions, which E015 did not
+have; nor did it rewind the question or mask the first image. Prediction 6 therefore extrapolated the theorem beyond
+its premises. That it held (mean $|\Hs_{\rm swap}+\Hs_{\rm other}|=0.87$ against $|\Hs_{\rm other}|=3.19$) says
+that the three channels the theorem closes change the mirror relation by little in this model.
+
+Prediction 3 held with a large residual we had not predicted. When the first image also inherits an image state,
+so that both images are ``marked'', $\Hs$ drops only to $1.53$ (41\% of usual) and pairing stays at 0.96. The mark is
+therefore not a saturating flag. The second image's state has read two images and the first image's state only one,
+and this graded difference, the counter of Section~\ref{sec:delta}, still orders them.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{clll}
+\toprule
+\# & prediction (registered before the run) & observed & held \\
+\midrule
+1 & state swap inverts the decision, $|\Hs|\ge\tfrac12\Hs_{\rm usual}$ & $\Hs=-3.75$ $[-4.38,-3.10]$, pairing 0.00 & yes\\
+2 & same with ``Picture 1/2'' labels (two wordings) & $-1.81$, $-1.67$; pairing 0.00 & yes\\
+3 & marking the first image too halves $\Hs$ & $1.53$ (bound $1.87$; usual $3.75$) & yes\\
+4 & question about the last image: swap makes it right & $\Hs=2.76$, pairing 1.00 (usual 0.00) & yes\\
+5 & rewind leaves the last-image question at chance & $\Hs=0.25$ & yes\\
+6 & mirror: $\Hs_{\rm swap}\approx-\Hs_{\rm other}=-3.19$ & $-3.41$ $[-4.34,-2.55]$, per-scene $r=0.89$ & yes\\
+\bottomrule
+\end{tabular}
+\caption{E015 predictions written from the theory before the run (0.8B, dev seeds 2100--2149; prediction 6 on
+2100--2129).}
+\label{tab:e015}
+\end{table}
+
+\subsection{T1: the exact null, and which channels carry order}
+T1 runs every configuration with all channels closed (\textsc{null}), each channel opened alone, the rewind of the
+empirical work (\textsc{rw}: only $y$ closed) and the usual wiring. It uses two arms: recall, which asks about the first
+image with its twin second, and pair, which asks about the last image with its twin first.
+
+\begin{hypothesis}[T1.0, exact null]
+In \textsc{null}, $|s(u,v;c)-s(v,u;c)|\le10^{-4}$ for every scene, caption and arm.
+\end{hypothesis}
+\textbf{Held.} The maximum asymmetry was $\input{tables/t1_null.tex}$, which is float32 noise, and $|\Hs|,|\As|\le
+2.2\times10^{-5}$ on every scene. Theorem~\ref{thm:order} was proved for the formal wiring. That it holds to float
+precision in the real network means the implementation's wiring is the formal one, with no hidden channel such as a
+global token, a cross-image normalisation or position leakage through the vision encoder.
+
+\begin{hypothesis}[T1.1, the inherited state carries order]
+Recall, with only $y$ open: $\Hs\ge\tfrac12\Hs_{\rm usual}$ and the CI lower bound $>0$.
+\end{hypothesis}
+\textbf{Failed.} $\Hs(\{y\})=0.37$ $[0.22,0.53]$ against $\Hs_{\rm usual}=3.43$, which is 11\%. The other channels
+alone carry even less, as predicted (T1.2: $p$ 0.06, $a$ $-0.02$, $z$ $-0.20$; held). The pair arm's sign was
+predicted correctly (T1.3: $\Hs(\{y\})=-0.26<0$; held). Yet closing $y$ alone removes the whole effect
+($\Hs_{\rm rw}=-0.14$). Theorem~\ref{thm:mobius} turns these seven numbers into an exact statement. Dividends of order
+two or more sum to $3.43-(0.37-0.02-0.20+0.06)=3.22$, so 94\% of the order effect is carried by
+\emph{interactions} of channels. The dividends that involve $y$ sum to the leave-one-out drop
+$\Hs_{\rm usual}-\Hs_{\rm rw}=3.57$, and those of order two or more that involve $y$ sum to $3.57-0.37=3.20$. The
+dividends without $y$ sum to $\Hs_{\rm rw}=-0.14$. The flag-odds model, in which the
+question reads a mark in the second image's keys by attention alone, predicts that $\{y\}$ suffices. It is refuted as
+a complete account.
+
+\begin{table}[t]
+\centering\small
+\input{tables/t1}
+\caption{T1 (0.8B, dev 2100--2129, $n=30$). $\Hs$ is the pairing interaction of the order quadruple; strict is the
+share of scenes with all four comparisons right. Recall asks about the first image (twin second); pair asks about
+the last image (twin first).}
+\label{tab:t1}
+\end{table}
+
+\subsection{T1b: the full channel factorial}
+\pending{T1b results: predictions T1b.0--T1b.3, dividends and Shapley shares, Tables t1b and t1b\_shapley.}
+
+\subsection{T2: do the harm and the separation share layers?}
+In the harm arm an unrelated scene comes first, then the target, and the question asks about the last image. The
+harm is $\Hs_{\rm alone}-\Hs_{\rm usual}=\TtwoHarm$. For each layer subset $X$ we measure the harm it removes,
+$\rho_X$ (Section~\ref{sec:calculus}), and the separation it costs (strict accuracy lost in the recall arm). The
+registered readings were \emph{layer-decoupled} (some later-layer subset removes $\ge\tfrac12$ of the harm at a cost
+$\le0.10$), \emph{shared} (only the early layers remove it), or mixed. No direction was predicted.
+
+\textbf{Reading: shared}, in both the no-mask and the R6 version (Table~\ref{tab:t2}). Rewinding layers 0--7 removes
+all of the harm ($\rho\approx1$) and costs 0.83 of strict accuracy (from \TtwoRecallUsual{} to \TtwoRecallEarly).
+Rewinding layers 8--15, 16--23 or 8--23 removes at most 13\% of the harm at no cost. In terms of
+Theorem~\ref{thm:decouple}, with layers as coordinates the harm and the separation have the same support, so no
+layer-restricted rewind is leak-free and gainful. This is the empirical work's title claim, ``the memory that leaks
+also separates'', at the resolution of layers.
+
+\begin{table}[t]
+\centering\small
+\input{tables/t2}
+\caption{T2 (0.8B, dev 2100--2129). $\rho$ = share of the unrelated-scene harm removed by rewinding the second image's
+inherited state in the listed DeltaNet layers (R6: question mask on the unrelated image as well); separation cost =
+strict accuracy lost on the recall arm. Rewinding all layers and rewinding layers 0--7 are indistinguishable.}
+\label{tab:t2}
+\end{table}
+
+\subsection{T3: the delta rule in the real model}
+\pending{T3 results.}
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the wiring forces and what the network chooses.} Theorems~\ref{thm:order}--\ref{thm:mirror} hold for
+every weight setting. They say when order \emph{cannot} be known and how decisions transform under exchanges of state.
+Everything else is measured. Of the measurements, the T1.1 failure taught us the most. The inherited state is
+necessary for order (closing it is fatal) but far from sufficient (opening it alone yields 11\%). A theory in which
+the mark is simply read off the second image's keys is too simple, and the factorial (T1b) shows what replaces it.
+
+\paragraph{Why a reset is not a repair.} T2 adds a second negative result to the empirical paper's: the harm cannot
+be removed by a layer-restricted reset either, because it lives in the same layers as the separation.
+Theorem~\ref{thm:decouple} says what a repair would need: an edit direction with a nonzero component of the binding
+gradient orthogonal to the leak gradient, found within layers rather than across them.
+
+\paragraph{Limitations.} The formal model idealises arithmetic as exact; floating point enters only through the
+tolerances of T1.0 and T3. The order-symmetry theorems need tied positions, which deployed inputs never have. They
+are statements about the closed configuration, and the experiments use them as a null. All tests use Qwen3.5-0.8B on
+30 synthetic dev scenes with two images. The 4B model, natural images and longer image sequences are untested here,
+although the empirical study covers 4B and ColorSwap for the main effects. The flag hypothesis and its refinement are
+modelling hypotheses. Only their consequences are proved.
+
+%======================================================================
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{The Lean development}
+\label{app:lean}
+{\sloppy\small
+\input{lean_index}
+\par}
+
+\section{Registration record}
+\label{app:prereg}
+\input{prereg}
+
+\end{document}

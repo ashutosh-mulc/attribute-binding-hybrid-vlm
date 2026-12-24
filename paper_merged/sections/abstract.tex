@@ -1,0 +1,8 @@
+Vision-language models often answer as if they had lost which attribute belongs to which object, although a probe finds the information.
+We study two paradigms and find two different failures with one signature: the information is present and the decision does not use it.
+In seven contrastive encoders (CLIP and SigLIP), colour-shape assignments are linearly decodable from both towers (0.97 or more), but the pooled score misses them: matched image and text swap directions have cosine 0.01 to 0.04, and shared preferences for one caption or one image usually outweigh the interaction.
+On rendered pairs, a rule that makes the colour word and the shape word of an additive phrase query choose the same image patch recovers colour assignments (99.0\% and 98.8\% strict accuracy with two CLIP encoders), and on ColorSwap a full-phrase maximum-patch rule with a lexical filter gains 31.9 to 42.0 points.
+Neither rule recovers patterns (29 to 48\%) or size (4 to 18\%).
+In hybrid Qwen3.5 models the failure is in selecting an image by order.
+An unrelated earlier image lowers the strict accuracy of the 0.8B model from 94\% to 73\% through the memory it inherits, and rewinding that memory restores the interaction but returns strict accuracy only to 85\%.
+Replacing the memory that the second image inherits by a prefix-only state leaves both the 0.8B and the 4B model unable to answer about the first of two look-alike images (strict accuracy 89\% and 100\% fall to 4\%), whereas the state of an unrelated image restores the answer, on rendered scenes, ColorSwap, real photo pairs and base checkpoints.

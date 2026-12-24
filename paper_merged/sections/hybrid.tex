@@ -1,0 +1,137 @@
+\section{Hybrid Models: What the Memory Does When One Image Follows Another}
+\label{sec:hybrid}
+
+\subsection{Setup}
+\label{sec:hybrid-setup}
+
+Qwen3.5 is an early-fusion model that reads each image as visual tokens, one per $32{\times}32$ pixel cell \citep{qwen2026qwen35}.
+Its decoder repeats three Gated DeltaNet layers \citep{yang2025gated} and then one gated softmax-attention layer.
+We use Qwen3.5-0.8B (24 layers, 18 of them DeltaNet) and Qwen3.5-4B (32 layers, 24 of them DeltaNet).
+An attention layer stores a key and a value for every token.
+A DeltaNet layer keeps for each head a matrix of fixed size that every token updates and reads \citep{schlag2021fast,yang2025gated}, and a short causal convolution in front of it buffers the last inputs.
+We call the matrices together with the buffers the \dstate{}.
+Everything a token can learn about earlier tokens passes through the \dstate{} or the attention cache.
+
+An earlier image can reach a later one through the \dstate{}, through attention, or through the positions it shifts.
+We close one route at a time.
+The \emph{rewind} replaces the \dstate{} of every DeltaNet layer at the later image's opening delimiter by the state saved at the first image's opening delimiter, which holds only the chat prefix, and leaves the attention cache untouched.
+\emph{Masks} block the later image or the question from attending to the earlier image, and a \emph{position shift} gives a later image the positions it has when an earlier image is present.
+Images are $256{\times}256$ scenes of two shapes, the twin exchanges the colours, and the score is the yes-minus-no logit to a question about the first or the last image (Appendix~\ref{app:hybrid}).
+We use 300 test scenes with decision rules fixed before the runs, and 300 further scenes for the rules about twins.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition (strict accuracy, \%) & 0.8B & 4B\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Blank image first, question about the scene}}\\
+\quad no earlier image & 93 & 100\\
+\quad blank first & 81 & 100\\
+\quad\quad rewind & 92 & 100\\
+\quad\quad image mask & 79 & 100\\
+\multicolumn{3}{@{}l}{\emph{Unrelated scene first, question about the last image}}\\
+\quad unrelated scene first & 73 & 100\\
+\quad\quad rewind & 85 & 100\\
+\multicolumn{3}{@{}l}{\emph{Question about the first image}}\\
+\quad shown alone & 94 & 100\\
+\quad twin second & 89 & 100\\
+\quad\quad rewind & 4 & 4\\
+\quad unrelated scene second & 89 & 100\\
+\quad\quad rewind & 81 & 98\\
+\multicolumn{3}{@{}l}{\emph{Twin first, question about the last image}}\\
+\quad twin first & 1 & 90\\
+\quad\quad rewind & 5 & 31\\
+\quad\quad rewind and question mask & 93 & 100\\
+\bottomrule
+\end{tabular}
+\caption{Strict accuracy on 300 test scenes. Full tables with interactions and intervals are in Appendix~\ref{app:hybrid}.}
+\label{tab:hybrid-main}
+\end{table}
+
+\subsection{An Earlier Image Costs Decisions in the Small Model, Through the Memory}
+\label{sec:harm}
+
+In Qwen3.5-0.8B a blank image before the scene lowers the mean interaction by 1.93 [1.80, 2.06], from 6.23 to 4.30, and strict accuracy falls from 93\% to 81\% (Table~\ref{tab:hybrid-main}).
+Pairing stays at 97\%, so the model usually still prefers the correct assignment, but the smaller margin no longer covers its caption and image preferences.
+An unrelated scene does more damage: $H$ falls by 2.09 [1.88, 2.31] and strict accuracy from 94\% to 73\%.
+
+Rewinding the \dstate{} removes the loss of margin: recovery is 1.20 [1.17, 1.23] after a blank image and 1.06 [0.99, 1.14] after an unrelated scene, and strict accuracy returns to 92\% and 85\%.
+The other routes do not explain it.
+Blocking the later image's attention to the blank lowers $H$ further (recovery $-0.29$ [$-0.32$, $-0.26$]), positions alone reproduce 2\% of the loss, and masking the question from the blank recovers 8\%.
+Colour recognition is unaffected (replacement accuracy 100\%).
+Zeroing the state instead of rewinding it recovers none of the margin, and delimiter scaling lowers $H$ further (our adaptation of \citealp{lee2026delim} multiplies the hidden states of the delimiter tokens by 4 or 8 in the first four decoder layers), although both raise strict accuracy by shrinking the caption and image preferences more than the interaction.
+Margin and accuracy disagree for these two baselines, and only the rewind restores both.
+
+In Qwen3.5-4B strict accuracy is 100\% in every condition without a twin, so no earlier image costs a decision.
+The interaction moves the other way, from 7.53 to 9.18 after a blank image and from 7.92 to 15.97 after an unrelated scene, through the same route: the rewind brings $H$ back near its single-image value (7.98 and 7.18), while positions and the question mask do not.
+We do not read the higher margin as better binding, because accuracy is at ceiling and the interaction after an unrelated scene is smaller relative to the preferences.
+
+\subsection{The Same Memory Separates Look-Alike Images}
+\label{sec:separate}
+
+A twin of the scene, shown first, carries the opposite assignment, so the words \emph{first} and \emph{last} are the only thing that picks the right image.
+With the twin second and a question about the first image, both models answer correctly (strict 89\% and 100\%).
+Rewinding the \dstate{} at the second image reduces this to 4\% in both, with $H$ at or below zero.
+The later image's own binding is intact, since rewinding and masking the question from the first image gives 93\% and 100\% for a question about the last image.
+What the rewind destroys is the ability to choose between two look-alike images.
+With an unrelated second scene, where the caption's shapes already pick the image, the first-image question stays largely correct (81\% and 98\%).
+
+We confirmed this on 300 fresh scenes under rules fixed after the first test run (Appendix~\ref{app:hybrid}).
+In the 0.8B model the rewind lowers first-image strict accuracy from 90\% by 87 points [83, 90], and by 82 points [76, 87] more than with an unrelated second scene.
+In the 4B model it lowers 100\% by 97 points [95, 99], and by 95 points [93, 98] more than with an unrelated second scene.
+For a question about the last image with the twin first, the 0.8B model fails without any intervention (1\% strict, $H=-2.51$ [$-2.68$, $-2.35$]) because it answers from whichever image came first.
+The 4B model answers at 90\%, and the rewind lowers that by 55 points [49, 61] while rewinding with the question mask restores it to 100\%, 66 points [61, 71] above the rewind alone.
+
+The rewind locates the route and is not a repair.
+Even with an unrelated second scene it costs access to the first image: in the 0.8B model rejecting a wrong-colour caption about it drops from 99.2\% to 91.7\%, and in the 4B model the first image's $H$ falls to 0.33 of its value.
+Resetting memory at image boundaries therefore removes information that the model uses to tell images apart.
+
+\subsection{The Finding Holds for Another Image's State, Other Data and Other Checkpoints}
+\label{sec:extends}
+
+Four further experiments, each with rules fixed before its run, test how far the separation result reaches (Table~\ref{tab:extends}).
+The state of an unrelated image can replace the inherited one: on 300 new test scenes with twins, the first-image answer stays at 85\% and 99\% (0.8B and 4B) when the second image starts from the state of an unrelated image, against 87\% and 100\% with its own inherited state and 4\% and 3\% after the rewind.
+The second image therefore needs a state that has read an image, and the state need not hold the content of the first one.
+This does not show an image-order code.
+The rewind replaces the matrices and the convolution buffers together, so we cannot say which of them matters, and the attention cache is untouched, so the first image's content stays readable by attention and the donor result does not locate where it is retrieved.
+The early layers carry it: rewinding only the first third of the decoder layers gives 8\% and 17\%, and rewinding only the others leaves 84\% and 96\%.
+The same holds with predicative captions (reset 93\% to 5\% at 0.8B and 100\% to 14\% at 4B, with another image's state 88\% and 100\%).
+It also holds beyond rendered scenes.
+On the 300 official ColorSwap test items, whose images are generated and differ in more than colour, the reset lowers first-image strict accuracy from 80\% to 0\% (0.8B) and from 95\% to 1\% (4B), and another image's state keeps 78\% and 94\%.
+On 500 NaturalBench items, which pair two different real photos with opposite yes-no questions, the reset lowers first-photo pairing from 0.91 to 0.17 (0.8B, difference 0.74 [0.69, 0.78]) and from 0.99 to 0.08 (4B, 0.90 [0.87, 0.93]), another photo's state keeps 0.91 and 0.98, and an unrelated earlier photo costs nothing.
+Pairing is the measure there because the two questions differ in content and difficulty.
+Finally, the Base checkpoints, which have no instruction tuning, show the same pattern: the reset lowers strict accuracy from 84\% to 9\% (0.8B-Base) and from 100\% to 12\% (4B-Base), and another image's state keeps 82\% and 100\%.
+The result is thus not specific to rendered shapes, one caption form or instruction-tuned weights.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{0.8B} & \multicolumn{3}{c}{4B}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+First-image answer & own & reset & other & own & reset & other\\
+\midrule
+Twin scenes & 87 & 4 & 85 & 100 & 3 & 99\\
+ColorSwap test & 80 & 0 & 78 & 95 & 1 & 94\\
+Base models, twins & 84 & 9 & 82 & 100 & 12 & 100\\
+Real photos (pairing) & 91 & 17 & 91 & 99 & 8 & 98\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) of the answer about the first image when the second image starts from its own inherited state, from the reset state, or from the state of another image. Strict accuracy, except pairing for photos. The Base rows use Qwen3.5-0.8B-Base and 4B-Base.}
+\label{tab:extends}
+\end{table}
+
+\subsection{Do the Words First and Last Select the Image?}
+\label{sec:words}
+
+A model that always answers about the first image scores well on a question about the first image and badly on one about the last, so one question alone cannot separate following the words from preferring an image.
+We therefore score both questions on the same item and ask how often both are answered toward the image they name (``both'', with sensitivity as in Section~\ref{sec:measures-sens}).
+The rules were written before two runs that had not yet been scored.
+On 500 NaturalBench items at 4B, both questions are answered correctly for 0.97 of the items, the reset lowers this to 0.01, and another photo's state restores it to 0.97 (sensitivity ratio 1.01).
+For the 4B base model on twin scenes the values are 0.76, 0.05 and 0.78.
+Computed afterwards on earlier runs, the same pattern holds for twins at 4B (0.97, 0.00, 0.98), for ColorSwap at 4B (1.00, 0.01, 1.00) and at 0.8B (0.58, 0.02, 0.80), and for NaturalBench at 0.8B (0.84, 0.01, 0.84).
+The exception is the 0.8B model on twin scenes and its base model, which do not follow the words at all (0.02 and 0.02): they answer about the first image whichever image the question names, a position bias that text decision models also show \citep{rao2026position}, so for them the first-image result reflects a preference for the first image as much as a reading of the word \emph{first}.
+After the reset, ``both'' is at most 0.10 and the sensitivity is near zero in every run.
+We tested only \emph{first} and \emph{last} with yes-no questions, in which each image is scored against both its own and its twin's caption, so the polarity of the answer is balanced by design.
+

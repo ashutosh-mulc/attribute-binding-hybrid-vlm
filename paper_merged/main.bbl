@@ -1,0 +1,316 @@
+\begin{thebibliography}{42}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Afendulev et~al.(2026)Afendulev, Dontsov, Tutubalina, and
+  Korznikov}]{afendulev2026recalls}
+Kirill Afendulev, Alexey Dontsov, Elena Tutubalina, and Anton Korznikov. 2026.
+\newblock \href {https://arxiv.org/abs/2609.04434} {{What Attention Recalls and
+  Recurrence Controls in Hybrid Language Models}}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2026}.
+
+\bibitem[{Anudeep and Poddar(2026)}]{anudeep2026shared}
+Chimata Anudeep and Harsh~Vardhan Poddar. 2026.
+\newblock \href {https://arxiv.org/abs/2611.30538} {{Where Compositionality
+  Hides: Shared-Content Interference in Vision-Language Retrieval}}.
+\newblock \emph{arXiv preprint arXiv:2611.30538}.
+
+\bibitem[{Burapacheep et~al.(2024)Burapacheep, Gaur, Bhatia, and
+  Thrush}]{burapacheep2024colorswap}
+Jirayu Burapacheep, Ishan Gaur, Agam Bhatia, and Tristan Thrush. 2024.
+\newblock \href {https://aclanthology.org/2024.findings-acl.99/} {{ColorSwap}:
+  A color and word order dataset for multimodal evaluation}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}, pages 1716--1726.
+
+\bibitem[{Campbell et~al.(2024)Campbell, Rane, Giallanza, Sabbata, Ghods,
+  Joshi, Ku, Frankland, Griffiths, Cohen, and Webb}]{campbell2024binding}
+Declan Campbell, Sunayana Rane, Tyler Giallanza, Nicolò~De Sabbata, Kia Ghods,
+  Amogh Joshi, Alexander Ku, Steven~M. Frankland, Thomas~L. Griffiths,
+  Jonathan~D. Cohen, and Taylor~W. Webb. 2024.
+\newblock \href {https://arxiv.org/abs/2411.00238} {{Understanding the Limits
+  of Vision Language Models Through the Lens of the Binding Problem}}.
+\newblock \emph{arXiv preprint arXiv:2411.00238}.
+
+\bibitem[{Chen et~al.(2026)Chen, Lin, Polyanskiy, and
+  Rigollet}]{chen2026critical}
+Shi Chen, Zhengjiang Lin, Yury Polyanskiy, and Philippe Rigollet. 2026.
+\newblock \href {https://arxiv.org/abs/2510.05554} {{Critical attention scaling
+  in long-context transformers}}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Cherti et~al.(2023)Cherti, Beaumont, Wightman, Wortsman, Ilharco,
+  Gordon, Schuhmann, Schmidt, and Jitsev}]{cherti2023scaling}
+Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel
+  Ilharco, Cade Gordon, Christoph Schuhmann, Ludwig Schmidt, and Jenia Jitsev.
+  2023.
+\newblock Reproducible scaling laws for contrastive language-image learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 2818--2829.
+
+\bibitem[{Dubovikov et~al.(2026)Dubovikov, Takáč, and
+  Lahlou}]{dubovikov2026memory}
+Kirill Dubovikov, Martin Takáč, and Salem Lahlou. 2026.
+\newblock \href {https://arxiv.org/abs/2612.28608} {{How Hybrid Language Models
+  Use Attention and Recurrent State for In-Context Memory}}.
+\newblock \emph{arXiv preprint arXiv:2612.28608}.
+
+\bibitem[{Dumpala et~al.(2024)Dumpala, Jaiswal, Sastry, Milios, Oore, and
+  Sajjad}]{dumpala2024sugarcrepepp}
+Sri~Harsha Dumpala, Aman Jaiswal, Chandramouli~Shama Sastry, Evangelos Milios,
+  Sageev Oore, and Hassan Sajjad. 2024.
+\newblock {SugarCrepe++} dataset: Vision-language model sensitivity to semantic
+  and lexical alterations.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}.
+
+\bibitem[{Geva et~al.(2023)Geva, Bastings, Filippova, and
+  Globerson}]{geva2023dissecting}
+Mor Geva, Jasmijn Bastings, Katja Filippova, and Amir Globerson. 2023.
+\newblock \href {https://arxiv.org/abs/2304.14767} {{Dissecting Recall of
+  Factual Associations in Auto-Regressive Language Models}}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}.
+
+\bibitem[{Hsieh et~al.(2023)Hsieh, Zhang, Ma, Kembhavi, and
+  Krishna}]{hsieh2023sugarcrepe}
+Cheng-Yu Hsieh, Jieyu Zhang, Zixian Ma, Aniruddha Kembhavi, and Ranjay Krishna.
+  2023.
+\newblock {SugarCrepe}: Fixing hackable benchmarks for vision-language
+  compositionality.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}.
+
+\bibitem[{Huang et~al.(2026)Huang, Li, Salehi, Chang, Soni, and
+  Kording}]{huang2026formalizing}
+Lianghuan Huang, Yihao Li, Saeed Salehi, Yingshan Chang, Ansh Soni, and
+  Konrad~P. Kording. 2026.
+\newblock \href {https://arxiv.org/abs/2606.03976} {{Formalizing the Binding
+  Problem}}.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning}.
+
+\bibitem[{Kamath et~al.(2023)Kamath, Hessel, and Chang}]{kamath2023text}
+Amita Kamath, Jack Hessel, and Kai-Wei Chang. 2023.
+\newblock Text encoders bottleneck compositionality in contrastive
+  vision-language models.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 4933--4944.
+
+\bibitem[{Kang et~al.(2025)Kang, Song, Gkioxari, and
+  Perona}]{kang2025clipideal}
+Raphi Kang, Yue Song, Georgia Gkioxari, and Pietro Perona. 2025.
+\newblock Is {CLIP} ideal? {No}. can we fix it? {Yes}!
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}.
+
+\bibitem[{Koishigarina et~al.(2026)Koishigarina, Uselis, and
+  Oh}]{koishigarina2026bow}
+Darina Koishigarina, Arnas Uselis, and Seong~Joon Oh. 2026.
+\newblock \href {https://arxiv.org/abs/2502.03566} {{CLIP Behaves like a
+  Bag-of-Words Model Cross-modally but not Uni-modally}}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Lee et~al.(2026)Lee, Park, Hwang, Kim, Oh, and Choe}]{lee2026delim}
+Minyoung Lee, Yeji Park, Dongjun Hwang, Yejin Kim, Seong~Joon Oh, and Junsuk
+  Choe. 2026.
+\newblock \href {https://arxiv.org/abs/2602.01984} {{Enhancing Multi-Image
+  Understanding through Delimiter Token Scaling}}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Lewis et~al.(2024)Lewis, Nayak, Yu, Merullo, Yu, Bach, and
+  Pavlick}]{lewis2024clipbind}
+Martha Lewis, Nihal Nayak, Peilin Yu, Jack Merullo, Qinan Yu, Stephen Bach, and
+  Ellie Pavlick. 2024.
+\newblock Does {CLIP} bind concepts? probing compositionality in large image
+  models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EACL 2024}, pages 1487--1500.
+
+\bibitem[{Liang and Jha(2026)}]{liang2026compute}
+Yihao Liang and Niraj~K. Jha. 2026.
+\newblock {Compute, Commit, Retrieve: How Recurrent Computation Reaches
+  Attention Memory in Hybrid Language Models}.
+\newblock \emph{arXiv preprint arXiv:2612.23920}.
+
+\bibitem[{Lin et~al.(2024)Lin, Pathak, Li, Li, Xia, Neubig, Zhang, and
+  Ramanan}]{lin2024vqascore}
+Zhiqiu Lin, Deepak Pathak, Baiqi Li, Jiayao Li, Xide Xia, Graham Neubig,
+  Pengchuan Zhang, and Deva Ramanan. 2024.
+\newblock \href {https://arxiv.org/abs/2404.01291} {{Evaluating Text-to-Visual
+  Generation with Image-to-Text Generation}}.
+\newblock \emph{arXiv preprint arXiv:2404.01291}.
+
+\bibitem[{Nakanishi(2025)}]{nakanishi2025ssmax}
+Ken~M. Nakanishi. 2025.
+\newblock \href {https://arxiv.org/abs/2501.19399} {{Scalable-Softmax Is
+  Superior for Attention}}.
+\newblock \emph{arXiv preprint arXiv:2501.19399}.
+
+\bibitem[{Park et~al.(2025)Park, Lee, Chun, and Choe}]{park2025leakage}
+Yeji Park, Minyoung Lee, Sanghyuk Chun, and Junsuk Choe. 2025.
+\newblock \href {https://arxiv.org/abs/2508.13744} {{Mitigating Cross-Image
+  Information Leakage in Multi-Image Understanding with Large Vision-Language
+  Models}}.
+\newblock In \emph{Proceedings of AACL-IJCNLP 2026}.
+
+\bibitem[{{Qwen Team}(2026)}]{qwen2026qwen35}
+{Qwen Team}. 2026.
+\newblock {Qwen3.5}: Towards native multimodal agents.
+\newblock \url{https://qwen.ai/blog?id=qwen3.5}.
+
+\bibitem[{Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, Krueger, and Sutskever}]{radford2021clip}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  Gretchen Krueger, and Ilya Sutskever. 2021.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, pages 8748--8763.
+
+\bibitem[{Rao and Callison-Burch(2026)}]{rao2026position}
+Delip Rao and Chris Callison-Burch. 2026.
+\newblock \href {https://arxiv.org/abs/2612.17970} {{Removing Position Bias in
+  Decision Models}}.
+\newblock \emph{arXiv preprint arXiv:2612.17970}.
+
+\bibitem[{Schlag et~al.(2021)Schlag, Irie, and Schmidhuber}]{schlag2021fast}
+Imanol Schlag, Kazuki Irie, and Jürgen Schmidhuber. 2021.
+\newblock \href {https://arxiv.org/abs/2102.11174} {{Linear Transformers Are
+  Secretly Fast Weight Programmers}}.
+\newblock \emph{arXiv preprint arXiv:2102.11174}.
+
+\bibitem[{Schuhmann et~al.(2022)Schuhmann, Beaumont, Vencu, Gordon, Wightman,
+  Cherti, Coombes, Katta, Mullis, Wortsman, Schramowski, Kundurthy, Crowson,
+  Schmidt, Kaczmarczyk, and Jitsev}]{schuhmann2022laion}
+Christoph Schuhmann, Romain Beaumont, Richard Vencu, Cade Gordon, Ross
+  Wightman, Mehdi Cherti, Theo Coombes, Aarush Katta, Clayton Mullis, Mitchell
+  Wortsman, Patrick Schramowski, Srivatsa Kundurthy, Katherine Crowson, Ludwig
+  Schmidt, Robert Kaczmarczyk, and Jenia Jitsev. 2022.
+\newblock {LAION-5B}: An open large-scale dataset for training next generation
+  image-text models.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}.
+
+\bibitem[{Shin(2026)}]{shin2026locating}
+Minseok Shin. 2026.
+\newblock \href {https://arxiv.org/abs/2612.08134} {{Locating Visual
+  Information in Hybrid Linear-Attention Vision-Language Models: Training-Free
+  Interventions on the KV Cache, Recurrent State and Convolution Cache}}.
+\newblock \emph{arXiv preprint arXiv:2612.08134}.
+
+\bibitem[{Song et~al.(2026)Song, Zhang, Deng, Yang, and
+  Zhang}]{song2026bindclip}
+Liuyang Song, Yi~Zhang, Zhongyi Deng, Daqian Yang, and Hongbo Zhang. 2026.
+\newblock {BindCLIP}: One balanced coupling for compositional vision language
+  scoring.
+\newblock \emph{arXiv preprint arXiv:2609.23717}.
+
+\bibitem[{Tamir et~al.(2026)Tamir, Green, Tzachor, Shimshi, Samuel, Patashnik,
+  and Ben-Ari}]{tamir2026shuffle}
+Netanel~Y. Tamir, Michael Green, Issar Tzachor, Or~Shimshi, Dvir Samuel,
+  Or~Patashnik, and Rami Ben-Ari. 2026.
+\newblock \href {https://arxiv.org/abs/2610.22602} {{Stuck on Shuffle: On
+  Attribute-Object Binding in Vision-Language Models}}.
+\newblock \emph{arXiv preprint arXiv:2610.22602}.
+
+\bibitem[{Tan et~al.(2024)Tan, Chu, Li, and Mo}]{tan2024order}
+Zhijie Tan, Xu~Chu, Weiping Li, and Tong Mo. 2024.
+\newblock {Order Matters: Exploring Order Sensitivity in Multimodal Large
+  Language Models}.
+\newblock \emph{arXiv preprint arXiv:2410.16983}.
+
+\bibitem[{Thrush et~al.(2022)Thrush, Jiang, Bartolo, Singh, Williams, Kiela,
+  and Ross}]{thrush2022winoground}
+Tristan Thrush, Ryan Jiang, Max Bartolo, Amanpreet Singh, Adina Williams, Douwe
+  Kiela, and Candace Ross. 2022.
+\newblock \href {https://arxiv.org/abs/2204.03162} {{Winoground: Probing Vision
+  and Language Models for Visio-Linguistic Compositionality}}.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}.
+
+\bibitem[{Tschannen et~al.(2025)Tschannen, Gritsenko, Wang, Naeem,
+  Alabdulmohsin, Parthasarathy, Evans, Beyer, Xia, Mustafa, H{\'e}naff,
+  Harmsen, Steiner, and Zhai}]{tschannen2025siglip2}
+Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad~Ferjad Naeem, Ibrahim
+  Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye~Xia, Basil
+  Mustafa, Olivier H{\'e}naff, Jeremiah Harmsen, Andreas Steiner, and Xiaohua
+  Zhai. 2025.
+\newblock {SigLIP} 2: Multilingual vision-language encoders with improved
+  semantic understanding, localization, and dense features.
+\newblock \emph{arXiv preprint arXiv:2502.14786}.
+
+\bibitem[{Uselis et~al.(2026)Uselis, Koishigarina, and Oh}]{uselis2026bind}
+Arnas Uselis, Darina Koishigarina, and Seong~Joon Oh. 2026.
+\newblock \href {https://arxiv.org/abs/2605.31503} {{How can embedding models
+  bind concepts?}}
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning}.
+
+\bibitem[{Xu et~al.(2024)Xu, Xie, Tan, Huang, Howes, Sharma, Li, Ghosh,
+  Zettlemoyer, and Feichtenhofer}]{xu2024metaclip}
+Hu~Xu, Saining Xie, Xiaoqing~Ellen Tan, Po-Yao Huang, Russell Howes, Vasu
+  Sharma, Shang-Wen Li, Gargi Ghosh, Luke Zettlemoyer, and Christoph
+  Feichtenhofer. 2024.
+\newblock Demystifying {CLIP} data.
+\newblock In \emph{The Twelfth International Conference on Learning
+  Representations}.
+
+\bibitem[{Yang et~al.(2025)Yang, Kautz, and Hatamizadeh}]{yang2025gated}
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh. 2025.
+\newblock \href {https://arxiv.org/abs/2412.06464} {{Gated Delta Networks:
+  Improving Mamba2 with Delta Rule}}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Yang et~al.(2024)Yang, Wang, Zhang, Shen, and Kim}]{yang2024delta}
+Songlin Yang, Bailin Wang, Yu~Zhang, Yikang Shen, and Yoon Kim. 2024.
+\newblock \href {https://arxiv.org/abs/2406.06484} {{Parallelizing Linear
+  Transformers with the Delta Rule over Sequence Length}}.
+\newblock \emph{arXiv preprint arXiv:2406.06484}.
+
+\bibitem[{Yuksekgonul et~al.(2023)Yuksekgonul, Bianchi, Kalluri, Jurafsky, and
+  Zou}]{yuksekgonul2023aro}
+Mert Yuksekgonul, Federico Bianchi, Pratyusha Kalluri, Dan Jurafsky, and James
+  Zou. 2023.
+\newblock \href {https://arxiv.org/abs/2210.01936} {{When and why
+  vision-language models behave like bags-of-words, and what to do about it?}}
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhai et~al.(2023)Zhai, Mustafa, Kolesnikov, and
+  Beyer}]{zhai2023siglip}
+Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer. 2023.
+\newblock Sigmoid loss for language image pre-training.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 11975--11986.
+
+\bibitem[{Zhang and Nanda(2024)}]{zhang2024patching}
+Fred Zhang and Neel Nanda. 2024.
+\newblock \href {https://arxiv.org/abs/2309.16042} {{Towards Best Practices of
+  Activation Patching in Language Models: Metrics and Methods}}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhang et~al.(2025)Zhang, Chen, Deng, and Shen}]{zhang2025abe}
+Qi~Zhang, Yuxu Chen, Lei Deng, and Lili Shen. 2025.
+\newblock {ABE-CLIP}: Training-free attribute binding enhancement for
+  compositional image-text matching.
+\newblock \emph{arXiv preprint arXiv:2512.17178}.
+
+\bibitem[{Zhou et~al.(2022)Zhou, Loy, and Dai}]{zhou2022maskclip}
+Chong Zhou, Chen~Change Loy, and Bo~Dai. 2022.
+\newblock Extract free dense labels from {CLIP}.
+\newblock In \emph{European Conference on Computer Vision}, pages 696--712.
+
+\bibitem[{Zhou et~al.(2026)Zhou, Gao, and Shu}]{zhou2026constraint}
+Yuhong Zhou, Yubo Gao, and Xiangbo Shu. 2026.
+\newblock Same evidence, different constraints: Rethinking compositional
+  binding in vision-language models.
+\newblock \emph{arXiv preprint arXiv:2611.00784}.
+
+\bibitem[{Zhu et~al.(2026)Zhu, Zhang, and Tang}]{zhu2026matching}
+Yinglun Zhu, Jiancheng Zhang, and Fuzhi Tang. 2026.
+\newblock \href {https://arxiv.org/abs/2510.07632} {{Test-Time Matching:
+  Unlocking Compositional Reasoning in Multimodal Models}}.
+\newblock \emph{arXiv preprint arXiv:2510.07632}.
+
+\end{thebibliography}

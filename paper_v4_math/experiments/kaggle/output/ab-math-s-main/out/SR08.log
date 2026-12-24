@@ -1,0 +1,32 @@
+
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/473 [00:00<05:46,  1.36it/s]
+Loading weights:  66%|██████▌   | 313/473 [00:00<00:00, 509.75it/s]
+Loading weights: 100%|██████████| 473/473 [00:00<00:00, 485.17it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_path': 0.0}
+item 1/200  28s
+item 2/200  54s
+identities {'I_path': 0.0}
+item 10/200  261s
+item 20/200  519s
+item 30/200  775s
+item 40/200  1030s
+item 50/200  1292s
+item 60/200  1549s
+item 70/200  1806s
+item 80/200  2061s
+item 90/200  2315s
+item 100/200  2578s
+item 110/200  2839s
+item 120/200  3111s
+item 130/200  3378s
+item 140/200  3647s
+item 150/200  3912s
+item 160/200  4178s
+item 170/200  4435s
+item 180/200  4693s
+item 190/200  4953s
+item 200/200  5222s
+done /kaggle/working/out/SR08

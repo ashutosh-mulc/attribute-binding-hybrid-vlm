@@ -1,0 +1,41 @@
+\section{Introduction}
+\label{sec:intro}
+
+Vision-language models (VLMs) increasingly read several images in one prompt, and a question may single one of them out: ``What colour is the square in the first image?''
+Hybrid models such as Qwen3.5 \citep{qwen2026qwen35} make this less obvious than it is in a pure transformer.
+Most of their layers are Gated DeltaNet layers \citep{yang2025gated}, whose memory is a fixed-size matrix that every token updates, and only a few are softmax-attention layers.
+When two images are shown, the second is processed from whatever state the first one left behind.
+
+A companion empirical study \citep{anonymous2027companion} found that this inherited state does two things at once: it lets an irrelevant earlier image harm the binding of colours to shapes in a later one, and it keeps two look-alike images apart.
+When the state inherited by the second image is reset to the state the first image started from, an operation we call a \emph{rewind}, Qwen3.5 can no longer answer a question about ``the first image'' of a pair that differ only in which object has which colour.
+In that study, strict accuracy, the share of scenes in which every comparison is right (Section~\ref{sec:twins}), falls from 0.87--1.00 to 0.03--0.04 at 0.8B and 4B.
+
+That study is empirical, so it cannot say which findings follow from the network's wiring alone and which reflect what the network learned.
+It also leaves open a question that applies to any intervention study of a hybrid model: resets, attention masks and position shifts are the usual tools, but nothing shows that together they cover every route by which image order reaches the answer.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_layout}
+\caption{The two-image layout and its four channels. Solid red arrows carry the recurrent state (channels $y$ and $z$), and a rewind replaces the incoming state by the prefix state (dashed). Channel $a$ is attention from $Y$ to $X$, and $p$ is whether $Y$ has its own positions. The dotted arrow is the question mask, which hides $X$ from the question.}
+\label{fig:layout}
+\end{figure*}
+
+We ask three questions.
+Which routes can carry image order at all (RQ1)?
+Does Qwen3.5 use only those routes (RQ2)?
+Which of them carries the order signal for a question about the first image (RQ3)?
+To answer them we use a formal model that a proof assistant checks.
+A hybrid decoder is described as a \emph{wiring}: for every token, the token whose recurrent state it receives, the tokens it may attend to, and its position.
+Every intervention of the empirical study is a change of wiring, and theorems about wirings hold for every setting of the weights.
+We formalise the model, the gated delta rule and the decision measures in Lean~4 with Mathlib \citep{moura2021lean4,mathlib2020}, in \LeanLines{} lines and \LeanThms{} theorems with no \texttt{sorry} and only the three standard axioms (Appendix~\ref{app:lean}).
+Each theorem then becomes a measurement on Qwen3.5, with predictions written before any result was read (Section~\ref{sec:setup}).
+
+Our contributions are as follows.
+\begin{itemize}
+\item \textbf{A machine-checked theory of image order (RQ1).} A hybrid decoder can learn which image came first only through four channels and is exactly order-blind when all four are closed (Theorem~\ref{thm:order}), and giving the inherited state to the first image instead of the second mirrors the decision (Theorem~\ref{thm:mirror}).
+\item \textbf{A validity check for intervention studies (RQ2).} With the four channels closed, Qwen3.5-0.8B is symmetric to $\input{tables/t1_null.tex}$ in the logit difference, as the proof requires, so we find no further route in that configuration (Section~\ref{sec:null}).
+\item \textbf{Tests with predictions written first, including failures (RQ3).} All six state-swap predictions hold and the formal delta rule is the kernel's rule, but at 0.8B the inherited state alone does not carry the order signal, and the interaction of the two recurrent links that carries 96\% of the logit contrast on development scenes is not specific to order on held-out scenes (Sections~\ref{sec:channels} to~\ref{sec:layers}).
+\item \textbf{Where the order signal is read (RQ3).} On 100 held-out scenes at 0.8B and 4B, the key-value entries that the second image writes into the attention layers alone restore the first-image contrast (to 113\% of its usual value at 0.8B and 82\% at 4B), and the recurrent state handed to the question restores none (Section~\ref{sec:heldout}).
+\item \textbf{No layer reset we tested separates harm from separation.} At 0.8B, rewinding the early layers removes the harm of an unrelated earlier image and destroys separation, although in one test a fitted head-level edit recovers the harm at a small cost in strict separation, with limits (Section~\ref{sec:layers}).
+\end{itemize}
+Whether Qwen3.5 is an instance of the formal model is an empirical question that we test directly (Section~\ref{sec:null}).

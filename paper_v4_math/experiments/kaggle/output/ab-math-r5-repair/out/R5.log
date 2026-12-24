@@ -1,0 +1,168 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/473 [00:00<05:15,  1.50it/s]
+Loading weights:  82%|████████▏ | 388/473 [00:00<00:00, 683.31it/s]
+Loading weights: 100%|██████████| 473/473 [00:00<00:00, 566.80it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+grad 1/50 14s
+checks {"grad_harm_ones_0": {"rel": 0.0017288116666823495, "rel_by_step": {"0.04": 0.03735906849564133, "0.02": 0.010676657795700584, "0.01": 0.0032828870427239923, "0.005": 0.0004711679491153402}}, "grad_harm_rand_0": {"rel": 0.013153036025931281, "rel_by_step": {"0.04": 0.0001361012622681115, "0.02": 0.0015683703157359542, "0.01": 0.0004485370336950814, "0.005": 0.009718056830650752}}, "path_harm_usual_0": 0.0, "path_harm_rw_0": 7.62939453125e-06, "grad_sep_ones_0": {"rel": 0.001690109294027691, "rel_by_step": {"0.04": 0.0056910772513379245, "0.02": 0.002266484231608415, "0.01": 0.000593228842248342, "0.005": 0.001415663786590072}}, "grad_sep_rand_0": {"rel": 0.0012327824648765773, "rel_by_step": {"0.04": 0.0007913622746776841, "0.02": 0.000375701924854334, "0.01": 0.0020234035326569364, "0.005": 0.00042072157928666734}}, "path_sep_usual_0": 0.0, "path_sep_rw_0": 1.52587890625e-05, "grad_harm_ones_1": {"rel": 0.002125769332663052, "rel_by_step": {"0.04": 0.017636750585587235, "0.02": 0.004455739922749975, "0.01": 0.0010457411290001363, "0.005": 0.0018555438577156748}}, "grad_harm_rand_1": {"rel": 0.004291036988099353, "rel_by_step": {"0.04": 0.0031118944616204862, "0.02": 0.0031118944616204862, "0.01": 0.0007967804218193262, "0.005": 0.0034197660198472864}}, "path_harm_usual_1": 0.0, "path_harm_rw_1": 9.5367431640625e-06, "grad_sep_ones_1": {"rel": 0.0016942671110524803, "rel_by_step": {"0.04": 0.009972434366371737, "0.02": 0.003828519613558053, "0.01": 0.0012628505038696247, "0.005": 0.001586447904710788}}, "grad_sep_rand_1": {"rel": 0.0006278942542424999, "rel_by_step": {"0.04": 2.262347107174518e-05, "0.02": 0.0002242990217573546, "0.01": 0.0003972285340363583, "0.005": 0.000570217852475583}}, "path_sep_usual_1": 0.0, "path_sep_rw_1": 2.6702880859375e-05, "ok": true}
+grad 2/50 27s
+grad 3/50 30s
+grad 4/50 33s
+grad 5/50 36s
+grad 6/50 39s
+grad 7/50 42s
+grad 8/50 45s
+grad 9/50 48s
+grad 10/50 51s
+grad 11/50 54s
+grad 12/50 57s
+grad 13/50 60s
+grad 14/50 63s
+grad 15/50 66s
+grad 16/50 69s
+grad 17/50 72s
+grad 18/50 75s
+grad 19/50 79s
+grad 20/50 82s
+grad 21/50 85s
+grad 22/50 88s
+grad 23/50 91s
+grad 24/50 94s
+grad 25/50 97s
+grad 26/50 100s
+grad 27/50 103s
+grad 28/50 106s
+grad 29/50 109s
+grad 30/50 112s
+grad 31/50 115s
+grad 32/50 118s
+grad 33/50 121s
+grad 34/50 124s
+grad 35/50 127s
+grad 36/50 130s
+grad 37/50 133s
+grad 38/50 136s
+grad 39/50 139s
+grad 40/50 142s
+grad 41/50 145s
+grad 42/50 148s
+grad 43/50 151s
+grad 44/50 154s
+grad 45/50 157s
+grad 46/50 160s
+grad 47/50 164s
+grad 48/50 167s
+grad 49/50 170s
+grad 50/50 173s
+fit step 0 197s
+fit step 10 437s
+fit step 20 673s
+fit step 30 900s
+fit step 40 1127s
+fit step 50 1359s
+fit step 60 1597s
+fit step 70 1825s
+test 1/100 2044s
+test 2/100 2062s
+test 3/100 2080s
+test 4/100 2098s
+test 5/100 2116s
+test 6/100 2135s
+test 7/100 2153s
+test 8/100 2171s
+test 9/100 2190s
+test 10/100 2208s
+test 11/100 2226s
+test 12/100 2244s
+test 13/100 2262s
+test 14/100 2280s
+test 15/100 2298s
+test 16/100 2316s
+test 17/100 2334s
+test 18/100 2353s
+test 19/100 2371s
+test 20/100 2389s
+test 21/100 2407s
+test 22/100 2425s
+test 23/100 2443s
+test 24/100 2462s
+test 25/100 2480s
+test 26/100 2498s
+test 27/100 2516s
+test 28/100 2534s
+test 29/100 2553s
+test 30/100 2572s
+test 31/100 2590s
+test 32/100 2609s
+test 33/100 2627s
+test 34/100 2646s
+test 35/100 2665s
+test 36/100 2683s
+test 37/100 2701s
+test 38/100 2720s
+test 39/100 2738s
+test 40/100 2757s
+test 41/100 2775s
+test 42/100 2793s
+test 43/100 2811s
+test 44/100 2830s
+test 45/100 2848s
+test 46/100 2866s
+test 47/100 2884s
+test 48/100 2902s
+test 49/100 2920s
+test 50/100 2938s
+test 51/100 2957s
+test 52/100 2975s
+test 53/100 2993s
+test 54/100 3011s
+test 55/100 3030s
+test 56/100 3048s
+test 57/100 3066s
+test 58/100 3084s
+test 59/100 3102s
+test 60/100 3120s
+test 61/100 3138s
+test 62/100 3156s
+test 63/100 3175s
+test 64/100 3193s
+test 65/100 3211s
+test 66/100 3230s
+test 67/100 3248s
+test 68/100 3266s
+test 69/100 3284s
+test 70/100 3303s
+test 71/100 3321s
+test 72/100 3339s
+test 73/100 3358s
+test 74/100 3376s
+test 75/100 3394s
+test 76/100 3413s
+test 77/100 3431s
+test 78/100 3449s
+test 79/100 3467s
+test 80/100 3486s
+test 81/100 3504s
+test 82/100 3522s
+test 83/100 3541s
+test 84/100 3559s
+test 85/100 3577s
+test 86/100 3596s
+test 87/100 3614s
+test 88/100 3632s
+test 89/100 3650s
+test 90/100 3669s
+test 91/100 3687s
+test 92/100 3705s
+test 93/100 3723s
+test 94/100 3741s
+test 95/100 3759s
+test 96/100 3777s
+test 97/100 3796s
+test 98/100 3814s
+test 99/100 3832s
+test 100/100 3850s
+done

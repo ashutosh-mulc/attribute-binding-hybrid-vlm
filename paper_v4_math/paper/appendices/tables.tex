@@ -1,0 +1,134 @@
+\section{Full Result Tables}
+\label{app:tables}
+
+Tables~\ref{tab:t1} to~\ref{tab:t3} give the full results behind Figures~\ref{fig:t1} and~\ref{fig:t2} and Section~\ref{sec:null}, Tables~\ref{tab:posthoc} to~\ref{tab:bias} the post hoc checks of Section~\ref{sec:channels}, Tables~\ref{tab:rcells} to~\ref{tab:rtiers} the held-out results of Section~\ref{sec:heldout}, and Table~\ref{tab:rfive} the repair of Section~\ref{sec:layers}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_t1}
+\caption{T1b (0.8B, 30 development scenes): the order effect $H$ for all 16 sets of open channels (left, sorted by the recall arm, mean and 95\% bootstrap interval) and the Shapley share of each channel (right). Circles: the question asks about the first image. Squares: it asks about the last image, where a negative $H$ means the answer follows the first image. Shaded: $y$ and $z$ both open.}
+\label{fig:t1}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/t1}
+\caption{T1 (0.8B, scenes 2100--2129, $n=30$, Apple MPS). $H$ is the pairing interaction of the order quadruple, and strict is the share of scenes with all four comparisons right. The recall arm asks about the first image with its twin second, and the pair arm asks about the last image with its twin first.}
+\label{tab:t1}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/t1b}
+\caption{T1b (same scenes, Kaggle T4): all 16 sets $T$ of open channels, with the Harsanyi dividends $m(T)$ of the recall arm (Theorem~\ref{thm:mobius}). The dividend of $\{y,z\}$ is 96\% of $H(\{y,z,a,p\})$, and no other dividend exceeds $0.37$ in magnitude. Figure~\ref{fig:t1} plots the $H$ columns.}
+\label{tab:t1b}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/t1b_shapley}
+\caption{Shapley shares and leave-one-out drops of $H$ for each channel (T1b, 95\% bootstrap intervals). The shares sum to $H(\{y,z,a,p\})-H(\emptyset)$ to $9\times10^{-16}$.}
+\label{tab:shapley}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/posthoc_metrics}
+\caption{Post hoc check of the T1b result in other metrics (recall arm, 30 scenes, means). Values are taken above the value with nothing open, which is $0$ except for pairing, the share of scenes with $H>0$, where it is $0.30$. The percentages are shares of the effect with all channels open, and the dividend is the Harsanyi dividend of $\{y,z\}$. Pairing saturates, so the text does not use it. Computed by \texttt{posthoc\_review.py} after the registered analysis.}
+\label{tab:posthoc}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/posthoc_tiers}
+\caption{The 16 cell means of T1b grouped by the two recurrent links, with the lowest to highest value in each group (post hoc, point estimates and not a test, recall arm only). The last column is computed: it is yes when every cell of a group lies below every cell of the next. The ranking of cells inside the top group is not the same in every metric, for example $\{y,z\}$ is above all-open in $H$ and below it in strict accuracy. Table~\ref{tab:rtiers} gives the held-out version.}
+\label{tab:tiers}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/posthoc_bias}
+\caption{Bias toward the first image, $(H_{\mathrm{recall}}-H_{\mathrm{pair}})/2$, and sensitivity, $(H_{\mathrm{recall}}+H_{\mathrm{pair}})/2$, with 95\% intervals (post hoc).}
+\label{tab:bias}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/r_cells}
+\caption{Mediators of the order signal on held-out scenes (R3, 100 scenes, recall arm, wording W1). In cell $m_{KWTC}$ each part of the second image is taken from the usual pass (1) or the rewound pass (0): $K$ the attention key-value entries, $W$ the fresh writes to the recurrent matrices, $T$ the pass-through of the first image's state and $C$ the convolution buffers. The Shapley shares are over $K$, $W$, $T$ and $C$ and sum to $H(\text{usual})-H(\text{rewound})$.}
+\label{tab:rcells}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\input{tables/r_post_ratio}
+\vspace{4pt}
+\input{tables/r_post_pair}
+\caption{Post hoc checks on the held-out scenes (95\% bootstrap intervals). Top: the order contrast as a share of the contrast for a single image in the same condition, with $z$ open and with $z$ closed. Bottom: strict accuracy of the question about the last image at 4B in the listed cells. We did not separate $a$ from $p$.}
+\label{tab:rpost}
+\end{table}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/r_sens}
+\caption{Order-word sensitivity, $(H_{\mathrm{recall}}+H_{\mathrm{pair}})/2$, of each key cell as a share of its value in the usual wiring (held-out scenes, post hoc, point estimates). Without $y$ it is at most $0.036$ in magnitude in every row. \RsensCI}
+\label{tab:rsens}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/r_tiers}
+\caption{The eight key cells on held-out scenes grouped by the two recurrent links, with the lowest to highest value in each group (post hoc, point estimates, recall arm). The tiers separate in $H$ at both sizes and in strict accuracy at 0.8B, and not in strict accuracy at 4B, where the cells with $z$ closed and open are both at $1.00$ (W1).}
+\label{tab:rtiers}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_t2}
+\caption{T2: rewinding the second image's inherited state in a subset of DeltaNet layers (30 scenes, 95\% bootstrap intervals). Left: the share $\rho$ of the unrelated-scene harm removed. Right: the strict accuracy lost on the recall arm. The early layers do both and the other subsets do neither.}
+\label{fig:t2}
+\end{figure}
+
+
+\begin{table*}[t]
+\centering\small
+\input{tables/t2}
+\caption{T2 (0.8B, scenes 2100--2129). $\rho$ is the share of the unrelated-scene harm removed by rewinding the second image's inherited state in the listed DeltaNet layers, and the third column repeats it with the question mask on the unrelated image as well. Separation cost is the strict accuracy lost on the recall arm. Figure~\ref{fig:t2} plots the first and last columns.}
+\label{tab:t2}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{tables/t3}
+\caption{T3 (0.8B, 61 images, Kaggle T4), per DeltaNet layer. Median $\Gamma$ is the total decay of the 66-token block. $\perp$ share is the share of an inherited offset's energy on the complement of the block's key span before the block, and survival is the share of that energy kept after the block, along the span and along the complement. Shared is the mean cosine between the state changes written by images of different scenes, and erank is the effective rank of the state change for a scene and for the blank image.}
+\label{tab:t3}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/r5_edits}
+\caption{R5 (0.8B, test scenes 3600--3699, 95\% bootstrap intervals). Recovery $\rho$ is the share of the unrelated-scene harm removed, separation cost is the strict accuracy lost in the recall arm, and a repair has $\rho\ge0.5$ with lower end $\ge0.25$ and cost $\le0.10$ with upper end $\le0.20$. The fitted edit has one coefficient per DeltaNet head and per convolution buffer, fitted on 50 development scenes by minimising a strictness loss over the harm and recall arms. The first-order direction maximises the first-order removal of harm subject to no first-order loss of separation, and is taken at the listed share of its length. Answer accuracy is the share of correct yes or no answers. All 16 edits were judged without correction for multiple tests, and no control edit (a uniform partial reset, a shuffled edit) was run.}
+\label{tab:rfive}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{tables/s_repair}
+\caption{The repair on 200 fresh scenes with its controls (S battery, 0.8B, wording W1, 95\% bootstrap intervals). Recovery $\rho$ is the share of the harm removed, cost is the strict accuracy lost in the recall arm, and a repair has $\rho\ge0.5$ with lower end $\ge0.25$ and cost $\le0.10$ with upper end $\le0.20$. Uniform resets scale every coefficient by the same factor, the layer means replace each coefficient by its layer's mean, and the shuffles permute the fitted coefficients across heads. Answer accuracy is the share of correct yes or no answers.}
+\label{tab:s-repair}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_r}
+\caption{Held-out scenes (100, recall arm, mean and 95\% bootstrap interval). Left: the contrast of a question about the first image when only the listed parts of the second image come from the usual pass and the rest from the rewound pass ($K$ attention key-value entries, $W$ fresh writes to the recurrent matrices, $T$ pass-through of the inherited state, $C$ convolution buffers). Zero is the rewind, one the usual pass. Right: the share of the usual contrast left when the question's state is closed.}
+\label{fig:r}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\input{tables/s_local}}
+\caption{What restores the first-image contrast when only that part of the second image comes from the usual pass (S battery, test scenes and NaturalBench photo pairs), as plotted in Figure~\ref{fig:s}. The first four columns give the share of the usual-minus-rewound contrast, and the last three the share of the usual sensitivity to the words \emph{first} and \emph{last}.}
+\label{tab:s-local}
+\end{table*}
+

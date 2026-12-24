@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [00:54<00:54, 54.64s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:54<00:00, 27.32s/it]
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/723 [00:02<33:00,  2.74s/it]
+Loading weights:  27%|██▋       | 195/723 [00:03<00:06, 87.11it/s]
+Loading weights:  32%|███▏      | 232/723 [00:03<00:06, 76.48it/s]
+Loading weights:  35%|███▌      | 255/723 [00:04<00:06, 72.98it/s]
+Loading weights:  37%|███▋      | 271/723 [00:04<00:05, 77.03it/s]
+Loading weights:  40%|███▉      | 286/723 [00:04<00:05, 79.74it/s]
+Loading weights:  41%|████▏     | 299/723 [00:04<00:05, 81.86it/s]
+Loading weights:  43%|████▎     | 311/723 [00:04<00:05, 75.02it/s]
+Loading weights:  44%|████▍     | 321/723 [00:05<00:07, 55.87it/s]
+Loading weights:  46%|████▌     | 329/723 [00:05<00:06, 56.37it/s]
+Loading weights:  47%|████▋     | 340/723 [00:05<00:10, 37.92it/s]
+Loading weights:  49%|████▉     | 354/723 [00:06<00:08, 42.33it/s]
+Loading weights:  50%|████▉     | 360/723 [00:06<00:12, 28.18it/s]
+Loading weights:  50%|█████     | 365/723 [00:07<00:20, 17.65it/s]
+Loading weights:  51%|█████▏    | 371/723 [00:07<00:17, 19.60it/s]
+Loading weights:  52%|█████▏    | 379/723 [00:08<00:15, 21.64it/s]
+Loading weights:  53%|█████▎    | 383/723 [00:08<00:20, 16.47it/s]
+Loading weights:  53%|█████▎    | 386/723 [00:08<00:19, 17.53it/s]
+Loading weights:  54%|█████▍    | 394/723 [00:08<00:14, 22.42it/s]
+Loading weights:  55%|█████▌    | 398/723 [00:09<00:19, 16.37it/s]
+Loading weights:  55%|█████▌    | 401/723 [00:09<00:18, 17.64it/s]
+Loading weights:  57%|█████▋    | 411/723 [00:09<00:11, 26.91it/s]
+Loading weights:  58%|█████▊    | 417/723 [00:09<00:11, 26.37it/s]
+Loading weights:  59%|█████▊    | 424/723 [00:09<00:09, 32.93it/s]
+Loading weights:  71%|███████   | 514/723 [00:10<00:01, 186.57it/s]
+Loading weights:  78%|███████▊  | 567/723 [00:10<00:00, 255.90it/s]
+Loading weights:  88%|████████▊ | 636/723 [00:10<00:00, 342.36it/s]
+Loading weights:  96%|█████████▋| 696/723 [00:10<00:00, 397.66it/s]
+Loading weights: 100%|██████████| 723/723 [00:10<00:00, 69.15it/s] 
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}
+item 1/100  34s
+item 2/100  66s
+identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}
+item 10/100  299s
+item 20/100  593s
+item 30/100  877s
+item 40/100  1159s
+item 50/100  1441s
+item 60/100  1724s
+item 70/100  2008s
+item 80/100  2290s
+item 90/100  2573s
+item 100/100  2856s
+done /kaggle/working/out/SL4

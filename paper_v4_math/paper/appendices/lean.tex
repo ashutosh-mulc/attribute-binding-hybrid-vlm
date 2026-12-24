@@ -1,0 +1,22 @@
+\section{The Lean Development}
+\label{app:lean}
+
+The project \texttt{BindingTheory} (Lean v4.38.0-rc2, Mathlib at the matching tag) has \LeanLines{} lines in \LeanFiles{} files, \LeanThms{} named theorems and lemmas, and \LeanDecls{} declarations in all.
+The project builds without errors, and no file contains \texttt{sorry}, \texttt{admit}, \texttt{axiom} or \texttt{native\_decide}.
+An audit command (\texttt{Audit.lean}, shipped with the project) collects the axioms of every declaration in the \texttt{BindingTheory} modules.
+It finds none beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Table~\ref{tab:leanfiles} summarises the files, and Table~\ref{tab:leanmap} maps each result of this paper to its declarations.
+
+\begin{table*}[t]
+\centering\small
+\input{lean_index}
+\caption{The Lean files. Theorems counts the declarations introduced with the keyword \texttt{theorem} or \texttt{lemma}.}
+\label{tab:leanfiles}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\input{lean_map}
+\caption{Where each result is proved. Names are those of the Lean declarations, listed under the file that holds them. The limit in Proposition~\ref{prop:overwrite} follows from the closed form of \texttt{run\_replicate\_key} by the geometric series.}
+\label{tab:leanmap}
+\end{table*}

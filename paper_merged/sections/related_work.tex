@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Binding in contrastive encoders.}
+Benchmarks show that attribute swaps and paraphrases defeat contrastive encoders \citep{yuksekgonul2023aro,thrush2022winoground,hsieh2023sugarcrepe,dumpala2024sugarcrepepp,campbell2024binding,tamir2026shuffle}.
+Compositional captions are hard to recover from CLIP text embeddings \citep{kamath2023text}, and two-object binding fails even where single objects compose \citep{lewis2024clipbind}.
+Probes find the assignment in both towers \citep{koishigarina2026bow,huang2026formalizing}, and scene embeddings decompose additively into object components \citep{uselis2026bind}.
+Group-level scores expose a ceiling for additive image and caption offset corrections \citep{zhu2026matching,anudeep2026shared}.
+We locate the loss with an exact identity for the swap margin and intervene on the score with frozen encoders.
+
+\paragraph{Local evidence.}
+Cosine matching has known limits \citep{kang2025clipideal}.
+ABE-CLIP refines text tokens and selects patches for each token \citep{zhang2025abe}, BindCLIP learns a candidate-aware coupling between words and patches \citep{song2026bindclip}, and ConstraintBind compares independent with shared regional support and calibrates a penalty on global similarity \citep{zhou2026constraint}.
+ConstraintBind is the closest work, since it also contrasts independent with shared selection and uses spatial controls.
+We differ in three ways.
+We remove the colour-noun interaction from the text query, so that independent selection ties exactly on every swap and only agreement between the two cues can break the tie.
+We state the exact ceiling that additive image and caption offsets cannot exceed and count the pairs that pass strictly beyond it.
+And we separate gains in strict accuracy from gains in the interaction.
+We do not compare against these methods on a common backbone and subset, so we claim no practical advantage over them.
+
+\paragraph{Memory in hybrid models and multiple images.}
+Hybrid models interleave a few softmax-attention layers with many linear-attention layers that keep a fixed-size state \citep{yang2024delta,yang2025gated}.
+Cache interventions find that exact retrieval depends on the key-value cache and that replacing recurrent contributions during prefill changes retrieved answers \citep{afendulev2026recalls,dubovikov2026memory,liang2026compute}.
+For vision, removing the visual key-value rows of Qwen3.5 removes almost all of an image's benefit on reading tasks, while removing the recurrent state, with the convolution cache kept, leaves most of it \citep{shin2026locating}.
+These studies ask which memory a later question reads.
+We ask what an image inherits from the memory while it is processed.
+Attention-only models lose accuracy when several images are shown and leak content between them \citep{park2025leakage}, and remedies include masking the other images or scaling the hidden states of delimiter tokens \citep{park2025leakage,lee2026delim}.
+Reordering the inputs also changes accuracy \citep{tan2024order}.
+In text, \citet{rao2026position} remove position bias in Qwen3.5 decision models by running the Gated DeltaNet layers along each option's path from a fresh state, which treats order as a nuisance, whereas for the words \emph{first} and \emph{last} isolation has a cost (Section~\ref{sec:separate}).
+
+\paragraph{Interventions.}
+Our interventions follow activation patching and attention knockout \citep{zhang2024patching,geva2023dissecting}, applied to patch-level scores in encoders and to the recurrent state in hybrid models.

@@ -1,0 +1,59 @@
+\pdfminorversion=7
+\documentclass[11pt]{article}
+
+% ACL Rolling Review submission. Keep the "review" option for the anonymous version.
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\setlist{nosep,leftmargin=*}
+
+% Separate multiple citations in one parenthesis by commas instead of semicolons.
+\setcitestyle{citesep={,}}
+
+% The name of the memory an image inherits. Change it here if the evidence favours a narrower term.
+\newcommand{\dstate}{DeltaNet state}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dI}{\Delta_I}
+\newcommand{\dT}{\Delta_T}
+
+\title{Present but Unread:\\
+Where Vision-Language Models Lose Attribute Binding}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/measures}
+\input{sections/encoders}
+\input{sections/hybrid}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/limitations}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/app_encoders}
+\input{sections/app_hybrid}
+
+\end{document}

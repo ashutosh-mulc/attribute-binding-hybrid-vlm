@@ -1,0 +1,116 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{An earlier image and a later one}
+\label{sec:arms}
+
+We place an image before the image of interest, with no text between them, and compare with the same input without
+it. The earlier image is one of: a blank image of $1792{\times}1792$ pixels (3{,}136 visual tokens); the later
+image's twin, which shows the opposite assignment; the later image itself; or an unrelated scene. To intervene at a
+precise point, we run the sequence in three pieces on the model's cache: everything before the later image's opening
+delimiter, the later image with its delimiters, and then each caption from a copy of the cache.
+
+\subsection{Interventions}
+\label{sec:interventions}
+
+An earlier image can reach a later one through the DeltaNet state, through attention, or through the positions it
+pushes the later tokens to. Each intervention closes or isolates one of these routes (Figure~\ref{fig:routes}, Table~\ref{tab:routes}). We base
+claims on such changes to what the model reads \citep{geva2023dissecting,zhang2024patching}.
+
+\paragraph{State rewind.} At the later image's opening delimiter, we replace the DeltaNet state of every DeltaNet
+layer, both the recurrent matrix and the buffer of its short causal convolution, with the state saved at the first
+image's opening delimiter, which contains only the chat prefix. The
+attention cache is left untouched, so the earlier image remains visible to attention. The rewind needs no training
+and no tuning.
+
+\paragraph{Attention masks.} In every attention layer we block either the later image's tokens (\emph{image mask})
+or the caption and question tokens (\emph{question mask}) from attending to the earlier image, delimiters included.
+
+\paragraph{Position shift.} We remove the blank image but give the later image and the question the multimodal
+rotary positions \citep{wang2024qwen2vl} they have when it is present. This isolates the effect of positions.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{later image gets} & posi- & question \\
+\cmidrule(lr){2-3}
+Condition & state & attn. & tions & attends \\
+\midrule
+no earlier image & -- & -- & -- & -- \\
+earlier image & yes & yes & shifted & yes \\
+\quad rewind & -- & yes & shifted & yes \\
+\quad image mask & yes & -- & shifted & yes \\
+\quad rewind + image mask & -- & -- & shifted & yes \\
+\quad question mask & yes & yes & shifted & -- \\
+\quad rewind + question mask & -- & yes & shifted & -- \\
+\quad all three & -- & -- & shifted & -- \\
+position shift only & -- & -- & shifted & -- \\
+\bottomrule
+\end{tabular}
+\caption{What can reach the later image and the question from the earlier image in each condition. ``--'' means the
+route is closed. Position shift only has no earlier image at all.}
+\label{tab:routes}
+\end{table}
+
+\paragraph{Baselines.} \emph{Zero reset} sets the DeltaNet state to zero at the later image's opening delimiter,
+which also erases the chat prefix. \emph{Delimiter scaling} \citep{lee2026delim} multiplies the residual stream at
+every image delimiter by $\lambda$ after decoder layers 0--3; we use $\lambda\in\{4,8\}$, without tuning.
+
+\paragraph{Cost to the earlier image.} A rewind could also harm the model's access to the earlier image. We
+therefore ask about the \emph{first} image after a second one is shown, an unrelated scene or the first image's twin,
+with and without a rewind at the second image's opening delimiter.
+
+\paragraph{Recovery.} For an intervention $X$, let $\bar H_X$ be the mean interaction over scenes. Its recovery is
+\[
+\rho_X = \frac{\bar H_X - \bar H_{\text{earlier}}}{\bar H_{\text{none}} - \bar H_{\text{earlier}}},
+\]
+where both reference values come from the same experiment and question wording. So $\rho=0$ leaves the effect of the earlier image unchanged and $\rho=1$ restores the value without it. Values
+below 0 or above 1 are possible. For the position shift we report $1-\rho$, the share of the change that positions
+alone reproduce.
+
+% Not used until E008 confirms these on test scenes.
+\iffalse
+\subsection{Where binding is read and held}
+\label{sec:where}
+
+Two further tools concern a single image. \emph{Cache swap}: after the image, we give it the attention cache, or the
+DeltaNet state, of its twin, and then read each caption. If a memory carries the assignment, swapping it moves $H$
+towards $-H$. \emph{Object-cell probe}: we predict a named shape's colour from the hidden states of the visual tokens
+covering that shape, located with the renderer's ground-truth mask. One linear probe is shared across shapes
+(standardisation, principal components and logistic regression, with settings chosen by grouped cross-validation on
+training scenes), trained on 11 shape pairs and tested on the other 4. Twins always fall in the same split, and we
+also apply the probe to the \emph{other} object's tokens.
+
+\fi
+
+\subsection{Consistency checks}
+\label{sec:checks}
+
+Each intervention should change only what it claims to change. We verify this in every run with pairs of computations
+that must give the same score (Table~\ref{tab:checks}), using the same code path on both sides except where noted.
+The first three are computed on 10 scenes per run and the last on every score.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.70\columnwidth}p{0.22\columnwidth}@{}}
+\toprule
+Two computations that must agree & Limit (fp32 / fp16) \\
+\midrule
+A custom mask that blocks nothing vs.\ the default mask & $10^{-4}$ / $10^{-3}$ \\
+DeltaNet states copied from a second run of the same prefix vs.\ the original states & $10^{-4}$ / $10^{-3}$ \\
+Delimiter scaling with $\lambda=1$ vs.\ no scaling & $10^{-4}$ / $10^{-3}$ \\
+All three routes closed vs.\ position shift only (different cache sizes) & $10^{-3}$ / $0.1$ \\
+\bottomrule
+\end{tabular}
+\caption{Identity checks, as the largest allowed absolute difference in score $s$. On the test runs the first three
+were exactly 0 for both models, and the last was $3.2\times10^{-5}$ (0.8B) and $0.055$ (4B).}
+\label{tab:checks}
+\end{table}
+
+The last check is the most demanding: closing the state, image-attention and question-attention routes must leave
+nothing of the blank image except the positions.

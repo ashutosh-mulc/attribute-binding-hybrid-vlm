@@ -1,0 +1,175 @@
+[{"stream_name":"stderr","time":21.168877442,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":21.168944574,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.16895248,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.168957579,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":21.440042753,"data":"['GPU 0: Tesla T4 (UUID: GPU-6833d181-c545-f9bb-6c3f-69e67a39f154)', 'GPU 1: Tesla T4 (UUID: GPU-b72e88fd-915e-f222-00fe-b4124357830f)']\n"}
+,{"stream_name":"stdout","time":40.95292598,"data":"SL4 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":41.006677669,"data":"SL08 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":43.895821246,"data":"SL4 \n"}
+,{"stream_name":"stdout","time":98.489451494,"data":"SL4 Fetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":98.490140114,"data":"SL4 Fetching 2 files:  50%|█████     | 1/2 [00:54\u003c00:54, 54.59s/it]\n"}
+,{"stream_name":"stdout","time":98.490176454,"data":"SL4 Fetching 2 files: 100%|██████████| 2/2 [00:54\u003c00:00, 27.30s/it]\n"}
+,{"stream_name":"stdout","time":98.91021005,"data":"SL08 \n"}
+,{"stream_name":"stdout","time":100.316437949,"data":"SL4 \n"}
+,{"stream_name":"stdout","time":100.648853037,"data":"SL08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":100.746429906,"data":"SL08 Loading weights:   0%|          | 1/473 [00:01\u003c13:39,  1.74s/it]\n"}
+,{"stream_name":"stdout","time":100.78884864,"data":"SL08 Loading weights:  45%|████▌     | 214/473 [00:01\u003c00:01, 162.51it/s]\n"}
+,{"stream_name":"stdout","time":100.789377146,"data":"SL08 Loading weights: 100%|██████████| 473/473 [00:01\u003c00:00, 252.32it/s]\n"}
+,{"stream_name":"stdout","time":104.018619656,"data":"SL4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":104.164489595,"data":"SL4 Loading weights:   0%|          | 1/723 [00:03\u003c44:32,  3.70s/it]\n"}
+,{"stream_name":"stdout","time":105.514475081,"data":"SL4 Loading weights:  34%|███▍      | 248/723 [00:03\u003c00:05, 90.50it/s]\n"}
+,{"stream_name":"stdout","time":106.122261171,"data":"SL4 Loading weights:  48%|████▊     | 348/723 [00:05\u003c00:04, 83.67it/s]\n"}
+,{"stream_name":"stdout","time":106.394351723,"data":"SL4 Loading weights:  56%|█████▌    | 406/723 [00:05\u003c00:03, 86.10it/s]\n"}
+,{"stream_name":"stdout","time":106.491583238,"data":"SL4 Loading weights:  62%|██████▏   | 445/723 [00:06\u003c00:02, 92.99it/s]\n"}
+,{"stream_name":"stdout","time":106.600565096,"data":"SL4 Loading weights:  72%|███████▏  | 523/723 [00:06\u003c00:01, 133.22it/s]\n"}
+,{"stream_name":"stdout","time":106.703291242,"data":"SL4 Loading weights:  84%|████████▍ | 610/723 [00:06\u003c00:00, 188.84it/s]\n"}
+,{"stream_name":"stdout","time":106.757844174,"data":"SL4 Loading weights:  96%|█████████▋| 696/723 [00:06\u003c00:00, 255.04it/s]\n"}
+,{"stream_name":"stdout","time":106.757909648,"data":"SL4 Loading weights: 100%|██████████| 723/723 [00:06\u003c00:00, 112.20it/s]\n"}
+,{"stream_name":"stdout","time":111.940536623,"data":"SL08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":111.960670905,"data":"SL4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":112.015317188,"data":"SL08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":112.015511607,"data":"SL4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":133.169512757,"data":"SL08 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":133.169552013,"data":"SL08 item 1/2  30s\n"}
+,{"stream_name":"stdout","time":146.59487882,"data":"SL4 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":146.594915772,"data":"SL4 item 1/2  36s\n"}
+,{"stream_name":"stdout","time":153.941800038,"data":"SL08 item 2/2  50s\n"}
+,{"stream_name":"stdout","time":153.94265226,"data":"SL08 {\"mode\": \"localise\", \"model\": \"Qwen/Qwen3.5-0.8B\", \"cells\": 53, \"finite\": true, \"s_per_item\": 25.187009692192078, \"identity\": {\"I_first_block\": 0.0, \"I_all_usual\": 0.0, \"I_all_rw\": 0.0, \"I_two_steps\": 0.0}}\n"}
+,{"stream_name":"stdout","time":160.143147787,"data":"EXIT SL08 0\n"}
+,{"stream_name":"stdout","time":168.303488944,"data":"SR08 \n"}
+,{"stream_name":"stdout","time":168.752448159,"data":"SR08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":168.862112673,"data":"SR08 Loading weights:   0%|          | 1/473 [00:00\u003c03:31,  2.23it/s]\n"}
+,{"stream_name":"stdout","time":169.083476931,"data":"SR08 Loading weights:  52%|█████▏    | 248/473 [00:00\u003c00:00, 582.10it/s]\n"}
+,{"stream_name":"stdout","time":169.178550131,"data":"SR08 Loading weights:  80%|████████  | 379/473 [00:00\u003c00:00, 586.30it/s]\n"}
+,{"stream_name":"stdout","time":169.178596614,"data":"SR08 Loading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 539.65it/s]\n"}
+,{"stream_name":"stdout","time":171.374397885,"data":"SR08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":171.400351967,"data":"SR08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":182.964057724,"data":"SL4 item 2/2  73s\n"}
+,{"stream_name":"stdout","time":182.964880758,"data":"SL4 {\"mode\": \"localise\", \"model\": \"Qwen/Qwen3.5-4B\", \"cells\": 61, \"finite\": true, \"s_per_item\": 36.38609731197357, \"identity\": {\"I_first_block\": 0.0, \"I_all_usual\": 0.0, \"I_all_rw\": 0.0, \"I_two_steps\": 0.0}}\n"}
+,{"stream_name":"stdout","time":184.444458246,"data":"EXIT SL4 0\n"}
+,{"stream_name":"stdout","time":191.675041957,"data":"SF4 \n"}
+,{"stream_name":"stdout","time":193.333550594,"data":"SF4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":193.442010066,"data":"SF4 Loading weights:   0%|          | 1/723 [00:01\u003c19:54,  1.65s/it]\n"}
+,{"stream_name":"stdout","time":194.407938342,"data":"SF4 Loading weights:  24%|██▎       | 170/723 [00:01\u003c00:04, 133.55it/s]\n"}
+,{"stream_name":"stdout","time":194.913252951,"data":"SF4 Loading weights:  36%|███▌      | 259/723 [00:02\u003c00:04, 112.03it/s]\n"}
+,{"stream_name":"stdout","time":195.204419924,"data":"SF4 Loading weights:  43%|████▎     | 312/723 [00:03\u003c00:03, 109.99it/s]\n"}
+,{"stream_name":"stdout","time":195.452446829,"data":"SF4 Loading weights:  48%|████▊     | 348/723 [00:03\u003c00:03, 112.54it/s]\n"}
+,{"stream_name":"stdout","time":195.68751079,"data":"SF4 Loading weights:  52%|█████▏    | 376/723 [00:03\u003c00:03, 112.86it/s]\n"}
+,{"stream_name":"stdout","time":195.827912083,"data":"SF4 Loading weights:  55%|█████▌    | 398/723 [00:04\u003c00:02, 108.71it/s]\n"}
+,{"stream_name":"stdout","time":195.939068844,"data":"SF4 Loading weights:  58%|█████▊    | 416/723 [00:04\u003c00:02, 111.56it/s]\n"}
+,{"stream_name":"stdout","time":196.036498403,"data":"SF4 Loading weights:  60%|█████▉    | 433/723 [00:04\u003c00:02, 117.95it/s]\n"}
+,{"stream_name":"stdout","time":196.144407761,"data":"SF4 Loading weights:  71%|███████   | 514/723 [00:04\u003c00:00, 224.79it/s]\n"}
+,{"stream_name":"stdout","time":196.243314726,"data":"SF4 Loading weights:  82%|████████▏ | 590/723 [00:04\u003c00:00, 318.00it/s]\n"}
+,{"stream_name":"stdout","time":196.328779848,"data":"SF4 Loading weights:  93%|█████████▎| 672/723 [00:04\u003c00:00, 419.68it/s]\n"}
+,{"stream_name":"stdout","time":196.328873129,"data":"SF4 Loading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 155.36it/s]\n"}
+,{"stream_name":"stdout","time":200.366360247,"data":"SF4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":200.400527509,"data":"SF4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":204.047136227,"data":"SR08 identities {'I_path': 0.0}\n"}
+,{"stream_name":"stdout","time":204.047167977,"data":"SR08 item 1/2  34s\n"}
+,{"stream_name":"stdout","time":220.030862636,"data":"SF4 identities {}\n"}
+,{"stream_name":"stdout","time":220.030900577,"data":"SF4 item 1/2  21s\n"}
+,{"stream_name":"stdout","time":232.3363303,"data":"SR08 item 2/2  62s\n"}
+,{"stream_name":"stdout","time":232.337107858,"data":"SR08 {\"mode\": \"repair\", \"model\": \"Qwen/Qwen3.5-0.8B\", \"cells\": 79, \"finite\": true, \"s_per_item\": 30.910750150680542, \"identity\": {\"I_path\": 0.0}}\n"}
+,{"stream_name":"stdout","time":233.75003334,"data":"EXIT SR08 0\n"}
+,{"stream_name":"stdout","time":240.183244645,"data":"SF4 item 2/2  41s\n"}
+,{"stream_name":"stdout","time":240.183728485,"data":"SF4 {\"mode\": \"factorial\", \"model\": \"Qwen/Qwen3.5-4B\", \"cells\": 33, \"finite\": true, \"s_per_item\": 20.39593493938446, \"identity\": {}}\n"}
+,{"stream_name":"stdout","time":240.525800695,"data":"SF08 \n"}
+,{"stream_name":"stdout","time":241.228237826,"data":"SF08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":241.334450474,"data":"SF08 Loading weights:   0%|          | 1/473 [00:00\u003c05:32,  1.42it/s]\n"}
+,{"stream_name":"stdout","time":241.511554342,"data":"SF08 Loading weights:  61%|██████    | 288/473 [00:00\u003c00:00, 481.01it/s]\n"}
+,{"stream_name":"stdout","time":241.5379826,"data":"SF08 Loading weights:  95%|█████████▌| 450/473 [00:00\u003c00:00, 608.27it/s]\n"}
+,{"stream_name":"stdout","time":241.538006341,"data":"SF08 Loading weights: 100%|██████████| 473/473 [00:01\u003c00:00, 466.05it/s]\n"}
+,{"stream_name":"stdout","time":242.552130395,"data":"EXIT SF4 0\n"}
+,{"stream_name":"stdout","time":243.857852621,"data":"SF08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":243.88431387,"data":"SF08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":247.524337097,"data":"SL2 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":265.153122891,"data":"SF08 identities {}\n"}
+,{"stream_name":"stdout","time":265.153158574,"data":"SF08 item 1/2  22s\n"}
+,{"stream_name":"stdout","time":278.476355354,"data":"SL2 \n"}
+,{"stream_name":"stdout","time":280.82698196,"data":"SL2 Loading weights:   0%|          | 0/617 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":280.928922582,"data":"SL2 Loading weights:   0%|          | 1/617 [00:02\u003c24:09,  2.35s/it]\n"}
+,{"stream_name":"stdout","time":281.329024685,"data":"SL2 Loading weights:  41%|████      | 251/617 [00:02\u003c00:02, 143.38it/s]\n"}
+,{"stream_name":"stdout","time":281.517488833,"data":"SL2 Loading weights:  64%|██████▍   | 397/617 [00:02\u003c00:01, 197.85it/s]\n"}
+,{"stream_name":"stdout","time":281.689149863,"data":"SL2 Loading weights:  80%|███████▉  | 493/617 [00:03\u003c00:00, 242.15it/s]\n"}
+,{"stream_name":"stdout","time":281.83243368,"data":"SL2 Loading weights:  93%|█████████▎| 571/617 [00:03\u003c00:00, 275.72it/s]\n"}
+,{"stream_name":"stdout","time":281.832532716,"data":"SL2 Loading weights: 100%|██████████| 617/617 [00:03\u003c00:00, 183.74it/s]\n"}
+,{"stream_name":"stdout","time":282.71852762,"data":"SF08 item 2/2  40s\n"}
+,{"stream_name":"stdout","time":282.719114421,"data":"SF08 {\"mode\": \"factorial\", \"model\": \"Qwen/Qwen3.5-0.8B\", \"cells\": 33, \"finite\": true, \"s_per_item\": 19.87372052669525, \"identity\": {}}\n"}
+,{"stream_name":"stdout","time":284.516277438,"data":"EXIT SF08 0\n"}
+,{"stream_name":"stdout","time":286.505713351,"data":"SL2 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":286.532732621,"data":"SL2 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":292.85531296,"data":"SN08 \n"}
+,{"stream_name":"stdout","time":293.580488832,"data":"SN08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":293.689278038,"data":"SN08 Loading weights:   0%|          | 1/473 [00:00\u003c05:40,  1.39it/s]\n"}
+,{"stream_name":"stdout","time":293.844570858,"data":"SN08 Loading weights:  67%|██████▋   | 318/473 [00:00\u003c00:00, 514.79it/s]\n"}
+,{"stream_name":"stdout","time":293.844601286,"data":"SN08 Loading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 478.09it/s]\n"}
+,{"stream_name":"stdout","time":311.972783121,"data":"SL2 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":311.972855374,"data":"SL2 item 1/2  27s\n"}
+,{"stream_name":"stdout","time":312.662220847,"data":"SN08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":312.688646949,"data":"SN08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":327.010329327,"data":"SN08 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":327.010375755,"data":"SN08 item 1/2  32s\n"}
+,{"stream_name":"stdout","time":335.624884372,"data":"SL2 item 2/2  50s\n"}
+,{"stream_name":"stdout","time":335.625620457,"data":"SL2 {\"mode\": \"localise\", \"model\": \"Qwen/Qwen3.5-2B\", \"cells\": 53, \"finite\": true, \"s_per_item\": 25.18899416923523, \"identity\": {\"I_first_block\": 0.0, \"I_all_usual\": 0.0, \"I_all_rw\": 0.0, \"I_two_steps\": 0.0}}\n"}
+,{"stream_name":"stdout","time":337.089286772,"data":"EXIT SL2 0\n"}
+,{"stream_name":"stdout","time":341.409737165,"data":"SN08 item 2/2  46s\n"}
+,{"stream_name":"stdout","time":341.410445413,"data":"SN08 {\"mode\": \"natural\", \"model\": \"Qwen/Qwen3.5-0.8B\", \"cells\": 29, \"finite\": true, \"s_per_item\": 23.123184323310852, \"identity\": {\"I_first_block\": 0.0, \"I_all_usual\": 0.0, \"I_all_rw\": 0.0, \"I_two_steps\": 0.0}}\n"}
+,{"stream_name":"stdout","time":342.987441517,"data":"EXIT SN08 0\n"}
+,{"stream_name":"stdout","time":344.274259852,"data":"SN4 \n"}
+,{"stream_name":"stdout","time":346.155481537,"data":"SN4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":346.257093321,"data":"SN4 Loading weights:   0%|          | 1/723 [00:01\u003c22:37,  1.88s/it]\n"}
+,{"stream_name":"stdout","time":347.134220996,"data":"SN4 Loading weights:  24%|██▍       | 173/723 [00:01\u003c00:04, 121.68it/s]\n"}
+,{"stream_name":"stdout","time":347.752634103,"data":"SN4 Loading weights:  38%|███▊      | 272/723 [00:02\u003c00:03, 117.47it/s]\n"}
+,{"stream_name":"stdout","time":348.199708407,"data":"SN4 Loading weights:  46%|████▌     | 331/723 [00:03\u003c00:03, 110.41it/s]\n"}
+,{"stream_name":"stdout","time":348.453774035,"data":"SN4 Loading weights:  51%|█████▏    | 371/723 [00:03\u003c00:03, 105.23it/s]\n"}
+,{"stream_name":"stdout","time":348.67570567,"data":"SN4 Loading weights:  55%|█████▌    | 400/723 [00:04\u003c00:03, 106.72it/s]\n"}
+,{"stream_name":"stdout","time":348.778703266,"data":"SN4 Loading weights:  59%|█████▊    | 423/723 [00:04\u003c00:02, 106.48it/s]\n"}
+,{"stream_name":"stdout","time":348.881218025,"data":"SN4 Loading weights:  68%|██████▊   | 492/723 [00:04\u003c00:01, 164.02it/s]\n"}
+,{"stream_name":"stdout","time":348.984088708,"data":"SN4 Loading weights:  80%|███████▉  | 578/723 [00:04\u003c00:00, 250.16it/s]\n"}
+,{"stream_name":"stdout","time":349.089940789,"data":"SN4 Loading weights:  90%|████████▉ | 648/723 [00:04\u003c00:00, 317.14it/s]\n"}
+,{"stream_name":"stdout","time":349.090151628,"data":"SN4 Loading weights:  99%|█████████▉| 716/723 [00:04\u003c00:00, 377.45it/s]\n"}
+,{"stream_name":"stdout","time":349.090394856,"data":"SN4 Loading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 150.08it/s]\n"}
+,{"stream_name":"stdout","time":353.455096976,"data":"R2 \n"}
+,{"stream_name":"stdout","time":354.854511844,"data":"R2 Loading weights:   0%|          | 0/617 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":354.998149096,"data":"R2 Loading weights:   0%|          | 1/617 [00:01\u003c14:20,  1.40s/it]\n"}
+,{"stream_name":"stdout","time":355.025108008,"data":"SN4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":355.094633029,"data":"SN4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":355.408536016,"data":"R2 Loading weights:  33%|███▎      | 205/617 [00:01\u003c00:02, 182.20it/s]\n"}
+,{"stream_name":"stdout","time":355.679432979,"data":"R2 Loading weights:  47%|████▋     | 288/617 [00:01\u003c00:01, 189.09it/s]\n"}
+,{"stream_name":"stdout","time":355.782250348,"data":"R2 Loading weights:  56%|█████▌    | 343/617 [00:02\u003c00:01, 192.49it/s]\n"}
+,{"stream_name":"stdout","time":355.886476308,"data":"R2 Loading weights:  66%|██████▌   | 408/617 [00:02\u003c00:00, 243.92it/s]\n"}
+,{"stream_name":"stdout","time":355.999236224,"data":"R2 Loading weights:  76%|███████▌  | 470/617 [00:02\u003c00:00, 294.60it/s]\n"}
+,{"stream_name":"stdout","time":356.12645113,"data":"R2 Loading weights:  88%|████████▊ | 544/617 [00:02\u003c00:00, 360.86it/s]\n"}
+,{"stream_name":"stdout","time":356.175856203,"data":"R2 Loading weights:  98%|█████████▊| 604/617 [00:02\u003c00:00, 388.66it/s]\n"}
+,{"stream_name":"stdout","time":356.176295876,"data":"R2 Loading weights: 100%|██████████| 617/617 [00:02\u003c00:00, 226.79it/s]\n"}
+,{"stream_name":"stdout","time":360.22857737,"data":"R2 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":360.25426324,"data":"R2 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":377.987326222,"data":"SN4 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":377.987397191,"data":"SN4 item 1/2  26s\n"}
+,{"stream_name":"stdout","time":393.516877311,"data":"R2 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}\n"}
+,{"stream_name":"stdout","time":393.516911605,"data":"R2 scene 1/2  34s\n"}
+,{"stream_name":"stdout","time":398.979659868,"data":"SN4 item 2/2  47s\n"}
+,{"stream_name":"stdout","time":398.980113167,"data":"SN4 {\"mode\": \"natural\", \"model\": \"Qwen/Qwen3.5-4B\", \"cells\": 29, \"finite\": true, \"s_per_item\": 23.359002351760864, \"identity\": {\"I_first_block\": 0.0, \"I_all_usual\": 0.0, \"I_all_rw\": 0.0, \"I_two_steps\": 0.0}}\n"}
+,{"stream_name":"stdout","time":400.577702157,"data":"EXIT SN4 0\n"}
+,{"stream_name":"stdout","time":426.607685646,"data":"R2 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}\n"}
+,{"stream_name":"stdout","time":426.607735115,"data":"R2 scene 2/2  67s\n"}
+,{"stream_name":"stdout","time":426.608292811,"data":"R2 {\n"}
+,{"stream_name":"stdout","time":426.608310546,"data":"R2  \"identity\": {\n"}
+,{"stream_name":"stdout","time":426.608316089,"data":"R2   \"I_replay_rel\": 0.0,\n"}
+,{"stream_name":"stdout","time":426.608321892,"data":"R2   \"I_m1111_usual\": 0.0,\n"}
+,{"stream_name":"stdout","time":426.608336896,"data":"R2   \"I_m0000_rw\": 0.0\n"}
+,{"stream_name":"stdout","time":426.608342282,"data":"R2  },\n"}
+,{"stream_name":"stdout","time":426.608347633,"data":"R2  \"identity_ok\": true,\n"}
+,{"stream_name":"stdout","time":426.608352553,"data":"R2  \"finite\": true,\n"}
+,{"stream_name":"stdout","time":426.608365441,"data":"R2  \"s_per_scene\": 33.70796036720276,\n"}
+,{"stream_name":"stdout","time":426.608371052,"data":"R2  \"n_recurrent_calls\": 0\n"}
+,{"stream_name":"stdout","time":426.608442906,"data":"R2 }\n"}
+,{"stream_name":"stdout","time":427.991639938,"data":"EXIT R2 0\n"}
+,{"stream_name":"stdout","time":427.992016404,"data":"CODES {'SL08': 0, 'SL4': 0, 'SR08': 0, 'SF4': 0, 'SF08': 0, 'SL2': 0, 'SN08': 0, 'SN4': 0, 'R2': 0}\n"}
+,{"stream_name":"stderr","time":430.439355197,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":430.439403364,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":430.758179259,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":430.758222439,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":431.868301376,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":433.011367326,"data":"[NbConvertApp] Writing 405227 bytes to __results__.html\n"}
+]

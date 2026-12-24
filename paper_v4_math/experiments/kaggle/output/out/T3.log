@@ -1,0 +1,70 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/473 [00:00<05:19,  1.48it/s]
+Loading weights:  71%|███████   | 336/473 [00:00<00:00, 584.29it/s]
+Loading weights: 100%|██████████| 473/473 [00:00<00:00, 529.50it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+blank (1/61) block 66 tokens  11s
+2100A (2/61) block 66 tokens  17s
+2100B (3/61) block 66 tokens  24s
+2101A (4/61) block 66 tokens  30s
+2101B (5/61) block 66 tokens  36s
+2102A (6/61) block 66 tokens  42s
+2102B (7/61) block 66 tokens  48s
+2103A (8/61) block 66 tokens  54s
+2103B (9/61) block 66 tokens  60s
+2104A (10/61) block 66 tokens  66s
+2104B (11/61) block 66 tokens  72s
+2105A (12/61) block 66 tokens  78s
+2105B (13/61) block 66 tokens  85s
+2106A (14/61) block 66 tokens  90s
+2106B (15/61) block 66 tokens  97s
+2107A (16/61) block 66 tokens  103s
+2107B (17/61) block 66 tokens  109s
+2108A (18/61) block 66 tokens  115s
+2108B (19/61) block 66 tokens  121s
+2109A (20/61) block 66 tokens  127s
+2109B (21/61) block 66 tokens  133s
+2110A (22/61) block 66 tokens  139s
+2110B (23/61) block 66 tokens  145s
+2111A (24/61) block 66 tokens  151s
+2111B (25/61) block 66 tokens  157s
+2112A (26/61) block 66 tokens  163s
+2112B (27/61) block 66 tokens  169s
+2113A (28/61) block 66 tokens  175s
+2113B (29/61) block 66 tokens  181s
+2114A (30/61) block 66 tokens  187s
+2114B (31/61) block 66 tokens  193s
+2115A (32/61) block 66 tokens  198s
+2115B (33/61) block 66 tokens  204s
+2116A (34/61) block 66 tokens  210s
+2116B (35/61) block 66 tokens  216s
+2117A (36/61) block 66 tokens  222s
+2117B (37/61) block 66 tokens  228s
+2118A (38/61) block 66 tokens  234s
+2118B (39/61) block 66 tokens  240s
+2119A (40/61) block 66 tokens  246s
+2119B (41/61) block 66 tokens  252s
+2120A (42/61) block 66 tokens  258s
+2120B (43/61) block 66 tokens  264s
+2121A (44/61) block 66 tokens  270s
+2121B (45/61) block 66 tokens  276s
+2122A (46/61) block 66 tokens  281s
+2122B (47/61) block 66 tokens  288s
+2123A (48/61) block 66 tokens  293s
+2123B (49/61) block 66 tokens  300s
+2124A (50/61) block 66 tokens  305s
+2124B (51/61) block 66 tokens  312s
+2125A (52/61) block 66 tokens  317s
+2125B (53/61) block 66 tokens  323s
+2126A (54/61) block 66 tokens  329s
+2126B (55/61) block 66 tokens  335s
+2127A (56/61) block 66 tokens  341s
+2127B (57/61) block 66 tokens  348s
+2128A (58/61) block 66 tokens  353s
+2128B (59/61) block 66 tokens  359s
+2129A (60/61) block 66 tokens  365s
+2129B (61/61) block 66 tokens  371s
+done /kaggle/working/out/T3

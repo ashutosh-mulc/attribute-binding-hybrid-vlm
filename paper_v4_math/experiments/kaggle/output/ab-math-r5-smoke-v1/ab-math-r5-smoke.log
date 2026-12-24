@@ -1,0 +1,27 @@
+[{"stream_name":"stderr","time":21.166222664,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":21.166286853,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.166293566,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":21.166297463,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":21.457571626,"data":"['GPU 0: Tesla T4 (UUID: GPU-c36b6a5f-f43b-9f5f-330d-50b250d5bac7)', 'GPU 1: Tesla T4 (UUID: GPU-17a6d1eb-0c41-bc5a-1fe8-c58adb25916a)']\n"}
+,{"stream_name":"stdout","time":39.910324199,"data":"R5 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":53.988504514,"data":"R5 \n"}
+,{"stream_name":"stdout","time":54.52116884,"data":"R5 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":54.622554012,"data":"R5 Loading weights:   0%|          | 1/473 [00:00\u003c04:10,  1.88it/s]\n"}
+,{"stream_name":"stdout","time":54.784538763,"data":"R5 Loading weights:  55%|█████▍    | 258/473 [00:00\u003c00:00, 541.72it/s]\n"}
+,{"stream_name":"stdout","time":54.850813513,"data":"R5 Loading weights:  85%|████████▌ | 404/473 [00:00\u003c00:00, 659.35it/s]\n"}
+,{"stream_name":"stdout","time":54.851221478,"data":"R5 Loading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 547.77it/s]\n"}
+,{"stream_name":"stdout","time":63.043956394,"data":"R5 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":63.111065234,"data":"R5 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":69.863979407,"data":"R5 checks {\"grad_harm\": 0.00923845553200013, \"path_harm_usual\": 0.0, \"path_harm_rw\": 1.71661376953125e-05, \"grad_sep\": 0.06086613097166146, \"path_sep_usual\": 0.0, \"path_sep_rw\": 2.6702880859375e-05}\n"}
+,{"stream_name":"stdout","time":69.864011535,"data":"R5 grad 1/2 6s\n"}
+,{"stream_name":"stdout","time":72.946219015,"data":"R5 grad 2/2 10s\n"}
+,{"stream_name":"stdout","time":79.178951806,"data":"R5 fit step 0 16s\n"}
+,{"stream_name":"stdout","time":85.328312012,"data":"R5 {\"finite\": true, \"shape\": [18, 17], \"seconds\": 21.954559326171875}\n"}
+,{"stream_name":"stdout","time":91.547938607,"data":"EXIT R5 0\n"}
+,{"stream_name":"stderr","time":93.706278224,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":93.706328575,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":93.974424901,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":93.974452529,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":94.781771493,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":95.835906418,"data":"[NbConvertApp] Writing 382593 bytes to __results__.html\n"}
+]

@@ -1,0 +1,31 @@
+\section{Introduction}
+\label{sec:intro}
+
+A model is shown a red square beside a blue circle and scores the caption \emph{a blue square and a red circle} higher than the true one.
+Exchange the colours in the image and it still prefers that caption.
+This is the attribute binding problem \citep{thrush2022winoground,yuksekgonul2023aro}, and a natural explanation is that the model never encoded which colour goes with which shape.
+We show that for two widely used kinds of vision-language model this explanation is wrong.
+The two failures differ, binding within an image in one and selecting an image by order in the other, and we do not claim a common mechanism.
+Their shared signature is that a probe or a margin shows the information while the decision does not use it, and only an intervention on the route tells the two situations apart.
+
+The two kinds route evidence differently.
+Contrastive dual encoders such as CLIP and SigLIP \citep{radford2021clip,zhai2023siglip} pool each modality into one vector and compare the vectors by cosine.
+Hybrid models such as Qwen3.5 \citep{qwen2026qwen35} read images as tokens and keep, in most layers, a fixed-size memory that every token updates \citep{yang2025gated}, so a later image is processed from whatever an earlier one left behind.
+We study both with one measurement.
+Two scenes that differ only in which shape has which colour, and the two captions that describe them, form a quadruple, and its four scores split into an interaction that needs the assignment and two shared preferences that do not \citep{anudeep2026shared}.
+A decision counts as strictly correct only if the interaction exceeds both preferences (Section~\ref{sec:measures}).
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_routes}
+\caption{Where binding is lost in the two paradigms. Left: in a contrastive encoder each tower pools its input into one vector and the cosine compares them, whereas a joint rule asks that the colour word and the shape word choose the same patch. Right: in a hybrid model an image is processed from the memory the previous image left, and a rewind cuts that route at the second image.}
+\label{fig:routes}
+\end{figure*}
+
+Our findings are as follows.
+\begin{itemize}
+\item \textbf{Encoders: present but misaligned.} Both towers of seven CLIP and SigLIP models encode the assignment (probe accuracy 0.97 or more), and its salience (the norm of the swap difference) is of the same order as that of a concept change, but image and text write it into nearly orthogonal directions (Section~\ref{sec:present}).
+\item \textbf{Encoders: a joint rule recovers colour, not every attribute.} On rendered scenes, requiring the colour word and the shape word of an additive query to select the same patch recovers colour assignments, and the advantage disappears when the correspondence between the two cues is shuffled. A full-phrase version gains 31.9 to 42.0 points on ColorSwap but does not isolate that mechanism, and neither version recovers patterns or size (Sections~\ref{sec:joint} and~\ref{sec:limits-enc}).
+\item \textbf{Hybrid models: harm travels through the memory.} In Qwen3.5-0.8B an unrelated earlier image lowers strict accuracy from 94\% to 73\%, and resetting the \dstate{} at the second image restores the interaction (strict accuracy 85\%) while blocking attention between the images does not. In the 4B model the same image changes no decision (Section~\ref{sec:harm}).
+\item \textbf{Hybrid models: the same memory selects images.} After the reset, neither model can answer about the first of two look-alike images (strict accuracy falls from 89\% and 100\% to 4\%), so resetting memory at image boundaries is not a safe fix. Another image's state restores the answer, the early layers carry it, and the result holds on ColorSwap, on real photos and for base checkpoints (Sections~\ref{sec:separate} and~\ref{sec:extends}).
+\end{itemize}

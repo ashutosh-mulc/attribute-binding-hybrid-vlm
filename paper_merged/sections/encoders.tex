@@ -1,0 +1,105 @@
+\section{Contrastive Encoders: Binding Is Present but the Pooled Score Misses It}
+\label{sec:encoders}
+
+We test seven checkpoints: OpenAI CLIP ViT-B/32, B/16 and L/14 \citep{radford2021clip}, LAION-2B CLIP B/32 \citep{schuhmann2022laion,cherti2023scaling}, MetaCLIP B/32 \citep{xu2024metaclip}, SigLIP B/16 \citep{zhai2023siglip} and SigLIP 2 B/16 \citep{tschannen2025siglip2}.
+CLIP text towers are causal and SigLIP text towers are bidirectional.
+Scenes have two shapes and two colours drawn from six each, with 500 to 1,200 scenes per model and five caption constructions (Appendix~\ref{app:encoders}).
+
+\subsection{The Assignment Is Encoded but Not Aligned}
+\label{sec:present}
+
+A linear probe recovers the colour of a named shape from the image embedding at 0.99 to 1.00 and from the text embedding at 0.97 or more in every construction and model (Table~\ref{tab:enc-main}).
+Yet caption choice on swaps is at 0.50 to 0.55 while replacements are solved at 0.99 to 1.00, and pairing reaches only 0.56 to 0.65.
+The identity of Section~\ref{sec:measures} says why.
+The norm of the swap difference in both towers is of the same order as that of a concept change, but the matched image and text swap directions have cosine 0.01 to 0.04, against 0.46 to 0.70 for concept changes.
+For the top eight directions the mean squared principal cosine between the two swap subspaces is 0.024 to 0.047, modestly above the random value of $8/d$ for embedding dimension $d$ and far below the 0.32 to 0.45 of concept changes (we use eight directions and did not vary the rank).
+The information is present and salient, and the two towers write it in directions that the cosine barely compares.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_geometry.pdf}
+\caption{Geometry of the swap margin (CLIP B/32 and SigLIP B/16 in panel a). (a) Principal-angle cosines between image and text difference subspaces ($k=8$). (b) Mean cosine between matched image and text difference vectors per model. (c) Text salience by frame for CLIP B/32 compared with image salience.}
+\label{fig:enc-geometry}
+\end{figure*}
+
+Shared preferences then decide most pairs.
+In 1,200 colour pairs for CLIP B/32 both images prefer the same caption 87.1\% of the time [85.2, 88.9].
+Of 753 pairs with a positive interaction, 98 pass both caption choices and 19 pass all four comparisons.
+Estimating each image's and each caption's mean score on unrelated items and subtracting both leaves strict accuracy unchanged (a change of $-0.03$ points for B/32 and $+1.5$ for B/16), and even the oracle that uses all four scores leaves at least 38\% of the pairs unresolved.
+Offsets cannot fix a pair whose interaction is wrong, so the interaction itself has to change.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Rendered colour} & \multicolumn{3}{c}{ColorSwap}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Scoring rule & B/32 & B/16 & B/32 & B/16 & SigLIP\\
+\midrule
+Pooled caption & 2.5 & 2.4 & 13.8 & 11.9 & 33.3\\
+Pooled phrases & 3.6 & 3.9 & 8.1 & 7.0 & 19.9\\
+Mean patch & 0.1 & 0.2 & 4.1 & 4.0 & 14.3\\
+Maximum patch & 95.8 & 98.0 & \textbf{55.8} & \textbf{53.2} & \textbf{65.2}\\
+Additive maximum & \textbf{99.0} & \textbf{98.8} & -- & -- & --\\
+Colour map shuffled & 26.8 & 29.2 & -- & -- & --\\
+\midrule
+Pairing ceiling & 61.4 & 53.2 & 75.4 & 79.8 & 90.2\\
+\bottomrule
+\end{tabular}
+\caption{Strict accuracy (\%) on 3,600 rendered colour-swap pairs per model and on all 1,000 ColorSwap pairs. Pooled rules score each image-caption pair independently. The pairing ceiling is the pairing accuracy of the pooled score, which no offset correction can exceed.}
+\label{tab:enc-main}
+\end{table}
+
+\subsection{A Joint Rule Recovers Colour Assignments}
+\label{sec:joint}
+
+Local matching reads the encoder differently.
+We take a vector for each image patch from the values of the last block \citep{zhou2022maskclip} and score a phrase such as \emph{a photo of a red square} against the patches, so that a rule can use the best patch and not the pooled image.
+A phrase embedding could itself encode the colour-noun combination, so we remove it: we project the grid of phrase embeddings onto additive effects of the colour and of the noun and keep only those.
+With such additive queries an assignment made from the same two colours and nouns ties under any average over patches, and even choosing the best patch for each word independently gives the same sum for both captions.
+The additive query is the sum of a colour effect and a noun effect and is not renormalised, so the score of a patch is exactly the sum of the two cue scores.
+Only a rule that requires one patch to support both words can break the tie, and for one image its margin is exactly half the difference of the costs of that agreement.
+
+This rule reaches strict accuracy 99.0\% and 98.8\% on rendered colour pairs with CLIP B/32 and B/16 (Table~\ref{tab:enc-main}), against 2.5\% and 2.4\% for the pooled caption.
+In 38.2\% [36.7, 39.9] and 46.4\% [44.8, 48.1] of all pairs it is strictly correct where the pooled pairing fails, which no offset could produce.
+Permuting only the colour map across patches keeps every individual patch score and breaks the correspondence between the two cues, and it lowers strict accuracy by 72.2 and 69.6 points.
+The result is not a memorised phrase grid: excluding all four candidate phrases from the additive query on 2,700 new pairs still gives 97.7\% and 98.4\%.
+The patch vectors come from the last block and are contextualised, so the selected patch need not lie on the annotated object, and nearby background patches also carry evidence (Appendix~\ref{app:encoders}).
+A caution applies to any strict gain.
+Subtracting the independent maxima changes only the image preference $A$, yet it raises strict size accuracy of CLIP B/16 from 7.7\% to 36.7\% while caption choice and pairing stay at 66.0\% and 74.9\%.
+A higher group score alone therefore does not show a stronger binding signal, and we report the interaction directly.
+
+\subsection{Where the Rule Stops}
+\label{sec:limits-enc}
+
+The rule is not a general solution.
+With full phrase queries, strict accuracy on colour swaps is 91.9\%, 91.4\% and 95.1\% for CLIP B/32, B/16 and SigLIP B/16, but it falls to 30.7\%, 29.4\% and 48.4\% for striped against dotted patterns and to 3.5\%, 5.6\% and 18.1\% for size (2,700 matched pairs per model).
+Wording matters less for local matching than for a learned global read-out.
+Switching from prenominal to predicative captions leaves patch strict accuracy at or above its value (89.3\% to 91.4\%, 82.9\% to 84.4\% and 97.5\% to 99.7\%), although the swap salience of postnominal text is only 0.47 to 0.57 of the prenominal salience in six of the seven models.
+A linear read-out fitted on prenominal captions reaches 0.72 to 0.94 on held-out scenes in that construction but transfers to postnominal captions at 0.44 to 0.51, which is chance (Appendix~\ref{app:encoders}).
+
+On 1,000 generated ColorSwap pairs \citep{burapacheep2024colorswap} we fixed in advance a rule that scores the colour-successor phrases of a caption when it has two and otherwise uses the whole caption.
+The rule uses full-phrase queries and a lexical filter that finds two colour-successor phrases in both captions of 689 of the 1,000 pairs and falls back to the whole caption for the other 311.
+The maximum patch raises strict accuracy over the pooled caption by 42.0 [38.7, 45.3], 41.3 [38.2, 44.5] and 31.9 [28.6, 35.3] points for CLIP B/32, B/16 and SigLIP (Table~\ref{tab:enc-main}).
+These gains show that local scoring helps on a benchmark, and they do not isolate the additive cue-agreement mechanism tested on rendered scenes.
+It passes strict on 105, 91 and 40 pairs where even the oracle correction of the pooled scores fails.
+We read these results as a measured account of when local scoring helps, and not as a repair of binding.
+
+\subsection{Wording and Where the Towers Write the Assignment}
+\label{sec:towers}
+
+The text side depends on wording.
+Prenominal captions carry about twice the swap salience of relative, predicative, possessive and \emph{of}-phrase captions, and a probe that is sensitive to the scale of the features ranks the constructions the same way (0.91 to 0.99 for prenominal captions against 0.52 to 0.74 for the four postnominal frames) while the information probe stays at or above 0.97 everywhere.
+Inserting neutral adjectives between the colour and its noun weakens binding with dependency distance, from 0.94 to 1.00 at distance one to 0.58 to 0.80 at distance four.
+The same asymmetry appears in the bidirectional SigLIP towers, so causal masking is not required, and 84.1\% of the adjectives in 12,000 COCO captions are prenominal.
+Activation patching shows what the construction changes.
+In a prenominal caption the attribute is written into the head noun, and in a relative clause the noun precedes its modifier and carries nothing, so the colour tokens keep a positional code that largely cancels at the pooled token.
+This is consistent with an exposure account, but COCO counts are only a proxy and the training mixtures were not measured, so we do not claim it.
+The code is also construction-specific: the swap directions of prenominal and postnominal paraphrases of one scene have a mean cosine of only 0.05 to 0.47 in the CLIP-family towers.
+
+The mechanisms differ by tower (Appendix~\ref{app:encoders}).
+Knocking out the 16 strongest dependency heads of the causal CLIP B/32 tower lowers the salience-sensitive probe less than 16 random heads do, so binding there is distributed, whereas SigLIP B/16 relies on a redundant pair of layer-1 heads whose joint knock-out lowers the probe from 0.92 to 0.64 and SugarCrepe swap-attribute accuracy from 0.72 to 0.61.
+In the image tower the last layer's heads write the swap direction, and its overlap with the text binding subspace is 1.25 times chance, against 4.4 times for concept changes.
+The projection heads are neutral, so the misalignment arises inside the towers.
+A linear map from the text swap direction to the image swap direction restores alignment on the distribution it is fitted on, with held-out matched cosine from 0.03 to 0.73 in CLIP B/32, but maps fitted on natural captions do not transfer to the synthetic scenes (swap accuracy 0.48 to 0.57).
+

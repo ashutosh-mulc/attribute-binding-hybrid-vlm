@@ -1,0 +1,42 @@
+\section{Hybrid Model Details}
+\label{app:hybrid}
+
+\subsection{Scenes, Questions and Compute}
+
+Each scene is a $256{\times}256$ image with 64 visual tokens and two shapes in two of four quadrants, with random offsets, drawn from six shapes and six colours.
+The score is the logit of ``Yes'' minus the logit of ``No'' at the first answer position, with thinking disabled.
+The wording is \texttt{Does the input show "}$c$\texttt{"?} for the blank-first test, \texttt{Does the last image show "}$c$\texttt{"?} for the later image and \texttt{Does the first image show "}$c$\texttt{"?} for the first image, each followed by \texttt{Please answer yes or no.}
+Each image is encoded on its own so that its visual tokens are identical across conditions.
+In each quadruple the rows are the asked-about image and its twin and the columns are the two captions.
+In the twin arms the other image is the twin, so the two images are exchanged between the rows, and in the unrelated-scene arms the same unrelated scene (the first image of the next scene in the seed list) appears in both rows and only the target changes.
+Every image is scored against its own caption and its twin's caption, so yes and no answers are balanced by design.
+The 0.8B model runs in float32 and the 4B model in float16 on one NVIDIA T4 GPU, at about 10 and 27 seconds per scene for all conditions.
+Test seeds 3000 to 3299 give the main tables, rules M1 to M8 were fixed before these runs, rules N1 to N5 were fixed afterwards and tested on seeds 3300 to 3599, and analyses that no rule covers are exploratory.
+
+\subsection{Full Results and Rules}
+
+\input{tables/tab_before}
+\input{tables/tab_twin}
+
+Rules N1 to N5 are as follows, with strict accuracy written $\mathrm{st}$.
+N1: first image, twin second, $\mathrm{st}\ge0.70$ and the rewind lowers it by $\ge0.50$ (interval lower end $\ge0.40$).
+N2: last image, twin first, rewind and question mask give $\mathrm{st}\ge0.80$, a gain of $\ge0.40$ over the rewind alone (lower end $\ge0.30$).
+N3: the N1 drop exceeds the drop with an unrelated second scene by $\ge0.40$ (lower end $\ge0.30$).
+N4: only where last-image $\mathrm{st}\ge0.70$ with the twin first, the rewind lowers it by $\ge0.30$ (lower end $\ge0.20$).
+N5 (0.8B): pairing for the last image with the twin first has interval upper end $\le0.20$, and for the first image with the twin second lower end $\ge0.80$.
+In the 0.8B model N1, N2, N3 and N5 pass and N4 does not apply, and in the 4B model N1 to N4 pass.
+
+\input{tables/tab_rules}
+
+\subsection{Hypotheses That Did Not Hold}
+
+\paragraph{Softmax dilution.}
+A fixed softmax temperature should shrink the attention weight on two objects as visual tokens are added, with a log-log slope of $-1$.
+With a blank image before the scene, $H$ fell only to 0.73 [0.69, 0.76] of its value (the rule required an upper bound below 0.70), with a slope of $-0.08$.
+With the same number of extra keys after the scene it barely fell, and enlarging the canvas raised it.
+\paragraph{Length-aware query scaling.}
+Scaling the queries of the caption and question tokens by $1+s\ln(N/N_0)$ \citep{nakanishi2025ssmax,chen2026critical} did not restore binding for any $s>0$ (strict accuracy 0.90 at $s=0$ and 0.74 at $s=0.5$ on 50 development scenes).
+The scaling also acts on attention to text tokens, so this does not test a rescaling restricted to visual keys.
+\paragraph{Probes.}
+A linear probe for a named shape's colour on visual tokens averaged over objects or over the whole image stayed near the bag-of-words ceiling of 0.50, but this test was mis-specified because an average over both objects cannot distinguish twins.
+A probe on the recurrent state after the image with two fixed random queries per head scored 0.33 to 0.54 and may miss information that the model's own queries would retrieve.

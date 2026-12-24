@@ -1,0 +1,58 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Twin Scenes and Decision Measures}
+\label{sec:twins}
+
+Our test bed is the \emph{twin pair}.
+Two images $I_A$ and $I_B$ show the same two shapes and differ only in which shape has which colour, such as a red circle with a blue square against a blue circle with a red square.
+A caption $c_A$ is true of $I_A$ only, and $c_B$ of $I_B$ only.
+The model's score $s(I,c)\in\R$ is the logit of ``Yes'' minus the logit of ``No'' at the first answer position for the question ``Does the image show $c$?''
+The four scores of a pair form a \emph{quadruple} $(s_{AA},s_{AB},s_{BA},s_{BB})$, where $s_{XY}=s(I_X,c_Y)$.
+
+\begin{definition}[Decision measures]\label{def:measures}
+The \emph{pairing interaction} $H$, the \emph{image bias} $\Bimg$ and the \emph{caption bias} $\Bcap$ are
+\begin{align*}
+H&=\tfrac12(s_{AA}-s_{AB}-s_{BA}+s_{BB}),\\
+\Bimg&=\tfrac12(s_{AA}+s_{AB}-s_{BA}-s_{BB}),\\
+\Bcap&=\tfrac12(s_{AA}-s_{AB}+s_{BA}-s_{BB}).
+\end{align*}
+The quadruple is \emph{strict} if every comparison is right, that is, $s_{AB}<s_{AA}$, $s_{BA}<s_{BB}$, $s_{BA}<s_{AA}$ and $s_{AB}<s_{BB}$.
+It is \emph{paired} if $H>0$, so that the correct assignment of captions to images has the larger total score.
+\end{definition}
+
+Definition~\ref{def:measures} and Proposition~\ref{prop:strict} restate the decomposition of \citet[Appendix J]{anudeep2026shared} with our scaling, and we machine-check them in Lean.
+Pairing is the GroupMatch criterion \citep{zhu2026matching} and strict is the Winoground group score \citep{thrush2022winoground}.
+\emph{Strict accuracy}, the share of scenes with a strict quadruple, is our most demanding measure, because a model that answers from the caption alone has $H=0$ and so can never be strict.
+
+\begin{proposition}[Decision geometry]\label{prop:strict}
+The quadruple is strict if and only if $H>\max(|\Bimg|,|\Bcap|)$, and a strict quadruple is paired.
+The smallest of the four margins $s_{AA}-s_{AB}$, $s_{AA}-s_{BA}$, $s_{BB}-s_{BA}$ and $s_{BB}-s_{AB}$ equals $H-\max(|\Bimg|,|\Bcap|)$.
+\end{proposition}
+
+For two images shown in both orders and a question about one of them (``the first image''), the two rows of the quadruple are the two orders.
+Write $s_c(u,v)$ for the score of caption $c$ when image $u$ is shown first and $v$ second, and $e(c)=s_c(u,v)-s_c(v,u)$ for the \emph{order effect} on $c$.
+Let $c_u$ and $c_v$ be the captions true of $u$ and $v$ as first image.
+
+In these terms $H=\tfrac12\bigl(e(c_u)-e(c_v)\bigr)$ and $\Bimg=\tfrac12\bigl(e(c_u)+e(c_v)\bigr)$, so order-independent scores give $H=\Bimg=0$, a quadruple that is neither strict nor paired, and exchanging the two orders negates $H$ and $\Bimg$ and leaves $\Bcap$ (Proposition~\ref{prop:orderquad}, Appendix~\ref{app:theory}).
+
+For twins, answering ``the first image'' therefore \emph{is} the order effect: a model that binds colours to shapes perfectly inside each image still scores $H=0$ if it cannot tell which image came first.
+
+\subsection{Hybrid Decoders and the Gated Delta Rule}
+\label{sec:gdr}
+
+A hybrid decoder stacks softmax-attention layers and Gated DeltaNet layers, which keep in each head a recurrent state that every token updates in turn.
+In Qwen3.5-0.8B, 18 of the 24 decoder layers are Gated DeltaNet layers with 16 heads of key and value dimension $d_k=d_v=128$, and the other six are softmax-attention layers.
+The state a head hands from one block of tokens (a chat prefix, an image) to the next is the \emph{inherited state}.
+
+Let $E=\R^{d_k}$ and $F=\R^{d_v}$.
+The state of a head is a linear map $S:E\to F$.
+A token carries a unit key $k$, a value $v$, a decay $\alpha\ge0$ and a write strength $\beta\in[0,2]$.
+In Qwen3.5, $\alpha=\exp(\lambda)\in(0,1)$ with $\lambda<0$, and $\beta=\mathrm{sigmoid}(b)\in(0,1)$.
+The gated delta rule \citep{yang2025gated,schlag2021fast} updates the state by
+\[
+S\;\mapsto\;S A_t+\beta\,v k^\top,\qquad A_t=\alpha\,(I-\beta\,kk^\top).
+\]
+A token thus decays the state, erases a fraction of what it holds along the token's key, and writes its value along that key.
+For a block of tokens $t_1,\dots,t_n$, write $\Phi=A_1A_2\cdots A_n$ for the \emph{transfer operator} and $\Gamma=\prod_i\alpha_i$ for the \emph{total decay}.
+Let $\run(S)$ be the state after the block when it starts from $S$.

@@ -1,0 +1,80 @@
+[{"stream_name":"stderr","time":20.217846859,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":20.217893749,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.217898584,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":20.217901249,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":20.473578481,"data":"['GPU 0: Tesla T4 (UUID: GPU-98899d89-80a1-4c05-b3b8-1f1442009520)', 'GPU 1: Tesla T4 (UUID: GPU-02330644-5f1f-1430-bd77-30c73ce599da)']\n"}
+,{"stream_name":"stdout","time":40.000548218,"data":"R4 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":40.012998161,"data":"R08 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":44.144361379,"data":"R4 \n"}
+,{"stream_name":"stdout","time":87.547133412,"data":"R4 Fetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":97.76438563,"data":"R4 Fetching 2 files:  50%|█████     | 1/2 [00:43\u003c00:43, 43.40s/it]\n"}
+,{"stream_name":"stdout","time":97.764758877,"data":"R4 Fetching 2 files: 100%|██████████| 2/2 [00:53\u003c00:00, 23.88s/it]\n"}
+,{"stream_name":"stdout","time":97.764776332,"data":"R4 Fetching 2 files: 100%|██████████| 2/2 [00:53\u003c00:00, 26.81s/it]\n"}
+,{"stream_name":"stdout","time":98.344101712,"data":"R08 \n"}
+,{"stream_name":"stdout","time":99.013387165,"data":"R4 \n"}
+,{"stream_name":"stdout","time":100.081387669,"data":"R08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":100.190360305,"data":"R08 Loading weights:   0%|          | 1/473 [00:01\u003c13:42,  1.74s/it]\n"}
+,{"stream_name":"stdout","time":100.301841239,"data":"R08 Loading weights:  42%|████▏     | 198/473 [00:01\u003c00:01, 148.98it/s]\n"}
+,{"stream_name":"stdout","time":100.451438051,"data":"R08 Loading weights:  89%|████████▉ | 420/473 [00:01\u003c00:00, 345.85it/s]\n"}
+,{"stream_name":"stdout","time":100.451715482,"data":"R08 Loading weights: 100%|██████████| 473/473 [00:02\u003c00:00, 224.42it/s]\n"}
+,{"stream_name":"stdout","time":101.911281898,"data":"R4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":102.067698495,"data":"R4 Loading weights:   0%|          | 1/723 [00:02\u003c34:56,  2.90s/it]\n"}
+,{"stream_name":"stdout","time":102.926556227,"data":"R4 Loading weights:  28%|██▊       | 199/723 [00:03\u003c00:05, 90.76it/s]\n"}
+,{"stream_name":"stdout","time":103.47915952,"data":"R4 Loading weights:  38%|███▊      | 274/723 [00:03\u003c00:05, 89.52it/s]\n"}
+,{"stream_name":"stdout","time":103.766193553,"data":"R4 Loading weights:  44%|████▍     | 319/723 [00:04\u003c00:04, 87.51it/s]\n"}
+,{"stream_name":"stdout","time":104.134903952,"data":"R4 Loading weights:  48%|████▊     | 350/723 [00:04\u003c00:04, 90.71it/s]\n"}
+,{"stream_name":"stdout","time":104.308770739,"data":"R4 Loading weights:  52%|█████▏    | 374/723 [00:05\u003c00:04, 85.01it/s]\n"}
+,{"stream_name":"stdout","time":104.507329162,"data":"R4 Loading weights:  54%|█████▍    | 392/723 [00:05\u003c00:03, 87.43it/s]\n"}
+,{"stream_name":"stdout","time":104.726777707,"data":"R4 Loading weights:  56%|█████▋    | 408/723 [00:05\u003c00:03, 86.23it/s]\n"}
+,{"stream_name":"stdout","time":104.947472555,"data":"R4 Loading weights:  58%|█████▊    | 421/723 [00:05\u003c00:03, 80.37it/s]\n"}
+,{"stream_name":"stdout","time":105.046964151,"data":"R4 Loading weights:  60%|█████▉    | 432/723 [00:05\u003c00:03, 73.23it/s]\n"}
+,{"stream_name":"stdout","time":105.154417896,"data":"R4 Loading weights:  71%|███████▏  | 516/723 [00:06\u003c00:01, 175.32it/s]\n"}
+,{"stream_name":"stdout","time":105.298646448,"data":"R4 Loading weights:  82%|████████▏ | 590/723 [00:06\u003c00:00, 262.44it/s]\n"}
+,{"stream_name":"stdout","time":105.497237977,"data":"R4 Loading weights:  88%|████████▊ | 634/723 [00:06\u003c00:00, 272.87it/s]\n"}
+,{"stream_name":"stdout","time":105.596634895,"data":"R4 Loading weights:  93%|█████████▎| 674/723 [00:06\u003c00:00, 249.79it/s]\n"}
+,{"stream_name":"stdout","time":105.597022502,"data":"R4 Loading weights: 100%|█████████▉| 722/723 [00:06\u003c00:00, 293.51it/s]\n"}
+,{"stream_name":"stdout","time":105.59704124,"data":"R4 Loading weights: 100%|██████████| 723/723 [00:06\u003c00:00, 109.71it/s]\n"}
+,{"stream_name":"stdout","time":111.492144603,"data":"R4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":111.492821602,"data":"R08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":111.564039228,"data":"R4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":111.564081048,"data":"R08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":143.592467883,"data":"R08 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0, 'I_donor_mirror': 1.72e-05}\n"}
+,{"stream_name":"stdout","time":143.592505078,"data":"R08 scene 1/2  40s\n"}
+,{"stream_name":"stdout","time":151.961233546,"data":"R4 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}\n"}
+,{"stream_name":"stdout","time":151.96126606,"data":"R4 scene 1/2  43s\n"}
+,{"stream_name":"stdout","time":175.052036519,"data":"R08 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0, 'I_donor_mirror': 1.72e-05}\n"}
+,{"stream_name":"stdout","time":175.052080766,"data":"R08 scene 2/2  72s\n"}
+,{"stream_name":"stdout","time":175.054841027,"data":"R08 {\n"}
+,{"stream_name":"stdout","time":175.054869482,"data":"R08  \"identity\": {\n"}
+,{"stream_name":"stdout","time":175.054875483,"data":"R08   \"I_replay_rel\": 0.0,\n"}
+,{"stream_name":"stdout","time":175.054879787,"data":"R08   \"I_m1111_usual\": 0.0,\n"}
+,{"stream_name":"stdout","time":175.054884081,"data":"R08   \"I_m0000_rw\": 0.0,\n"}
+,{"stream_name":"stdout","time":175.054888199,"data":"R08   \"I_donor_mirror\": 1.71661376953125e-05\n"}
+,{"stream_name":"stdout","time":175.054906245,"data":"R08  },\n"}
+,{"stream_name":"stdout","time":175.054909891,"data":"R08  \"identity_ok\": true,\n"}
+,{"stream_name":"stdout","time":175.054913361,"data":"R08  \"finite\": true,\n"}
+,{"stream_name":"stdout","time":175.055004879,"data":"R08  \"s_per_scene\": 35.92102015018463,\n"}
+,{"stream_name":"stdout","time":175.05504084,"data":"R08  \"n_recurrent_calls\": 0\n"}
+,{"stream_name":"stdout","time":175.055045444,"data":"R08 }\n"}
+,{"stream_name":"stdout","time":181.357772708,"data":"EXIT R08 0\n"}
+,{"stream_name":"stdout","time":192.258875113,"data":"R4 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}\n"}
+,{"stream_name":"stdout","time":192.258934805,"data":"R4 scene 2/2  83s\n"}
+,{"stream_name":"stdout","time":192.259699918,"data":"R4 {\n"}
+,{"stream_name":"stdout","time":192.259723925,"data":"R4  \"identity\": {\n"}
+,{"stream_name":"stdout","time":192.259729045,"data":"R4   \"I_replay_rel\": 0.0,\n"}
+,{"stream_name":"stdout","time":192.259733023,"data":"R4   \"I_m1111_usual\": 0.0,\n"}
+,{"stream_name":"stdout","time":192.259736929,"data":"R4   \"I_m0000_rw\": 0.0\n"}
+,{"stream_name":"stdout","time":192.259740499,"data":"R4  },\n"}
+,{"stream_name":"stdout","time":192.259744169,"data":"R4  \"identity_ok\": true,\n"}
+,{"stream_name":"stdout","time":192.259747769,"data":"R4  \"finite\": true,\n"}
+,{"stream_name":"stdout","time":192.259751407,"data":"R4  \"s_per_scene\": 41.6199586391449,\n"}
+,{"stream_name":"stdout","time":192.259755268,"data":"R4  \"n_recurrent_calls\": 0\n"}
+,{"stream_name":"stdout","time":192.259832656,"data":"R4 }\n"}
+,{"stream_name":"stdout","time":193.63494327,"data":"EXIT R4 0\n"}
+,{"stream_name":"stderr","time":195.857776171,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":195.857821435,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":196.153047873,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":196.153072047,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":196.964872837,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":197.988568811,"data":"[NbConvertApp] Writing 377388 bytes to __results__.html\n"}
+]

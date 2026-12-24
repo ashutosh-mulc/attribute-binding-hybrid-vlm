@@ -1,0 +1,18 @@
+All registrations are in \texttt{paper\_v4\_math/experiments/README.md} and \texttt{paper\_v4\_math/predictions/}, with
+times in IST on 22 December 2026. Sections above a file's results were never edited after a run existed; changes were
+appended as addenda.
+
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item E015 predictions 1--5: 11:49 (sha256 \texttt{94717617\ldots}); prediction 6 (mirror) added 12:02
+(\texttt{83db86ca\ldots}), both before the E015 run finished (about 12:08). Outcome appended 12:15.
+\item T1--T3: 12:20 (\texttt{ec226758\ldots}). Addendum 1 (implementation details of T2 and T3, criteria fixed): 12:30,
+before any T2 or T3 run.
+\item T1b: 17:29, after T1's results and before any T1b run. Addendum 3 (17:37) moved T3 and T1b to Kaggle and
+replaced T1b.0's per-score tolerance by a mean tolerance (0.05), because T1 ran on another device.
+\end{itemize}
+
+\paragraph{Deviations, all disclosed in the record.} (i) The T1 smoke test on an unscored scene also printed the null
+asymmetry ($1.9\times10^{-5}$), a premise check of T1.0. (ii) A first local T3 run crashed on a dtype bug before
+writing any output. After the fix, the full code path was run once on unscored scene 2000 and only its exit status
+was read. (iii) A second local T3 run was stopped at image 48 of 61, without output, when the user asked that the laptop
+no longer be used for experiments. T3 was then run on Kaggle.

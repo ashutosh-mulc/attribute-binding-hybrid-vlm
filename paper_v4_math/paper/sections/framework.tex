@@ -1,0 +1,109 @@
+\section{Formal Framework}
+\label{sec:framework}
+
+This section fixes what a hybrid decoder is, asks which routes can carry image order, and derives what a Gated DeltaNet block can and cannot do to an inherited state.
+Appendix~\ref{app:lean} maps every statement to its machine-checked Lean~4 declaration.
+
+\subsection{Wirings and Layers}
+\label{sec:wiring}
+
+What distinguishes one decoder architecture from another is which other tokens each layer can draw on: a recurrent layer reads one state handed over from an earlier token, and an attention layer reads a set of visible tokens together with their positions.
+We model exactly this structure and nothing else.
+
+\begin{definition}[Wiring and layers]\label{def:wiring}
+A \emph{wiring} on a finite set of tokens $\iota$ consists of positions $\mathrm{pos}:\iota\to P$, a recurrent source $\mathrm{src}:\iota\to\iota\cup\{\bot\}$, visible sets $\mathrm{vis}:\iota\to 2^\iota$, and a rank that strictly decreases along sources.
+A \emph{layer} is either recurrent, $\mathsf{recur}(s_0,\mathrm{step})$ with $\mathrm{step}:S\times H\to S\times H$, or attention, $\mathsf{attn}(f)$ with $f:H\times P\times\mathcal{M}(H\times P)\to H$, where $\mathcal M$ denotes finite multisets.
+A recurrent layer gives token $t$ the output of $\mathrm{step}(\sigma,h_t)$, where $\sigma$ is the state passed on by $\mathrm{src}(t)$, or $s_0$ if there is none.
+An attention layer gives $t$ the value $f\bigl(h_t,\mathrm{pos}(t),\{\!\{(h_s,\mathrm{pos}(s)):s\in\mathrm{vis}(t)\}\!\}\bigr)$.
+The forward pass applies a list of layers in order.
+\end{definition}
+
+The model assumes nothing about what the layers compute: softmax attention with rotary positions is an $f$ of this form because it is invariant to the order of its keys, and a Gated DeltaNet layer is a recurrent layer whose state is the delta-rule matrix together with the short-convolution buffer.
+In Qwen3.5, positions enter only through attention.
+
+A \emph{simulation} between two wirings is a map $\pi$ that, on a set closed under sources and visibility, preserves inputs, positions and sources and maps each visible set onto that of its image as a multiset.
+Every stack of layers then computes the same hidden states at corresponding tokens (Theorem~\ref{thm:sim}, Appendix~\ref{app:theory}), so to show that two inputs give the same hidden states it suffices to exhibit such a map.
+
+\subsection{Two Images and Four Channels}
+\label{sec:layout}
+
+The input is a chat prefix $P$, a first image $X$, a second image $Y$ and a question $Z$ (caption and answer prompt), each a nonempty block processed in this order.
+The usual wiring chains the inherited state through $P\to X\to Y\to Z$, lets every token attend to every earlier token, and gives every token its own position.
+Four switches each close one channel through which $Z$ could learn which image came first (Figure~\ref{fig:layout}).
+\begin{itemize}
+\item[$y$] \textbf{Inherited image state.} $Y$ starts from the state left by $X$ (open) or by $P$ (closed, the rewind).
+\item[$a$] \textbf{Image attention.} $Y$ may attend to $X$ (open) or not (closed, the image mask).
+\item[$z$] \textbf{Question state.} $Z$ starts from the state left by $Y$ (open) or by $P$ (closed).
+\item[$p$] \textbf{Positions.} $Y$ has its own positions (open) or those of $X$ (closed, a tie).
+\end{itemize}
+A fifth switch, the \emph{question mask}, hides $X$ from $Z$, a repair used in the companion study.
+It is not one of the four channels.
+Theorem~\ref{thm:order} needs it off, so that the question sees both images, and Theorem~\ref{thm:closed} in Appendix~\ref{app:theory} needs it on.
+
+\begin{theorem}[Order symmetry]\label{thm:order}
+Close all four channels and leave the question mask off, and let the two image blocks have the same length.
+Let $x$ be the input and $x\circ\sigma$ the input in which the two image blocks are exchanged.
+Then $\mathrm{forward}(x\circ\sigma)(Z_j)=\mathrm{forward}(x)(Z_j)$ for every token $Z_j$ of the question and every list of layers.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Apply Theorem~\ref{thm:sim} with $\pi=\sigma$.
+With $y$ closed both image blocks receive the prefix state, with $a$ closed neither sees the other, and with $p$ closed their positions coincide.
+With $z$ closed the question's recurrent source does not depend on the order, and the question's visible multiset is invariant under $\sigma$.
+\end{proof}
+In words, if none of the four channels can tell the question which image came first, it cannot know it, whatever the weights are (Appendix~\ref{app:theory} adds two consequences, Theorems~\ref{thm:closed} and~\ref{thm:slotfree}).
+
+\paragraph{Donor states.}
+The companion study also replaced the inherited state by the state left by an unrelated image $O$, a \emph{donor}.
+In the layout $P,O,X,Y,Z$ no image or question token sees $O$ and $Y$ does not see $X$, and the question starts from the prefix state, so $a$ and $z$ are closed.
+Each image block starts from the prefix state (\emph{clean}), from the state of $O$ (\emph{donor}) or from the state of its predecessor (\emph{chain}).
+\begin{theorem}[Mirror and equal starts]\label{thm:mirror}
+With tied positions, the configuration ``$X$ donor, $Y$ clean'' on images $(v,u)$ computes the same question states as ``$X$ clean, $Y$ donor'' on $(u,v)$.
+If both images start from the same non-chained state, the question is order-blind.
+\end{theorem}
+
+For twin images they imply $H=\Bimg=0$ in the closed configuration, and that moving the donor state from the second image to the first negates $H$ and $\Bimg$ (Corollary~\ref{cor:blind}, Appendix~\ref{app:theory}).
+They concern the wiring alone, so they say nothing about which channel a trained network uses, which is the empirical question of Section~\ref{sec:results}.
+
+\subsection{What a Gated DeltaNet Block Cannot Erase}
+\label{sec:delta}
+
+\begin{proposition}[Delta-rule facts]\label{prop:delta}
+Consider a block of $n$ tokens with transfer operator $\Phi$ and total decay $\Gamma$.
+(i) \emph{Affine response.} $\run(S)=S\Phi+\run(0)$, hence $\run(S)-\run(S')=(S-S')\Phi$.
+(ii) \emph{Untouched directions.} If $x$ is orthogonal to every key of the block, then $\Phi x=\Gamma x$ and $\run(S)x=\Gamma\,Sx$.
+The set of such $x$ is a subspace of dimension at least $d_k-n$.
+\end{proposition}
+
+A 256-pixel image is a block of 66 tokens, so with $d_k=128$ every head has at least 62 directions that the image never writes to, along which whatever the image inherited survives exactly, scaled by $\Gamma$: an image cannot wipe the state it starts from, only decay it.
+
+\subsection{Channels, Interactions and the Flag Hypothesis}
+\label{sec:calculus}
+
+\paragraph{Exact decomposition over channels.}
+Let $C=\{y,a,z,p\}$ and let $v(T)$ be an effect, here the mean $H$, measured with exactly the channels in $T\subseteq C$ open.
+The dividend $m(T)=\sum_{R\subseteq T}(-1)^{|T|-|R|}v(R)$ is the part of the effect that belongs to $T$ alone, the effects of the subsets of $T$ add up to $v(T)$, and the Shapley shares and leave-one-out drops follow (Theorem~\ref{thm:mobius}, Appendix~\ref{app:theory}).
+Whatever the single channels do not carry is therefore carried by interactions, and a pure conjunction of two channels has a single nonzero dividend.
+
+\begin{theorem}[Interactions are not scale-free]\label{thm:ordinal}
+Let $v$ be an effect of two channels $i$ and $j$ that rises strictly whenever a channel is opened, so that $v(\emptyset)<v(\{i\})$, $v(\emptyset)<v(\{j\})$, $v(\{i\})<v(\{i,j\})$ and $v(\{j\})<v(\{i,j\})$.
+For every real number $r$ there is a continuous, strictly increasing $f:\R\to\R$ such that the dividend of $f\circ v$ at $\{i,j\}$ equals $r$.
+\end{theorem}
+A strictly increasing recoding keeps the ranking of the cells but can change the size and even the sign of an interaction, so we report several metrics (Section~\ref{sec:channels}).
+The general point that interactions depend on the scale is known \citep{loftus1978interaction}, and we claim only the exact statement and its Lean proof.
+Its hypotheses fail for $(y,z)$ here, since $z$ alone is below the empty set in $H$ ($-0.20$) and equal to it in strict accuracy.
+
+\paragraph{The flag hypothesis.}
+The tests also probe a modelling hypothesis: suppose an image leaves a content-free mark in the state, and ``the first image'' is read as the unmarked block.
+If a question token attends to two blocks whose keys carry block terms $f_1$ and $f_2$ on top of their content logits, the odds of attending to block 1 are $e^{f_1-f_2}$ times the content odds, and exchanging the marks of two blocks with equal content mass inverts the odds (Appendix~\ref{app:theory}).
+The hypothesis predicts that the inherited state alone suffices to carry order (Section~\ref{sec:channels}), and that giving it to the first image instead of the second mirrors the decision, which the companion paper tests.
+
+\subsection{When Can an Edit Repair?}
+\label{sec:repair-theory}
+
+An edit of the inherited state is a repair if it removes the harm of an earlier image and keeps the separation of look-alike images, and $g_\ell$ and $g_b$ are the gradients of the leak and of the binding margin.
+With gradients $g$ of a quantity $F$ to improve and $c_j$ of quantities $K_j$ to keep, a \emph{first-order repair} is a direction $\delta\ge0$ with $g\cdot\delta>0$ and $c_j\cdot\delta\ge0$, and a \emph{certificate} is a price vector $\mu\ge0$ with $g+\sum_j\mu_jc_j\le0$.
+\begin{theorem}[When an edit can repair]\label{thm:repair}
+(i) To first order, an edit that changes the leak and leaves the margin unchanged exists if and only if $g_\ell$ is not a multiple of $g_b$.
+(ii) Let $F$ be a quantity to improve and $K_1,\dots,K_m$ quantities to keep, differentiable in the edit $\delta\in\R^n$, with slopes along every ray from $0$ that are Lipschitz.
+At least one of two things holds: a certificate rules out every first-order repair, or there is a direction $\delta\ge0$ such that for every exchange rate $\varepsilon>0$ the edit $t\delta$ for some $t\in(0,1]$ strictly improves $F$ and loses each $K_j$ at most $\varepsilon$ times the improvement.
+\end{theorem}

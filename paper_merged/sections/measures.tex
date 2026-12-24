@@ -1,0 +1,36 @@
+\section{Measuring Binding}
+\label{sec:measures}
+
+A scene contains two coloured shapes, and its \emph{twin} exchanges the two colours and keeps shapes and positions.
+Each scene has a caption true of it and a caption true of its twin, such as \emph{a red square and a blue circle}.
+Score both images against both captions and write the scores as $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, with images in rows and the correct matches on the diagonal.
+Define
+\begin{align*}
+H&=(a-b-c+d)/2,\\
+B&=(a-b+c-d)/2,\\
+A&=(a+b-c-d)/2.
+\end{align*}
+$H$ is the image-caption interaction, the part that requires knowing which colour belongs to which shape.
+$B$ is a shared preference for the first caption and $A$ a shared preference for the first image.
+The quadruple has correct \emph{pairing} if and only if $H>0$, both caption choices are correct if and only if $H>|B|$, and it is \emph{strictly} correct if and only if $H>\max(|A|,|B|)$.
+This is the decomposition of \citet[Appendix J]{anudeep2026shared} with our scaling, pairing is the GroupMatch criterion \citep{zhu2026matching}, and strict is the Winoground group score \citep{thrush2022winoground}.
+A negative $H$ means that the scores favour the twin's assignment.
+
+A contrastive encoder scores an image-caption pair by the cosine of two unit vectors.
+With $\dI$ and $\dT$ the differences between the embeddings of the two images and of the two captions, $2H=\ip{\dI}{\dT}=\|\dI\|\,\|\dT\|\cos\theta$, so binding can fail because the image difference is small, the text difference is small, or the two point in different directions.
+A hybrid model scores a caption by the logit of ``Yes'' minus the logit of ``No'' to a question about an image \citep{lin2024vqascore}, and the same $H$, $B$ and $A$ apply, with the rows the asked-about image and its twin (Appendix~\ref{app:hybrid} gives the composition of each quadruple).
+
+\paragraph{A ceiling for offset corrections.}
+Adding a score $u_i+v_j$ for each image $i$ and each caption $j$ leaves $H$ unchanged, so the strict accuracy after any such correction cannot exceed the original pairing accuracy.
+A rule that passes the strict test where the original pairing fails must therefore have changed the interaction itself, and we count those pairs directly.
+The argument covers additive offsets and not score-dependent or candidate-aware reranking.
+
+\paragraph{Wording sensitivity.}
+\label{sec:measures-sens}
+When both a question about the first image and one about the last are scored on the same item, with margins $m_f$ and $m_l$, the sensitivity $(m_f+m_l)/2$ measures how far the words move the answer to the named image, and the bias $(m_f-m_l)/2$ measures a preference for the first image whatever the words say.
+
+\paragraph{Controls and statistics.}
+A \emph{replacement} test compares a caption with one in which a colour is replaced by a colour absent from the scene, and it checks that single colours are recognised.
+Linear probes predict the colour of a named shape from the embedding, and every bag of words has two conflicting labels, which bounds its probe accuracy at 0.5.
+A scene and its twin stay in the same split, but we do not hold out colour-shape combinations, so decodability may include memorised combinations.
+Intervals are 95\% paired bootstrap intervals over scenes, and rules for the hybrid experiments were fixed before the test runs.

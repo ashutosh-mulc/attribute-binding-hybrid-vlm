@@ -1,0 +1,21 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+Each test instantiates one result of Section~\ref{sec:framework}.
+T1.0, T1 and T1b test Theorem~\ref{thm:order} and the decomposition of Theorem~\ref{thm:mobius}, the state-swap experiment (E015) tests Theorem~\ref{thm:mirror}, and T3 tests Proposition~\ref{prop:delta}.
+T2 and R5 ask, at the resolution of layer subsets and of heads, the question that Theorem~\ref{thm:decouple} formalises at first order, and the R battery asks on held-out scenes what carries the effect that T1b locates.
+
+\paragraph{Model and scenes.}
+T1 to T3 use Qwen3.5-0.8B in float32 (Section~\ref{sec:gdr}) on 30 development scenes (seeds 2100--2129), each a pair of twin images rendered at 256 pixels with two coloured shapes, and the state-swap experiment uses 50 scenes (seeds 2100--2149).
+The R battery uses 100 test scenes (seeds 3600--3699) at 0.8B in float32 and at Qwen3.5-4B in float16, and repeats the key configurations in a new paraphrase of the question (W3).
+In the \emph{recall} arm the question asks about the first image and its twin comes second, and in the \emph{pair} arm it asks about the last image and its twin comes first.
+
+\paragraph{Interventions and statistics.}
+Every intervention is a change of wiring: a rewind changes a recurrent source, a mask changes visibility, a tie changes positions, and a donor changes the state an image starts from.
+A rewind or swap of $y$ or $z$ replaces both the DeltaNet matrix and the convolution buffer, and attention key-value entries are replaced only in the mediator cells of the R battery.
+Every configuration carries exact identity checks (for example, rewinding no layer equals no rewind), and all held to 0.
+Confidence intervals are 95\% paired bootstraps over scenes with 5000 resamples.
+
+\paragraph{Registration and compute.}
+For T1 to T3, the R battery and R5, predictions, rules and thresholds were time-stamped and hashed in the registration record that accompanies this paper before any run.
+Appendix~\ref{app:details} lists all amendments and the hardware (the state-swap predictions are blind predictions, Section~\ref{sec:mirror}).

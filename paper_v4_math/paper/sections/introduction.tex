@@ -1,0 +1,40 @@
+\section{Introduction}
+\label{sec:intro}
+
+Vision-language models (VLMs) increasingly read several images in one prompt, and a question may single one of them out: ``What colour is the square in the first image?''
+Hybrid models such as Qwen3.5 \citep{qwen2026qwen35} make this less obvious than it is in a pure transformer.
+Most of their layers are Gated DeltaNet layers \citep{yang2025gated}, whose memory is a fixed-size matrix that every token updates, and only a few are softmax-attention layers.
+When two images are shown, the second is processed from whatever state the first one left behind.
+
+A companion paper \citep{anonymous2027companion} reports what this inherited state does: it lets an irrelevant earlier image harm the binding of colours to shapes in a later one, and resetting it at the second image, an operation we call a \emph{rewind}, leaves the model unable to answer about ``the first image'' of a pair that differ only in which object has which colour.
+We take those findings as premises.
+Being empirical, they cannot say which behaviours follow from the wiring alone, and they leave open a question that applies to any intervention study of a hybrid model: resets, attention masks and position shifts are the usual tools, but nothing shows that together they cover every route by which image order reaches the answer.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_layout}
+\caption{The two-image layout and its four channels. Solid red arrows carry the inherited state (channels $y$ and $z$), and a rewind replaces the incoming state by the prefix state (dashed). Channel $a$ is attention from $Y$ to $X$, and $p$ is whether $Y$ has its own positions. The dotted arrow is the question mask, which hides $X$ from the question.}
+\label{fig:layout}
+\end{figure*}
+
+We ask four questions.
+Which routes can carry image order at all (RQ1)?
+Does Qwen3.5 use only those routes, and which of them carry the contrast (RQ2)?
+Which tensors hand the order signal to the question (RQ3)?
+When can an edit remove the harm of an earlier image without losing the separation of look-alike images (RQ4)?
+To answer them we use a formal model that a proof assistant checks.
+A hybrid decoder is described as a \emph{wiring}: for every token, the token whose recurrent state it receives, the tokens it may attend to, and its position.
+Every intervention of the empirical study is a change of wiring, and theorems about wirings hold for every setting of the weights.
+We formalise the model, the gated delta rule and the decision measures in Lean~4 with Mathlib \citep{moura2021lean4,mathlib2020}, in \LeanLines{} lines and \LeanThms{} theorems with no \texttt{sorry} and only the three standard axioms (Appendix~\ref{app:lean}).
+Each theorem then becomes a measurement on Qwen3.5, with predictions written before any result was read (Section~\ref{sec:setup}), and the measurements use the decision measures of \citet{anudeep2026shared} (Section~\ref{sec:twins}).
+
+Our contributions are as follows.
+\begin{itemize}
+\item \textbf{A machine-checked theory of image order (RQ1).} A hybrid decoder can learn which image came first only through four channels, and it is exactly order-blind when all four are closed (Theorem~\ref{thm:order}). Order invariance after isolating the inputs is known for text options \citep{rao2026position}, so what is new is the complete list of channels, its proof for every weight setting, and the donor mirror (Theorem~\ref{thm:mirror}).
+\item \textbf{A null as a check on intervention studies (RQ2).} With the four channels closed, $|H|$ is at most \SnullA{} at 0.8B and \SnullB{} at 4B on 100 test scenes, so we find no further route in that configuration (Section~\ref{sec:null}).
+\item \textbf{Which channels carry the contrast (RQ2).} A factorial over all 16 channel sets shows that order needs the inherited state and not the positions, and needs attention between the images only at 4B. The dominant interaction is not specific to order at 0.8B and 2B (Section~\ref{sec:channels}).
+\item \textbf{What the question reads (RQ3).} The second image's attention key-value entries alone restore the first-image contrast at three sizes and on real photos, but return only 38 to 80\% of the sensitivity to the words \emph{first} and \emph{last} (Section~\ref{sec:heldout}).
+\item \textbf{When a repair is possible (RQ4).} A criterion and a certificate decide, to first order, whether an edit can remove the harm and keep the separation. None of the whole-layer resets we tested is a repair, and a fitted head-level edit is at 0.8B on two sets of scenes, with limits (Section~\ref{sec:layers}).
+\end{itemize}
+Whether Qwen3.5 is an instance of the formal model is an empirical question that we test directly (Section~\ref{sec:null}).
+The harm, reset and early-layer results are reported in the companion paper, and we use them as premises.

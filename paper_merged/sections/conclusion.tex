@@ -1,0 +1,7 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+In contrastive encoders and in hybrid vision-language models, attribute binding is present in the model and the failure lies in the route by which it reaches the decision.
+In seven CLIP and SigLIP encoders both towers encode the assignment but write it in nearly orthogonal directions, and a rule that requires a colour word and a shape word to choose the same patch recovers colour assignments but not patterns or size.
+In Qwen3.5 the \dstate{} carries the harm from an unrelated earlier image in the small model, and the same state is what lets either model answer about the first of two look-alike images.
+Measuring binding by the interaction and by strict accuracy together, and intervening on the route, separate these cases where probes and margins alone do not.

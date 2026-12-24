@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="682" viewBox="0 0 1600 682">
+<rect width="1600" height="682" fill="#FFFFFF"/>
+<g id="panel-a">
+<rect x="33.0" y="33.0" width="752.0" height="506.0" rx="22" fill="#EDEFF2"/>
+<rect x="28.5" y="28.5" width="752.0" height="506.0" rx="22" fill="#E2E5E9"/>
+<rect x="24.0" y="24.0" width="752.0" height="506.0" rx="22" fill="#F4F5F7" stroke="#D3D7DD" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56.0" y="81.9" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#2B2B2B" text-anchor="start" font-weight="bold" xml:space="preserve">(a) The memory leaks</text>
+<text x="56.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="start" font-style="italic" xml:space="preserve">“Does the last image show a red square and a blue circle?”</text>
+<rect x="234.0" y="328.0" width="314.0" height="22.0" rx="0" fill="#D5D9DF"/>
+<polygon points="230.0,320.0 548.0,320.0 548.0,308.0 574.0,331.0 548.0,354.0 548.0,342.0 230.0,342.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="262.0,276.0 316.0,294.0 316.0,400.0 262.0,382.0" fill="#D5D9DF"/>
+<polygon points="255.0,269.0 309.0,287.0 309.0,393.0 255.0,375.0" fill="#FBDDD3" stroke="#C24A29" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="268.5,273.5 268.5,379.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="255.0,295.5 309.0,313.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="282.0,278.0 282.0,384.0" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="255.0,322.0 309.0,340.0" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="295.5,282.5 295.5,388.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="255.0,348.5 309.0,366.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,395.0 414.0,419.0 414.0,434.0 348.0,410.0" fill="#274D89" stroke="#1F3F70" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="414.0,419.0 480.0,395.0 480.0,410.0 414.0,434.0" fill="#35639F" stroke="#1F3F70" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,395.0 414.0,371.0 480.0,395.0 414.0,419.0" fill="#4A7AC7" stroke="#1F3F70" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="355.0,395.0 414.0,374.0 473.0,395.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,350.0 414.0,374.0 414.0,389.0 348.0,365.0" fill="#C24A29" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="414.0,374.0 480.0,350.0 480.0,365.0 414.0,389.0" fill="#D75A39" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,350.0 414.0,326.0 480.0,350.0 414.0,374.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="355.0,350.0 414.0,329.0 473.0,350.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,305.0 414.0,329.0 414.0,344.0 348.0,320.0" fill="#C24A29" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="414.0,329.0 480.0,305.0 480.0,320.0 414.0,344.0" fill="#D75A39" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,305.0 414.0,281.0 480.0,305.0 414.0,329.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="355.0,305.0 414.0,284.0 473.0,305.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,260.0 414.0,284.0 414.0,299.0 348.0,275.0" fill="#C24A29" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="414.0,284.0 480.0,260.0 480.0,275.0 414.0,299.0" fill="#D75A39" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="348.0,260.0 414.0,236.0 480.0,260.0 414.0,284.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="355.0,260.0 414.0,239.0 473.0,260.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="522.0,281.0 522.0,381.0" fill="none" stroke="#9E3A1F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<ellipse cx="525.0" cy="334.0" rx="24" ry="24" fill="#D5D9DF"/>
+<ellipse cx="522.0" cy="331.0" rx="24" ry="24" fill="#FFFFFF" stroke="#9E3A1F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="515.0" cy="340.0" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="529.0" cy="340.0" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="518.0,335.0 531.0,317.0" fill="none" stroke="#2B2B2B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="526.0,335.0 513.0,317.0" fill="none" stroke="#2B2B2B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522.0" y="407.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#9E3A1F" text-anchor="middle" font-weight="bold" xml:space="preserve">rewind</text>
+<text x="282.0" y="440.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" xml:space="preserve">fixed-size</text>
+<text x="282.0" y="467.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" xml:space="preserve">memory</text>
+<text x="414.0" y="467.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="middle" xml:space="preserve">layer block ×6</text>
+<rect x="70.0" y="228.0" width="168.0" height="184.0" rx="14" fill="#E6E8EC"/>
+<rect x="66.0" y="224.0" width="168.0" height="184.0" rx="14" fill="#D5D9DF"/>
+<rect x="62.0" y="220.0" width="168.0" height="184.0" rx="14" fill="#FFFFFF" stroke="#BFC4CC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="146.0" y="256.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" font-weight="bold" xml:space="preserve">earlier image</text>
+<rect x="76.0" y="272.0" width="140.0" height="118.0" rx="8" fill="#E7E9ED"/>
+<polygon points="118.0,311.0 138.0,351.0 98.0,351.0" fill="#2FA34A" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="174.0,309.0 179.8,323.0 194.9,324.2 183.4,334.1 186.9,348.8 174.0,340.9 161.1,348.8 164.6,334.1 153.1,324.2 168.2,323.0" fill="#F2C21B" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="582.0" y="228.0" width="168.0" height="184.0" rx="14" fill="#E6E8EC"/>
+<rect x="578.0" y="224.0" width="168.0" height="184.0" rx="14" fill="#D5D9DF"/>
+<rect x="574.0" y="220.0" width="168.0" height="184.0" rx="14" fill="#FFFFFF" stroke="#BFC4CC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="658.0" y="256.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" font-weight="bold" xml:space="preserve">later image</text>
+<rect x="588.0" y="272.0" width="140.0" height="118.0" rx="8" fill="#E7E9ED"/>
+<rect x="610.0" y="311.0" width="40.0" height="40.0" rx="3" fill="#D93A32" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="686.0" cy="331.0" rx="20.0" ry="20.0" fill="#2F64C0" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="146.0" y="440.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="middle" xml:space="preserve">unrelated</text>
+<text x="146.0" y="467.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="middle" xml:space="preserve">scene</text>
+<polygon points="649.0,428.0 658.0,417.0 667.0,428.0" fill="#2B2B2B"/>
+<rect x="575.9" y="427.0" width="164.2" height="36.0" rx="18" fill="#2B2B2B"/>
+<text x="658.0" y="453.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">asked about</text>
+<rect x="178.0" y="489.0" width="22.0" height="22.0" rx="4" fill="#EE6C45" stroke="#2B2B2B" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="212.0" y="508.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="start" xml:space="preserve">3 DeltaNet layers</text>
+<rect x="424.4" y="489.0" width="22.0" height="22.0" rx="4" fill="#4A7AC7" stroke="#2B2B2B" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="458.4" y="508.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="start" xml:space="preserve">1 attention layer</text>
+</g>
+<g id="panel-b">
+<rect x="833.0" y="33.0" width="752.0" height="506.0" rx="22" fill="#EDEFF2"/>
+<rect x="828.5" y="28.5" width="752.0" height="506.0" rx="22" fill="#E2E5E9"/>
+<rect x="824.0" y="24.0" width="752.0" height="506.0" rx="22" fill="#F4F5F7" stroke="#D3D7DD" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="856.0" y="81.9" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#2B2B2B" text-anchor="start" font-weight="bold" xml:space="preserve">(b) It also keeps images apart</text>
+<text x="856.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="start" font-style="italic" xml:space="preserve">“Does the first image show a red square and a blue circle?”</text>
+<polyline points="946.0,214.0 946.0,166.0 1458.0,166.0 1458.0,214.0" fill="none" stroke="#2B2B2B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="939.0,206.0 946.0,218.0 953.0,206.0" fill="#2B2B2B"/>
+<polygon points="1451.0,206.0 1458.0,218.0 1465.0,206.0" fill="#2B2B2B"/>
+<rect x="1027.9" y="149.0" width="348.2" height="34.0" rx="17" fill="#FFFFFF" stroke="#D3D7DD" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1202.0" y="174.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" xml:space="preserve">same shapes, colours swapped</text>
+<rect x="1034.0" y="328.0" width="314.0" height="22.0" rx="0" fill="#D5D9DF"/>
+<polygon points="1030.0,320.0 1348.0,320.0 1348.0,308.0 1374.0,331.0 1348.0,354.0 1348.0,342.0 1030.0,342.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1062.0,276.0 1116.0,294.0 1116.0,400.0 1062.0,382.0" fill="#D5D9DF"/>
+<polygon points="1055.0,269.0 1109.0,287.0 1109.0,393.0 1055.0,375.0" fill="#FBDDD3" stroke="#C24A29" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1068.5,273.5 1068.5,379.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1055.0,295.5 1109.0,313.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1082.0,278.0 1082.0,384.0" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1055.0,322.0 1109.0,340.0" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1095.5,282.5 1095.5,388.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1055.0,348.5 1109.0,366.5" fill="none" stroke="#C24A29" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,395.0 1214.0,419.0 1214.0,434.0 1148.0,410.0" fill="#274D89" stroke="#1F3F70" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1214.0,419.0 1280.0,395.0 1280.0,410.0 1214.0,434.0" fill="#35639F" stroke="#1F3F70" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,395.0 1214.0,371.0 1280.0,395.0 1214.0,419.0" fill="#4A7AC7" stroke="#1F3F70" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1155.0,395.0 1214.0,374.0 1273.0,395.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,350.0 1214.0,374.0 1214.0,389.0 1148.0,365.0" fill="#C24A29" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1214.0,374.0 1280.0,350.0 1280.0,365.0 1214.0,389.0" fill="#D75A39" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,350.0 1214.0,326.0 1280.0,350.0 1214.0,374.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1155.0,350.0 1214.0,329.0 1273.0,350.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,305.0 1214.0,329.0 1214.0,344.0 1148.0,320.0" fill="#C24A29" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1214.0,329.0 1280.0,305.0 1280.0,320.0 1214.0,344.0" fill="#D75A39" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,305.0 1214.0,281.0 1280.0,305.0 1214.0,329.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1155.0,305.0 1214.0,284.0 1273.0,305.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,260.0 1214.0,284.0 1214.0,299.0 1148.0,275.0" fill="#C24A29" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1214.0,284.0 1280.0,260.0 1280.0,275.0 1214.0,299.0" fill="#D75A39" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1148.0,260.0 1214.0,236.0 1280.0,260.0 1214.0,284.0" fill="#EE6C45" stroke="#9E3A1F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1155.0,260.0 1214.0,239.0 1273.0,260.0" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1322.0,281.0 1322.0,381.0" fill="none" stroke="#9E3A1F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<ellipse cx="1325.0" cy="334.0" rx="24" ry="24" fill="#D5D9DF"/>
+<ellipse cx="1322.0" cy="331.0" rx="24" ry="24" fill="#FFFFFF" stroke="#9E3A1F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1315.0" cy="340.0" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1329.0" cy="340.0" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1318.0,335.0 1331.0,317.0" fill="none" stroke="#2B2B2B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1326.0,335.0 1313.0,317.0" fill="none" stroke="#2B2B2B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1322.0" y="407.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#9E3A1F" text-anchor="middle" font-weight="bold" xml:space="preserve">rewind</text>
+<text x="1082.0" y="440.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" xml:space="preserve">fixed-size</text>
+<text x="1082.0" y="467.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" xml:space="preserve">memory</text>
+<text x="1214.0" y="467.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="middle" xml:space="preserve">layer block ×6</text>
+<rect x="870.0" y="228.0" width="168.0" height="184.0" rx="14" fill="#E6E8EC"/>
+<rect x="866.0" y="224.0" width="168.0" height="184.0" rx="14" fill="#D5D9DF"/>
+<rect x="862.0" y="220.0" width="168.0" height="184.0" rx="14" fill="#FFFFFF" stroke="#BFC4CC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="946.0" y="256.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" font-weight="bold" xml:space="preserve">first image</text>
+<rect x="876.0" y="272.0" width="140.0" height="118.0" rx="8" fill="#E7E9ED"/>
+<rect x="898.0" y="311.0" width="40.0" height="40.0" rx="3" fill="#D93A32" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="974.0" cy="331.0" rx="20.0" ry="20.0" fill="#2F64C0" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1382.0" y="228.0" width="168.0" height="184.0" rx="14" fill="#E6E8EC"/>
+<rect x="1378.0" y="224.0" width="168.0" height="184.0" rx="14" fill="#D5D9DF"/>
+<rect x="1374.0" y="220.0" width="168.0" height="184.0" rx="14" fill="#FFFFFF" stroke="#BFC4CC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1458.0" y="256.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="middle" font-weight="bold" xml:space="preserve">second image</text>
+<rect x="1388.0" y="272.0" width="140.0" height="118.0" rx="8" fill="#E7E9ED"/>
+<rect x="1410.0" y="311.0" width="40.0" height="40.0" rx="3" fill="#2F64C0" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1486.0" cy="331.0" rx="20.0" ry="20.0" fill="#D93A32" stroke="#2B2B2B" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="937.0,428.0 946.0,417.0 955.0,428.0" fill="#2B2B2B"/>
+<rect x="863.9" y="427.0" width="164.2" height="36.0" rx="18" fill="#2B2B2B"/>
+<text x="946.0" y="453.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">asked about</text>
+<rect x="978.0" y="489.0" width="22.0" height="22.0" rx="4" fill="#EE6C45" stroke="#2B2B2B" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1012.0" y="508.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="start" xml:space="preserve">3 DeltaNet layers</text>
+<rect x="1224.4" y="489.0" width="22.0" height="22.0" rx="4" fill="#4A7AC7" stroke="#2B2B2B" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1258.4" y="508.1" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#2B2B2B" text-anchor="start" xml:space="preserve">1 attention layer</text>
+</g>
+<g id="results">
+<rect x="30.6" y="560.0" width="265.2" height="52.0" rx="12" fill="#DDE0E5"/>
+<rect x="26.6" y="556.0" width="265.2" height="52.0" rx="12" fill="#0E8F7E"/>
+<text x="159.3" y="590.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">no earlier image  94%</text>
+<rect x="307.9" y="560.0" width="242.2" height="52.0" rx="12" fill="#DDE0E5"/>
+<rect x="303.9" y="556.0" width="242.2" height="52.0" rx="12" fill="#B8352A"/>
+<text x="425.0" y="590.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">unrelated first  73%</text>
+<rect x="562.0" y="560.0" width="215.3" height="52.0" rx="12" fill="#DDE0E5"/>
+<rect x="558.0" y="556.0" width="215.3" height="52.0" rx="12" fill="#3A8F86"/>
+<text x="665.7" y="590.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">with rewind  85%</text>
+<rect x="998.0" y="560.0" width="197.4" height="52.0" rx="12" fill="#DDE0E5"/>
+<rect x="994.0" y="556.0" width="197.4" height="52.0" rx="12" fill="#0E8F7E"/>
+<text x="1092.7" y="590.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">no rewind  89%</text>
+<rect x="1207.5" y="560.0" width="202.5" height="52.0" rx="12" fill="#DDE0E5"/>
+<rect x="1203.5" y="556.0" width="202.5" height="52.0" rx="12" fill="#B8352A"/>
+<text x="1304.7" y="590.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold" xml:space="preserve">with rewind  4%</text>
+<text x="800.0" y="656.0" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#5F6368" text-anchor="middle" xml:space="preserve">Strict accuracy of Qwen3.5-0.8B on 300 test scenes.  Panel (b) is an exploratory result.</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Memory in hybrid language models.}
+Hybrid models interleave a few softmax-attention layers with many linear-attention layers that keep a fixed-size state \citep{yang2024delta,yang2025gated}.
+Cache-level interventions find that exact retrieval depends on the key-value (KV) cache of the attention layers, while the recurrent state carries broader properties such as output language and style \citep{afendulev2026recalls,dubovikov2026memory}.
+The recurrent layers still shape what enters that cache: swapping the final state flips no exact-retrieval answer, yet keeping only the KV cache recomputed under changed recurrent contributions preserves 70--93\% of their effect \citep{liang2026compute}.
+For vision, removing the visual KV rows of Qwen3.5 removes almost all of an image's benefit on reading tasks, while removing the recurrent state leaves 66--97\%, or 33--69\% when the convolution cache is also cleared \citep{shin2026locating}.
+A fixed-size state also limits what a model can track \citep{merrill2024illusion}, makes recall depend on input order \citep{arora2024jrt}, copies less exactly than attention \citep{jelassi2024repeat}, and can be mixed between contexts \citep{pioro2024soup} or overwritten by short inputs \citep{lemercier2026poisoning}.
+Causal tracing in Mamba finds the same mid-layer structure as in transformers \citep{sharma2024mamba}.
+We ask what a second image inherits from the first and what it then writes.
+
+\paragraph{Order and interference between images.}
+Multimodal models are not invariant to the order of their inputs \citep{tan2024order,paruchuri2026order}, and accuracy depends on where an image sits in the sequence \citep{tian2025position}.
+Content from one image also leaks into answers about another, which training-free remedies reduce by masking the other images with noise \citep{park2025leakage} or by scaling delimiter tokens \citep{lee2026delim}.
+Order also enters through the causal mask, which alone conveys positional information \citep{haviv2022positional}.
+Attention over a set without positions is permutation invariant \citep{zaheer2017deepsets,lee2019settransformer}, and shared positions \citep{kinder2025positional} with blocked attention between exchangeable inputs make a softmax transformer invariant in exact arithmetic \citep{cheng2026permutation}.
+A hybrid decoder adds two recurrent routes, and Theorem~\ref{thm:order} covers all four for any weights.
+
+\paragraph{Binding in vision-language models.}
+Assigning attributes to the right objects is a long-standing weakness of vision-language models \citep{thrush2022winoground,yuksekgonul2023aro,campbell2024binding,tamir2026shuffle}.
+Language and vision-language models bind entities to attributes with identifier vectors or spatial indices \citep{feng2023bind,assouel2025symbolic}, but these studies consider a single context or image.
+
+\paragraph{Interventions and formal analysis.}
+Our interventions follow activation patching and attention knockout \citep{zhang2024patching,geva2023dissecting}, applied to recurrent state, and the mediator analysis of Section~\ref{sec:heldout} is a causal mediation analysis \citep{vig2020mediation} on an explicit high-level model of the network \citep{geiger2021causal}.
+Single-component ablations can mislead because other components compensate \citep{mcgrath2023hydra} and because patching effects absorb interactions \citep{vaidyanathan2026mediators}.
+To read effects that depend on several components at once we use the Möbius transform of the ablation function, known in game theory as the Harsanyi dividend \citep{harsanyi1963simplified}, and the Shapley value \citep{shapley1953value}.
+Lean has been used to formalise neural networks \citep{george2026torchlean} and to analyse what attention heads can express \citep{viswanathan2026heads}, and neural network verifiers give guarantees for discovered circuits \citep{hadad2026formal}.
+We instead state what the wiring of a hybrid decoder forces for every weight setting.

@@ -1,0 +1,42 @@
+\section{Contrastive Encoder Details}
+\label{app:encoders}
+
+\subsection{Scenes, Models and the Seven-Model Table}
+
+Every scene has two shapes and two colours drawn from six each, with jittered positions in a $2\times2$ layout.
+Each scene has a swap twin and a concept twin, in which one object is recoloured with an unused colour.
+We generate five caption constructions: prenominal (\emph{a red square and a blue circle}), relative clause (\emph{a square that is red \dots}), predicative (\emph{the square is red \dots}), participial (\emph{a square colored red \dots}) and prepositional (\emph{a square with red color \dots}).
+We use 1,200 scenes for OpenAI B/32, 900 for the other base models and 500 for L/14.
+CLIP text towers are causal and pool the end-of-text token, and SigLIP text towers are bidirectional and pool the last position.
+Probes keep a scene and its twin in one split and are not tested on held-out colour-shape combinations, and they predict the colour of a given shape on standardised features, and a second probe on unit embeddings with fixed regularisation is sensitive to the scale at which binding is written.
+Table~\ref{tab:enc-seven} gives the seven-model results.
+
+\input{tables/enc_seven}
+
+\subsection{Syntax and Wording}
+
+Prenominal frames have the largest swap salience (difference norm), roughly twice that of relative clauses, predicatives, possessive paraphrases and \emph{of}-phrases.
+The salience-sensitive probe follows the same ranking (0.91 to 0.99 for prenominal captions against 0.52 to 0.74 for the four postnominal frames across models), while the information probe stays at or above 0.97 everywhere.
+Inserting neutral adjectives between the colour and its noun lowers the salience-sensitive probe monotonically in every model, from 0.94 to 1.00 at distance one to 0.58 to 0.80 at distance four.
+SigLIP, whose text tower is bidirectional, shows the same asymmetry, so causal masking is not required.
+In 12,000 COCO captions 84.1\% of adjectives are prenominal attributives and 2.1\% are predicative, but we have no counts for the training mixtures and cannot attribute the effect to exposure.
+The swap direction of a prenominal caption has a mean cosine of 0.05 to 0.47 with those of its four postnominal paraphrases in the five CLIP-family towers (0.50 to 0.55 in the SigLIP towers), so the same proposition is bound along different directions in different constructions.
+In CLIP B/32 a meaning-preserving paraphrase lies farther from the original caption (cosine 0.934) than the attribute swap (0.950).
+In the patch analysis of Section~\ref{sec:limits-enc}, the mean interaction falls with predicative wording in every model although strict accuracy does not, because the competing preferences shrink even more: in B/32 predication repairs 195 strict failures and introduces 137.
+
+\subsection{Inside the Towers}
+
+In the CLIP B/32 text tower, patching the first colour token of a prenominal caption recovers about half of the swap effect, and from layer 2 the following noun carries a further 0.22 to 0.38, so the attribute is written into the head noun.
+In a relative clause the noun precedes its modifier and carries nothing, and the two colour tokens encode the swap as large, opposed effects that largely cancel at the pooled token.
+Ranking text heads by attention from a noun to its adjectival dependent at distance two or more, knocking out the top 16 heads of CLIP B/32 lowers the salience-sensitive probe from 0.95 to 0.87, less than 16 random heads (0.81), so binding in this causal tower is distributed.
+In SigLIP B/16, knocking out the top four heads lowers the probe from 0.92 to 0.64, the swap salience from 0.21 to 0.13 and SugarCrepe swap-attribute accuracy from 0.72 to 0.61 (300 items), while four random heads have no effect, and the pair of layer-1 heads among them reproduces the full effect.
+In the image tower the swap direction is written mainly by the last layer's heads (30\% of the swap contribution, 36\% in LAION B/32), whose overlap with the text binding subspace is 1.25 times chance against 4.4 times for concept contributions.
+The projection heads are neutral: binding and concept differences receive nearly the same gain (0.29 and 0.28 for text, 0.32 and 0.31 for image), and the pre-projection swap norm already differs by construction (6.7 for prenominal and 3.3 to 3.8 for postnominal captions).
+
+\subsection{Linear Read-Outs and Natural Benchmarks}
+
+A ridge map from the text swap direction to the image swap direction, fitted on 70\% of the synthetic quadruples, raises the held-out matched cosine from 0.03 to 0.73 (CLIP B/32) and from 0.02 to 0.70 (SigLIP B/16), and text-choice accuracy from 0.52 to 0.94 and from 0.57 to 0.88.
+It generalises to unseen shape pairs (0.87 and 0.83) but not across caption distributions: maps fitted on COCO captions leave synthetic swap accuracy between 0.48 and 0.57, and a LABCLIP-style map gains 4.4 to 10.7 points on SugarCrepe swap-attribute but loses 3.6 to 9.5 on SugarCrepe++ paraphrases.
+On natural benchmarks with an image-agnostic and a shuffled-image control, swap-attribute accuracy is 0.60 to 0.72 against 0.79 to 0.87 for replace-attribute, and the controls are at or below chance on swaps.
+On 666 SugarCrepe swap items, a symmetric patch rule that reads both candidates is used on 231 items and the pooled score on the other 435, and accuracy rises from 64.0\% to 70.9\%, from 65.0\% to 71.0\% and from 71.3\% to 77.5\% for B/32, B/16 and SigLIP (paired intervals for the gains [4.4, 9.4], [2.9, 9.0] and [3.7, 8.6] points).
+These gains come from an exploratory subset and have no independent replication on the 435 fallback items.

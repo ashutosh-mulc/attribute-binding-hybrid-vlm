@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:   0%|          | 1/473 [00:03<30:59,  3.94s/it]Loading weights:   1%|          | 4/473 [00:04<06:03,  1.29it/s]Loading weights:  68%|██████▊   | 321/473 [00:04<00:01, 151.66it/s]Loading weights: 100%|██████████| 473/473 [00:04<00:00, 113.18it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_usual_path': 0.0, 'I_mask_noop': 0.0, 'I_mix_noop': 0.0}
+scene 1/30  19s
+scene 2/30  34s
+scene 3/30  47s
+scene 4/30  58s
+scene 5/30  70s
+scene 6/30  81s
+scene 7/30  92s
+scene 8/30  102s
+scene 9/30  112s
+scene 10/30  123s
+scene 11/30  134s
+scene 12/30  145s
+scene 13/30  156s
+scene 14/30  165s
+scene 15/30  174s
+scene 16/30  182s
+scene 17/30  191s
+scene 18/30  201s
+scene 19/30  211s
+scene 20/30  222s
+scene 21/30  232s
+scene 22/30  242s
+scene 23/30  250s
+scene 24/30  259s
+scene 25/30  267s
+scene 26/30  277s
+scene 27/30  288s
+scene 28/30  298s
+scene 29/30  308s
+scene 30/30  318s
+done paper_v4_math/experiments/results/T1

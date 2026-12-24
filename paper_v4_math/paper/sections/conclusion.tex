@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+In a formal model of a hybrid decoder, four channels carry image order, and a decoder with all four closed is exactly blind to it, and Qwen3.5 is blind to it up to floating-point precision at two sizes.
+Order needs the inherited state and not the positions, the dominant interaction is not specific to order at 0.8B and 2B, and the second image's attention key-value entries alone restore the first-image contrast at three sizes and on real photos without carrying the full sensitivity to the words.
+A criterion decides, to first order, when an edit can remove the harm of an earlier image and keep the separation of look-alike images, none of the whole-layer resets we tested is a repair, and a fitted head-level edit is one at 0.8B, with the limits we state.

@@ -1,0 +1,160 @@
+\section{Additional Theory}
+\label{app:theory}
+
+This appendix collects statements that the main text uses without stating in full, together with two results that the tests of this paper do not exercise.
+All are machine-checked (Appendix~\ref{app:lean}).
+
+\subsection{Decision Measures}
+
+The decomposition below is the one of \citet[Appendix J]{anudeep2026shared} with our scaling.
+
+\begin{proposition}[Decomposition of the scores]\label{prop:decomp}
+Let $M$ be the mean of the four scores of a quadruple.
+Then
+\begin{align*}
+s_{AA}&=M+\tfrac12(\phantom{-}H+\Bimg+\Bcap),\\
+s_{AB}&=M+\tfrac12(-H+\Bimg-\Bcap),\\
+s_{BA}&=M+\tfrac12(-H-\Bimg+\Bcap),\\
+s_{BB}&=M+\tfrac12(\phantom{-}H-\Bimg-\Bcap).
+\end{align*}
+\end{proposition}
+
+\begin{proposition}[Order quadruples]\label{prop:orderquad}
+(i) $H=\tfrac12\bigl(e(c_u)-e(c_v)\bigr)$ and $\Bimg=\tfrac12\bigl(e(c_u)+e(c_v)\bigr)$.
+(ii) If the scores do not depend on the order, then $H=\Bimg=0$, and the quadruple is neither strict nor paired.
+(iii) If the two orders are exchanged, so that $s'_c(u,v)=s_c(v,u)$, then $H'=-H$, $\Bimg'=-\Bimg$ and $\Bcap'=\Bcap$.
+\end{proposition}
+
+\begin{proposition}[Approximate order-blindness]\label{prop:approx}
+If $|e(c)|\le\varepsilon$ for both captions, then $|H|,|\Bimg|\le\varepsilon$, and a strict quadruple has $|\Bcap|<\varepsilon$.
+\end{proposition}
+
+\begin{proposition}[Decision stability]\label{prop:stability}
+If every score moves by at most $\varepsilon$, then $H$ moves by at most $2\varepsilon$.
+If moreover the smallest margin of a strict quadruple exceeds $2\varepsilon$, the moved quadruple is still strict.
+Conversely, a strict decision flips only if some score moves by at least half the smallest margin.
+\end{proposition}
+
+\subsection{Wirings and the Two-Image Layout}
+
+\begin{theorem}[Simulation]\label{thm:sim}
+Let $W$ on $\iota$ and $W'$ on $\kappa$ be wirings and $\pi:\kappa\to\iota$.
+Suppose that on a set $D\subseteq\kappa$ closed under sources and visibility, $\pi$ preserves inputs, positions and sources, and maps the visible set of $i$ onto that of $\pi(i)$ as multisets.
+Then for every list of layers and every depth, the hidden state of $\pi(i)$ under $W$ equals that of $i$ under $W'$, for all $i\in D$.
+\end{theorem}
+\begin{proof}[Proof sketch of Theorem~\ref{thm:sim}]
+For a recurrent layer, use strong induction on the rank along source chains.
+For an attention layer, the visible multisets correspond under $\pi$ and $f$ sees only the multiset.
+Then induct on the number of layers.
+\end{proof}
+Theorem~\ref{thm:sim} has two variants.
+The first allows some tokens of $D$ to be \emph{fixed}, meaning known to correspond at every depth, and drops the closure conditions for them.
+The second applies to a stack of recurrent layers only, where visibility and positions can be dropped altogether.
+
+\begin{theorem}[Closed routes]\label{thm:closed}
+(i) With $y$ and $a$ closed, every hidden state of $Y$, at every depth, equals the hidden state it has when $Y$ directly follows the prefix, at the same positions.
+This holds whatever is done at the question.
+For a stack of recurrent layers, closing $y$ alone suffices, with any positions.
+(ii) With $y$ closed, $a$ closed, $z$ open and the question mask on, every hidden state of $P$, $Y$ and $Z$ equals the one computed on the input without $X$, with every token keeping its position.
+\end{theorem}
+In words, a rewound and masked second image is computed as if it were a first image.
+Once the state route and both attention reads are cut, the earlier image acts only through a shift of positions.
+This is the formal reason why the companion study could attribute an earlier image's effect to the state route, since position shifts were measured separately.
+
+\begin{theorem}[Separation requires a channel]\label{thm:slotfree}
+Suppose the question is rewound and unmasked and the positions are tied.
+If each image's representation at every depth is the same in either slot (``slot-free''), the question is order-blind, and for twin images $H=\Bimg=0$.
+This holds for any setting of $y$ and $a$.
+\end{theorem}
+Contrapositively, a model that answers ``the first image'' correctly under a rewound question and tied positions must store the slot inside the image representations.
+
+\begin{corollary}[Decisions]\label{cor:blind}
+Let a score be any readout of the last question token.
+Then for any twin images, captions and readout, (i) with all four channels closed and the question mask off, $H=\Bimg=0$ and the quadruple is neither strict nor paired, and the same holds for equal starts and for slot-free images, and (ii) moving the donor state from the second image to the first negates $H$ and $\Bimg$ and leaves $\Bcap$ unchanged.
+\end{corollary}
+
+\subsection{Möbius Decomposition}
+
+\begin{theorem}[Möbius decomposition]\label{thm:mobius}
+Define the dividend $m(T)=\sum_{R\subseteq T}(-1)^{|T|-|R|}v(R)$.
+(i) $\sum_{R\subseteq T}m(R)=v(T)$ for all $T$, and $m$ is the only function with this property.
+(ii) The Shapley shares $\phi_i=\sum_{T\ni i}m(T)/|T|$ satisfy $\sum_i\phi_i=v(C)-v(\emptyset)$.
+(iii) The dividends that contain $i$ sum to the leave-one-out drop $v(C)-v(C\setminus\{i\})$.
+(iv) $\sum_{|T|\ge2}m(T)=\bigl(v(C)-v(\emptyset)\bigr)-\sum_i\bigl(v(\{i\})-v(\emptyset)\bigr)$.
+\end{theorem}
+Part (iv) says that whatever the single channels do not carry is carried by interactions.
+A pure conjunction of two channels has a single nonzero dividend, which the two channels share equally (Appendix~\ref{app:theory}).
+
+
+Part (iv) says that whatever the single channels do not carry is carried by interactions.
+A pure conjunction of two channels has a single nonzero dividend, which the two channels share equally (Proposition~\ref{prop:conj}).
+
+\subsection{Decoupling}
+
+\begin{theorem}[Decoupling criterion]\label{thm:decouple}
+Every pair of target changes is reachable if and only if $g_\ell$ and $g_b$ are linearly independent.
+An edit that changes the leak and leaves the margin unchanged to first order exists if and only if $g_\ell$ is not a multiple of $g_b$ (this includes $g_b=0$, where every edit leaves the margin unchanged).
+If $g_b=\kappa g_\ell$, the two are locked.
+If $g_\ell\ne0$, then among edits of norm $r$ that leave the leak unchanged the largest gain in margin is $r\|g_b\|\sin\angle(g_\ell,g_b)$, and it is attained.
+If $g_\ell$ is supported on a subspace $U$ and the edit lies in $U^\perp$, the edit does not change the leak.
+\end{theorem}
+
+\subsection{The Gated Delta Rule}
+
+Let a block of $n$ tokens have keys $k_i$, decays $\alpha_i$ and write strengths $\beta_i\in[0,2]$, transfer operator $\Phi$ and total decay $\Gamma$.
+
+\begin{proposition}[Energy identity and contraction]\label{prop:energy}
+For one token, $\|A_tx\|^2=\alpha^2\bigl(\|x\|^2-\beta(2-\beta)\ip{k}{x}^2\bigr)$.
+Hence $\|\Phi x\|\le\Gamma\|x\|$ for every $x$.
+If $\alpha_i>0$ and $0<\beta_i<2$ for all tokens, equality holds if and only if $x$ is orthogonal to every key of the block.
+\end{proposition}
+
+\begin{proposition}[Keys and queries]\label{prop:keys}
+The span of the keys is invariant under $\Phi$.
+Transfer operators compose, $\Phi_{12}=\Phi_1\Phi_2$ for two consecutive blocks.
+For a query split as $q=q_1+q_2$ with $q_2$ orthogonal to the keys,
+\[
+\run(S)q-\run(S')q=\Gamma(S-S')q_2+(S-S')\Phi q_1 .
+\]
+\end{proposition}
+
+\begin{proposition}[Overwrite by repetition]\label{prop:overwrite}
+For a token repeated $n$ times, $\run(S)k-\run(S')k=(\alpha(1-\beta))^n(Sk-S'k)$, orthogonal directions decay as $\alpha^n$, and along $k$
+\[
+\run(S)k=(\alpha(1-\beta))^nSk+\beta\sum_{j<n}(\alpha(1-\beta))^jv .
+\]
+Hence, if $0<\alpha(1-\beta)<1$, the readout along $k$ tends to $\beta v/(1-\alpha(1-\beta))$ whatever the inherited state was.
+If all keys of a block are either $e$ or orthogonal to $e$, then $\Phi e$ is $e$ times a product of the factors $\alpha_i(1-\beta_i)$ and $\alpha_i$.
+\end{proposition}
+
+\subsection{A Graded Counter (Hypothesis)}
+\label{app:counter}
+
+Transfer operators compose (Proposition~\ref{prop:keys}), so on directions orthogonal to the keys of two consecutive blocks the state the first image started from would be scaled by $\Gamma_1\Gamma_2$ after two images and by $\Gamma_1$ after one, and could act as a graded counter of how many images have been read.
+This is only a hypothesis, since two blocks of 66 tokens can have up to 132 keys in 128 dimensions, so the one-block bound of Proposition~\ref{prop:delta} does not guarantee such directions, and we noticed it after an unpredicted result in the companion study.
+
+\subsection{Conjunctions, Recovery, Bias and Sensitivity}
+
+\begin{proposition}[Pure conjunction]\label{prop:conj}
+If an effect $v(T)$ equals $h$ when both of two channels $i\ne j$ are open and $0$ otherwise, its only nonzero dividend is $m(\{i,j\})=h$, and the Shapley share of each of the two channels is $h/2$.
+\end{proposition}
+
+\begin{proposition}[Recovery]\label{prop:recovery}
+For an effect that moves from $H_0$ to $H_1\ne H_0$, the recovery $\rho=(H_R-H_1)/(H_0-H_1)$ of an intervention that reaches $H_R$ satisfies $\rho=1$ if and only if $H_R=H_0$, and $\rho>1$ if and only if $(H_R-H_0)(H_1-H_0)<0$, that is, if and only if the remaining effect opposes the total effect.
+\end{proposition}
+
+\begin{proposition}[Two questions]\label{prop:routes}
+For a question about the first image and one about the last, with margins $m_f$ and $m_l$, write $\text{bias}=(m_f-m_l)/2$ and $\text{sensitivity}=(m_f+m_l)/2$.
+Both questions are answered correctly if and only if $|\text{bias}|<\text{sensitivity}$.
+A model whose margins do not follow the word (sensitivity $0$) cannot answer both.
+\end{proposition}
+
+\subsection{Flag Odds and Dilution}
+
+\begin{proposition}[Selection]\label{prop:selection}
+Suppose a question token attends to two blocks whose keys carry block terms $f_1$ and $f_2$ on top of their content logits.
+The odds of attending to block 1 are $e^{f_1-f_2}$ times the content odds.
+Exchanging the block terms of two blocks with equal content mass inverts the odds.
+With $N$ identical distractors, the log-log elasticity of the target's weight is minus the distractors' share of the attention mass, and so lies in $(-1,0]$.
+\end{proposition}
+This is the formal content of the flag hypothesis (Section~\ref{sec:calculus}).

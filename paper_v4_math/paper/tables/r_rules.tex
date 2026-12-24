@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lL{2.2in}L{1.55in}L{1.55in}@{}}
+\toprule
+Rule & Prediction and criterion & 0.8B & 4B \\
+\midrule
+R0 & validity: identities exact, all scores finite, and a base effect (strict usual $\ge0.70$, rewound $\le0.20$) & held (usual 0.83, rewound 0.06) & held (usual 1.00, rewound 0.03) \\
+R1 & closing $z$ is specific to order: a single image keeps $c\ge0.5$ of its contrast and the interval of $c-o$ is above 0 (\emph{general} if $c\le0.25$) & failed (general, $c=0.10$, $o=0.19$) & held (specific, $c=0.54$, $o=0.44$) \\
+R2.1 & donor mirror theorem holds in its own regime (check): $\le10^{-4}$ & held ($1.7\times10^{-5}$) & not run \\
+R2.2 & the swap needs $z$: $|H(\text{swap}_z)|\le0.25|H(\text{swap})|$ & held (0.12) & failed (0.36) \\
+R2.3 & no prediction: with $a$ closed the swap keeps $\ge0.5$ of its effect (\emph{direct}) or $\le0.25$ (via the question) & direct (0.98) & not run \\
+R3.1 & the pass-through of the first image's state is not the carrier: $|H(m_{0010})|\le0.25H(\text{usual})$ & held ($-$0.04) & held ($-$0.07) \\
+R3.2 & the encoding of the second image is: $H(m_{1101})\ge0.5H(\text{usual})$ & held (0.86) & held (0.87) \\
+R3.3 & guess: the attention entries alone suffice, $H(m_{1000})\ge0.5H(\text{usual})$ & held (1.13) & held (0.82) \\
+R4.1 & no order without $y$: $|H|\le0.25H(\text{usual})$ and strict $\le0.20$ for \textsc{none}, $z$, $\{a,p\}$ and \textsc{rw}, in wordings W1 / W3 & failed / held (strict accuracy of $\{a,p\}$ alone 0.23 / 0.00) & failed / failed (0.51 / 0.28) \\
+R4.2 & synergy in $H$: positive interaction of $y$ and $z$ with $\{a,p\}$ open and closed, and $H(\{y,z\})\ge0.5H(\text{usual})$ & held / held ($H(\{y,z\})$ is 0.99 / 0.83 of usual) & held / held (0.85 / 0.75 of usual) \\
+R4.3 & synergy also in strict accuracy, and a metric gap ($y$ alone gives $\ge0.25$ of usual strict accuracy but $\le0.25$ of usual $H$) & held / held (strict accuracy gained by opening $z$: 0.26 / 0.15) & failed / failed (gain 0.00 / 0.00, and $y$ alone gives 1.00 / 0.99 of usual strict accuracy) \\
+R4.4 & check (W1 was fixed by an earlier run on these scenes): bias exceeds sensitivity at 0.8B and sensitivity exceeds bias at 4B (values: bias and sensitivity) & held (2.99 and 0.51 / 2.61 and 1.18) & held (2.49 and 10.34 / 2.75 and 10.84) \\
+\bottomrule
+\end{tabular}

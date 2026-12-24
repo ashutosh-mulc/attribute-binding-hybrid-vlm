@@ -1,0 +1,112 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/473 [00:01<08:33,  1.09s/it]
+Loading weights:  32%|███▏      | 153/473 [00:01<00:01, 175.01it/s]
+Loading weights:  63%|██████▎   | 298/473 [00:01<00:00, 352.87it/s]
+Loading weights:  86%|████████▌ | 406/473 [00:01<00:00, 380.74it/s]
+Loading weights: 100%|██████████| 473/473 [00:01<00:00, 273.57it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0, 'I_donor_mirror': 9.54e-06}
+scene 1/100  43s
+scene 2/100  75s
+scene 3/100  108s
+scene 4/100  141s
+scene 5/100  174s
+scene 6/100  207s
+scene 7/100  240s
+scene 8/100  272s
+scene 9/100  304s
+scene 10/100  336s
+scene 11/100  368s
+scene 12/100  400s
+scene 13/100  431s
+scene 14/100  463s
+scene 15/100  495s
+scene 16/100  528s
+scene 17/100  560s
+scene 18/100  592s
+scene 19/100  624s
+scene 20/100  657s
+scene 21/100  689s
+scene 22/100  721s
+scene 23/100  753s
+scene 24/100  785s
+scene 25/100  817s
+scene 26/100  849s
+scene 27/100  881s
+scene 28/100  913s
+scene 29/100  945s
+scene 30/100  977s
+scene 31/100  1009s
+scene 32/100  1041s
+scene 33/100  1073s
+scene 34/100  1105s
+scene 35/100  1137s
+scene 36/100  1169s
+scene 37/100  1201s
+scene 38/100  1233s
+scene 39/100  1266s
+scene 40/100  1297s
+scene 41/100  1329s
+scene 42/100  1361s
+scene 43/100  1394s
+scene 44/100  1428s
+scene 45/100  1460s
+scene 46/100  1492s
+scene 47/100  1524s
+scene 48/100  1556s
+scene 49/100  1589s
+scene 50/100  1620s
+scene 51/100  1652s
+scene 52/100  1684s
+scene 53/100  1717s
+scene 54/100  1748s
+scene 55/100  1780s
+scene 56/100  1812s
+scene 57/100  1844s
+scene 58/100  1875s
+scene 59/100  1906s
+scene 60/100  1938s
+scene 61/100  1970s
+scene 62/100  2001s
+scene 63/100  2033s
+scene 64/100  2064s
+scene 65/100  2096s
+scene 66/100  2128s
+scene 67/100  2160s
+scene 68/100  2192s
+scene 69/100  2224s
+scene 70/100  2255s
+scene 71/100  2286s
+scene 72/100  2318s
+scene 73/100  2349s
+scene 74/100  2380s
+scene 75/100  2412s
+scene 76/100  2444s
+scene 77/100  2475s
+scene 78/100  2506s
+scene 79/100  2538s
+scene 80/100  2569s
+scene 81/100  2601s
+scene 82/100  2632s
+scene 83/100  2664s
+scene 84/100  2695s
+scene 85/100  2726s
+scene 86/100  2757s
+scene 87/100  2788s
+scene 88/100  2819s
+scene 89/100  2850s
+scene 90/100  2881s
+scene 91/100  2912s
+scene 92/100  2943s
+scene 93/100  2974s
+scene 94/100  3006s
+scene 95/100  3037s
+scene 96/100  3068s
+scene 97/100  3100s
+scene 98/100  3131s
+scene 99/100  3162s
+scene 100/100  3193s
+done /kaggle/working/out/R08

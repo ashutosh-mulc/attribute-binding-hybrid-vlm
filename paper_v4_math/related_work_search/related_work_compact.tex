@@ -1,0 +1,23 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Memory in hybrid language models.}
+Hybrid models interleave softmax-attention layers with linear-attention layers that keep a fixed-size state \citep{yang2024delta,yang2025gated}.
+Exact retrieval depends on the key-value (KV) cache, while the recurrent state carries broader properties such as output language \citep{afendulev2026recalls,dubovikov2026memory}, although recurrence also shapes what enters the cache \citep{liang2026compute}.
+In Qwen3.5, removing the visual KV rows removes almost all of an image's benefit on reading tasks, and removing the recurrent state removes less \citep{shin2026locating}.
+Recurrent states also copy less exactly than attention \citep{jelassi2024repeat} and recall in an order-dependent way \citep{arora2024jrt}.
+These studies ask what a later question reads, and we ask what a second image inherits.
+
+\paragraph{Order and interference between images.}
+Multimodal models are sensitive to input order \citep{tan2024order,tian2025position}, and content from one image leaks into answers about another, which masking or delimiter scaling reduces \citep{park2025leakage,lee2026delim}.
+The causal mask alone can convey position \citep{haviv2022positional}, and shared positions with blocked attention between exchangeable inputs make a softmax transformer permutation invariant in exact arithmetic \citep{cheng2026permutation}.
+A hybrid decoder adds two recurrent routes, and Theorem~\ref{thm:order} covers all four.
+
+\paragraph{Binding in vision-language models.}
+Assigning attributes to the right objects is a long-standing weakness of vision-language models \citep{thrush2022winoground,yuksekgonul2023aro,campbell2024binding,tamir2026shuffle}.
+Models bind entities to attributes with identifier vectors or spatial indices \citep{feng2023bind,assouel2025symbolic}, studied for a single context or image.
+
+\paragraph{Interventions and formal analysis.}
+We apply activation patching and attention knockout \citep{zhang2024patching,geva2023dissecting} to recurrent state, and our mediator analysis (Section~\ref{sec:heldout}) is causal mediation analysis \citep{vig2020mediation} on a high-level model \citep{geiger2021causal}.
+Since single ablations can hide interactions \citep{vaidyanathan2026mediators}, we use the Möbius transform, known as the Harsanyi dividend \citep{harsanyi1963simplified}, and the Shapley value \citep{shapley1953value}.
+Lean and neural network verifiers have been applied to networks and circuits \citep{george2026torchlean,hadad2026formal}, whereas we state what the wiring forces for every weight setting.

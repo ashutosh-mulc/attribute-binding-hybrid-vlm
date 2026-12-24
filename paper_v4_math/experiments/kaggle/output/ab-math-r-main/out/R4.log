@@ -1,0 +1,148 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [00:54<00:54, 54.77s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:54<00:00, 27.39s/it]
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/723 [00:03<41:19,  3.43s/it]
+Loading weights:  22%|██▏       | 157/723 [00:03<00:09, 60.16it/s]
+Loading weights:  28%|██▊       | 203/723 [00:04<00:10, 48.94it/s]
+Loading weights:  32%|███▏      | 230/723 [00:05<00:09, 53.51it/s]
+Loading weights:  35%|███▍      | 250/723 [00:05<00:08, 58.91it/s]
+Loading weights:  37%|███▋      | 267/723 [00:05<00:07, 59.97it/s]
+Loading weights:  39%|███▉      | 281/723 [00:05<00:07, 62.85it/s]
+Loading weights:  41%|████      | 293/723 [00:06<00:06, 65.36it/s]
+Loading weights:  42%|████▏     | 305/723 [00:06<00:05, 71.07it/s]
+Loading weights:  44%|████▎     | 316/723 [00:06<00:05, 74.60it/s]
+Loading weights:  45%|████▌     | 327/723 [00:06<00:05, 76.31it/s]
+Loading weights:  47%|████▋     | 340/723 [00:06<00:05, 65.48it/s]
+Loading weights:  49%|████▉     | 354/723 [00:07<00:08, 44.88it/s]
+Loading weights:  50%|████▉     | 361/723 [00:07<00:10, 33.65it/s]
+Loading weights:  51%|█████     | 366/723 [00:08<00:15, 22.41it/s]
+Loading weights:  51%|█████▏    | 371/723 [00:08<00:15, 22.45it/s]
+Loading weights:  52%|█████▏    | 379/723 [00:08<00:14, 23.78it/s]
+Loading weights:  53%|█████▎    | 383/723 [00:09<00:20, 16.78it/s]
+Loading weights:  53%|█████▎    | 386/723 [00:09<00:19, 17.11it/s]
+Loading weights:  54%|█████▍    | 394/723 [00:09<00:15, 21.90it/s]
+Loading weights:  55%|█████▌    | 398/723 [00:10<00:21, 15.18it/s]
+Loading weights:  57%|█████▋    | 412/723 [00:10<00:11, 27.00it/s]
+Loading weights:  58%|█████▊    | 422/723 [00:10<00:09, 30.92it/s]
+Loading weights:  59%|█████▉    | 427/723 [00:10<00:10, 28.09it/s]
+Loading weights:  70%|██████▉   | 506/723 [00:11<00:01, 131.22it/s]
+Loading weights:  75%|███████▍  | 540/723 [00:11<00:01, 158.52it/s]
+Loading weights:  78%|███████▊  | 566/723 [00:11<00:01, 149.01it/s]
+Loading weights:  81%|████████▏ | 588/723 [00:11<00:00, 140.70it/s]
+Loading weights:  84%|████████▍ | 607/723 [00:11<00:00, 142.01it/s]
+Loading weights:  86%|████████▋ | 625/723 [00:11<00:00, 129.02it/s]
+Loading weights:  89%|████████▊ | 641/723 [00:11<00:00, 130.26it/s]
+Loading weights:  91%|█████████ | 658/723 [00:12<00:00, 129.85it/s]
+Loading weights:  93%|█████████▎| 673/723 [00:12<00:00, 121.78it/s]
+Loading weights:  95%|█████████▌| 687/723 [00:12<00:00, 121.58it/s]
+Loading weights:  97%|█████████▋| 700/723 [00:12<00:00, 120.72it/s]
+Loading weights:  99%|█████████▊| 713/723 [00:12<00:00, 119.13it/s]
+Loading weights: 100%|██████████| 723/723 [00:12<00:00, 56.54it/s] 
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}
+scene 1/100  45s
+scene 2/100  87s
+scene 3/100  130s
+scene 4/100  172s
+scene 5/100  213s
+scene 6/100  256s
+scene 7/100  297s
+scene 8/100  338s
+scene 9/100  379s
+scene 10/100  420s
+scene 11/100  461s
+scene 12/100  502s
+scene 13/100  544s
+scene 14/100  586s
+scene 15/100  628s
+scene 16/100  669s
+scene 17/100  710s
+scene 18/100  751s
+scene 19/100  792s
+scene 20/100  832s
+scene 21/100  872s
+scene 22/100  913s
+scene 23/100  954s
+scene 24/100  995s
+scene 25/100  1036s
+scene 26/100  1078s
+scene 27/100  1120s
+scene 28/100  1162s
+scene 29/100  1204s
+scene 30/100  1245s
+scene 31/100  1287s
+scene 32/100  1329s
+scene 33/100  1370s
+scene 34/100  1411s
+scene 35/100  1451s
+scene 36/100  1492s
+scene 37/100  1533s
+scene 38/100  1575s
+scene 39/100  1616s
+scene 40/100  1658s
+scene 41/100  1700s
+scene 42/100  1741s
+scene 43/100  1783s
+scene 44/100  1824s
+scene 45/100  1866s
+scene 46/100  1907s
+scene 47/100  1948s
+scene 48/100  1989s
+scene 49/100  2030s
+scene 50/100  2071s
+scene 51/100  2111s
+scene 52/100  2151s
+scene 53/100  2193s
+scene 54/100  2234s
+scene 55/100  2275s
+scene 56/100  2317s
+scene 57/100  2358s
+scene 58/100  2398s
+scene 59/100  2439s
+scene 60/100  2479s
+scene 61/100  2520s
+scene 62/100  2561s
+scene 63/100  2602s
+scene 64/100  2642s
+scene 65/100  2683s
+scene 66/100  2722s
+scene 67/100  2763s
+scene 68/100  2803s
+scene 69/100  2843s
+scene 70/100  2884s
+scene 71/100  2924s
+scene 72/100  2964s
+scene 73/100  3004s
+scene 74/100  3046s
+scene 75/100  3087s
+scene 76/100  3127s
+scene 77/100  3167s
+scene 78/100  3208s
+scene 79/100  3248s
+scene 80/100  3289s
+scene 81/100  3330s
+scene 82/100  3370s
+scene 83/100  3410s
+scene 84/100  3450s
+scene 85/100  3490s
+scene 86/100  3529s
+scene 87/100  3569s
+scene 88/100  3609s
+scene 89/100  3648s
+scene 90/100  3688s
+scene 91/100  3728s
+scene 92/100  3768s
+scene 93/100  3808s
+scene 94/100  3848s
+scene 95/100  3888s
+scene 96/100  3927s
+scene 97/100  3967s
+scene 98/100  4006s
+scene 99/100  4046s
+scene 100/100  4086s
+done /kaggle/working/out/R4

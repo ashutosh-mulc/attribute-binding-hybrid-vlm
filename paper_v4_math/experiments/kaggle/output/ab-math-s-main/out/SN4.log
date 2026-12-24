@@ -1,0 +1,45 @@
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/723 [00:01<21:52,  1.82s/it]
+Loading weights:  24%|██▎       | 171/723 [00:01<00:04, 120.81it/s]
+Loading weights:  34%|███▎      | 243/723 [00:02<00:04, 116.38it/s]
+Loading weights:  40%|███▉      | 287/723 [00:03<00:03, 115.52it/s]
+Loading weights:  44%|████▍     | 318/723 [00:03<00:03, 108.58it/s]
+Loading weights:  47%|████▋     | 341/723 [00:03<00:03, 116.22it/s]
+Loading weights:  50%|█████     | 363/723 [00:03<00:03, 105.01it/s]
+Loading weights:  53%|█████▎    | 380/723 [00:03<00:03, 111.70it/s]
+Loading weights:  55%|█████▍    | 397/723 [00:04<00:03, 98.39it/s] 
+Loading weights:  57%|█████▋    | 411/723 [00:04<00:03, 98.00it/s]
+Loading weights:  59%|█████▊    | 424/723 [00:04<00:03, 99.36it/s]
+Loading weights:  68%|██████▊   | 494/723 [00:04<00:01, 207.47it/s]
+Loading weights:  78%|███████▊  | 566/723 [00:04<00:00, 312.40it/s]
+Loading weights:  91%|█████████ | 658/723 [00:04<00:00, 441.88it/s]
+Loading weights:  99%|█████████▉| 716/723 [00:04<00:00, 465.16it/s]
+Loading weights: 100%|██████████| 723/723 [00:04<00:00, 149.57it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}
+item 1/200  94s
+item 2/200  115s
+identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}
+item 10/200  252s
+item 20/200  415s
+item 30/200  581s
+item 40/200  745s
+item 50/200  911s
+item 60/200  1076s
+item 70/200  1241s
+item 80/200  1408s
+item 90/200  1575s
+item 100/200  1741s
+item 110/200  1907s
+item 120/200  2072s
+item 130/200  2237s
+item 140/200  2405s
+item 150/200  2572s
+item 160/200  2738s
+item 170/200  2903s
+item 180/200  3068s
+item 190/200  3231s
+item 200/200  3394s
+done /kaggle/working/out/SN4

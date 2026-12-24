@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small, >={Stealth[length=1.8mm]},
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, minimum width=27mm, align=center},
+  rew/.style={->, dashed, red!70!black}, att/.style={->, blue!60!black},
+  lab/.style={font=\scriptsize, inner sep=1.5pt}]
+\node[box, fill=black!5] (p) {prefix $P$};
+\node[box, fill=blue!7, right=15mm of p] (x) {first image $X$};
+\node[box, fill=blue!7, right=15mm of x] (y) {second image $Y$\\[-1pt]{\scriptsize positions $p$}};
+\node[box, fill=orange!10, right=15mm of y] (z) {question $Z$};
+% recurrent state (solid) and its rewinds (dashed)
+\draw[->, thick] (p) -- (x);
+\draw[->, thick, red!70!black] (x) -- node[above, lab] {$y$} (y);
+\draw[->, thick, red!70!black] (y) -- node[above, lab] {$z$} (z);
+\draw[rew] ([xshift=3mm]p.north) -- ++(0,3.5mm) coordinate (r1) -| ([xshift=-3mm]y.north) coordinate (r1e);
+\node[lab, red!70!black, above] at ($(r1)!0.5!(r1e)$) {rewind of $y$};
+\draw[rew] ([xshift=-3mm]p.north) -- ++(0,8mm) coordinate (r2) -| (z.north) coordinate (r2e);
+\node[lab, red!70!black, above] at ($(r2)!0.5!(r2e)$) {rewind of $z$};
+% attention reads (below)
+\draw[att] ([xshift=-3mm]y.south) -- ++(0,-3.5mm) coordinate (a1) -| ([xshift=3mm]x.south) coordinate (a1e);
+\node[lab, blue!60!black, below] at ($(a1)!0.5!(a1e)$) {$a$: $Y$ reads $X$};
+\draw[att, densely dotted] (z.south) -- ++(0,-8mm) coordinate (a2) -| ([xshift=-3mm]x.south) coordinate (a2e);
+\node[lab, blue!60!black, below] at ($(a2)!0.5!(a2e)$) {question mask: $Z$ cannot read $X$};
+\end{tikzpicture}

@@ -1,0 +1,404 @@
+[{"stream_name":"stderr","time":18.167771952,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":18.167812227,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":18.167832584,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":18.167837423,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":18.42312406,"data":"['GPU 0: Tesla T4 (UUID: GPU-bbaf026a-b328-de7b-65b2-8db3efc4ef3c)', 'GPU 1: Tesla T4 (UUID: GPU-467e947f-cf48-d1ab-9b51-3cbbe7a4de3e)']\n"}
+,{"stream_name":"stdout","time":34.395163496,"data":"SL08 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":34.603455839,"data":"SL4 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":41.735125874,"data":"SL4 \n"}
+,{"stream_name":"stdout","time":96.37910397,"data":"SL4 Fetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":96.379846187,"data":"SL4 Fetching 2 files:  50%|█████     | 1/2 [00:54\u003c00:54, 54.64s/it]\n"}
+,{"stream_name":"stdout","time":96.379865009,"data":"SL4 Fetching 2 files: 100%|██████████| 2/2 [00:54\u003c00:00, 27.32s/it]\n"}
+,{"stream_name":"stdout","time":97.318855192,"data":"SL08 \n"}
+,{"stream_name":"stdout","time":97.753120304,"data":"SL4 \n"}
+,{"stream_name":"stdout","time":97.939667507,"data":"SL08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":98.046316555,"data":"SL08 Loading weights:   0%|          | 1/473 [00:00\u003c04:54,  1.61it/s]\n"}
+,{"stream_name":"stdout","time":98.522037333,"data":"SL08 Loading weights:  32%|███▏      | 152/473 [00:00\u003c00:01, 280.46it/s]\n"}
+,{"stream_name":"stdout","time":98.833583726,"data":"SL08 Loading weights:  50%|█████     | 237/473 [00:01\u003c00:01, 223.24it/s]\n"}
+,{"stream_name":"stdout","time":99.004966927,"data":"SL08 Loading weights:  62%|██████▏   | 292/473 [00:01\u003c00:00, 207.31it/s]\n"}
+,{"stream_name":"stdout","time":99.102256701,"data":"SL08 Loading weights:  70%|███████   | 332/473 [00:01\u003c00:00, 213.57it/s]\n"}
+,{"stream_name":"stdout","time":99.208458248,"data":"SL08 Loading weights:  81%|████████  | 381/473 [00:01\u003c00:00, 255.17it/s]\n"}
+,{"stream_name":"stdout","time":99.317715491,"data":"SL08 Loading weights:  89%|████████▉ | 421/473 [00:01\u003c00:00, 277.79it/s]\n"}
+,{"stream_name":"stdout","time":99.408086005,"data":"SL08 Loading weights:  97%|█████████▋| 460/473 [00:02\u003c00:00, 294.89it/s]\n"}
+,{"stream_name":"stdout","time":99.409771076,"data":"SL08 Loading weights: 100%|██████████| 473/473 [00:02\u003c00:00, 226.31it/s]\n"}
+,{"stream_name":"stdout","time":100.495275559,"data":"SL4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":100.81243406,"data":"SL4 Loading weights:   0%|          | 1/723 [00:02\u003c33:00,  2.74s/it]\n"}
+,{"stream_name":"stdout","time":101.514642707,"data":"SL4 Loading weights:  27%|██▋       | 195/723 [00:03\u003c00:06, 87.11it/s]\n"}
+,{"stream_name":"stdout","time":101.903926018,"data":"SL4 Loading weights:  32%|███▏      | 232/723 [00:03\u003c00:06, 76.48it/s]\n"}
+,{"stream_name":"stdout","time":102.038139014,"data":"SL4 Loading weights:  35%|███▌      | 255/723 [00:04\u003c00:06, 72.98it/s]\n"}
+,{"stream_name":"stdout","time":102.190065863,"data":"SL4 Loading weights:  37%|███▋      | 271/723 [00:04\u003c00:05, 77.03it/s]\n"}
+,{"stream_name":"stdout","time":102.328497946,"data":"SL4 Loading weights:  40%|███▉      | 286/723 [00:04\u003c00:05, 79.74it/s]\n"}
+,{"stream_name":"stdout","time":102.550234813,"data":"SL4 Loading weights:  41%|████▏     | 299/723 [00:04\u003c00:05, 81.86it/s]\n"}
+,{"stream_name":"stdout","time":102.947828856,"data":"SL4 Loading weights:  43%|████▎     | 311/723 [00:04\u003c00:05, 75.02it/s]\n"}
+,{"stream_name":"stdout","time":103.083263969,"data":"SL4 Loading weights:  44%|████▍     | 321/723 [00:05\u003c00:07, 55.87it/s]\n"}
+,{"stream_name":"stdout","time":103.666946788,"data":"SL4 Loading weights:  46%|████▌     | 329/723 [00:05\u003c00:06, 56.37it/s]\n"}
+,{"stream_name":"stdout","time":103.911259167,"data":"SL4 Loading weights:  47%|████▋     | 340/723 [00:05\u003c00:10, 37.92it/s]\n"}
+,{"stream_name":"stdout","time":104.502284843,"data":"SL4 Loading weights:  49%|████▉     | 354/723 [00:06\u003c00:08, 42.33it/s]\n"}
+,{"stream_name":"stdout","time":105.346954339,"data":"SL4 Loading weights:  50%|████▉     | 360/723 [00:06\u003c00:12, 28.18it/s]\n"}
+,{"stream_name":"stdout","time":105.528236962,"data":"SL4 Loading weights:  50%|█████     | 365/723 [00:07\u003c00:20, 17.65it/s]\n"}
+,{"stream_name":"stdout","time":105.803897612,"data":"SL4 Loading weights:  51%|█████▏    | 371/723 [00:07\u003c00:17, 19.60it/s]\n"}
+,{"stream_name":"stdout","time":106.327018133,"data":"SL4 Loading weights:  52%|█████▏    | 379/723 [00:08\u003c00:15, 21.64it/s]\n"}
+,{"stream_name":"stdout","time":106.438230432,"data":"SL4 Loading weights:  53%|█████▎    | 383/723 [00:08\u003c00:20, 16.47it/s]\n"}
+,{"stream_name":"stdout","time":106.627972046,"data":"SL4 Loading weights:  53%|█████▎    | 386/723 [00:08\u003c00:19, 17.53it/s]\n"}
+,{"stream_name":"stdout","time":107.120219626,"data":"SL4 Loading weights:  54%|█████▍    | 394/723 [00:08\u003c00:14, 22.42it/s]\n"}
+,{"stream_name":"stdout","time":107.231483392,"data":"SL4 Loading weights:  55%|█████▌    | 398/723 [00:09\u003c00:19, 16.37it/s]\n"}
+,{"stream_name":"stdout","time":107.379287308,"data":"SL4 Loading weights:  55%|█████▌    | 401/723 [00:09\u003c00:18, 17.64it/s]\n"}
+,{"stream_name":"stdout","time":107.617946687,"data":"SL4 Loading weights:  57%|█████▋    | 411/723 [00:09\u003c00:11, 26.91it/s]\n"}
+,{"stream_name":"stdout","time":107.72311348,"data":"SL4 Loading weights:  58%|█████▊    | 417/723 [00:09\u003c00:11, 26.37it/s]\n"}
+,{"stream_name":"stdout","time":107.822021774,"data":"SL4 Loading weights:  59%|█████▊    | 424/723 [00:09\u003c00:09, 32.93it/s]\n"}
+,{"stream_name":"stdout","time":107.922995116,"data":"SL4 Loading weights:  71%|███████   | 514/723 [00:10\u003c00:01, 186.57it/s]\n"}
+,{"stream_name":"stdout","time":108.036638832,"data":"SL4 Loading weights:  78%|███████▊  | 567/723 [00:10\u003c00:00, 255.90it/s]\n"}
+,{"stream_name":"stdout","time":108.142957549,"data":"SL4 Loading weights:  88%|████████▊ | 636/723 [00:10\u003c00:00, 342.36it/s]\n"}
+,{"stream_name":"stdout","time":108.208411273,"data":"SL4 Loading weights:  96%|█████████▋| 696/723 [00:10\u003c00:00, 397.66it/s]\n"}
+,{"stream_name":"stdout","time":108.20868346,"data":"SL4 Loading weights: 100%|██████████| 723/723 [00:10\u003c00:00, 69.15it/s] \n"}
+,{"stream_name":"stdout","time":109.866386829,"data":"SL08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":109.919059131,"data":"SL08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":112.543675873,"data":"SL4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":112.59226906,"data":"SL4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":130.358297704,"data":"SL08 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":130.358365549,"data":"SL08 item 1/100  29s\n"}
+,{"stream_name":"stdout","time":145.082679977,"data":"SL4 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":145.082714986,"data":"SL4 item 1/100  34s\n"}
+,{"stream_name":"stdout","time":150.479665299,"data":"SL08 item 2/100  49s\n"}
+,{"stream_name":"stdout","time":170.374361828,"data":"SL08 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":177.326617736,"data":"SL4 item 2/100  66s\n"}
+,{"stream_name":"stdout","time":210.152604456,"data":"SL4 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":291.608719654,"data":"SL08 item 10/100  190s\n"}
+,{"stream_name":"stdout","time":410.956394971,"data":"SL4 item 10/100  299s\n"}
+,{"stream_name":"stdout","time":463.918590038,"data":"SL08 item 20/100  362s\n"}
+,{"stream_name":"stdout","time":639.363843358,"data":"SL08 item 30/100  538s\n"}
+,{"stream_name":"stdout","time":704.053680294,"data":"SL4 item 20/100  593s\n"}
+,{"stream_name":"stdout","time":809.056093332,"data":"SL08 item 40/100  707s\n"}
+,{"stream_name":"stdout","time":977.938325641,"data":"SL08 item 50/100  876s\n"}
+,{"stream_name":"stdout","time":988.246265769,"data":"SL4 item 30/100  877s\n"}
+,{"stream_name":"stdout","time":1147.534241122,"data":"SL08 item 60/100  1046s\n"}
+,{"stream_name":"stdout","time":1270.692513713,"data":"SL4 item 40/100  1159s\n"}
+,{"stream_name":"stdout","time":1317.723707143,"data":"SL08 item 70/100  1216s\n"}
+,{"stream_name":"stdout","time":1487.24903169,"data":"SL08 item 80/100  1385s\n"}
+,{"stream_name":"stdout","time":1552.470906001,"data":"SL4 item 50/100  1441s\n"}
+,{"stream_name":"stdout","time":1656.60771514,"data":"SL08 item 90/100  1555s\n"}
+,{"stream_name":"stdout","time":1826.360274345,"data":"SL08 item 100/100  1725s\n"}
+,{"stream_name":"stdout","time":1826.44363005,"data":"SL08 done /kaggle/working/out/SL08\n"}
+,{"stream_name":"stdout","time":1831.046960795,"data":"EXIT SL08 0\n"}
+,{"stream_name":"stdout","time":1835.83263743,"data":"SL4 item 60/100  1724s\n"}
+,{"stream_name":"stdout","time":1839.657720042,"data":"SR08 \n"}
+,{"stream_name":"stdout","time":1840.3908933,"data":"SR08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":1840.489422411,"data":"SR08 Loading weights:   0%|          | 1/473 [00:00\u003c05:46,  1.36it/s]\n"}
+,{"stream_name":"stdout","time":1840.630917203,"data":"SR08 Loading weights:  66%|██████▌   | 313/473 [00:00\u003c00:00, 509.75it/s]\n"}
+,{"stream_name":"stdout","time":1840.631404118,"data":"SR08 Loading weights: 100%|██████████| 473/473 [00:00\u003c00:00, 485.17it/s]\n"}
+,{"stream_name":"stdout","time":1842.808859673,"data":"SR08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":1842.834763631,"data":"SR08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":1869.543221432,"data":"SR08 identities {'I_path': 0.0}\n"}
+,{"stream_name":"stdout","time":1869.543254537,"data":"SR08 item 1/200  28s\n"}
+,{"stream_name":"stdout","time":1896.038315843,"data":"SR08 item 2/200  54s\n"}
+,{"stream_name":"stdout","time":1922.932461657,"data":"SR08 identities {'I_path': 0.0}\n"}
+,{"stream_name":"stdout","time":2103.430028011,"data":"SR08 item 10/200  261s\n"}
+,{"stream_name":"stdout","time":2119.321670515,"data":"SL4 item 70/100  2008s\n"}
+,{"stream_name":"stdout","time":2360.51484905,"data":"SR08 item 20/200  519s\n"}
+,{"stream_name":"stdout","time":2401.477147947,"data":"SL4 item 80/100  2290s\n"}
+,{"stream_name":"stdout","time":2617.437205538,"data":"SR08 item 30/200  775s\n"}
+,{"stream_name":"stdout","time":2684.38760305,"data":"SL4 item 90/100  2573s\n"}
+,{"stream_name":"stdout","time":2871.520830537,"data":"SR08 item 40/200  1030s\n"}
+,{"stream_name":"stdout","time":2967.4264669,"data":"SL4 item 100/100  2856s\n"}
+,{"stream_name":"stdout","time":2967.707422515,"data":"SL4 done /kaggle/working/out/SL4\n"}
+,{"stream_name":"stdout","time":2969.110116999,"data":"EXIT SL4 0\n"}
+,{"stream_name":"stdout","time":2976.994288073,"data":"SF4 \n"}
+,{"stream_name":"stdout","time":2979.086679742,"data":"SF4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":2979.224111398,"data":"SF4 Loading weights:   0%|          | 1/723 [00:02\u003c25:10,  2.09s/it]\n"}
+,{"stream_name":"stdout","time":2979.972008494,"data":"SF4 Loading weights:  28%|██▊       | 199/723 [00:02\u003c00:04, 124.23it/s]\n"}
+,{"stream_name":"stdout","time":2980.423837218,"data":"SF4 Loading weights:  40%|███▉      | 286/723 [00:02\u003c00:03, 120.90it/s]\n"}
+,{"stream_name":"stdout","time":2980.792825442,"data":"SF4 Loading weights:  47%|████▋     | 339/723 [00:03\u003c00:03, 120.10it/s]\n"}
+,{"stream_name":"stdout","time":2981.055098066,"data":"SF4 Loading weights:  52%|█████▏    | 376/723 [00:03\u003c00:03, 115.41it/s]\n"}
+,{"stream_name":"stdout","time":2981.272095672,"data":"SF4 Loading weights:  56%|█████▌    | 403/723 [00:04\u003c00:02, 113.04it/s]\n"}
+,{"stream_name":"stdout","time":2981.37846012,"data":"SF4 Loading weights:  59%|█████▉    | 425/723 [00:04\u003c00:02, 110.97it/s]\n"}
+,{"stream_name":"stdout","time":2981.4829648,"data":"SF4 Loading weights:  70%|██████▉   | 504/723 [00:04\u003c00:01, 182.65it/s]\n"}
+,{"stream_name":"stdout","time":2981.582394908,"data":"SF4 Loading weights:  82%|████████▏ | 590/723 [00:04\u003c00:00, 270.90it/s]\n"}
+,{"stream_name":"stdout","time":2981.683506195,"data":"SF4 Loading weights:  92%|█████████▏| 666/723 [00:04\u003c00:00, 348.32it/s]\n"}
+,{"stream_name":"stdout","time":2981.683551468,"data":"SF4 Loading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 154.18it/s]\n"}
+,{"stream_name":"stdout","time":2985.666819834,"data":"SF4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":2985.698892969,"data":"SF4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":3004.079170704,"data":"SF4 identities {}\n"}
+,{"stream_name":"stdout","time":3004.079200822,"data":"SF4 item 1/100  19s\n"}
+,{"stream_name":"stdout","time":3022.441277335,"data":"SF4 item 2/100  38s\n"}
+,{"stream_name":"stdout","time":3041.156103851,"data":"SF4 identities {}\n"}
+,{"stream_name":"stdout","time":3134.244094169,"data":"SR08 item 50/200  1292s\n"}
+,{"stream_name":"stdout","time":3171.452119378,"data":"SF4 item 10/100  187s\n"}
+,{"stream_name":"stdout","time":3357.399920235,"data":"SF4 item 20/100  373s\n"}
+,{"stream_name":"stdout","time":3390.73652748,"data":"SR08 item 60/200  1549s\n"}
+,{"stream_name":"stdout","time":3544.03408832,"data":"SF4 item 30/100  559s\n"}
+,{"stream_name":"stdout","time":3648.42647085,"data":"SR08 item 70/200  1806s\n"}
+,{"stream_name":"stdout","time":3730.096252239,"data":"SF4 item 40/100  745s\n"}
+,{"stream_name":"stdout","time":3902.877606241,"data":"SR08 item 80/200  2061s\n"}
+,{"stream_name":"stdout","time":3916.673407992,"data":"SF4 item 50/100  932s\n"}
+,{"stream_name":"stdout","time":4101.787197172,"data":"SF4 item 60/100  1117s\n"}
+,{"stream_name":"stdout","time":4157.268564758,"data":"SR08 item 90/200  2315s\n"}
+,{"stream_name":"stdout","time":4286.489967123,"data":"SF4 item 70/100  1302s\n"}
+,{"stream_name":"stdout","time":4419.602789437,"data":"SR08 item 100/200  2578s\n"}
+,{"stream_name":"stdout","time":4474.71435213,"data":"SF4 item 80/100  1490s\n"}
+,{"stream_name":"stdout","time":4662.267140196,"data":"SF4 item 90/100  1678s\n"}
+,{"stream_name":"stdout","time":4680.609723513,"data":"SR08 item 110/200  2839s\n"}
+,{"stream_name":"stdout","time":4849.61344897,"data":"SF4 item 100/100  1865s\n"}
+,{"stream_name":"stdout","time":4849.660018074,"data":"SF4 done /kaggle/working/out/SF4\n"}
+,{"stream_name":"stdout","time":4851.201265707,"data":"EXIT SF4 0\n"}
+,{"stream_name":"stdout","time":4856.655032795,"data":"SL2 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":4890.0455243,"data":"SL2 \n"}
+,{"stream_name":"stdout","time":4891.97745836,"data":"SL2 Loading weights:   0%|          | 0/617 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":4892.104017302,"data":"SL2 Loading weights:   0%|          | 1/617 [00:01\u003c19:47,  1.93s/it]\n"}
+,{"stream_name":"stdout","time":4892.877056792,"data":"SL2 Loading weights:  33%|███▎      | 206/617 [00:02\u003c00:02, 139.17it/s]\n"}
+,{"stream_name":"stdout","time":4893.439191059,"data":"SL2 Loading weights:  49%|████▊     | 300/617 [00:02\u003c00:02, 131.54it/s]\n"}
+,{"stream_name":"stdout","time":4893.549860005,"data":"SL2 Loading weights:  58%|█████▊    | 357/617 [00:03\u003c00:02, 122.25it/s]\n"}
+,{"stream_name":"stdout","time":4893.667418629,"data":"SL2 Loading weights:  65%|██████▍   | 398/617 [00:03\u003c00:01, 142.01it/s]\n"}
+,{"stream_name":"stdout","time":4893.767966268,"data":"SL2 Loading weights:  72%|███████▏  | 446/617 [00:03\u003c00:00, 171.01it/s]\n"}
+,{"stream_name":"stdout","time":4894.129165567,"data":"SL2 Loading weights:  82%|████████▏ | 504/617 [00:03\u003c00:00, 217.82it/s]\n"}
+,{"stream_name":"stdout","time":4894.368910404,"data":"SL2 Loading weights:  89%|████████▉ | 549/617 [00:04\u003c00:00, 182.95it/s]\n"}
+,{"stream_name":"stdout","time":4894.743350083,"data":"SL2 Loading weights:  95%|█████████▍| 584/617 [00:04\u003c00:00, 173.29it/s]\n"}
+,{"stream_name":"stdout","time":4894.743967326,"data":"SL2 Loading weights:  99%|█████████▉| 613/617 [00:04\u003c00:00, 137.96it/s]\n"}
+,{"stream_name":"stdout","time":4894.74398699,"data":"SL2 Loading weights: 100%|██████████| 617/617 [00:04\u003c00:00, 131.32it/s]\n"}
+,{"stream_name":"stdout","time":4899.07424974,"data":"SL2 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":4899.099057691,"data":"SL2 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":4921.392785458,"data":"SL2 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":4921.392819228,"data":"SL2 item 1/100  23s\n"}
+,{"stream_name":"stdout","time":4943.802703542,"data":"SL2 item 2/100  46s\n"}
+,{"stream_name":"stdout","time":4952.862792827,"data":"SR08 item 120/200  3111s\n"}
+,{"stream_name":"stdout","time":4966.156721894,"data":"SL2 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":5105.695103683,"data":"SL2 item 10/100  208s\n"}
+,{"stream_name":"stdout","time":5219.587502465,"data":"SR08 item 130/200  3378s\n"}
+,{"stream_name":"stdout","time":5306.224222527,"data":"SL2 item 20/100  408s\n"}
+,{"stream_name":"stdout","time":5489.003108677,"data":"SR08 item 140/200  3647s\n"}
+,{"stream_name":"stdout","time":5503.42578322,"data":"SL2 item 30/100  605s\n"}
+,{"stream_name":"stdout","time":5699.966339782,"data":"SL2 item 40/100  802s\n"}
+,{"stream_name":"stdout","time":5753.72995846,"data":"SR08 item 150/200  3912s\n"}
+,{"stream_name":"stdout","time":5894.816191894,"data":"SL2 item 50/100  997s\n"}
+,{"stream_name":"stdout","time":6020.09473803,"data":"SR08 item 160/200  4178s\n"}
+,{"stream_name":"stdout","time":6090.757356423,"data":"SL2 item 60/100  1193s\n"}
+,{"stream_name":"stdout","time":6276.833450412,"data":"SR08 item 170/200  4435s\n"}
+,{"stream_name":"stdout","time":6284.431569377,"data":"SL2 item 70/100  1386s\n"}
+,{"stream_name":"stdout","time":6479.426013172,"data":"SL2 item 80/100  1581s\n"}
+,{"stream_name":"stdout","time":6534.857237971,"data":"SR08 item 180/200  4693s\n"}
+,{"stream_name":"stdout","time":6674.318599696,"data":"SL2 item 90/100  1776s\n"}
+,{"stream_name":"stdout","time":6794.660818657,"data":"SR08 item 190/200  4953s\n"}
+,{"stream_name":"stdout","time":6867.220684481,"data":"SL2 item 100/100  1969s\n"}
+,{"stream_name":"stdout","time":6867.304440069,"data":"SL2 done /kaggle/working/out/SL2\n"}
+,{"stream_name":"stdout","time":6868.688026195,"data":"EXIT SL2 0\n"}
+,{"stream_name":"stdout","time":6876.795859888,"data":"SN4 \n"}
+,{"stream_name":"stdout","time":6878.610799968,"data":"SN4 Loading weights:   0%|          | 0/723 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":6878.749182191,"data":"SN4 Loading weights:   0%|          | 1/723 [00:01\u003c21:52,  1.82s/it]\n"}
+,{"stream_name":"stdout","time":6879.405896396,"data":"SN4 Loading weights:  24%|██▎       | 171/723 [00:01\u003c00:04, 120.81it/s]\n"}
+,{"stream_name":"stdout","time":6879.795035059,"data":"SN4 Loading weights:  34%|███▎      | 243/723 [00:02\u003c00:04, 116.38it/s]\n"}
+,{"stream_name":"stdout","time":6880.149395887,"data":"SN4 Loading weights:  40%|███▉      | 287/723 [00:03\u003c00:03, 115.52it/s]\n"}
+,{"stream_name":"stdout","time":6880.281679429,"data":"SN4 Loading weights:  44%|████▍     | 318/723 [00:03\u003c00:03, 108.58it/s]\n"}
+,{"stream_name":"stdout","time":6880.575964654,"data":"SN4 Loading weights:  47%|████▋     | 341/723 [00:03\u003c00:03, 116.22it/s]\n"}
+,{"stream_name":"stdout","time":6880.682221388,"data":"SN4 Loading weights:  50%|█████     | 363/723 [00:03\u003c00:03, 105.01it/s]\n"}
+,{"stream_name":"stdout","time":6880.938274862,"data":"SN4 Loading weights:  53%|█████▎    | 380/723 [00:03\u003c00:03, 111.70it/s]\n"}
+,{"stream_name":"stdout","time":6881.082687729,"data":"SN4 Loading weights:  55%|█████▍    | 397/723 [00:04\u003c00:03, 98.39it/s] \n"}
+,{"stream_name":"stdout","time":6881.206339537,"data":"SN4 Loading weights:  57%|█████▋    | 411/723 [00:04\u003c00:03, 98.00it/s]\n"}
+,{"stream_name":"stdout","time":6881.307085732,"data":"SN4 Loading weights:  59%|█████▊    | 424/723 [00:04\u003c00:03, 99.36it/s]\n"}
+,{"stream_name":"stdout","time":6881.407171967,"data":"SN4 Loading weights:  68%|██████▊   | 494/723 [00:04\u003c00:01, 207.47it/s]\n"}
+,{"stream_name":"stdout","time":6881.515161486,"data":"SN4 Loading weights:  78%|███████▊  | 566/723 [00:04\u003c00:00, 312.40it/s]\n"}
+,{"stream_name":"stdout","time":6881.624057576,"data":"SN4 Loading weights:  91%|█████████ | 658/723 [00:04\u003c00:00, 441.88it/s]\n"}
+,{"stream_name":"stdout","time":6881.624698945,"data":"SN4 Loading weights:  99%|█████████▉| 716/723 [00:04\u003c00:00, 465.16it/s]\n"}
+,{"stream_name":"stdout","time":6881.624718318,"data":"SN4 Loading weights: 100%|██████████| 723/723 [00:04\u003c00:00, 149.57it/s]\n"}
+,{"stream_name":"stdout","time":6957.307281947,"data":"SN4 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":6957.34093672,"data":"SN4 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":6978.765135062,"data":"SN4 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":6978.765165638,"data":"SN4 item 1/200  94s\n"}
+,{"stream_name":"stdout","time":6999.351462801,"data":"SN4 item 2/200  115s\n"}
+,{"stream_name":"stdout","time":7020.612109737,"data":"SN4 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":7064.381899621,"data":"SR08 item 200/200  5222s\n"}
+,{"stream_name":"stdout","time":7064.866018436,"data":"SR08 done /kaggle/working/out/SR08\n"}
+,{"stream_name":"stdout","time":7066.317144475,"data":"EXIT SR08 0\n"}
+,{"stream_name":"stdout","time":7073.850819501,"data":"SF08 \n"}
+,{"stream_name":"stdout","time":7074.527490286,"data":"SF08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":7074.639575154,"data":"SF08 Loading weights:   0%|          | 1/473 [00:00\u003c05:20,  1.47it/s]\n"}
+,{"stream_name":"stdout","time":7074.815495193,"data":"SF08 Loading weights:  61%|██████    | 287/473 [00:00\u003c00:00, 488.46it/s]\n"}
+,{"stream_name":"stdout","time":7074.850331315,"data":"SF08 Loading weights:  93%|█████████▎| 438/473 [00:00\u003c00:00, 598.87it/s]\n"}
+,{"stream_name":"stdout","time":7074.850352131,"data":"SF08 Loading weights: 100%|██████████| 473/473 [00:01\u003c00:00, 472.08it/s]\n"}
+,{"stream_name":"stdout","time":7077.035662851,"data":"SF08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":7077.060310625,"data":"SF08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":7089.754166655,"data":"SF08 identities {}\n"}
+,{"stream_name":"stdout","time":7089.754192885,"data":"SF08 item 1/100  14s\n"}
+,{"stream_name":"stdout","time":7102.49313868,"data":"SF08 item 2/100  26s\n"}
+,{"stream_name":"stdout","time":7114.915876024,"data":"SF08 identities {}\n"}
+,{"stream_name":"stdout","time":7136.566885773,"data":"SN4 item 10/200  252s\n"}
+,{"stream_name":"stdout","time":7204.092065899,"data":"SF08 item 10/100  128s\n"}
+,{"stream_name":"stdout","time":7300.103746277,"data":"SN4 item 20/200  415s\n"}
+,{"stream_name":"stdout","time":7331.811560232,"data":"SF08 item 20/100  256s\n"}
+,{"stream_name":"stdout","time":7459.291921373,"data":"SF08 item 30/100  383s\n"}
+,{"stream_name":"stdout","time":7465.31717404,"data":"SN4 item 30/200  581s\n"}
+,{"stream_name":"stdout","time":7586.412717184,"data":"SF08 item 40/100  510s\n"}
+,{"stream_name":"stdout","time":7629.837931578,"data":"SN4 item 40/200  745s\n"}
+,{"stream_name":"stdout","time":7713.57945026,"data":"SF08 item 50/100  637s\n"}
+,{"stream_name":"stdout","time":7795.469735576,"data":"SN4 item 50/200  911s\n"}
+,{"stream_name":"stdout","time":7840.208428277,"data":"SF08 item 60/100  764s\n"}
+,{"stream_name":"stdout","time":7960.949697852,"data":"SN4 item 60/200  1076s\n"}
+,{"stream_name":"stdout","time":7968.223997251,"data":"SF08 item 70/100  892s\n"}
+,{"stream_name":"stdout","time":8094.641180576,"data":"SF08 item 80/100  1018s\n"}
+,{"stream_name":"stdout","time":8126.198681206,"data":"SN4 item 70/200  1241s\n"}
+,{"stream_name":"stdout","time":8220.56475852,"data":"SF08 item 90/100  1144s\n"}
+,{"stream_name":"stdout","time":8292.299522624,"data":"SN4 item 80/200  1408s\n"}
+,{"stream_name":"stdout","time":8348.34659352,"data":"SF08 item 100/100  1272s\n"}
+,{"stream_name":"stdout","time":8348.398515014,"data":"SF08 done /kaggle/working/out/SF08\n"}
+,{"stream_name":"stdout","time":8349.8022523,"data":"EXIT SF08 0\n"}
+,{"stream_name":"stdout","time":8357.328830764,"data":"SN08 \n"}
+,{"stream_name":"stdout","time":8358.462447958,"data":"SN08 Loading weights:   0%|          | 0/473 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":8358.51365505,"data":"SN08 Loading weights:   0%|          | 1/473 [00:01\u003c08:56,  1.14s/it]\n"}
+,{"stream_name":"stdout","time":8358.513683855,"data":"SN08 Loading weights: 100%|██████████| 473/473 [00:01\u003c00:00, 398.14it/s]\n"}
+,{"stream_name":"stdout","time":8361.905786543,"data":"SN08 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":8361.931032074,"data":"SN08 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":8375.470622261,"data":"SN08 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":8375.470664351,"data":"SN08 item 1/200  16s\n"}
+,{"stream_name":"stdout","time":8388.822746813,"data":"SN08 item 2/200  29s\n"}
+,{"stream_name":"stdout","time":8402.700390603,"data":"SN08 identities {'I_first_block': 0.0, 'I_all_usual': 0.0, 'I_all_rw': 0.0, 'I_two_steps': 0.0}\n"}
+,{"stream_name":"stdout","time":8459.949661474,"data":"SN4 item 90/200  1575s\n"}
+,{"stream_name":"stdout","time":8478.066019219,"data":"SN08 item 10/200  118s\n"}
+,{"stream_name":"stdout","time":8585.301253018,"data":"SN08 item 20/200  225s\n"}
+,{"stream_name":"stdout","time":8626.028312113,"data":"SN4 item 100/200  1741s\n"}
+,{"stream_name":"stdout","time":8694.177614163,"data":"SN08 item 30/200  334s\n"}
+,{"stream_name":"stdout","time":8791.46175527,"data":"SN4 item 110/200  1907s\n"}
+,{"stream_name":"stdout","time":8801.542339117,"data":"SN08 item 40/200  442s\n"}
+,{"stream_name":"stdout","time":8910.767956819,"data":"SN08 item 50/200  551s\n"}
+,{"stream_name":"stdout","time":8956.606172718,"data":"SN4 item 120/200  2072s\n"}
+,{"stream_name":"stdout","time":9019.828650127,"data":"SN08 item 60/200  660s\n"}
+,{"stream_name":"stdout","time":9121.999426986,"data":"SN4 item 130/200  2237s\n"}
+,{"stream_name":"stdout","time":9127.579775656,"data":"SN08 item 70/200  768s\n"}
+,{"stream_name":"stdout","time":9236.495574971,"data":"SN08 item 80/200  877s\n"}
+,{"stream_name":"stdout","time":9289.795785005,"data":"SN4 item 140/200  2405s\n"}
+,{"stream_name":"stdout","time":9344.048617964,"data":"SN08 item 90/200  984s\n"}
+,{"stream_name":"stdout","time":9452.043348741,"data":"SN08 item 100/200  1092s\n"}
+,{"stream_name":"stdout","time":9456.206101189,"data":"SN4 item 150/200  2572s\n"}
+,{"stream_name":"stdout","time":9559.737827762,"data":"SN08 item 110/200  1200s\n"}
+,{"stream_name":"stdout","time":9622.52168656,"data":"SN4 item 160/200  2738s\n"}
+,{"stream_name":"stdout","time":9667.402714667,"data":"SN08 item 120/200  1308s\n"}
+,{"stream_name":"stdout","time":9775.072481481,"data":"SN08 item 130/200  1415s\n"}
+,{"stream_name":"stdout","time":9787.839026246,"data":"SN4 item 170/200  2903s\n"}
+,{"stream_name":"stdout","time":9882.729836028,"data":"SN08 item 140/200  1523s\n"}
+,{"stream_name":"stdout","time":9952.255398994,"data":"SN4 item 180/200  3068s\n"}
+,{"stream_name":"stdout","time":9987.981584685,"data":"SN08 item 150/200  1628s\n"}
+,{"stream_name":"stdout","time":10095.040928639,"data":"SN08 item 160/200  1735s\n"}
+,{"stream_name":"stdout","time":10115.470179534,"data":"SN4 item 190/200  3231s\n"}
+,{"stream_name":"stdout","time":10200.124821204,"data":"SN08 item 170/200  1840s\n"}
+,{"stream_name":"stdout","time":10278.947346812,"data":"SN4 item 200/200  3394s\n"}
+,{"stream_name":"stdout","time":10279.251617118,"data":"SN4 done /kaggle/working/out/SN4\n"}
+,{"stream_name":"stdout","time":10280.870002878,"data":"EXIT SN4 0\n"}
+,{"stream_name":"stdout","time":10288.554657067,"data":"R2 \n"}
+,{"stream_name":"stdout","time":10293.038413066,"data":"R2 Loading weights:   0%|          | 0/617 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":10293.072095958,"data":"R2 Loading weights:   0%|          | 1/617 [00:04\u003c46:02,  4.48s/it]\n"}
+,{"stream_name":"stdout","time":10293.072120368,"data":"R2 Loading weights: 100%|██████████| 617/617 [00:04\u003c00:00, 136.45it/s]\n"}
+,{"stream_name":"stdout","time":10297.075332033,"data":"R2 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":10297.09975937,"data":"R2 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.\n"}
+,{"stream_name":"stdout","time":10308.319296839,"data":"SN08 item 180/200  1949s\n"}
+,{"stream_name":"stdout","time":10328.925250174,"data":"R2 identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}\n"}
+,{"stream_name":"stdout","time":10328.925290528,"data":"R2 scene 1/100  33s\n"}
+,{"stream_name":"stdout","time":10360.866707991,"data":"R2 scene 2/100  65s\n"}
+,{"stream_name":"stdout","time":10392.88927789,"data":"R2 scene 3/100  97s\n"}
+,{"stream_name":"stdout","time":10416.503466974,"data":"SN08 item 190/200  2057s\n"}
+,{"stream_name":"stdout","time":10424.668597512,"data":"R2 scene 4/100  129s\n"}
+,{"stream_name":"stdout","time":10456.547213077,"data":"R2 scene 5/100  160s\n"}
+,{"stream_name":"stdout","time":10488.510294503,"data":"R2 scene 6/100  192s\n"}
+,{"stream_name":"stdout","time":10520.37724107,"data":"R2 scene 7/100  224s\n"}
+,{"stream_name":"stdout","time":10523.714831555,"data":"SN08 item 200/200  2164s\n"}
+,{"stream_name":"stdout","time":10523.804714103,"data":"SN08 done /kaggle/working/out/SN08\n"}
+,{"stream_name":"stdout","time":10525.340374984,"data":"EXIT SN08 0\n"}
+,{"stream_name":"stdout","time":10552.20299152,"data":"R2 scene 8/100  256s\n"}
+,{"stream_name":"stdout","time":10583.938110175,"data":"R2 scene 9/100  288s\n"}
+,{"stream_name":"stdout","time":10615.708215502,"data":"R2 scene 10/100  320s\n"}
+,{"stream_name":"stdout","time":10647.510622686,"data":"R2 scene 11/100  351s\n"}
+,{"stream_name":"stdout","time":10679.260251892,"data":"R2 scene 12/100  383s\n"}
+,{"stream_name":"stdout","time":10711.098587658,"data":"R2 scene 13/100  415s\n"}
+,{"stream_name":"stdout","time":10742.951115073,"data":"R2 scene 14/100  447s\n"}
+,{"stream_name":"stdout","time":10774.814887345,"data":"R2 scene 15/100  479s\n"}
+,{"stream_name":"stdout","time":10806.691187265,"data":"R2 scene 16/100  511s\n"}
+,{"stream_name":"stdout","time":10838.319806774,"data":"R2 scene 17/100  542s\n"}
+,{"stream_name":"stdout","time":10869.9731006,"data":"R2 scene 18/100  574s\n"}
+,{"stream_name":"stdout","time":10901.618356779,"data":"R2 scene 19/100  605s\n"}
+,{"stream_name":"stdout","time":10933.326181186,"data":"R2 scene 20/100  637s\n"}
+,{"stream_name":"stdout","time":10965.181798041,"data":"R2 scene 21/100  669s\n"}
+,{"stream_name":"stdout","time":10996.999489625,"data":"R2 scene 22/100  701s\n"}
+,{"stream_name":"stdout","time":11028.688210226,"data":"R2 scene 23/100  733s\n"}
+,{"stream_name":"stdout","time":11060.235701734,"data":"R2 scene 24/100  764s\n"}
+,{"stream_name":"stdout","time":11091.806727902,"data":"R2 scene 25/100  796s\n"}
+,{"stream_name":"stdout","time":11123.574121708,"data":"R2 scene 26/100  827s\n"}
+,{"stream_name":"stdout","time":11155.108944498,"data":"R2 scene 27/100  859s\n"}
+,{"stream_name":"stdout","time":11186.604101137,"data":"R2 scene 28/100  890s\n"}
+,{"stream_name":"stdout","time":11218.179111581,"data":"R2 scene 29/100  922s\n"}
+,{"stream_name":"stdout","time":11249.734829718,"data":"R2 scene 30/100  954s\n"}
+,{"stream_name":"stdout","time":11281.274297514,"data":"R2 scene 31/100  985s\n"}
+,{"stream_name":"stdout","time":11312.926635177,"data":"R2 scene 32/100  1017s\n"}
+,{"stream_name":"stdout","time":11344.598806275,"data":"R2 scene 33/100  1048s\n"}
+,{"stream_name":"stdout","time":11376.138881918,"data":"R2 scene 34/100  1080s\n"}
+,{"stream_name":"stdout","time":11407.711192023,"data":"R2 scene 35/100  1112s\n"}
+,{"stream_name":"stdout","time":11439.352580244,"data":"R2 scene 36/100  1143s\n"}
+,{"stream_name":"stdout","time":11470.920292723,"data":"R2 scene 37/100  1175s\n"}
+,{"stream_name":"stdout","time":11502.453203704,"data":"R2 scene 38/100  1206s\n"}
+,{"stream_name":"stdout","time":11533.959072384,"data":"R2 scene 39/100  1238s\n"}
+,{"stream_name":"stdout","time":11565.572789566,"data":"R2 scene 40/100  1269s\n"}
+,{"stream_name":"stdout","time":11597.122025967,"data":"R2 scene 41/100  1301s\n"}
+,{"stream_name":"stdout","time":11628.707168258,"data":"R2 scene 42/100  1333s\n"}
+,{"stream_name":"stdout","time":11660.274418233,"data":"R2 scene 43/100  1364s\n"}
+,{"stream_name":"stdout","time":11691.88812303,"data":"R2 scene 44/100  1396s\n"}
+,{"stream_name":"stdout","time":11723.600787268,"data":"R2 scene 45/100  1427s\n"}
+,{"stream_name":"stdout","time":11755.181246257,"data":"R2 scene 46/100  1459s\n"}
+,{"stream_name":"stdout","time":11787.484112837,"data":"R2 scene 47/100  1491s\n"}
+,{"stream_name":"stdout","time":11820.139345409,"data":"R2 scene 48/100  1524s\n"}
+,{"stream_name":"stdout","time":11852.229072268,"data":"R2 scene 49/100  1556s\n"}
+,{"stream_name":"stdout","time":11884.693186695,"data":"R2 scene 50/100  1589s\n"}
+,{"stream_name":"stdout","time":11916.779765856,"data":"R2 scene 51/100  1621s\n"}
+,{"stream_name":"stdout","time":11948.893603924,"data":"R2 scene 52/100  1653s\n"}
+,{"stream_name":"stdout","time":11981.264236316,"data":"R2 scene 53/100  1685s\n"}
+,{"stream_name":"stdout","time":12013.97236018,"data":"R2 scene 54/100  1718s\n"}
+,{"stream_name":"stdout","time":12046.775921308,"data":"R2 scene 55/100  1751s\n"}
+,{"stream_name":"stdout","time":12079.507379658,"data":"R2 scene 56/100  1783s\n"}
+,{"stream_name":"stdout","time":12111.842732724,"data":"R2 scene 57/100  1816s\n"}
+,{"stream_name":"stdout","time":12144.105074681,"data":"R2 scene 58/100  1848s\n"}
+,{"stream_name":"stdout","time":12176.546378214,"data":"R2 scene 59/100  1880s\n"}
+,{"stream_name":"stdout","time":12209.463700464,"data":"R2 scene 60/100  1913s\n"}
+,{"stream_name":"stdout","time":12242.261941529,"data":"R2 scene 61/100  1946s\n"}
+,{"stream_name":"stdout","time":12274.843505534,"data":"R2 scene 62/100  1979s\n"}
+,{"stream_name":"stdout","time":12307.244626852,"data":"R2 scene 63/100  2011s\n"}
+,{"stream_name":"stdout","time":12339.604485845,"data":"R2 scene 64/100  2043s\n"}
+,{"stream_name":"stdout","time":12371.725826687,"data":"R2 scene 65/100  2076s\n"}
+,{"stream_name":"stdout","time":12403.775927054,"data":"R2 scene 66/100  2108s\n"}
+,{"stream_name":"stdout","time":12435.934346298,"data":"R2 scene 67/100  2140s\n"}
+,{"stream_name":"stdout","time":12468.229408847,"data":"R2 scene 68/100  2172s\n"}
+,{"stream_name":"stdout","time":12500.650551489,"data":"R2 scene 69/100  2205s\n"}
+,{"stream_name":"stdout","time":12532.86447309,"data":"R2 scene 70/100  2237s\n"}
+,{"stream_name":"stdout","time":12565.374805574,"data":"R2 scene 71/100  2269s\n"}
+,{"stream_name":"stdout","time":12597.900056974,"data":"R2 scene 72/100  2302s\n"}
+,{"stream_name":"stdout","time":12630.389307552,"data":"R2 scene 73/100  2334s\n"}
+,{"stream_name":"stdout","time":12662.989904042,"data":"R2 scene 74/100  2367s\n"}
+,{"stream_name":"stdout","time":12695.386920663,"data":"R2 scene 75/100  2399s\n"}
+,{"stream_name":"stdout","time":12727.966672264,"data":"R2 scene 76/100  2432s\n"}
+,{"stream_name":"stdout","time":12760.117998672,"data":"R2 scene 77/100  2464s\n"}
+,{"stream_name":"stdout","time":12792.331410058,"data":"R2 scene 78/100  2496s\n"}
+,{"stream_name":"stdout","time":12824.603470174,"data":"R2 scene 79/100  2528s\n"}
+,{"stream_name":"stdout","time":12856.683798814,"data":"R2 scene 80/100  2561s\n"}
+,{"stream_name":"stdout","time":12889.177437777,"data":"R2 scene 81/100  2593s\n"}
+,{"stream_name":"stdout","time":12921.162468539,"data":"R2 scene 82/100  2625s\n"}
+,{"stream_name":"stdout","time":12953.243895003,"data":"R2 scene 83/100  2657s\n"}
+,{"stream_name":"stdout","time":12985.449854402,"data":"R2 scene 84/100  2689s\n"}
+,{"stream_name":"stdout","time":13017.632330628,"data":"R2 scene 85/100  2721s\n"}
+,{"stream_name":"stdout","time":13049.809486429,"data":"R2 scene 86/100  2754s\n"}
+,{"stream_name":"stdout","time":13082.18724257,"data":"R2 scene 87/100  2786s\n"}
+,{"stream_name":"stdout","time":13114.721204442,"data":"R2 scene 88/100  2819s\n"}
+,{"stream_name":"stdout","time":13146.872340076,"data":"R2 scene 89/100  2851s\n"}
+,{"stream_name":"stdout","time":13179.145088887,"data":"R2 scene 90/100  2883s\n"}
+,{"stream_name":"stdout","time":13211.3164094,"data":"R2 scene 91/100  2915s\n"}
+,{"stream_name":"stdout","time":13243.80772696,"data":"R2 scene 92/100  2948s\n"}
+,{"stream_name":"stdout","time":13275.820959556,"data":"R2 scene 93/100  2980s\n"}
+,{"stream_name":"stdout","time":13307.796301162,"data":"R2 scene 94/100  3012s\n"}
+,{"stream_name":"stdout","time":13339.841190869,"data":"R2 scene 95/100  3044s\n"}
+,{"stream_name":"stdout","time":13372.116289387,"data":"R2 scene 96/100  3076s\n"}
+,{"stream_name":"stdout","time":13404.22752164,"data":"R2 scene 97/100  3108s\n"}
+,{"stream_name":"stdout","time":13436.278814761,"data":"R2 scene 98/100  3140s\n"}
+,{"stream_name":"stdout","time":13468.217431439,"data":"R2 scene 99/100  3172s\n"}
+,{"stream_name":"stdout","time":13500.586354706,"data":"R2 scene 100/100  3204s\n"}
+,{"stream_name":"stdout","time":13500.719900506,"data":"R2 done /kaggle/working/out/R2\n"}
+,{"stream_name":"stdout","time":13502.240569,"data":"EXIT R2 0\n"}
+,{"stream_name":"stdout","time":13502.240918578,"data":"CODES {'SL08': 0, 'SL4': 0, 'SF4': 0, 'SL2': 0, 'SR08': 0, 'SF08': 0, 'SN4': 0, 'SN08': 0, 'R2': 0}\n"}
+,{"stream_name":"stderr","time":13504.508968469,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13504.509001736,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13504.755463612,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13504.755501794,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13505.702390942,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13506.669380817,"data":"[NbConvertApp] Writing 417842 bytes to __results__.html\n"}
+]

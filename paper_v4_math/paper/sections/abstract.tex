@@ -1,0 +1,9 @@
+Hybrid vision-language models such as Qwen3.5 combine a few softmax-attention layers with many recurrent layers, so a second image is processed from the memory the first one left.
+We ask which routes can carry image order and which tensors hand it to the question.
+We model a hybrid decoder as a wiring and prove in Lean~4 that closing four channels makes it blind to image order for every choice of weights.
+The exact null holds in Qwen3.5 at two sizes on 100 test scenes.
+A factorial over the 16 channel sets shows that order needs the inherited state and not the positions, and needs attention between the images only at 4B.
+The interaction of the inherited state with the question's state dominates the logit contrast but is not specific to order at 0.8B and 2B, and which channel dominates depends on the metric.
+The second image's attention key-value entries alone restore the first-image contrast at three sizes (1.13, 1.20 and 0.83 of its usual value) and on real photos, but return only 38 to 80\% of the sensitivity to the words \emph{first} and \emph{last}.
+A criterion and a certificate say when, to first order, an edit can remove the harm of an earlier image and keep the separation of look-alike images.
+None of the whole-layer resets we tested is a repair, whereas a fitted head-level edit is, at 0.8B on 200 fresh scenes, though a partial one.

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]},
+  box/.style={draw, rounded corners=1.5pt, minimum height=5.5mm, minimum width=15mm, align=center},
+  lab/.style={font=\tiny, inner sep=1pt}]
+% left panel: contrastive encoder
+\node[font=\small\bfseries, anchor=west] at (0,2.55) {Contrastive encoder};
+\node[box, fill=blue!7] (it) at (0.9,1.75) {image tower};
+\node[box, fill=orange!10] (tt) at (0.9,0.85) {text tower};
+\node[box, fill=black!5] (iv) at (3.1,1.75) {one vector};
+\node[box, fill=black!5] (tv) at (3.1,0.85) {one vector};
+\draw[->] (it) -- (iv); \draw[->] (tt) -- (tv);
+\draw[<->, thick, red!70!black] (iv.east) -- ++(0.35,0) |- (tv.east);
+\node[lab, text=red!70!black, anchor=west, align=left] at (4.25,1.3) {cosine misses\\[-1pt]the assignment};
+\node[box, fill=blue!7, minimum width=21mm] (pg) at (1.4,-0.35) {patches};
+\node[box, fill=orange!10, minimum width=13mm] (cw) at (3.9,-0.05) {colour};
+\node[box, fill=orange!10, minimum width=13mm] (nw) at (3.9,-0.7) {shape};
+\draw[->, thick, teal!60!black] (cw.west) -- ++(-0.3,0) |- ([yshift=1.2mm]pg.east);
+\draw[->, thick, teal!60!black] (nw.west) -- ++(-0.3,0) |- ([yshift=-1.2mm]pg.east);
+\node[lab, text=teal!60!black, anchor=north] at (2.6,-1.2) {same patch for both words};
+% right panel: hybrid model
+\node[font=\small\bfseries, anchor=west] at (7.2,2.75) {Hybrid model};
+\node[box, fill=black!5] (a) at (8.3,1.55) {earlier image};
+\node[box, fill=blue!7] (b) at (11.7,1.55) {later image};
+\node[box, fill=orange!10] (q) at (14.5,1.55) {question};
+\draw[->, thick, red!70!black] (a) -- node[above=1pt, lab, text=red!70!black] {\dstate} (b);
+\draw[->, thick, red!70!black] (b) -- (q);
+\draw[->, dashed, red!70!black] ([xshift=-2mm]a.north) -- ++(0,0.5) -| node[above, lab, pos=0.25, text=red!70!black] {rewind} ([xshift=-2mm]b.north);
+\draw[->, blue!60!black] (a.south) -- ++(0,-0.4) -| node[below, lab, pos=0.25, text=blue!60!black] {attention} (b.south);
+\node[lab, text=black!70, anchor=north west, align=left] at (7.2,0.35) {what an image inherits from the memory\\[-1pt]decides whether it can be told apart from\\[-1pt]a look-alike that came before it};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+In a formal model of a hybrid decoder, four channels carry image order, and a decoder with all four closed is exactly blind to it.
+Qwen3.5-0.8B is symmetric in that configuration to float precision, follows the flag hypothesis in six of six state-swap predictions and runs the assumed delta rule.
+What the network chooses is less simple than the hypothesis suggested: at 0.8B the inherited state alone carries little of the contrast, and the interaction of the two recurrent links that dominates the development scenes is not specific to order on held-out scenes.
+At both sizes the key-value entries the second image writes into attention carry the signal for questions about the first image.
+At 0.8B the harm from an earlier image depends on the same layers as the separation of look-alike images, so the whole-layer resets we tested do not separate isolating images from telling them apart, although in one test a fitted head-level edit recovers the harm at a small cost in strict separation.

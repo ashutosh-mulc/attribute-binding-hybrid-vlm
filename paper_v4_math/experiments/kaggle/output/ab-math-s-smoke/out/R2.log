@@ -1,0 +1,28 @@
+
+Loading weights:   0%|          | 0/617 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/617 [00:01<14:20,  1.40s/it]
+Loading weights:  33%|███▎      | 205/617 [00:01<00:02, 182.20it/s]
+Loading weights:  47%|████▋     | 288/617 [00:01<00:01, 189.09it/s]
+Loading weights:  56%|█████▌    | 343/617 [00:02<00:01, 192.49it/s]
+Loading weights:  66%|██████▌   | 408/617 [00:02<00:00, 243.92it/s]
+Loading weights:  76%|███████▌  | 470/617 [00:02<00:00, 294.60it/s]
+Loading weights:  88%|████████▊ | 544/617 [00:02<00:00, 360.86it/s]
+Loading weights:  98%|█████████▊| 604/617 [00:02<00:00, 388.66it/s]
+Loading weights: 100%|██████████| 617/617 [00:02<00:00, 226.79it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}
+scene 1/2  34s
+identities {'I_replay_rel': 0.0, 'I_m1111_usual': 0.0, 'I_m0000_rw': 0.0}
+scene 2/2  67s
+{
+ "identity": {
+  "I_replay_rel": 0.0,
+  "I_m1111_usual": 0.0,
+  "I_m0000_rw": 0.0
+ },
+ "identity_ok": true,
+ "finite": true,
+ "s_per_scene": 33.70796036720276,
+ "n_recurrent_calls": 0
+}
