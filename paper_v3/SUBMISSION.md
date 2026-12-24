@@ -20,6 +20,10 @@ major CL papers, or a doctoral student (or industry researcher with a Masters) w
 verification (for example with 10 or more reviews). The contributor need not be an author. Without one, the paper goes into
 a lottery and may be desk rejected.
 
+Qualification is tied to the submission's track (checked 24 Dec). ICLR, ICML and NeurIPS papers are listed only for the
+Machine learning track, not for Interpretability or Multimodality, so they should not be counted for this paper. The
+contributor must know the submission and confirm that it is of the expected quality.
+
 ## In the paper
 
 - [ ] At most 8 content pages (now about 7.2 with the E021 results).
