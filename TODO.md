@@ -23,6 +23,7 @@ All runs go to the new GPU machine. The steps are in order.
 
 ### 1. Check the new GPU first
 
+- [ ] Set up the machine and the data (first two commands in [CLAUDE.md](CLAUDE.md)). All 7 data files must say ok
 - [ ] Rerun the E007 gate and compare it with the stored summary (command in [project.yaml](project.yaml))
 
 ### 2. Finish the registered runs

@@ -1,0 +1,30 @@
+{
+ "ab-naturalbench-yn/dev": {
+  "items": 100,
+  "content_sha256": "a1a00a6e58fbea331cf52959e074b289738eb7886c00ae4e5a130f0be08eb66b"
+ },
+ "ab-naturalbench-yn/test": {
+  "items": 500,
+  "content_sha256": "73af8c9c8440ce7e4663f1892b4a656c92b2004f31ce8ae991b3e23818e313c0"
+ },
+ "ab-nb-fresh/e020": {
+  "items": 300,
+  "content_sha256": "f485f189ef6da0a1ded6d06c3434c23c2e9c2bf624ea4e2cbfdb074779a58224"
+ },
+ "ab-nb-fresh/e021": {
+  "items": 300,
+  "content_sha256": "976a33f4235a0461a455d6292da7b5282e00d80956f38bf13d1a65ed15f786d3"
+ },
+ "ab-nb-e022/e022": {
+  "items": 250,
+  "content_sha256": "d0900c181095618136bef2bc617a635b46e4bcb5022a50e4c6a8421422a9f37f"
+ },
+ "ab-squad-pairs/squad_gate": {
+  "items": 30,
+  "content_sha256": "b8be3d2fa308874e1795ed69412fb8d4227bbcfa5a70b00e9f813adbde96c850"
+ },
+ "ab-squad-pairs/squad_test": {
+  "items": 300,
+  "content_sha256": "1bfab13cc956f827489d9f957100bb3fa0c3d844a12727568c594525bf26d116"
+ }
+}
