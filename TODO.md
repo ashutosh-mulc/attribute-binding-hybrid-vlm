@@ -26,6 +26,15 @@ All runs go to the new GPU machine. The steps are in order.
 - [ ] Set up the machine and the data (first two commands in [CLAUDE.md](CLAUDE.md)). All 7 data files must say ok
 - [ ] Rerun the E007 gate and compare it with the stored summary (command in [project.yaml](project.yaml))
 
+### Next: where does binding break? (E041 to E046)
+
+Plan: [notes/2026-12-25-binding-stress-plan.md](notes/2026-12-25-binding-stress-plan.md). Not registered yet. After the GPU check:
+
+- [ ] Step 0, re-read the object-count run by shape pair and question form (no GPU)
+- [ ] E041, binding or shape recognition? Decides whether E042, E043, E045 and E046 go ahead
+- [ ] E044, the ladder from concrete to abstract in text (can run in parallel)
+- [ ] E042 shape similarity, E045 make 4B fail, E046 trace the wrong yes, E043 colour similarity
+
 ### 2. Finish the registered runs
 
 - [ ] E018, order swap on test scenes
