@@ -1,9 +1,9 @@
 """Download and rebuild the evaluation data on a new machine, then check it. Data only, no model.
 
-    uv run python scripts/setup_data.py            # download, build, check (about 1.2 GB down, 0.6 GB built)
+    uv run python scripts/setup_data.py            # download, build, check (about 1.2 GB down, 0.9 GB built)
     uv run python scripts/setup_data.py --check    # only compare what is on disk with the manifest
 
-Sources are pinned to a Hugging Face commit and to the sha256 of each file. The four prepared folders come from the
+Sources are pinned to a Hugging Face commit and to the sha256 of each file. The prepared folders come from the
 prep_*.py scripts. The check compares the content of every item (text and decoded pixels) with
 experiments/data_manifest.json, so it does not depend on how a library version compresses PNG or parquet.
 Nothing under data/ is committed. ColorSwap is left out on purpose: it is not approved for use (DECISIONS D23).
@@ -36,9 +36,11 @@ SOURCES = [  # local path, repo, revision, path in the repo, sha256
     ("data/squad/validation.parquet", SQ, SQ_REV, "plain_text/validation-00000-of-00001.parquet",
      "8c6646d36bd5a95061e076788cf3161d11f6f3e7d625dac7a83bbed0a49f69f7"),
 ]
-PREP = ["prep_naturalbench.py", "prep_naturalbench_fresh.py", "prep_naturalbench_e022.py", "prep_squad_pairs.py"]
+PREP = ["prep_naturalbench.py", "prep_naturalbench_fresh.py", "prep_naturalbench_e022.py", "prep_squad_pairs.py",
+        "prep_docci_photos.py"]
 BUILT = ["ab-naturalbench-yn/dev", "ab-naturalbench-yn/test", "ab-nb-fresh/e020", "ab-nb-fresh/e021",
-         "ab-nb-e022/e022", "ab-squad-pairs/squad_gate", "ab-squad-pairs/squad_test"]
+         "ab-nb-e022/e022", "ab-squad-pairs/squad_gate", "ab-squad-pairs/squad_test",
+         "ab-nb-docci/docci_gate", "ab-nb-docci/docci_test"]
 
 
 def sha256(path):

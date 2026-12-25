@@ -64,6 +64,8 @@ models:                  # Hugging Face, Apache 2.0. Revisions read 24 Dec 2026,
   Qwen/Qwen3.5-4B: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
   Qwen/Qwen3.5-0.8B-Base: dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68
   Qwen/Qwen3.5-4B-Base: 1001bb4d826a52d1f399e183466143f4da7b741b
+  Qwen/Qwen3-VL-2B-Instruct: 89644892e4d85e24eaac8bacfd4f463576704203   # E026 control, Apache 2.0
+  Qwen/Qwen3-VL-4B-Instruct: ebb281ec70b05090aa6165b016eac8ec08e71b17   # E026 control, Apache 2.0
 model_revision_note: the scripts load each model's main branch. If main has moved, download the revision above first.
 
 data:                    # nothing under data/ is committed

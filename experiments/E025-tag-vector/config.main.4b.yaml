@@ -1,0 +1,8 @@
+experiment: E025-tag-vector
+tier: main
+requires_gates: [G9, G25]
+model: Qwen/Qwen3.5-4B
+dtype: float16
+scenes: "calibration dev 2000-2099, test 5500-5799"
+entry: code/qwen/g25.py
+args: ["--model", "Qwen/Qwen3.5-4B", "--dtype", "float16", "--split", "test", "--start", "0", "--n", "300", "--calib", "100", "--route-n", "10"]

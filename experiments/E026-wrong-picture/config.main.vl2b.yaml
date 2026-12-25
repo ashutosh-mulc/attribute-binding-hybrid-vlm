@@ -1,0 +1,8 @@
+experiment: E026-wrong-picture
+tier: main
+requires_gates: [G27]
+model: Qwen/Qwen3-VL-2B-Instruct
+dtype: float32
+scenes: "DOCCI groups of NaturalBench, docci_test"
+entry: code/qwen/g26.py
+args: ["--model", "Qwen/Qwen3-VL-2B-Instruct", "--revision", "89644892e4d85e24eaac8bacfd4f463576704203", "--dtype", "float32", "--data", "/kaggle/input", "--split", "test"]

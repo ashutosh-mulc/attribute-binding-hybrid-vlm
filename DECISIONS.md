@@ -273,3 +273,16 @@ Details and tables: paper_v4_math/experiments/README.md. Consequences were fixed
   and loses 11 about the first image, so over the two questions it loses more than it gains. The text now says so. A better
   fix has to protect yes/no accuracy as well.
 - Still open: the math paper is about image order, and a closed form about attribute binding would be new work (D25, notes/).
+
+## 2026-12-26 D29. One problem statement, two registered tests; other new runs paused
+- User: the experiments looked random and progress slow. Then "take the best decision here". The choice below is Claude's.
+- Problem statement in notes/2026-12-26-problem-statement.md. Each new run has to answer one of its questions.
+- Registered, not run: E025 (is the state's effect on the second picture one shared vector) and E026 (does the model answer
+  from the wrong photo in normal reading of 5 photos). E025 decides whether there is a method, E026 whether there is a
+  problem that needs one.
+- Paused until E025 and E026 are read: E022 to E024, E030 to E040 and E041 to E046. Their registrations and notes stay.
+  Kept: the E007 check on the new GPU, and E018.
+- E026 runs Qwen3-VL 2B and 4B as the one attention-only control (approved by the user on 25 Dec, replaces D15 for this).
+- E026 uses only the DOCCI groups of NaturalBench (user, 25 Dec: DOCCI can be used).
+- For the agent on the GPU server, which does not see the chat: serverchecklist.md holds the plan, the evidence, the
+  decision table and the run steps.

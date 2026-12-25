@@ -26,5 +26,13 @@
  "ab-squad-pairs/squad_test": {
   "items": 300,
   "content_sha256": "1bfab13cc956f827489d9f957100bb3fa0c3d844a12727568c594525bf26d116"
+ },
+ "ab-nb-docci/docci_gate": {
+  "items": 20,
+  "content_sha256": "0d98442405bdd4d7093249597f458cc81bce87d71250ba5c9e756b25edd61f65"
+ },
+ "ab-nb-docci/docci_test": {
+  "items": 595,
+  "content_sha256": "dfaaba0d29b62b638a8fa5446c7f1c7ca14affe54d2b0965e1b2cbc82d3c84a5"
  }
 }

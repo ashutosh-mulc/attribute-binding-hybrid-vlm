@@ -1,5 +1,7 @@
 # TODO
 
+**From 26 Dec: follow [serverchecklist.md](serverchecklist.md). E022 to E024, E030 to E040 and E041 to E046 are paused (D29).**
+
 ## Remove ColorSwap from paper_empirical before submission
 
 Left in place for now (24 Dec 2026). Line numbers are as of that date.

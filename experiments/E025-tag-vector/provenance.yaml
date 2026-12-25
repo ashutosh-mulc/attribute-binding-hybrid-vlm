@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E025"
+title: "Is the inherited state's effect on the second picture one shared vector?"
+description: "A mean change to the second picture's attention keys and values, estimated on unrelated dev pairs, added after a reset of the DeltaNet state (Qwen3.5-0.8B float32 and 4B float16, rendered twins, test scenes 5500-5799)."
+repro_lock: null
+repro_lock_reason: "Not run yet."
+planned_vs_executed:
+  - planned: "Gate G25, 0.8B dev: code/qwen/g25.py, rules by scripts/e025_rules.py"
+    executed: false
+    result_file: null
+    metric: "identities, reset cost, q(patch)"
+  - planned: "Test tier, 0.8B and 4B, scenes 5500-5799"
+    executed: false
+    result_file: null
+    metric: "T1 q(tag), T2 q(rand), T3 pairing(swap)"
+negative_results: []
+known_limitations:
+  - "Two same-size pictures, two drawn shapes, one question wording."

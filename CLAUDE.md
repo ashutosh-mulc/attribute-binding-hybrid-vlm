@@ -5,7 +5,10 @@ Two papers for the ACL main track (ARR January 2027, deadline 4 Jan 2027 AoE):
 - `paper_empirical/`: where the Gated DeltaNet layers of Qwen3.5 lose attribute binding, and a fix.
 - `paper_math/`: mathematics of the attribute binding problem, with Lean proofs.
 
-Read first: [README.md](README.md) (status and setup), [TODO.md](TODO.md) (what to do next, in order),
+**Start with [serverchecklist.md](serverchecklist.md)**: the current plan and decision (26 Dec, D29). It is newer than
+`TODO.md`, and the 4 January deadline above was dropped on 25 Dec.
+
+Then: [README.md](README.md) (status and setup), [TODO.md](TODO.md) (what to do next, in order),
 [DECISIONS.md](DECISIONS.md) (why, newest entries last), [paper_math/CLAIMS.md](paper_math/CLAIMS.md) (which paper owns which claim).
 
 ## New machine

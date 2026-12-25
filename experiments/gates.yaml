@@ -289,3 +289,22 @@ gates:
     unlocks:
     - E024 test tier (300 items per size)
     status: pending
+  G25:
+    title: Tag vector - identities hold, the reset costs pairing and copying the second picture's attention entries
+      restores it (dev)
+    experiment: E025-tag-vector
+    unlocks:
+    - E025 test tier (0.8B and 4B)
+    status: pending
+  G26:
+    title: Wrong photo, Qwen3.5 - all trials run, answers readable on 20 photo groups (0.8B)
+    experiment: E026-wrong-picture
+    unlocks:
+    - E026 test tier (Qwen3.5 0.8B, 2B, 4B)
+    status: pending
+  G27:
+    title: Wrong photo, Qwen3-VL - all trials run, answers readable on 20 photo groups (2B)
+    experiment: E026-wrong-picture
+    unlocks:
+    - E026 test tier (Qwen3-VL 2B, 4B)
+    status: pending

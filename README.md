@@ -2,6 +2,8 @@
 
 Two papers, one folder each. Status as of 24 Dec 2026. The decision log is [DECISIONS.md](DECISIONS.md).
 
+**Current plan and decision: [serverchecklist.md](serverchecklist.md) (26 Dec).**
+
 Target: the ACL main track through ARR January 2027, deadline **4 Jan 2027 AoE**.
 **28 Dec** is the last day to apply for manual verification as a qualified service contributor
 ([paper_empirical/SUBMISSION.md](paper_empirical/SUBMISSION.md)).
@@ -30,6 +32,8 @@ Older drafts, all about CLIP or merged from the others, are in [archive/](archiv
 
 | Run | State |
 |---|---|
+| E025, is the state's effect on the second picture one shared vector | registered, not run. Current priority |
+| E026, wrong-photo answers with 5 photos, normal reading | registered, not run. Current priority |
 | E018, order swap on test scenes | registered, not run |
 | E020, independent image prefill | gate run 1 failed its validity check, harness fixed, rerun pending |
 | E021, NaturalBench jobs | not run (passages and twin tests are done) |

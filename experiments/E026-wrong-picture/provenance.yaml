@@ -1,0 +1,18 @@
+# ARS Material Passport `experiment_provenance[]` entry
+experiment_id: "E026"
+title: "Does the model answer from the wrong photo in normal reading of 2 and 5 photos?"
+description: "Partner photo shown against an unrelated photo in its place, on DOCCI groups of NaturalBench (Qwen3.5 0.8B, 2B, 4B and Qwen3-VL 2B, 4B)."
+repro_lock: null
+repro_lock_reason: "Not run yet."
+planned_vs_executed:
+  - planned: "Gates G26 (Qwen3.5-0.8B) and G27 (Qwen3-VL-2B) on 20 groups: code/qwen/g26.py, rules by scripts/e026_rules.py"
+    executed: false
+    result_file: null
+    metric: "validity, alone accuracy, answer-token mass"
+  - planned: "Test tier on 595 groups, five models"
+    executed: false
+    result_file: null
+    metric: "capture; primary Qwen3.5-4B, label format, N=5"
+negative_results: []
+known_limitations:
+  - "420 of the 595 groups were scored before in two-photo conditions. Two-option questions only."
