@@ -147,3 +147,6 @@ the run with the mark or from the run without it (2 x 2). Written after the firs
 S 92+-2, A 3+-1, P -1+-1, **Q 6+-1**, all -100, check 0.000. At 196 tokens it was Q 4+-1. Q stays below 10 % at 49 tokens, so at 0.8B shorter inputs do not explain the 21 % on
 passages of 98 tokens. The 2B, 672 px and 100-pair parts of the registered test were not run, so the rule's second branch is met for this size and length only. They are dropped: the answer
 would change one appendix sentence.
+
+Pilot so far (CPU, 0.8B, float32, not enough pairs to read by the rule): DOCCI, 2 pairs: entries only 93, state only -1, neither -8. SQuAD phrase, 3 pairs: 88, 23, 29. The version for Olmo Hybrid and Granite
+gives the ordinary pass exactly (error 0.000, one Granite pair). Decision: full run on the H100 (4B, 9B, 0.8B) and Olmo Hybrid. Nothing about it is in the draft yet. The draft names it as open in the Limitations.
