@@ -89,3 +89,61 @@ shown at 224 px (49 tokens) and 672 px (441 tokens), 0.8B and 2B, 16 combination
 
 - Granite is not used for a claim on SQuAD. OLMo-Hybrid 7B stays on the A6000 list, 200 pairs in float32.
 - The missing 7 % of 2B on the reader question is not rerun: the row is not read under either rule.
+
+## 1 Jan 2027, 04:00, H100 pods, `digest_h100.txt` (95 lines, all check codes intact)
+
+All combinations (200 pairs, 179 for 9B on the reader's question). All rows follow the words (82 to 100 % of pairs). Check 0.000 everywhere.
+
+| Model, data | S | A | P | Q | Departure |
+|---|---|---|---|---|---|
+| Qwen3.5 4B, DOCCI | 88+-1 | 5+-1 | 0+-1 | 7+-1 | 3 |
+| Qwen3.5 9B, DOCCI | 70+-1 | 21+-1 | 0+-1 | 9+-1 | 2 |
+| Qwen3.5 4B, SQuAD phrase / question | 62+-2 / 60+-2 | 10 / 9 | 6 / 4 | 23 / 27 | 2 / 4 |
+| Qwen3.5 9B, SQuAD phrase / question | 54+-2 / 50+-2 | 10 / 9 | 5 / 5 | 31 / 35 | 2 / 4 |
+| Olmo Hybrid 7B, SQuAD phrase / question | 58+-2 / 51+-2 | 2 / 2 | none | 40 / 47 | 0 / 0 |
+| Qwen3-VL 4B, DOCCI / phrase / question | none | 83 / 58 / 60 | 17 / 42 / 40 | none | 0 |
+
+- **Holds:** the marks have the largest share in all twelve hybrid rows that are read. A second hybrid, trained elsewhere, agrees.
+- **Weaker than the draft said:** the draft quoted 94 and 91 % from the two smallest models only. The lead shrinks with size (94, 91, 88, 70 on photographs).
+- **Close call:** Olmo Hybrid on the reader's question, 51+-2 against 47+-1.
+- Marks removed, phrase question: 2+-2 (4B), 7+-1 (9B) left. Another past: 105 and 104.
+- Computed apart, two photographs: 49, 48, 48, 47 % right. With one fixed borrowed state 75, 78, 96, 83 (together: 73, 85, 96, 96). Four and eight: one state 53 to 66,
+  counted states 57 to 76. Written labels do not help (51 to 56). Runs that were repeated on another machine agree within 4 points.
+
+## 1 Jan 2027, review point W1 tested on stored scores: the reviewer is right
+
+After a reset, order is not gone. The words stop choosing and the model leans to the later input.
+
+| Run | *first* | *last* | both words pick the later input |
+|---|---|---|---|
+| SQuAD 0.8B, reset (E021, 300 pairs, share of the usual mean) | -0.55 | +0.35 | 100 % of pairs |
+| SQuAD 4B, reset (E021) | -0.91 | +0.84 | 100 % |
+| CLEVR 4B, reset (E012, 300 pairs, an earlier frame) | -0.09 | +0.04 | 69 % (23 % earlier) |
+| SQuAD phrase 0.8B, marks removed (158 pairs, eight words) | -1.57 | +1.84 | not computed |
+
+- CLEVR 0.8B in E012 did not follow the words in the usual pass (2 % right for both), so its reset row (47 % later, 34 % earlier) is not read.
+- On images the lean is much weaker than on text. The paper claims "both pick the later one" for paragraphs only.
+- **New proposition (Default and choice).** If the order only changes how strongly each input is read, and by the same factor for every word, the two words get opposite signs
+  or zero. Fading is such a case. A mark lets the word choose. Checked on 2,000 random memories: error below 1e-14, 946 of 946 cases with opposite signs. It was derived after the resets, and the paper says so.
+
+## Changes to the draft, 1 Jan 2027, second round
+
+- New: Section 5.4 with the proposition, Figure 4 (the two words apart), Figure 6 (shares, seven models), all intervals in Table 1, the phrase question, inputs computed apart on DOCCI.
+- Corrected: "removes the order" (now: the use of order words), "one route at a time" for the CLEVR edits, "something came before" (now: an input of the same kind), the buffers at 0.8B and 2B,
+  the words used in Table 16, the name of Theorem 7, the closest result of LinearKV.
+- Moved to the appendix: Table 1 of the old version (SQuAD), the three-pasts figure, the write gate. Removed: the theory table, whose first row the review rightly rejected.
+
+## Registered 1 Jan 2027, 04:12: where is the mark? (review point W3)
+
+`locate`: the second input is read with or without the state left by the first. It leaves stored entries (attention cache) and what it wrote into the recurrent state. Each is taken from
+the run with the mark or from the run without it (2 x 2). Written after the first two DOCCI pairs of a CPU pilot (0.8B: entries only 93, state only -1, neither -8), before anything else.
+- The mark is **in the entries** if entries-only leaves at least 0.75 of the signal (interval above 0.65) and state-only at most 0.25 (interval below 0.35). These are the draft's limits for *restores* and *does not restore*.
+- **In the state** if the other way round. **In both** otherwise, and then the paper says so.
+- Read per model and dataset, only where the model follows the words. If the 4B or 9B rows disagree with 0.8B, all are reported.
+- What it changes: Proposition 5 puts the mark into the stored entries. If the entries are not enough, that part of the theory does not describe these models.
+
+## 1 Jan 2027, 04:16, length test, part that ran (CPU, 0.8B, DOCCI at 49 tokens, 25 pairs, float32)
+
+S 92+-2, A 3+-1, P -1+-1, **Q 6+-1**, all -100, check 0.000. At 196 tokens it was Q 4+-1. Q stays below 10 % at 49 tokens, so at 0.8B shorter inputs do not explain the 21 % on
+passages of 98 tokens. The 2B, 672 px and 100-pair parts of the registered test were not run, so the rule's second branch is met for this size and length only. They are dropped: the answer
+would change one appendix sentence.
