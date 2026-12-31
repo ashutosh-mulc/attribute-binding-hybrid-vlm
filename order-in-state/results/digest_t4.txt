@@ -1,0 +1,13 @@
+== A ALL COMBINATIONS: share of the full reversal per route
+A1 Q0.8B docci | n200 follows 100 right 73 logit 1.6 | S 94+-1 A 2+-1 P -1+-1 Q 4+-1 | all -100+-1 S-only -90+-1 bend 1 err 0.000 | WMH
+A2 Q0.8B mention | n200 follows 70 right 57 logit 0.6 | S 71+-2 A 4+-1 P 4+-1 Q 21+-2 | all -100+-1 S-only -44+-4 bend 1 err 0.000 | TNK
+A3 Q0.8B squad | n200 follows 59 right 56 logit 0.3 | S 59+-3 A 4+-1 P 2+-1 Q 35+-3 | all -100+-1 S-only -18+-6 bend 1 err 0.000 | FFZ
+A4 Q2B docci | n200 follows 100 right 81 logit 2.4 | S 91+-1 A 5+-1 P -1+-1 Q 5+-1 | all -100+-1 S-only -84+-1 bend 1 err 0.000 | USD
+A5 Q2B mention | n200 follows 93 right 64 logit 0.8 | S 67+-2 A 7+-1 P 4+-1 Q 22+-2 | all -100+-1 S-only -33+-4 bend 1 err 0.000 | UNK
+A6 Q2B squad | n199 follows 55 right 60 logit 0.3 | S 62+-3 A 5+-1 P 3+-1 Q 29+-3 | all -100+-1 S-only -25+-4 bend 1 err 0.000 | KUM
+== B ONE ROUTE AT A TIME: signal left
+B1 Q0.8B mention | follows 72 all-words 78 right 57+-1 | marks-off 12+-4 att-cut 87+-3 other-past 98+-5 marks-exch -52+-6 quest-exch 66+-5 pos-exch 95+-2 | KCW
+== C RIGHT PER ORDER WORD, ordinary prompt
+C1 Q0.8B mention | first 60 earliest 59 earlier 64 last 55 later 55 recent 47 former 51 latter 61 | MEZ
+== E TWO SIGNS: words for the first (f) and the last (l) place, 100 = usual word use
+E1 Q0.8B mention | usual f+150 l+50 | marks-off f-157 l+184 | att-cut f+86 l+88 | other-past f+153 l+44 | marks-exch f-282 l+181 | quest-exch f+273 l-144 | pos-exch f+133 l+56 | JXE
