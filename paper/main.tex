@@ -64,8 +64,8 @@ routes in Qwen3.5, a hybrid vision--language model. When the second of two CLEVR
 first, at most 4\% of items stay right for both \emph{first} and \emph{last} at each of three sizes, although the other three
 routes stay open. The state of an unrelated image restores the words, and so does an average over 64 images. The inherited
 state thus acts as a mark that something came before, and not as a record of what came. The finding holds on photographs
-at four sizes and on paragraphs at every size that follows order words there. The other routes change the strength
-of the order signal, but none of them carries it alone. A short theory says why: a recurrent state has a possible past in every
+at four sizes and on paragraphs, where the smallest model keeps 12\% of the order signal. The other routes change the strength
+of the signal. Exchanging all four reverses it completely. A short theory says why: a recurrent state has a possible past in every
 order, while a mark left on the later input can settle the order.
 \end{abstract}
 
@@ -574,8 +574,7 @@ all fail after a reset (Figure~\ref{fig:clevr}c). Only labels written before the
 \texttt{Picture 1} and \texttt{Picture 2}, keep part of the order. At 4B at least 96\% of items then stay right.
 
 \paragraph{Matrices and buffers.} On images neither part of the state carries the mark alone. At 4B a reset of only the matrices leaves 93\% of items right
-for both and a reset of only the buffers 99\%, with 0.29 and 0.82 of the sensitivity. At the smaller sizes the buffers matter
-more.
+for both and a reset of only the buffers 99\%, with 0.29 and 0.82 of the sensitivity.
 
 \begin{table*}[t]
 \centering\small
@@ -609,24 +608,27 @@ each edit. Qwen3-VL has no recurrent state.}
 Caches that compute each input on its own give the second image only the chat prefix as its past. Then at most 3\% of items are right for both order words
 at any size, no more than when the first image is removed altogether (at most 6\%). In both cases the sensitivity is within 0.02 of zero
 (Appendix Table~\ref{tab:clevrref}). Passing on one state of the first image, without its tokens, brings back 96\% of the
-items at 4B and 79\% and 55\% at 0.8B and 2B, with 0.33 to 0.51 of the sensitivity. So the state lets the second image refer to the
-first, and the rest needs access to the tokens.
+items at 4B and 79\% and 55\% at 0.8B and 2B, with 0.33 to 0.51 of the sensitivity.
 
 \subsection{Inputs made by people}
 \label{sec:people}
-A second line of runs moves the edits to DOCCI photographs and SQuAD paragraphs of equal length, with eight order
-words and models up to 9B, and adds the other three routes (Table~\ref{tab:ois}). Here the \emph{order signal} is the mean log-odds of the
+We repeat the edits on DOCCI photographs and SQuAD paragraphs of equal length, with eight order
+words, models up to 9B and all four routes (Table~\ref{tab:ois}). Here the \emph{order signal} is the mean log-odds of the
 right answer over both orders. We read a model on a dataset only if it follows order words there (on SQuAD, 4B and 9B; Appendix Table~\ref{tab:models}).
+Plain accuracy understates this: 0.8B says \no{} too often on photographs (73\% right), yet by $H$, which cancels that preference, all 200 pairs are right for both words.
 
 \paragraph{The marks are needed.} If the second input does not read the state left by the first, the order signal is within 0.07 of zero in every
-row. Yet the first input's memory still travels on to the question, attention between the inputs is open
-and positions are intact. \emph{So the other three routes together do not carry the order.} The state of an unrelated input gives back 0.99 to 1.04 of the signal.
-Exchanging the marks makes the signal negative in every row ($-$0.73 to $-$0.19).
+row. \emph{So the other three routes, all left open, do not carry the order.} The state of an unrelated input gives back 0.99 to 1.04 of the signal.
+Exchanging the marks makes the signal negative in every row ($-$0.73 to $-$0.19). On a second SQuAD question (Appendix~\ref{app:people}), 0.8B keeps 0.12 without marks.
+
+\paragraph{The four routes account for the whole reversal.} Exchanged marks alone do not give $-1$, as the other routes keep the old order.
+At 0.8B and 2B we ran all 16 combinations of exchanged routes (Appendix Table~\ref{tab:combos}). With all four exchanged, the answers equal
+those to the reversed prompt within 0.001 logits, as Proposition~\ref{prop:routes} requires, and the effects add up within 1.5\% of the signal. On photographs the marks carry 94\% (0.8B) and 91\% (2B) of the reversal. On paragraphs they carry 71 and 67\%, the question's state 21 and 22\%.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=6.1cm,height=4.5cm,xmin=0.8,xmax=4.15,ymin=-1.05,ymax=1.25,clip=false,axis x line*=bottom,axis y line*=left,
+\begin{axis}[width=6.1cm,height=4.1cm,xmin=0.8,xmax=4.15,ymin=-1.05,ymax=1.25,clip=false,axis x line*=bottom,axis y line*=left,
   xtick={1,2,3,4},xticklabels={0.8B,2B,4B,9B},ytick={-1,-0.5,0,0.5,1},yticklabels={$-1$,,0,,1},tick align=outside,tick label style={font=\scriptsize},
   ylabel={order signal},ylabel style={font=\scriptsize,yshift=-6pt}]
 \draw[black!35,densely dotted] (axis cs:0.8,0)--(axis cs:4.15,0);
@@ -641,28 +643,22 @@ attention, and exchanged marks turn them less.}
 \label{fig:size}
 \end{figure}
 
-\paragraph{The other routes add strength.} Blocking attention between the inputs leaves 0.44 to 0.87 of the signal on photographs
+\paragraph{The other routes add strength.} Blocking attention between the inputs leaves 0.44 to 0.87 of the signal on photographs, less in larger models,
 and 0.66 to 0.68 on paragraphs. Giving the question the state of the reversed order leaves 0.84 to 0.94 on photographs but only 0.54 and 0.27 on
-paragraphs at 4B and 9B, so on text the question's state matters as well. Exchanging positions changes little in Qwen3.5 (0.89 to 1.01 left). The attention-only control
-relies on them (0.69 and 0.23 left).
-
-\paragraph{Larger models lean more on attention.} From 0.8B to 9B on photographs, blocking attention costs more (0.87 to 0.44 left), and exchanging the marks reverses
-less ($-$0.73 to $-$0.21, Figure~\ref{fig:size}). The marks stay necessary at every size. What grows is the part that attention adds once they are there.
+paragraphs at 4B and 9B, so on text the question's state matters as well. Exchanging positions changes little in Qwen3.5 (0.89 to 1.01 left), while the attention-only control
+relies on them (0.69 and 0.23 left). As models grow, exchanged marks reverse less on photographs ($-$0.73 to $-$0.21, Figure~\ref{fig:size}) and attention adds more.
 
 \subsection{Trained gates do not keep time}
 \label{sec:gate}
 Fading could still date an input if all inputs were written with the same strength (Figure~\ref{fig:weave}c). They are not. In
-Qwen3.5 the word that is read explains 35 to 41\% of the variance of the write gate $\beta$. On Wikipedia articles $\beta$ is also higher
-where a new word will come back soon, even for one and the same word (AUC 0.57 to 0.58, chance is 0.50, best control 0.55). This second effect is modest and does not hold for every kind of text
-(Appendix~\ref{app:gate}). A faint trace can thus be an old input or a weakly written one.
+Qwen3.5 the word that is read explains 35 to 41\% of the variance of the write gate $\beta$ (Appendix~\ref{app:gate}). A faint trace can thus be an old input or a weakly written one.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-For two inputs of equal length, order can reach the question by four routes only. In Qwen3.5 one of them, the state that the
-later input inherits, is needed on rendered images, photographs and paragraphs at every size we could test, even though the other routes are open. The state of an unrelated input
-serves as well, so what matters is that something came before and not what it was. The theory agrees: a recurrent state fits a past in every order, and a mark on
-the later input settles it. Systems that compute inputs apart lose this mark, and a state from another input can stand in for it.
+For two inputs of equal length, order can reach the question by four routes only. In Qwen3.5 the state that the
+later input inherits is needed on rendered images, photographs and paragraphs at every size we could test. The state of an unrelated input
+serves as well, so what matters is that something came before, not what. In theory a recurrent state fits a past in every order, and a mark on the later input settles it. Computing inputs apart loses this mark, and another input's state can stand in for it.
 
 \section*{Limitations}
 
@@ -967,6 +963,41 @@ still carried on, so the question starts from a state that has seen both.
 \item \emph{Attention removed}: the second input cannot attend to the first in any attention layer.
 \item \emph{Positions exchanged}: the two inputs trade their rotary positions. Token order is unchanged.
 \end{itemize}
+
+\paragraph{All combinations.} Table~\ref{tab:combos} takes each of the four routes from the ordinary or from the reversed prompt, in all 16 combinations, in float32. The share of
+a route is its Shapley value for the reversal. The second question on SQuAD asks whether the first or the last passage mentions a phrase. The phrases are marked SQuAD answers of up to six words
+with a name or a number that occur in one passage only. We first screened these runs by plain accuracy and then applied the rule of Section~\ref{sec:binding}, which reads both words by $H$, as in the rest of the paper.
+By plain accuracy only the two DOCCI rows would be read. The shares do not depend on this choice. With this question and eight order words, 0.8B keeps 0.12 of the signal when the marks are removed (95\% interval 0.08 to 0.16),
+which misses our limit of 0.10, 0.98 with another past and 0.87 without attention.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & right for & questions & \multicolumn{4}{c}{share of the full reversal (\%)} & \multicolumn{2}{c}{signal left (\%)} \\
+\cmidrule(lr){4-7}\cmidrule(l){8-9}
+ & both words (\%) & right (\%) & marks & attention & positions & question's state & marks exch. & all exch. \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{DOCCI photographs}} \\
+Qwen3.5 0.8B & 100 & 73 & $94$ {\tiny$\pm$1} & $2$ {\tiny$\pm$1} & $-1$ {\tiny$\pm$1} & $4$ {\tiny$\pm$1} & $-90$ & $-100$ \\
+Qwen3.5 2B & 100 & 81 & $91$ {\tiny$\pm$1} & $5$ {\tiny$\pm$1} & $-1$ {\tiny$\pm$1} & $5$ {\tiny$\pm$1} & $-84$ & $-100$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{SQuAD paragraphs, does it mention a phrase}} \\
+Qwen3.5 0.8B & 70 & 57 & $71$ {\tiny$\pm$2} & $4$ {\tiny$\pm$1} & $4$ {\tiny$\pm$1} & $21$ {\tiny$\pm$2} & $-44$ & $-100$ \\
+Qwen3.5 2B & 93 & 64 & $67$ {\tiny$\pm$2} & $7$ {\tiny$\pm$1} & $4$ {\tiny$\pm$1} & $22$ {\tiny$\pm$2} & $-33$ & $-100$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{SQuAD paragraphs, does it answer a reader's question}} \\
+Qwen3.5 0.8B$^{\circ}$ & 59 & 56 & $59$ {\tiny$\pm$3} & $4$ {\tiny$\pm$1} & $2$ {\tiny$\pm$1} & $35$ {\tiny$\pm$3} & $-18$ & $-100$ \\
+Qwen3.5 2B$^{\circ}$ & 55 & 60 & $62$ {\tiny$\pm$2} & $5$ {\tiny$\pm$1} & $3$ {\tiny$\pm$1} & $29$ {\tiny$\pm$2} & $-25$ & $-100$ \\
+\bottomrule
+\end{tabular}
+\caption{All 16 combinations of exchanged routes, \emph{first} and \emph{last}, 200 pairs (199 in the last row, which lacks 7\% of its questions), with 95\% bootstrap intervals over pairs. Each route takes its value from the
+prompt as given or from the prompt with the inputs in the other order. The share of a route is its average effect over all orders of
+adding the four exchanges, so the shares sum to the whole reversal. \emph{Right for both words} uses $H$ (Section~\ref{sec:binding}), in which a preference for \yes{} or \no{} cancels. \emph{Questions right} is plain
+accuracy, chance is 50. $^{\circ}$Does not follow the words, so not read.}
+\label{tab:combos}
+\end{table*}
 
 \section{What the Write Gate Follows}
 \label{app:gate}
