@@ -1,0 +1,10 @@
+.venv/
+offline/
+models/
+results/
+__pycache__/
+*.pyc
+results_*/
+data/
+digest*.txt
+*.log
