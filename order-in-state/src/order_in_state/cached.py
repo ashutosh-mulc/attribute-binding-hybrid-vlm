@@ -116,5 +116,41 @@ def run_combos_text(run: Text, items, path: Path):
                 print(f"  combos: {i + 1}/{len(pairs)} pairs, {time.time() - t0:.0f}s", flush=True)
 
 
+@torch.inference_mode()
+def run_locate_text(run: Text, items, path: Path):
+    """The second input is read from the first one's state (1), from the prefix state (0) or from the state of another pair's input (o).
+    First letter: the run that its stored keys and values come from. Second letter: the run that the question's starting state comes from."""
+    todo = {i.id for i in _todo(path, items, 5)}
+    pairs = {}
+    for it in items:
+        pairs.setdefault(it.cluster, []).append(it)
+    cells, t0, names = [("1", "1"), ("1", "0"), ("0", "1"), ("0", "0"), ("o", "o")], time.time(), list(pairs)
+    with path.open("a") as f:
+        for i, c in enumerate(names):
+            its = [it for it in pairs[c] if it.id in todo]
+            if not its:
+                continue
+            pre, _, _, _ = run.blocks(its[0]); _, p = run.step(pre)
+            _, o = run.step(run.blocks(pairs[names[(i + 1) % len(names)]][0])[1][0], [p], p)
+            for flip in (0, 1):
+                mine = [it for it in its if it.meta["flip"] == flip]
+                if not mine:
+                    continue
+                _, (x, y), _, _ = run.blocks(mine[0])
+                _, x0 = run.step(x, [p], p)
+                second = {k: run.step(y, [p, x0], start)[1] for k, start in (("1", x0), ("0", p), ("o", o))}
+                kv = _stack([[tuple(torch.cat([p[l][j], x0[l][j], second[a][l][j]], -2) for j in (0, 1)) if not _is_state(run, l) else p[l] for l in range(len(p))] for a, _ in cells])
+                end = _stack([second[b] for _, b in cells])
+                for it in mine:
+                    _, (x2, y2), qn, cand = run.blocks(it)
+                    assert (x2, y2) == (x, y)
+                    lg, _ = run.step([qn] * len(cells), [kv], end); w, _ = run.step(pre + x + y + qn)
+                    for (a, b), v in zip(cells, (lg[:, cand[0]] - lg[:, cand[1]]).tolist()):
+                        f.write(_row(it, a + b, v, **({"one_pass": (w[0, cand[0]] - w[0, cand[1]]).item()} if a + b == "11" else {})))
+            f.flush()
+            if i % 10 == 9 or i + 1 == len(names):
+                print(f"  locate: {i + 1}/{len(names)} pairs, {time.time() - t0:.0f}s", flush=True)
+
+
 def _is_state(run, l):
     return run.model.config.layer_types[l] in ("mamba", "linear_attention")

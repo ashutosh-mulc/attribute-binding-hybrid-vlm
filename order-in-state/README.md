@@ -20,6 +20,14 @@ The H100 runs only what does not fit a Kaggle T4 in float32. Qwen3.5 0.8B and 2B
 | 2 | The same on text (8 combinations, no positions in this model) | OLMo-Hybrid 7B |
 | 3 | Only what step 1 does not cover: marks removed, another past, attention cut; 2, 4, 8 inputs read apart | Qwen3.5 4B and 9B, Qwen3-VL 4B |
 
+**Added 1 January 2027: where is the mark?** The second input is read with or without the mark, and its stored attention entries and the state for the question are taken from either run (`locate.py`, five passes per question).
+
+```sh
+.venv/bin/ois run --model Qwen/Qwen3.5-4B --only locate --data docci mention --dtype float32 --batch-size 8 --out results_combos
+.venv/bin/ois run --model allenai/Olmo-Hybrid-Instruct-DPO-7B --only locate --data mention squad --dtype float32 --out results_combos
+.venv/bin/ois digest --results results results_combos      # sections E and F are new, E needs no new run
+```
+
 `mention` is a new question on the same SQuAD paragraphs: *Does the first passage mention "..."?* The phrase is a SQuAD answer with a name or a number, picked by rule. No new data and no AI-made text.
 
 **Nothing is downloaded.** The script first lists which models and photographs it finds, and stops before using the GPU if one is missing.

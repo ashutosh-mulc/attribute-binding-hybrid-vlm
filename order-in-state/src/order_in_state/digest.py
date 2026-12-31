@@ -84,6 +84,13 @@ def _whole(rows):
     return [r for r in rows if n[r["id"]] == want]
 
 
+def _whole2(rows):
+    n = {}
+    for r in rows:
+        n[r["id"]] = n.get(r["id"], 0) + 1
+    return [r for r in rows if n[r["id"]] in (4, 5)]
+
+
 def follows(rows, words=("first", "last")):
     """The paper's measure. H of a word: right minus wrong, summed over both questions and both orders, so that a preference
     for one answer or one input cancels. Returns the share of pairs with H > 0 for both words, and the share of pairs and
@@ -98,12 +105,32 @@ def follows(rows, words=("first", "last")):
     return (100 * np.mean(both) if both else float("nan")), (100 * np.mean([v > 0 for v in H.values()]) if H else float("nan"))
 
 
+def two_signs(rows, families=None, n=2000):
+    """H of the words for the first place and of the words for the last place, per pair, in logits. Their mean is word use W.
+    Half their difference is a preference for the later input that no word controls."""
+    H, k = {}, {}
+    for r in rows:
+        if r["about"] in (0, 1):
+            fam = "first" if r.get("family", {"first": "primacy", "last": "recency"}.get(r["word"])) == "primacy" else "last"
+            key = r["cluster"], fam
+            H[key] = H.get(key, 0.0) + r["margin"]; k[key] = k.get(key, 0) + 1
+    cl = sorted({c for c, _ in H if (c, "first") in H and (c, "last") in H})
+    return np.array([[H[c, f] / k[c, f] for f in ("first", "last")] for c in cl])
+
+
+def _signs(rows, base):
+    x, u = two_signs(rows), two_signs(base)
+    w = u.mean()                                           # usual word use, the unit
+    m = x.mean(0) / w
+    return f"f{100 * m[0]:+.0f} l{100 * m[1]:+.0f}"
+
+
 def _pc(x):
     return "na" if x != x else str(round(x))
 
 
 def lines(results):
-    A, B, C, D = [], [], [], []
+    A, B, C, D, E, F = [], [], [], [], [], []
     for root in map(Path, results):
         for d in sorted(x for x in root.glob("*/*/*") if x.is_dir()):
             model, preset, name = d.parts[-3:]
@@ -120,19 +147,25 @@ def lines(results):
                 for r in R:
                     by.setdefault(r["cond"], []).append(r)
                 base = by["R1E1F1"]
-                F = follows(base)
-                B.append(f"{who} | follows {_pc(F[0])} all-words {_pc(F[1])} right {_pm(boot(base, right))} | " + " ".join(f"{s} {_pm(boot_ratio(by[k], base, 2000))}" for k, s in SHORT.items() if k in by))
+                fol = follows(base)
+                B.append(f"{who} | follows {_pc(fol[0])} all-words {_pc(fol[1])} right {_pm(boot(base, right))} | " + " ".join(f"{s} {_pm(boot_ratio(by[k], base, 2000))}" for k, s in SHORT.items() if k in by))
+                E.append(f"{who} | usual {_signs(base, base)} | " + " | ".join(f"{s} {_signs(by[k], base)}" for k, s in SHORT.items() if k in by))
                 W = {}
                 for r in base:
                     W.setdefault(r["word"], []).append(right(r))
                 C.append(f"{who} | " + " ".join(f"{w.replace('most recent', 'recent')} {round(100 * np.mean(v))}" for w, v in W.items()))
+            L = _whole2(load(d / "locate.jsonl"))
+            if L:
+                by = {c: [r for r in L if r["combo"] == c] for c in ("11", "10", "01", "00", "oo")}
+                F.append(f"{who} | n{len({r['cluster'] for r in L})} | " + " | ".join(f"{nm} {_pm(boot_ratio(by[c], by['11'], 2000))} {_signs(by[c], by['11'])}" for c, nm in (("10", "entries-only"), ("01", "state-only"), ("00", "none"), ("oo", "other-past")) if by[c]) + f" | err {max(abs(r['margin'] - r['one_pass']) for r in L if 'one_pass' in r):.3f}")
             P = [r for r in load(d / "apart.jsonl") if r["kind"] == "order"]
             if P:
                 for N in sorted({r["n_inputs"] for r in P}):
                     g = lambda c, lab=False: boot([r for r in P if r["cond"] == c and r["n_inputs"] == N and r["labelled"] == lab], right)
                     D.append(f"{who} N{N} | " + " ".join(f"{s} {_pm(g(k))}" for k, s in {"together": "together", "apart": "apart", "apart + one mark": "one-mark", "apart + counted marks": "counted"}.items() if any(r["cond"] == k for r in P)) + (f" apart-labels {_pm(g('apart', True))}" if any(r["labelled"] and r["cond"] == "apart" for r in P) else ""))
     out = []
-    for tag, title, ls in (("A", "ALL COMBINATIONS: share of the full reversal per route", A), ("B", "ONE ROUTE AT A TIME: signal left", B), ("C", "RIGHT PER ORDER WORD, ordinary prompt", C), ("D", "READ APART: right on order questions", D)):
+    for tag, title, ls in (("A", "ALL COMBINATIONS: share of the full reversal per route", A), ("B", "ONE ROUTE AT A TIME: signal left", B), ("C", "RIGHT PER ORDER WORD, ordinary prompt", C), ("D", "READ APART: right on order questions", D),
+                           ("E", "TWO SIGNS: words for the first (f) and the last (l) place, 100 = usual word use", E), ("F", "WHERE IS THE MARK: signal left, then the two signs", F)):
         if ls:
             out.append(f"== {tag} {title}")
             out += [f"{tag}{i + 1} {x} | {code(f'{tag}{i + 1} {x}')}" for i, x in enumerate(ls)]
@@ -150,7 +183,7 @@ def build(results, out="digest.txt"):
 def check(path):
     bad = good = 0
     for ln in Path(path).read_text().splitlines():
-        m = re.match(r"^\s*([A-D]\d+ .*) \| ([A-Z]{3})\s*$", ln)
+        m = re.match(r"^\s*([A-F]\d+ .*) \| ([A-Z]{3})\s*$", ln)
         if m and code(m[1]) != m[2]:
             bad += 1; print("MISTYPED:", ln)
         elif not m and ln.strip() and not ln.startswith("=="):

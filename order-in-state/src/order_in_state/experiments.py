@@ -13,17 +13,18 @@ from . import data, real
 from .gdn import Edit, Plan
 from .model import Runner
 from .combos import run_combos
+from .locate import run_locate
 from .theory import leakage_identity, order_decomposition
 
 CELLS = {f"R{r}E{e}F{f}": Edit(read=bool(r), erase=bool(e), fade=bool(f)) for r, e, f in itertools.product((1, 0), repeat=3)}
 OFF, GAINS = Edit(False, False, False), (0.25, 0.5, 1.0, 2.0, 4.0)
 REAL = ("docci", "squad", "mention", "clevr", "gqa")
 PRESETS = {  # number of groups of inputs per experiment
-    "smoke": dict(combos=2, measure=2, routes=2, gain=2, rank=1, layers=1, apart=2, clause=2, language=1, repair=2),
-    "pilot": dict(combos=24, measure=16, routes=24, gain=24, rank=8, layers=12, apart=12, clause=24, language=12, repair=16),
-    "full": dict(combos=200, measure=64, routes=200, gain=200, rank=60, layers=60, apart=100, clause=132, language=100, repair=200),
+    "smoke": dict(combos=2, locate=2, measure=2, routes=2, gain=2, rank=1, layers=1, apart=2, clause=2, language=1, repair=2),
+    "pilot": dict(combos=24, locate=24, measure=16, routes=24, gain=24, rank=8, layers=12, apart=12, clause=24, language=12, repair=16),
+    "full": dict(combos=200, locate=200, measure=64, routes=200, gain=200, rank=60, layers=60, apart=100, clause=132, language=100, repair=200),
 }
-ONLY_DRAWN, ONLY_REAL = {"clause", "language", "repair"}, {"apart", "combos"}
+ONLY_DRAWN, ONLY_REAL = {"clause", "language", "repair"}, {"apart", "combos", "locate"}
 
 
 BRIEF = ("R1E1F1", "R0E1F1", "unrelated input", "attention cut", "together", "apart", "apart + one mark", "apart + counted marks")   # what `combos` does not cover
@@ -190,11 +191,11 @@ def run_measure(run: Runner, n: int, out: Path, seed=0, folder=None, pool=None):
 def run_all(model, preset, out, seed=0, folder=None, only=None, batch_size=16, pairs=None, words=None, datasets=("docci", "squad"), dtype=None, brief=False):
     sizes = {k: pairs or v for k, v in PRESETS[preset].items()}
     import torch
-    from .cached import Text, is_text_hybrid, run_combos_text
+    from .cached import Text, is_text_hybrid, run_combos_text, run_locate_text
     kind = dict(float32=torch.float32, bfloat16=torch.bfloat16, float16=torch.float16).get(dtype)
     text = is_text_hybrid(model)
     if text:
-        only, datasets = ["combos"], [d for d in datasets if d in ("squad", "mention")]
+        only, datasets = [e for e in ("combos", "locate") if not only or e in only], [d for d in datasets if d in ("squad", "mention")]
     run = Text(model, kind or torch.float32) if text else Runner(model, batch_size, kind)
     for name in datasets:
         d = Path(out) / model.rstrip("/").split("/")[-1] / preset / name
@@ -208,6 +209,10 @@ def run_all(model, preset, out, seed=0, folder=None, only=None, batch_size=16, p
             if exp == "combos":
                 items = pool.pairs(n, seed, ("first", "last"), content=False)
                 (run_combos_text if text else run_combos)(run, items, d / "combos.jsonl")
+                continue
+            if exp == "locate":
+                if run.recurrent:
+                    (run_locate_text if text else run_locate)(run, pool.pairs(n, seed, ("first", "last"), content=False), d / "locate.jsonl")
                 continue
             run_measure(run, n, d, seed, folder, pool) if exp == "measure" else run_behaviour(run, exp, n, d, seed, folder, words, pool, brief)
         if not text:
