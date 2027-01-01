@@ -265,3 +265,16 @@ Files: `results/runs/E024` (SQuAD pairs, 300 items, 0.8B and 4B, run on 26 Dec o
 - **CLEVR: the rows usual, reset and another image match at all three sizes**, and so does the table for the first image alone.
 - **Calibration table: the column "one image" did not match** (paper 96, 96, 97, raw 92, 96, 98). Its source is not in the archive. Replaced by the raw values. No claim rests on it.
 - Still without files here: matrices, buffers, blank image, text line, delimiters, bare tokens, mean of 64 images, random state, exchanged states, wordings, inputs computed apart (all CLEVR, E073), and the appendix tables of E012, E025, E060 to E064 and the write gate.
+
+## 1 Jan 2027, 07:30, new analysis of finished runs (no new runs). All of it was worked out after the data were known
+
+Scripts: `results/compact.py` (shrinks the per-item files), `paper/make_law.py` (tables, figure and checks). Data: `combos_H.json`, `lists_right.json`.
+
+1. **Sum rule.** Combination s on a prompt equals -s on the reversed prompt (proved, and true on all stored answers of 0.8B and 2B, largest gap 0.00012 logits). So constant, pairwise and fourth-order terms of the order signal are zero. Third-order terms: under 1 % of the signal in all six rows (up to 4 % for the lean of 2B, phrase).
+   Joint exchanges from single ones, no fit, over pairs: R2 0.97 to 1.00 in the rows that follow the words. This uses the prediction that is odd in s. The plain one (ordinary pass minus single changes) gives 0.93 to 0.99.
+2. **Two pulls.** The question's state pulls to the later input in 8 of 8 rows (0.03 to 0.62). The other routes pull to the earlier one in 8 of 8, at 9B only by 0.02, which is within the noise. Marks alone, 0.8B and 2B: -0.07 to -0.87.
+   Pull of the question's state against the lean after removing marks: Spearman 0.93 over 8 rows (not independent, exploratory). Over pairs, phrase question: r = 0.43 (0.8B) and 0.53 (2B).
+3. **Cap for one state.** Best possible with one state for all later inputs: 100, 75, 50, 50 % by place, mean 68.75 %. Measured on photographs: 53 to 66 %. Nothing exceeds it, also not on paragraphs.
+4. **Another input's state.** All ten intervals within 0.90 to 1.10 after Bonferroni correction (margin chosen afterwards). Item by item it reproduces 95 to 99 % of the variation on CLEVR, 64 and 71 % on SQuAD paragraphs.
+
+Moved to the appendix to make room: the toy figure, the theorem on what order leaves behind, the figure of the default.

@@ -61,7 +61,7 @@ for d, title in (("docci", "photographs"), ("mention", "paragraphs, phrase"), ("
     y -= 0.35
 COL = dict(S="rstate", A="rattn", P="rmute!45", Q="rstate!40"); LEG = dict(S="marks", A="attention", P="positions", Q="question's state")
 order = "SQAP"
-t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.55cm,height=" + f"{0.293*len(lab)+1.0:.2f}" + r"cm,xbar stacked,bar width=5.2pt,xmin=0,xmax=101,ymin=" + f"{y+0.6:.2f}" + r",ymax=0.5,clip=false,"
+t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.55cm,height=" + f"{0.255*len(lab)+1.0:.2f}" + r"cm,xbar stacked,bar width=4.9pt,xmin=0,xmax=101,ymin=" + f"{y+0.6:.2f}" + r",ymax=0.5,clip=false,"
      r"axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick=\empty,xtick={0,25,50,75,100},tick align=outside,tick label style={font=\scriptsize},",
      r"  xlabel={share of the reversal (\%)},xlabel style={font=\scriptsize,yshift=3pt},legend style={draw=none,font=\scriptsize,at={(0.38,1.0)},anchor=south,legend columns=4,/tikz/every even column/.append style={column sep=4pt},inner sep=1pt},",
      r"  legend image code/.code={\fill[#1] (0,-0.07) rectangle (0.2,0.09);}]"]

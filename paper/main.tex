@@ -57,16 +57,15 @@
 
 \begin{abstract}
 Hybrid language models keep two memories. Attention layers store a key and a value for every token, and recurrent layers
-fold the past into a state of fixed size. How does such a model know which of two inputs came first? We show
+fold the past into a state of fixed size. How does such a model know which of two inputs came first? We prove
 that, for two inputs of equal length, order can reach the answer by four routes only, whatever the weights: the state an
-input starts from, attention between the inputs, token positions, and the state the question starts from. We edit these
-routes in Qwen3.5 at four sizes and in Olmo Hybrid, on rendered images, photographs and paragraphs. For \emph{first} and \emph{last}, the state an
-input starts from carries the largest share of the order signal in every test, from 94\% on photographs at 0.8B to about half on paragraphs at 7B and 9B. As a check, exchanging
-all routes gives the answers to the reversed prompt within 0.001 logits. The words stop working when the second input does not read the state left by the first. Order still
-arrives, but only as a default: both words then pick the later input. The state of an
-unrelated input of the same kind restores the words, so the inherited state acts as a mark that an input came before, and not as a record of
-what it held. On drawn scenes one shift of the stored keys and values, the same for all images, carries part of this mark, and on template passages a Mamba-2 hybrid loses and regains the words in the same way. A short theory explains default and mark. A fading trace favours the later input whatever the word, while a mark lets the word choose.
-When the earlier input is kept from fading, a third to two thirds of the default disappear.
+input starts from, attention between the inputs, token positions, and the state the question starts from. By symmetry, no two routes can interact in the order signal, and in trained models it
+is close to a plain sum of the four. We measure the terms of this sum in Qwen3.5 at four sizes and in Olmo Hybrid, on rendered images, photographs and paragraphs. For \emph{first} and \emph{last}, the state an
+input starts from carries the largest share in every test, from 94\% on photographs at 0.8B to about half on paragraphs at 7B and 9B.
+It acts as a mark that an input came before, and not as a record of what it held: without it the words fail, and the state of an
+unrelated input restores them. The question's state pulls the other way, towards the later input whatever the word. Once the marks are removed this pull is unopposed, and both words pick the later input.
+One state can mark only one place. With four or eight inputs computed apart we show that it allows at most 69\% right, and the models reach 53 to 66\%. Two paragraphs computed apart
+are told apart as well as together once they carry labels and one borrowed state.
 \end{abstract}
 
 \section{Introduction}
@@ -145,14 +144,14 @@ for any weights (Proposition~\ref{prop:routes}). Order can therefore reach the a
 \end{figure*}
 
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{A complete list.} Four routes, a proof that there is no fifth, and edits that separate them
+\item \textbf{A complete list that adds up.} Four routes, a proof that there is no fifth, edits that separate them, and a proof that pairwise interactions between them cancel, so that the order signal is a sum over routes up to third-order terms, which are below 1\% where we can measure them
 (Section~\ref{sec:method}).
-\item \textbf{A theory.} An exact account of what order leaves in a gated delta-rule state, a proof that such a state fits a
-past in every order, and a proof that a fading trace gives only a default while a mark gives a choice (Section~\ref{sec:theory}).
+\item \textbf{A theory.} A gated delta-rule state fits a
+past in every order, a fading trace gives only a default while a mark gives a choice, and one state can mark only one place (Sections~\ref{sec:theory} and~\ref{sec:refer}).
 \item \textbf{The inherited state is needed, and its content is not.} Order words fail without it and the model leans to the later input. The
 state of an unrelated input brings the words back (Sections~\ref{sec:text} and~\ref{sec:images}). The mark is set in the early layers and read from the stored keys and values (Section~\ref{sec:what}).
-\item \textbf{Shares of all four routes.} On DOCCI photographs and SQuAD paragraphs, in Qwen3.5 up to 9B and in Olmo Hybrid 7B, the inherited
-state carries the largest share of the order signal, and its lead shrinks with size (Section~\ref{sec:people}).
+\item \textbf{Two opposing pulls.} On photographs and paragraphs, in Qwen3.5 up to 9B and in Olmo Hybrid 7B, the inherited
+state carries the largest share of the order signal. The question's state pulls to the later input and the other routes to the earlier one, which explains what is left without marks (Section~\ref{sec:people}).
 \end{itemize}
 
 
@@ -319,21 +318,27 @@ the states.
 question the state that the reversed order leaves (Section~\ref{sec:people}).
 \end{itemize}
 
+\subsection{Order adds up}
+\label{sec:sum}
+Each route can be taken from the prompt as given or from the same prompt with the inputs exchanged, which gives 16 combinations. Write $s_i=1$ if route $i$ comes from the prompt as given and $s_i=-1$ otherwise,
+and let $W(s)$ be the \emph{order signal}, the margin of the right over the wrong answer, averaged over both orders of the inputs.
+
+\begin{proposition}[No pairwise interactions]
+\label{prop:sum}
+The combination $s$ on a prompt gives the same answer as $-s$ on the prompt with the inputs exchanged. Hence $W(-s)=-W(s)$ and
+\[
+W(s)=\sum_i c_i\,s_i+\sum_{i<j<k}c_{ijk}\,s_is_js_k ,
+\]
+with no constant, no pairwise and no fourth-order term. The share of route $i$ in the reversal, averaged over all orders of exchanging the routes, is $(c_i+\tfrac13\sum_{j<k}c_{ijk})/W(1)$.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:sum}. Interactions between two routes, the usual reason why effects of single edits do not add up, cannot occur here for any weights. Only terms in three routes can spoil the sum. If they are small, four single exchanges give the whole picture.
+The same holds for \emph{first} and for \emph{last} alone, and so for any combination of the two.
+
 \section{Order as an Inverse Problem}
 \label{sec:theory}
 
 Could a model read the order off its final state? No, and we show what else it needs.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figs/weave.pdf}
-\caption{\textbf{When does a state show order?} \textbf{(a)}~A gated delta-rule head whose keys are places on a sheet and whose
-values are colours, read out everywhere. Cool strands come first in the top row, warm ones in the middle row, and the bottom row shows the change. Apart, both orders give one picture. Crossing shows which came last, and fading which is
-older, unless the older strands were written more strongly (last column).
-\textbf{(b)}~Size of the difference between the two orders, relative to the states, over key overlap
-and total fading (simulation). \textbf{(c)}~Mismatch with one remembered trace: a whole curve of pasts fits it exactly.}
-\label{fig:weave}
-\end{figure*}
 
 \paragraph{The memory.} One head of a Gated DeltaNet layer \citep{yang2024delta,yang2025gated} keeps a matrix
 $S\in\R^{d_v\times d_k}$. A token with unit key $k$, value $v$, decay $\alpha\in(0,1]$ and write strength $\beta\in(0,2)$
@@ -350,27 +355,13 @@ S \;\mapsto\; a_X\, S\,T_X + Q_X .
 Here $a_X$ is the product of the decays, $T_X$ the ordered product of the factors $I-\beta kk^{\top}$, and $Q_X$ what $X$ writes
 into an empty memory. We hold the keys, values and gates of a layer fixed. Proofs are in Appendix~\ref{app:proofs}.
 
-\subsection{Known contents: overlap and fading}
-
-\begin{theorem}[What order leaves behind]
-\label{thm:order}
-Let $S_{AB}$ be the state after reading $A$ then $B$ from $S_0$, and $S_{BA}$ after the reverse. Then
-\begin{align*}
-&S_{AB}-S_{BA} = \underbrace{(1-a_A)Q_B-(1-a_B)Q_A}_{\text{fading}} \\
-&\quad{}+ \underbrace{a_A Q_B(I-T_A)-a_B Q_A(I-T_B)}_{\text{overwriting}} \\
-&\quad{}+ \underbrace{a_Aa_B\, S_0\,(T_AT_B-T_BT_A)}_{\text{earlier context}} .
-\end{align*}
-If every key of $A$ is orthogonal to every key of $B$ and nothing decays, the two states are equal.
-\end{theorem}
-
-Apart from what earlier context adds, order enters a state in two ways (Figure~\ref{fig:weave}). The later input overwrites the earlier one where
+\subsection{What a state says about order}
+Order enters a state in two ways (Theorem~\ref{thm:order} in Appendix~\ref{app:proofs}, Figure~\ref{fig:weave}). The later input overwrites the earlier one where
 their keys overlap, or the earlier one has faded more. That a delta-rule state depends on order while a purely additive
 one does not is known \citep{schnurr2026tabular}, as is the absence of interference between orthogonal keys
-\citep{schlag2021fast,oh2026integral}. What $B$ overwrites of the memory of $A$ is what its keys read from it (Theorem~\ref{thm:leak} in Appendix~\ref{app:proofs}), so inputs that never read each other leave only fading as a sign of order.
+\citep{schlag2021fast,oh2026integral}. What $B$ overwrites of the memory of $A$ is what its keys read from it (Theorem~\ref{thm:leak}), so inputs that never read each other leave only fading as a sign of order.
 
-\subsection{Unknown contents: every order fits}
-
-A reader does not know in advance what the inputs said. Fading then stops being evidence. In Figure~\ref{fig:weave}c a
+A reader does not know in advance what the inputs said, and fading then stops being evidence. In Figure~\ref{fig:weave}c a
 faint trace is an old input or a weak one, and trained gates do write with unequal strength (Appendix~\ref{app:gate}). This is not special to fading.
 
 \begin{theorem}[Every state has a past in every order]
@@ -413,15 +404,8 @@ with scores $q_w^{\top}E_i$ and $q_w^{\top}e(A)=q_w^{\top}e(B)$, and both $\delt
 
 Fading falls under~(i). If keys do not overlap and each input decays the memory by $a<1$, every query reads the earlier input with weight $a$ and the later one with
 weight $1$ (Theorem~\ref{thm:order}). Whatever the word, the answer then leans to the later input. A mark falls under~(ii), and the word can choose. Without
-marks both words should therefore pick the later input, and less so if the earlier one is kept from fading. Section~\ref{sec:people} tests both (Figure~\ref{fig:words}).
+marks both words should therefore pick the later input, and less so if the earlier one is kept from fading. Section~\ref{sec:people} tests both.
 
-\begin{figure}[t]
-\centering
-\input{gen/fig_words}\vspace{-10pt}
-\caption{\textbf{Without the mark both words pick the later input}, Qwen3.5, marks removed, both inputs still in the question's state. \textbf{(a)}~$H$ relative to the usual pass. Below
-zero a word picks the wrong input. \textbf{(b)}~How much of the lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$, is left when the first input is also kept from being overwritten or from fading (Appendix Table~\ref{tab:default}).}
-\label{fig:words}
-\end{figure}
 
 \section{Results}
 \label{sec:results}
@@ -502,7 +486,7 @@ at least 98\% at 2B and 4B (Figure~\ref{fig:clevr}, intervals in Appendix Tables
 the sensitivity falls to 0.01 of its usual value, at every size. The rule for removal is met at all three. Asked about the first image, the models now pick the second one on 83 to 92\% of items (Appendix Table~\ref{tab:clevrrecall}).
 
 \paragraph{Any image will do.} The state left by an unrelated image keeps 0.99 to 1.00 of the
-sensitivity and the full share of items right for both, at every size. The average change that 64 other images make to the state does the same,
+sensitivity and the full share of items right for both, at every size. It reproduces 95 to 99\% of the variation between items (64 and 71\% on the paragraphs above). The average change that 64 other images make to the state does the same,
 1.00 at 0.8B and at 4B, while random noise of the same size gives nothing (0.01 and 0.00, Appendix Table~\ref{tab:clevrmean}). 
 
 \paragraph{Less than an image marks less.} A blank image gives back 0.41 to 0.46 of the sensitivity. A line of text and the
@@ -534,7 +518,16 @@ all fail after a reset (Figure~\ref{fig:clevr}c). Only labels written before the
 \label{sec:refer}
 If each input is computed after the chat prefix only, at most 3\% of CLEVR items are right for both words (Appendix Table~\ref{tab:clevrref}). On DOCCI, order questions fall from 73, 85, 96 and 96\% right (0.8B to 9B) to 47 to 49\%, and
 back to 75, 78, 96 and 83\% if every later photograph is read from one fixed state, left by a photograph outside the prompt. On paragraphs the state helps most when the inputs also carry written labels. Two labelled paragraphs then reach 85 and 86\% at 4B and 9B on the reader's question and 100\% on the phrase question, as when computed together (86, 88, 100\%), against 51 to 54\% with labels alone.
-With four or eight photographs, asked about by \emph{first} to \emph{eighth}, one state is not enough (53 to 66\%). States left by as many photographs as came before do better (57 to 76\%, Appendix Table~\ref{tab:apart}), so a mark also tells something about how much came before. 
+One state has a limit. If all later inputs start from the same state, their entries cannot tell which came when, and at most 69\% of these questions can be answered for four or eight photographs (Proposition~\ref{prop:cap} in Appendix~\ref{app:cap}). No model exceeds this cap (53 to 66\%, highest at 4B). At 2B \emph{first} is then right on 93\% of questions and every place after the second on 49 to 57\%.
+States left by as many photographs as came before lift the cap and do better (57 to 76\%, Appendix Table~\ref{tab:apart}).
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.47\textwidth}\centering\textbf{\scriptsize a}\hfill\mbox{}\\[-9pt]\input{gen/fig_shares}\end{minipage}\hfill
+\begin{minipage}[b]{0.51\textwidth}\centering\textbf{\scriptsize b}\hfill\mbox{}\\[-9pt]\input{gen/fig_pulls}\end{minipage}
+\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual word use, splits into a pull of the question's state and an opposite pull of the other routes. The circle is the lean once the marks are removed, from a separate edit.}
+\label{fig:size}
+\end{figure*}
 
 \subsection{What the mark is}
 \label{sec:what}
@@ -550,31 +543,27 @@ With \emph{first} and \emph{last} it only moves the default to the first image, 
 We repeat the edits on DOCCI photographs and SQuAD paragraphs of equal length, now on each of the four routes by itself. The \emph{order signal} is the mean log-odds of the
 right answer over both orders. We read a model only where it follows order words (Appendix Table~\ref{tab:combos}).
 
-\paragraph{Without marks only a default is left.} If the second input does not read the state left by the first, the order signal of Qwen3.5 is within 0.07 of zero in every row of Table~\ref{tab:ois}. On a second SQuAD question, which asks for a phrase, it is so at 4B and 9B, while 0.8B and 2B keep 0.12 and 0.14 and miss our limit of 0.10 (Appendix Table~\ref{tab:phrase}). The state of an unrelated input gives back 0.99 to 1.05. The question still starts from a state that holds both inputs,
-and order survives as a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Figure~\ref{fig:words}a). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\% (Figure~\ref{fig:words}b). 
+\paragraph{Without marks only a default is left.} If the second input does not read the state left by the first, the order signal of Qwen3.5 is within 0.07 of zero in every row of Table~\ref{tab:ois}. On a second SQuAD question, which asks for a phrase, it is so at 4B and 9B, while 0.8B and 2B keep 0.12 and 0.14 and miss our limit of 0.10 (Appendix Table~\ref{tab:phrase}). The state of an unrelated input gives back 0.99 to 1.05. Every interval lies within 0.90 to 1.10, also when corrected for ten rows. The question still starts from a state that holds both inputs,
+and order survives as a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Appendix Figure~\ref{fig:words}). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\%. 
 With three photographs, 4B and 9B get at least 93\% right for every place. Without marks they fall to 37 and 32\% for \emph{first} and stay above chance only for late places, at 65 and 69\% for \emph{last} (Appendix Table~\ref{tab:places}).
 
 \paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs it suffers too (91 to 68\% and 96 to 77\%), and another image restores it.
 
-\paragraph{The four routes account for the whole reversal.} We ran all combinations of exchanges for \emph{first} and \emph{last}
-(Figure~\ref{fig:size}, Appendix Table~\ref{tab:combos}). With all exchanged, the answers equal
-those to the reversed prompt within 0.001 logits, as Proposition~\ref{prop:routes} requires. The effects nearly add up (within 4\% of the signal, Appendix~\ref{app:people}), so each route has a share.
-
-\begin{figure}[t]
-\centering
-\input{gen/fig_shares}
-\caption{\textbf{Share of each route in reversing the order signal}, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points.}
-\label{fig:size}
-\end{figure}
+\paragraph{The signal is a sum.} We ran all combinations of exchanges for \emph{first} and \emph{last}
+(Figure~\ref{fig:size}a, Appendix Table~\ref{tab:combos}). With all exchanged, the answers equal
+those to the reversed prompt within 0.001 logits. At 0.8B and 2B, where we kept every score, each combination equals its complement on the reversed prompt within 0.00013 logits, as Proposition~\ref{prop:sum} requires, and the third-order terms are below 1\% of the signal. Single exchanges then predict the joint ones item by item ($R^2$ of 0.97 to 1.00). In all other rows the effects add up within 4\% of the signal (Appendix~\ref{app:sum}).
 
 \paragraph{The marks lead, and less so in larger models.} Marks carry the largest share in all twelve rows of hybrids. On photographs the share falls from 94\% at 0.8B to 70\% at 9B, while that of attention
 grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the state that the question starts from carries 21 to 35\%. In Olmo Hybrid they carry 58 and 51\%, the question's state 40 and 47\%.
 
+\paragraph{Two pulls oppose each other.} The lean to the later input splits over the routes in the same way (Figure~\ref{fig:size}b). The question's state pulls to the later input in all eight rows, by 0.03 to 0.62. It raises \emph{last} by 0.08 to 0.89 and \emph{first} by at most 0.04, and mostly lowers it, as a trace that does not know the word would (Proposition~\ref{prop:default}). The other routes together pull to the earlier one, though hardly at 9B ($-$0.02). At 0.8B and 2B, where we can single them out, the marks alone do so by 0.07 to 0.87.
+Removing the marks therefore leaves a pull without its counterweight, which is the default above. Where the question's state pulls harder, the lean without marks is larger (rank correlation 0.93 over the eight rows), although the two come from different edits.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
-In the hybrids we tested, the state that the later input inherits carries most of the order. Without it, order survives only as a default toward the later input. The state of an unrelated input of the same kind restores the choice. The mark says that an input came before, not what it held.
-Two photographs computed apart lack this mark, and one borrowed state restores most of it.
+Order reaches the answer of a hybrid model by four routes, and its signal is close to their sum. The largest term is the state that the later input inherits. It marks that an input came before, not what it held. The question's state pulls to the later input whatever the word, and the marks work against it.
+Inputs computed apart lack marks, and one borrowed state restores one place.
 
 \section*{Limitations}
 
@@ -584,7 +573,7 @@ ten words, a limit chosen after the smallest model failed on longer ones on cali
 300 test items. On SQuAD plain accuracy is often low (57 to 87\% right, Tables~\ref{tab:ois} and~\ref{tab:phrase}), so relative values rest on a
 smaller signal there.  Proposition~\ref{prop:routes} covers inputs of
 equal length, and most tests use two inputs. The theorems hold for one layer with its keys and gates held fixed. In a deep network an edit also changes later layers, which only the
-experiments cover. The theory was developed alongside the experiments, and Proposition~\ref{prop:default} after the first resets, so their agreement is not a record of predictions. On photographs, removing the marks also costs content at 4B and 9B. We
+experiments cover. The theory was developed alongside the experiments, and Proposition~\ref{prop:default} after the first resets, so their agreement is not a record of predictions. Propositions~\ref{prop:sum} and~\ref{prop:cap} and the two pulls were worked out on finished runs. Third-order terms are measured at 0.8B and 2B only. On photographs, removing the marks also costs content at 4B and 9B. We
 replace states by those of other inputs and do not test the repairs that serving systems apply. The edits locate what a model uses. They do not show that other training could
 not make it use other routes.
 
@@ -674,6 +663,56 @@ output of the layer depends on nothing else, so the claim holds after the layer.
 hypotheses of the proposition: the prefix, the two inputs and the question are all
 non-empty, the two inputs have the same length, attention is causal and the four routes are closed.
 
+\section{The Sum Rule}
+\label{app:sum}
+
+\paragraph{Proof of Proposition~\ref{prop:sum}.} A combination fixes, for every layer, which state each of the two inputs starts from, which of them sees the other, which positions each has and which state the question starts from. Taking route $i$ from the prompt as given on $x$ is the same choice as taking it from the exchanged prompt on $x'$. So $s$ on $x$ and $-s$ on $x'$ treat each input alike.
+By the induction of Appendix~\ref{app:symmetry} every token then holds the same hidden state in both passes, and the question sees the same collection of states and positions. Let $m(s)$ be the margin of one fixed answer on $x$ and $m'(s)$ on $x'$, so that $m'(s)=m(-s)$. The right answer swaps with the order, so $W(s)=\tfrac12\,(m(s)-m'(s))=\tfrac12\,(m(s)-m(-s))$, up to a common sign. This is odd in $s$.
+Every function on $\{-1,1\}^4$ is a unique combination of products of distinct $s_i$, and the products of an even number of them are even in $s$. Their coefficients in $W$ are zero. For the share, exchange the routes one by one in a random order. Exchanging $i$ changes the sum by $2\,(c_i+\sum_{j<k}c_{ijk}s_js_k)$, and $s_js_k$ is $1$ if $i$ comes before or after both $j$ and $k$, which has probability $\tfrac23$, and $-1$ otherwise.
+Its mean is $\tfrac13$, and the whole change is $2W(1)$. \qed
+
+\paragraph{Measured terms.} Table~\ref{tab:law} gives the four terms of the sum for the mean of the two words, the \emph{choice}, and for the lean to the later input. Intervals of the even terms would be empty: they are below $10^{-4}$ logits on every item. Let $b_i$ be half the change that exchanging route $i$ alone makes. The exchanges of two routes are predicted by $\sum_i b_is_i$, which is odd in $s$ like the signal, with nothing fitted. Three of the six are independent given the symmetry, and $R^2$ is the lowest of them.
+For the other rows of Table~\ref{tab:combos} the largest departure from additivity is 4\% of the signal.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & marks & attention & positions & question's state & third order & $R^2$ \\
+\midrule
+\csname @@input\endcsname gen/rows_law 
+\end{tabular}
+\caption{Terms of the sum in Proposition~\ref{prop:sum}, relative to the usual word use, 200 pairs, 95\% bootstrap intervals. \emph{Choice} is the mean of $H$ for \emph{first} and \emph{last}, \emph{lean} is $(H_{\text{last}}-H_{\text{first}})/2$, positive towards the later input. \emph{Third order}: sum of the four terms in three routes. $R^2$: joint exchanges predicted from single ones, over pairs, lowest of three.}
+\label{tab:law}
+\end{table*}
+
+\section{What One State Can Mark}
+\label{app:cap}
+
+\begin{proposition}[One state, one place]
+\label{prop:cap}
+Let $N$ inputs of equal length be computed apart, the first after the prefix and all others after one and the same state. Let the question's state and positions tell nothing about places. Then the answer does not change when inputs $2,\dots,N$ are reordered. A yes/no question about one of these places, whose wrong version states what is true of another of them, is answered correctly with probability at most $\tfrac12$ if their order is random.
+\end{proposition}
+
+\emph{Proof.} The inputs $2,\dots,N$ start from the same state and do not see each other, so the induction of Appendix~\ref{app:symmetry} holds for every reordering of them. The true question about place $k$ in one order and the false one in the order that exchanges the two inputs involved are then the same question over the same entries. They get the same answer, and one of the two is wrong. \qed
+
+To tell $N$ places apart, the inputs must therefore start from $N$ states that differ. In our lists the wrong statement fits a neighbour of the place asked about, and we ask about places 1, 2, $N/2+1$ and $N$. Place 1 can always be told from its neighbour, place 2 only if the wrong statement comes from place 1, which is the case half of the time, and the others never.
+The best possible shares are 100, 75, 50 and 50\%, with a mean of 69\%. Table~\ref{tab:lists} shows that the models follow this profile. The question's state does differ with the last input, and the cap assumes that it does not help. Inputs computed apart without any borrowed state are at chance (Table~\ref{tab:apart}), so it does not. Written labels differ between inputs and lift the cap.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{place asked about} & all \\
+\midrule
+\csname @@input\endcsname gen/rows_lists 
+\end{tabular}
+\caption{Right answers (\%) by place, photographs computed apart, up to 100 groups, runs on T4. \emph{Counted}: each input starts from a state left by as many photographs as come before it.}
+\label{tab:lists}
+\end{table}
+
 \section{Proofs for the Inverse Problem}
 \label{app:proofs}
 
@@ -684,6 +723,17 @@ Eq.~\eqref{eq:update} gives Eq.~\eqref{eq:segment} with
 Q_X=\sum_{i=1}^{n}\beta_i\Big(\prod_{j>i}\alpha_j\Big)\,v_ik_i^{\top}P_{i+1}\cdots P_n .
 \label{eq:q}
 \end{equation}
+
+\begin{theorem}[What order leaves behind]
+\label{thm:order}
+Let $S_{AB}$ be the state after reading $A$ then $B$ from $S_0$, and $S_{BA}$ after the reverse. Then
+\begin{align*}
+&S_{AB}-S_{BA} = \underbrace{(1-a_A)Q_B-(1-a_B)Q_A}_{\text{fading}} \\
+&\quad{}+ \underbrace{a_A Q_B(I-T_A)-a_B Q_A(I-T_B)}_{\text{overwriting}} \\
+&\quad{}+ \underbrace{a_Aa_B\, S_0\,(T_AT_B-T_BT_A)}_{\text{earlier context}} .
+\end{align*}
+If every key of $A$ is orthogonal to every key of $B$ and nothing decays, the two states are equal.
+\end{theorem}
 
 \paragraph{Proof of Theorem~\ref{thm:order}.} By Eq.~\eqref{eq:segment},
 $S_{AB}=a_B(a_AS_0T_A+Q_A)T_B+Q_B$ and $S_{BA}=a_A(a_BS_0T_B+Q_B)T_A+Q_A$. Subtract, and use
@@ -799,6 +849,17 @@ is read from a state with a past. The same reader is right in essentially every 
 
 \section{Toy Memories}
 \label{app:toy}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/weave.pdf}
+\caption{\textbf{When does a state show order?} \textbf{(a)}~A gated delta-rule head whose keys are places on a sheet and whose
+values are colours, read out everywhere. Cool strands come first in the top row, warm ones in the middle row, and the bottom row shows the change. Apart, both orders give one picture. Crossing shows which came last, and fading which is
+older, unless the older strands were written more strongly (last column).
+\textbf{(b)}~Size of the difference between the two orders, relative to the states, over key overlap
+and total fading (simulation). \textbf{(c)}~Mismatch with one remembered trace: a whole curve of pasts fits it exactly.}
+\label{fig:weave}
+\end{figure*}
 
 \paragraph{Figures~\ref{fig:weave}a and~\ref{fig:pasts}.} A key is a unit-norm Gaussian bump at a place on a sheet, so
 the overlap of two keys falls with their distance. A value is a colour minus the background. Strands are written from the centre outwards with
@@ -1002,6 +1063,14 @@ State at the second paragraph & both (\%) & sensitivity & both (\%) & sensitivit
 \caption{The phrase question on SQuAD, 8 order words, 200 pairs. Columns as in Table~\ref{tab:ois}.}
 \label{tab:phrase}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\input{gen/fig_words}\vspace{-10pt}
+\caption{\textbf{Without the mark both words pick the later input}, Qwen3.5, marks removed, both inputs still in the question's state. \textbf{(a)}~$H$ relative to the usual pass. Below
+zero a word picks the wrong input. \textbf{(b)}~How much of the lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$, is left when the first input is also kept from being overwritten or from fading (Appendix Table~\ref{tab:default}).}
+\label{fig:words}
+\end{figure}
 
 \paragraph{The default.}
 \label{app:words}
