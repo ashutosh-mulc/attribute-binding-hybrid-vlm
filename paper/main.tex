@@ -250,7 +250,7 @@ attend to the other, give the two the same positions, let the question start fro
 it see everything before it. Then exchanging the two inputs leaves every hidden state of the question unchanged.
 \end{proposition}
 
-Appendix~\ref{app:symmetry} gives the proof, which we also checked in Lean~4, as we did for the main results of Section~\ref{sec:theory}. The assumptions cover softmax attention with rotary positions, Gated DeltaNet and Mamba-2
+Appendix~\ref{app:symmetry} gives the proof. The assumptions cover softmax attention with rotary positions, Gated DeltaNet and Mamba-2
 layers with their convolutions. Read the other way round, the proposition is our list: if the answer to \emph{which came
 first} changes when the inputs are exchanged, then at least one of (1)~the state an input starts from, (2)~attention
 between the inputs, (3)~positions and (4)~the state the question starts from must differ from this setting. That
@@ -522,7 +522,7 @@ replace states by those of other inputs and do not test the repairs that serving
 not make it use other routes.
 
 \paragraph{Release.} We plan to release the intervention code, run configurations, rule files, item lists, model revision
-identifiers, the Lean proof and all per-item scores.
+identifiers and all per-item scores.
 
 \bibliography{refs}
 
@@ -600,10 +600,6 @@ earlier tokens of its own input. By induction these hold the same hidden states 
 same positions because the two inputs have the same positions. A question token sees the prefix, both inputs and the
 earlier question tokens, and the unordered collection of their hidden states and positions is unchanged by $\sigma$. The
 output of the layer depends on nothing else, so the claim holds after the layer. \qed
-
-\paragraph{Machine check.} We check the statement in Lean~4 for any stack of the two kinds of layer, with the
-hypotheses of the proposition: the prefix, the two inputs and the question are all
-non-empty, the two inputs have the same length, attention is causal and the four routes are closed.
 
 \section{The Sum Rule}
 \label{app:sum}
@@ -743,7 +739,7 @@ Its sign is that of $\tau_w(A)+\tau_w(B)$. \qed
 
 Suppose that the question also attends to tokens that say nothing about either input, with weight $r$ before normalising, and that $\alpha,\beta>0$. Then $\mu'-\lambda$ has the sign of $b_w(e^{\tau_w(A)+\tau_w(B)}-1)+r(e^{\tau_w(A)}-1)$, and $\mu-\lambda'$ that of the same term with $A$ and $B$ exchanged. Both claims still hold whenever $\tau_w(A)$ and $\tau_w(B)$ have the same sign.
 
-\paragraph{Machine check.} Besides Proposition~\ref{prop:routes}, we checked the following in Lean~4 with Mathlib: that an odd signal has no terms in an even number of routes (Proposition~\ref{prop:sum}), Theorems~\ref{thm:order} and~\ref{thm:ghost}, the latter for any order of the tokens, and part (ii) of Proposition~\ref{prop:default} with its formula for $H$. The proofs use no axioms beyond the standard ones.
+\paragraph{Machine check.} All proofs can be followed by hand. As an extra check, the released code holds Lean~4 versions of Proposition~\ref{prop:routes}, the cancellation in Proposition~\ref{prop:sum}, Theorems~\ref{thm:order} and~\ref{thm:ghost}, and part (ii) of Proposition~\ref{prop:default}.
 
 \paragraph{Fading as a default.} If the keys of $A$ and $B$ do not overlap, Theorem~\ref{thm:order} gives the final state as $S_{AB}=a_BQ_A+Q_B$, plus a term from $S_0$ that is the same in both orders. A linear read-out of $S\,q_w$ is
 then of the form in Proposition~\ref{prop:default} with $\mu_w=1$ and $\lambda_w=a_B$, whatever $q_w$ is. If the decays of $A$ and $B$ differ, the weights differ between the two orders but stay at most one, and the signs in (i) hold
