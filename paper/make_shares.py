@@ -62,7 +62,7 @@ for d, title in (("docci", "photographs"), ("mention", "paragraphs, phrase"), ("
     y -= 0.35
 COL = dict(S="rstate", A="rattn", P="rmute!45", Q="rstate!40"); LEG = dict(S="marks", A="attention", P="positions", Q="question's state")
 order = "SQAP"
-t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.55cm,height=" + f"{0.232*len(lab)+1.0:.2f}" + r"cm,xbar stacked,bar width=4.5pt,xmin=0,xmax=101,ymin=" + f"{y+0.6:.2f}" + r",ymax=0.5,clip=false,"
+t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.55cm,height=" + f"{0.215*len(lab)+1.0:.2f}" + r"cm,xbar stacked,bar width=4.1pt,xmin=0,xmax=101,ymin=" + f"{y+0.6:.2f}" + r",ymax=0.5,clip=false,"
      r"axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick=\empty,xtick={0,25,50,75,100},tick align=outside,tick label style={font=\scriptsize},",
      r"  xlabel={share of the reversal (\%)},xlabel style={font=\scriptsize,yshift=3pt},legend style={draw=none,font=\scriptsize,at={(0.38,1.0)},anchor=south,legend columns=4,/tikz/every even column/.append style={column sep=4pt},inner sep=1pt},",
      r"  legend image code/.code={\fill[#1] (0,-0.07) rectangle (0.2,0.09);}]"]
@@ -84,9 +84,9 @@ for ln in L:
 cell = lambda t: "--" if t is None else f"{dec(t[0])} {{\\tiny$\\pm${t[1]/100:.2f}}}"
 cols = ("marks-off", "att-cut", "other-past", "marks-exch", "quest-exch", "pos-exch"); rows = []
 for d, title, ms in (("docci", "DOCCI, photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("squad", "SQuAD, paragraphs, does it answer a reader's question", ("Q4B", "Q9B"))):
-    rows.append(r"\multicolumn{8}{@{}l}{\emph{" + title + r"}} \\")
+    rows.append(r"\multicolumn{9}{@{}l}{\emph{" + title + r"}} \\")
     for m in ms:
-        b = B[m, d]; rows.append(f"{NAME[m]} & {b['right'][0]} & " + " & ".join(cell(b.get(c)) for c in cols) + r" \\")
+        b = B[m, d]; rows.append(f"{NAME[m]} & {b['right'][0]} & {cell(b['marks-off'])} & {int((100 + b['marks-exch'][0]) / 2 + .5) / 100:.2f} & " + " & ".join(cell(b.get(c)) for c in cols[1:]) + r" \\")
     rows.append(r"\midrule")
 rows[-1] = r"\bottomrule"
 (G / "rows_routes.tex").write_text(HEAD + "\n".join(rows) + "\n")

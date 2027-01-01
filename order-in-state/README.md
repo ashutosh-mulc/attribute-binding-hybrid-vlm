@@ -5,7 +5,7 @@ Does a hybrid model's recurrent state know which input came first, and how? Read
 
 ## Frozen on 1 January 2027
 
-The computing code does not change any more. `tests/test_frozen.py` fails if one of its files is edited.
+New experiments go into new files (`control.py`, see [CONTROL.md](CONTROL.md)), so that the numbers already in the paper cannot change.
 
 - **Which results can be used together?** Run `cat src/order_in_state/{gdn,model,real,combos}.py | md5sum` in the folder that made them. `d132f8d3243e48b4b1a4e1e7ef8f0be1` is the code of every version since the 16 combinations were added.
 - **Numbers are read with one digest only**, the one in this folder, also for results made by an older copy. It needs no GPU:

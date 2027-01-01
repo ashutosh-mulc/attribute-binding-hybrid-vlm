@@ -311,3 +311,26 @@ Sum rule and two pulls were found at 0.8B and 2B (07:30). This is the first look
 
 **Review points that were right, and what changed.** Exchange and removal were mixed up (now separate, with proof and table). "Whatever the word" was wrong for the question's state (dropped). The shared shift in the entries only moves the default for *first* and *last* (now said, and the shared change of the state is the evidence for a shared mark). "Not a record of what it held" was too strong (kind and amount count). The first screen by plain accuracy is now in the main text, and its two rows carry a dagger. Claims are limited to Gated DeltaNet hybrids.
 **Defended:** the loss of order is not a general failure (content on paragraphs unharmed), and the marks lead in all twelve rows.
+
+## 1 Jan 2027, 16:48, fourth review (3.5), new analysis, control runs registered
+
+**Confirmed from our data, and now in the paper**
+- **The default grows without marks.** The lean to the later input lies above the midpoint in 8 of 10 rows, by a factor of 1.2 to 4.8, while the choice lies below it. *First* falls below its midpoint in all ten rows.
+- **On photographs attention holds another 34 to 55 % of the lean**, on paragraphs 11 to 19 %.
+- **Scale check (new):** on the scale of softmax scores the choice without marks stays below the midpoint for every ceiling in 6 of 10 rows. In the other four (0.8B and 2B photographs, 0.8B phrase, 4B reader's question) saturation could explain it.
+- **Shares with eight words:** ten points lower on photographs, nine points HIGHER on the reader's question. The paper said lower for both. Wrong, corrected.
+- **Dagger rows:** four numbers depend on them, not one. Corrected.
+- **Layers, both words (E012):** at 4B a reset of the first third leaves 0.00 and -0.01 of H, of all others 0.71 and 0.77.
+- **Labels** cost 12 points (2B) and 7 (4B) on two photographs computed together, same questions, and add 3 to 9 with eight.
+- **Average past on template passages:** all items right for both words in four models, 1.01 to 1.30.
+
+**Weakened.** The word gating is out of the abstract. Two pairs at 0.8B hint that the loss beyond the share may vanish when both inputs get a realistic past. CONTROL.md has the rules, written before the runs. On photographs at 4B and 9B the paper says that we cannot tell.
+
+**Mathematics**
+- Theorem on what order leaves behind is back in the main text (it had moved to the appendix for space).
+- **Proposition 5 (ii) is stronger:** a softmax reader gets *last* right if and only if the marks add up to a gain for both inputs together. Contents drop out, and the mark may differ between inputs. No shared shift is needed. Suggested with the review, checked by hand, on 112,000 random readers and in Lean.
+- **Theorem 4 has a shorter proof**, token by token. It holds for any order of the tokens.
+- **Lean:** Propositions 1, 2 and 5 (ii), Theorems 3 and 4. Folder `lean`, builds without gaps.
+- Cut: the theorem on distant pasts, the proposition on reserved keys, the proposition that one shared mark is enough.
+
+**Waiting for runs:** control for A and B (Qwen3.5, Olmo Hybrid), Granite 4.0-H Micro, Tiny and Small for C. Code: `control.py`, `run_control.sh`. Checked against the earlier code: the same scores to three decimals on Qwen3.5 0.8B, and within 1e-7 on tiny Olmo and Granite models.
