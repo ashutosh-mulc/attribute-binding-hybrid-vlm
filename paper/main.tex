@@ -574,7 +574,7 @@ right answer over both orders. We read a model on a question only if it follows 
 \paragraph{Without marks only a default is left.} If the second input does not read the state left by the first, the order signal of Qwen3.5 is within 0.07 of zero in eight of the ten
 rows of Table~\ref{tab:ois}. On the phrase question 0.8B and 2B keep 0.12 and 0.14, which misses our limit of 0.10. The state of an unrelated input gives back 0.99 to 1.05. The question still starts from a state that holds both inputs, so order has not vanished.
 \emph{First} and \emph{last} both pick the later paragraph on 96\% of pairs at 0.8B and on 94\% at 2B (Figure~\ref{fig:words}a). At 0.8B we then kept the memory of the first paragraph from fading while the second is read. The lean to the later one falls from 1.35 to
-0.64 (Figure~\ref{fig:words}b), whereas keeping it from being overwritten changes little (1.24). Fading thus accounts for about half of the default, and attention for part of the rest.
+0.64 (Figure~\ref{fig:words}b), whereas keeping it from being overwritten changes little (1.24). Fading thus explains about half of the default.
 
 \paragraph{The four routes account for the whole reversal.} We ran all combinations of exchanged routes for \emph{first} and \emph{last}
 (Figure~\ref{fig:size}, Appendix Table~\ref{tab:combos}). With all of them exchanged, the answers equal
@@ -595,7 +595,7 @@ grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the st
 
 For two inputs of equal length, order can reach the question by four routes only. In the hybrids we tested, the state that the
 later input inherits carries most. In Qwen3.5, order survives without it only as a default toward the later input that order words cannot steer. The state of an unrelated input of the same kind restores the choice, so what matters is that such an input came before, not what it held. In theory a fading trace favours the later input whatever
-the question, and a mark lets a word choose. Computing inputs apart loses the mark, and one borrowed state can bring most of it back for two photographs.
+the question, and a mark lets a word choose. Computing two photographs apart loses the mark, and one borrowed state brings most of it back.
 
 \section*{Limitations}
 
