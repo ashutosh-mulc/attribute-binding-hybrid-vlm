@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .report import boot, boot_ratio, load, margin, right
+from .report import boot, boot_ratio, margin, right
 
 ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 SHORT = {"R0E1F1": "marks-off", "attention cut": "att-cut", "unrelated input": "other-past", "transplant marks": "marks-exch", "transplant carried state": "quest-exch", "position swap": "pos-exch"}
@@ -73,6 +73,17 @@ def combos(rows, n=2000, seed=0):
     one = [abs(x["margin"] - x["one_pass"]) for x in rows if "one_pass" in x]
     return dict(n=len(groups), right=boot(base, right), logits=np.mean([x["margin"] for x in base]), share=dict(zip(names, t)), all=t[-3], bend=full[-2], alone=t[-1],
                 err=max(err + one), names=names)
+
+
+def load(path):
+    """A run that was killed can leave one half-written line. It is skipped, and the question it belongs to counts as unfinished."""
+    rows = []
+    for x in Path(path).read_text().splitlines() if Path(path).exists() else []:
+        try:
+            rows.append(json.loads(x))
+        except ValueError:
+            pass
+    return rows
 
 
 def _whole(rows):
@@ -141,7 +152,9 @@ def default(by, n=2000):
                 k.setdefault((r["cluster"], r["word"]), []).append(r["margin"])
         if k:
             H[s] = {q: np.mean(v) for q, v in k.items() if len(v) == 4}
-    cl = sorted(q for q in {q for q, _ in H["usual"]} if all((q, w) in h for h in H.values() for w in ("first", "last")))
+    cl = sorted(q for q in {q for q, _ in H.get("usual", {})} if all((q, w) in h for h in H.values() for w in ("first", "last")))
+    if len(cl) < 3:
+        return f"n{len(cl)} too few complete pairs"
     X = {s: np.array([[h[q, "first"], h[q, "last"]] for q in cl]) for s, h in H.items()}
     I = np.random.default_rng(0).integers(0, len(cl), (n, len(cl))); u, U = X["usual"].mean(), X["usual"].mean(1)[I].mean(1)
     hw = lambda v: 50 * np.subtract(*np.percentile(v[I].mean(1) / U, [97.5, 2.5]))
@@ -156,47 +169,61 @@ def _pc(x):
     return "na" if x != x else str(round(x))
 
 
-def lines(results):
+def _folder(d):
     A, B, C, D, E, F = [], [], [], [], [], []
+    model, preset, name = d.parts[-3:]
+    who = f"{_short(model)} {name}" + ("" if preset == "full" else f" ({preset})")
+    K = _whole(load(d / "combos.jsonl"))
+    if K:
+        c = combos(K)
+        parts = [f"{r} {_pm(c['share'][r])}" if r in c["share"] else f"{r} -" for r in "SAPQ"]
+        zero = min(r["combo"] for r in K)
+        A.append(f"{who} | n{c['n']} follows {_pc(follows([r for r in K if r['combo'] == zero])[0])} right {round(100 * c['right'][0])} logit {c['logits']:.1f} | {' '.join(parts)} | all {_pm(c['all'])} S-only {_pm(c['alone'])} bend {round(100 * c['bend'])} err {c['err']:.3f}")
+    R = [r for r in load(d / "routes.jsonl") if r["family"] in ("primacy", "recency")]
+    if R:
+        by = {}
+        for r in R:
+            by.setdefault(r["cond"], []).append(r)
+        base = by["R1E1F1"]
+        fol = follows(base)
+        B.append(f"{who} | follows {_pc(fol[0])} all-words {_pc(fol[1])} right {_pm(boot(base, right))} | " + " ".join(f"{s} {_pm(boot_ratio(by[k], base, 2000))}" for k, s in SHORT.items() if k in by))
+        E.append(f"{who} | {default(by)}")
+        W = {}
+        for r in base:
+            W.setdefault(r["word"], []).append(right(r))
+        C.append(f"{who} | " + " ".join(f"{w.replace('most recent', 'recent')} {round(100 * np.mean(v))}" for w, v in W.items()))
+    L = _whole2(load(d / "locate.jsonl"))
+    if L:
+        by = {c: [r for r in L if r["combo"] == c] for c in ("11", "10", "01", "00", "oo")}
+        F.append(f"{who} | n{len({r['cluster'] for r in L})} | " + " | ".join(f"{nm} {_pm(boot_ratio(by[c], by['11'], 2000))} {_signs(by[c], by['11'])}" for c, nm in (("10", "entries-only"), ("01", "state-only"), ("00", "none"), ("oo", "other-past")) if by[c]) + f" | err {max(abs(r['margin'] - r['one_pass']) for r in L if 'one_pass' in r):.3f}")
+    P = [r for r in load(d / "apart.jsonl") if r["kind"] == "order"]
+    if P:
+        for N in sorted({r["n_inputs"] for r in P}):
+            g = lambda c, lab=False: boot([r for r in P if r["cond"] == c and r["n_inputs"] == N and r["labelled"] == lab], right)
+            D.append(f"{who} N{N} | " + " ".join(f"{s} {_pm(g(k))}" for k, s in {"together": "together", "apart": "apart", "apart + one mark": "one-mark", "apart + counted marks": "counted"}.items() if any(r["cond"] == k for r in P)) + (f" apart-labels {_pm(g('apart', True))}" if any(r["labelled"] and r["cond"] == "apart" for r in P) else ""))
+    return A, B, C, D, E, F
+
+
+def lines(results):
+    """One folder that cannot be read never hides the others: it is named at the end, with the reason."""
+    parts, bad = [[] for _ in "ABCDEF"], []
     for root in map(Path, results):
         for d in sorted(x for x in root.glob("*/*/*") if x.is_dir()):
-            model, preset, name = d.parts[-3:]
-            who = f"{_short(model)} {name}" + ("" if preset == "full" else f" ({preset})")
-            K = _whole(load(d / "combos.jsonl"))
-            if K:
-                c = combos(K)
-                parts = [f"{r} {_pm(c['share'][r])}" if r in c["share"] else f"{r} -" for r in "SAPQ"]
-                zero = min(r["combo"] for r in K)
-                A.append(f"{who} | n{c['n']} follows {_pc(follows([r for r in K if r['combo'] == zero])[0])} right {round(100 * c['right'][0])} logit {c['logits']:.1f} | {' '.join(parts)} | all {_pm(c['all'])} S-only {_pm(c['alone'])} bend {round(100 * c['bend'])} err {c['err']:.3f}")
-            R = [r for r in load(d / "routes.jsonl") if r["family"] in ("primacy", "recency")]
-            if R:
-                by = {}
-                for r in R:
-                    by.setdefault(r["cond"], []).append(r)
-                base = by["R1E1F1"]
-                fol = follows(base)
-                B.append(f"{who} | follows {_pc(fol[0])} all-words {_pc(fol[1])} right {_pm(boot(base, right))} | " + " ".join(f"{s} {_pm(boot_ratio(by[k], base, 2000))}" for k, s in SHORT.items() if k in by))
-                E.append(f"{who} | {default(by)}")
-                W = {}
-                for r in base:
-                    W.setdefault(r["word"], []).append(right(r))
-                C.append(f"{who} | " + " ".join(f"{w.replace('most recent', 'recent')} {round(100 * np.mean(v))}" for w, v in W.items()))
-            L = _whole2(load(d / "locate.jsonl"))
-            if L:
-                by = {c: [r for r in L if r["combo"] == c] for c in ("11", "10", "01", "00", "oo")}
-                F.append(f"{who} | n{len({r['cluster'] for r in L})} | " + " | ".join(f"{nm} {_pm(boot_ratio(by[c], by['11'], 2000))} {_signs(by[c], by['11'])}" for c, nm in (("10", "entries-only"), ("01", "state-only"), ("00", "none"), ("oo", "other-past")) if by[c]) + f" | err {max(abs(r['margin'] - r['one_pass']) for r in L if 'one_pass' in r):.3f}")
-            P = [r for r in load(d / "apart.jsonl") if r["kind"] == "order"]
-            if P:
-                for N in sorted({r["n_inputs"] for r in P}):
-                    g = lambda c, lab=False: boot([r for r in P if r["cond"] == c and r["n_inputs"] == N and r["labelled"] == lab], right)
-                    D.append(f"{who} N{N} | " + " ".join(f"{s} {_pm(g(k))}" for k, s in {"together": "together", "apart": "apart", "apart + one mark": "one-mark", "apart + counted marks": "counted"}.items() if any(r["cond"] == k for r in P)) + (f" apart-labels {_pm(g('apart', True))}" if any(r["labelled"] and r["cond"] == "apart" for r in P) else ""))
+            try:
+                found = _folder(d)
+            except Exception as e:
+                bad.append(f"{d}: {type(e).__name__} {str(e)[:80]}")
+                continue
+            for p, x in zip(parts, found):
+                p += x
+    A, B, C, D, E, F = parts
     out = []
     for tag, title, ls in (("A", "ALL COMBINATIONS: share of the full reversal per route", A), ("B", "ONE ROUTE AT A TIME: signal left", B), ("C", "RIGHT PER ORDER WORD, ordinary prompt", C), ("D", "READ APART: right on order questions", D),
                            ("E", "THE DEFAULT: first (f), last (l), lean to the later input (D), 100 = usual word use; later = pairs on which both words pick the later input", E), ("F", "WHERE IS THE MARK: signal left, then the two signs", F)):
         if ls:
             out.append(f"== {tag} {title}")
             out += [f"{tag}{i + 1} {x} | {code(f'{tag}{i + 1} {x}')}" for i, x in enumerate(ls)]
-    return out
+    return out + [f"== COULD NOT READ {b}" for b in bad]
 
 
 def build(results, out="digest.txt"):

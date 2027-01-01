@@ -176,3 +176,12 @@ SQuAD phrase question, eight words: marks removed leaves 12+-3 (0.8B) and **14+-
 
 - **Holds on real text:** Proposition "Default and choice". **Fading accounts for about half of the default at 0.8B** (paired: 53 %), overwriting for about 9 %. The rest is not fading. This comparison was chosen after the resets were known.
 - To do without a GPU: the same rows for 4B and 9B, DOCCI and the reader's question, from the pods' first `results/` (section E of the new digest).
+
+## 1 Jan 2027, 06:15: code frozen, versions compared
+
+- **Questions:** the oldest package with DOCCI and SQuAD (31 Dec, 01:25) and the current code build the same 8,000 pair questions and 5,200 list questions on each dataset (md5 of ids, texts and answers).
+- **Computing code:** gdn, model, real and combos are byte-identical in every version since the 16 combinations were added. Since 31 Dec 01:25 the changes are a dtype option, the phrase question, a memory fix and a mask for Qwen3-VL only.
+- **Scores:** 70 questions times conditions (SQuAD, 0.8B, 9 conditions, float32 on CPU) run with the oldest package and with the current code: largest difference 0.0.
+- **Digest:** sections A to D are identical between the first and the current version on all 28 stored lines. Sections E and F are additions.
+- **Found while checking:** the digest sent at 05:40 crashed on a folder with fewer than one complete pair (smoke folders). Fixed, and tested on finished, half-written, smoke, short, empty, missing and damaged folders.
+- **Rule from now on:** no edit to a computing file until submission (`tests/test_frozen.py`). Every number in the paper from a digest is tied to its line by `paper/check_numbers.py`.

@@ -2,6 +2,17 @@
 
 Does a hybrid model's recurrent state know which input came first, and how? Read `DESIGN.md` for the theory and the plan.
 
+
+## Frozen on 1 January 2027
+
+The computing code does not change any more. `tests/test_frozen.py` fails if one of its files is edited.
+
+- **Which results can be used together?** Run `cat src/order_in_state/{gdn,model,real,combos}.py | md5sum` in the folder that made them. `d132f8d3243e48b4b1a4e1e7ef8f0be1` is the code of every version since the 16 combinations were added.
+- **Numbers are read with one digest only**, the one in this folder, also for results made by an older copy. It needs no GPU:
+  `.venv/bin/ois digest --results /old/folder/results /old/folder/results_combos results results_combos`
+- **A fresh clone has no `data/`.** Copy it from the newest older folder. `md5sum data/squad/items.jsonl` must give `9d6fc40e8cce88476c3c43e15193a200`.
+- **Before a number enters the paper:** `python paper/check_numbers.py` ties each number to the digest line with the same model, data and question.
+
 ## New runs for the ACL version (start here)
 
 Unzip over the folder you already have on the H100 and keep its `results/`, `data/docci/images` and `.venv`, so nothing is made twice.
