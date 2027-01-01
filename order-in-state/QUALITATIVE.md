@@ -24,6 +24,7 @@ Group 1 is not the typical case. On photographs it holds 129 of 300 items and gr
 ## Result
 
 - Figure 1: pair 345 (cat, backhoe loader), state of an unrelated image from pair 346.
+- Figure 2: pair 337 (fire truck first, then the wooden house). It only illustrates the routes. Its answer is the model's own in the usual state.
 - Photographs: pairs 102, 106 (both answers turn), 103, 104 (one answer turns), 108 (borrowed state does not repair), 101 (own error).
 - Paragraphs: pairs 41, then 31 and 32, then 30, then 63. Pair 30 is the first of groups 2 and 3 and stands for group 3.
 - Code: `paper/make_examples.py`. An answer is yes if its log-odds are above 0.

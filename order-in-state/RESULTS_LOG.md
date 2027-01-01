@@ -372,3 +372,7 @@ The Lean note and the folder `lean` are out of the paper and the branch (last ve
 - **New finding, in Section 6.1 and the appendix.** After a reset the two kinds of input fail differently. Paragraphs: yes to both phrases on 557 of 597 prompts. Photographs: answers about the second one on 272 of 552, yes to both on 222, no to both on 30, still right on 28.
 - **Against us, and said:** where the model says yes to both, the later input still has the higher score in 165 of 222 and 480 of 557 prompts, not in all. H compares scores, so it reports a clearer lean than the plain answers show.
 - No other number or claim of the paper changed.
+
+## 2 Jan 2027, 03:50, Figure 2 has its own photographs
+
+Figure 2 now shows test pair 337 (fire truck, wooden house), Figure 1 keeps pair 345. The answer in Figure 2 is the one Qwen3.5-4B gives in its usual state. No number changed.

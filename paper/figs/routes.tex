@@ -1,4 +1,4 @@
-% Figure 2, drawn by hand. Photographs: DOCCI (CC BY 4.0), the pair of Figure 1.
+% Figure 2, drawn by hand. Photographs: DOCCI (CC BY 4.0), test pair 337 with its second photograph first.
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=2.1mm]},font=\sffamily\footnotesize,
   num/.style={circle,inner sep=0pt,minimum size=4.6mm,text=white,font=\sffamily\footnotesize\bfseries},
@@ -10,12 +10,12 @@
 \foreach \x in {5.2,10.55} {\draw[->,rstate!75,line width=1pt] (\x-.35,4.59)--(\x+.35,4.59);}
 % prefix, two inputs, question, answer
 \node[card,fill=black!5,minimum width=1.35cm,minimum height=1.9cm,align=center] (pre) at (.68,2.32) {chat\\prefix};
-\foreach \x/\k/\n in {4.05/0/a,8.75/1/b} {
+\foreach \x/\k/\n in {4.05/1/a,8.75/0/b} {
   \node[card,minimum width=2.95cm,minimum height=2.72cm] (c\k) at (\x,2.0) {};
-  \node[inner sep=0pt] at (\x,2.28) {\includegraphics[width=2.62cm]{figs/photos/345_\k.jpg}};
+  \node[inner sep=0pt] at (\x,2.28) {\includegraphics[width=2.62cm]{figs/photos/337_\k.jpg}};
   \foreach \i in {-2.5,-1.5,-.5,.5,1.5,2.5} {\node[cellq] at (\x+.44*\i,.97) {};}
 }
-\node[card,fill=black!3,text width=2.95cm,minimum height=2.72cm,align=left,inner sep=4pt] (q) at (13.05,2.0) {Answer about the \textbf{first} image only. Does the image match this description: \mbox{``A white cat \ldots''?}};
+\node[card,fill=black!3,text width=2.95cm,minimum height=2.72cm,align=left,inner sep=4pt] (q) at (13.05,2.0) {Answer about the \textbf{first} image only. Does the image match this description: \mbox{``A \ldots{} firetruck \ldots''?}};
 \node[card,fill=okc!14,minimum width=1.0cm,minimum height=.72cm] (ans) at (15.6,2.0) {Yes};
 \draw[->,black!55,line width=.7pt] (q.east)--(ans.west);
 \node[text=rattn!85!black,anchor=east,align=right,font=\sffamily\scriptsize] at (2.5,.97) {keys and\\[-1pt]values};
