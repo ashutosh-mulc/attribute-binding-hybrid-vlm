@@ -28,4 +28,23 @@ So far this was tested on drawn scenes after a reset, which also takes the first
 
 `mean free`: the second input reads the average state that 200 first inputs of the other half leave. Same rule.
 
-Order of importance: photographs at 4B and 9B, then paragraphs at 4B and 9B, then 0.8B and 2B.
+Order of importance: photographs at 4B and 9B, then paragraphs at 4B and 9B, then 0.8B, 2B and Olmo Hybrid.
+
+## Changes on 1 January, 16:50, still before any run with more than two pairs
+
+Two test runs with two pairs each (0.8B, photographs and the phrase question) had been seen. They hinted that `foreign` may leave more signal than `reset` and may itself cost content at 0.8B, since one unrelated input then stands before both.
+
+- **Added `mean both`:** both inputs read the average state of 200 first inputs of the other half. This is a past without the content of one input. It is read by the same rules as `foreign`. If the two disagree, both are reported, and the claim must hold in both.
+- **Content is judged under the same edit as the signal** (`kept`). The recomputed state is reported next to it.
+- **The lean to the later input** is compared with its midpoint too. The paper says that without marks it lies above. This is now checked with the question's state kept.
+- **Text hybrids** (Olmo Hybrid, Granite) run the same conditions with saved caches. There is no recomputed state for them.
+
+If the signal under `foreign` and `mean both` is at the midpoint while `reset` stays below it, the finding becomes: an input needs some past to be read in full, and marks otherwise add their own share only.
+
+## 4. A Mamba-2 hybrid on natural data
+
+Granite 4.0-H 1B follows both words on 58 and 52 % of pairs, below the limit of 60 %, so it was not read. We now run Granite 4.0-H Micro (3B), Tiny (7B, mixture of experts) and Small (32B, mixture of experts) on both SQuAD questions, 200 pairs, with the existing code for all combinations (`combos`), the place of the mark (`locate`) and the control above.
+
+- All three are reported, whatever they show. A model is read where it follows both words on at least 60 % of pairs and the interval of the signal lies above zero.
+- **What would support the paper:** the marks carry the largest share of the reversal, a reset leaves a signal within 0.10 of zero (interval within 0.15), another paragraph's state restores it (0.75 or more, interval above 0.65).
+- If the marks do not lead in a Mamba-2 hybrid that follows the words, the abstract keeps its limit to Gated DeltaNet hybrids and the result goes into the main text.
