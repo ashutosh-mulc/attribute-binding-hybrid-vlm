@@ -1,5 +1,5 @@
 """Tables and figures from the compact result files. Usage: make_shares.py [RESULTS_FOLDER], writes gen/*.tex next to this script.
-Reads digest_t4.txt (0.8B and 2B, Kaggle T4), digest_h100.txt (all other models) and squad_words_apart.json."""
+Reads digest_t4.txt (0.8B and 2B, Kaggle T4), digest_h100.txt (all other models)."""
 import json, pathlib, re, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
@@ -82,7 +82,7 @@ for ln in L:
     if m: B[m[1], m[2]] = dict(right=(int(m[5]), int(m[6])), **{k: (int(v), int(p)) for k, v, p in re.findall(r"(\S+) (-?\d+)\+-(\d+)", m[7])})
 cell = lambda t: "--" if t is None else f"{dec(t[0])} {{\\tiny$\\pm${t[1]/100:.2f}}}"
 cols = ("marks-off", "att-cut", "other-past", "marks-exch", "quest-exch", "pos-exch"); rows = []
-for d, title, ms in (("docci", "DOCCI, photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("squad", "SQuAD, paragraphs, does it answer a reader's question", ("Q4B", "Q9B")), ("mention", "SQuAD, paragraphs, does it mention a phrase", ("Q0.8B", "Q4B", "Q9B"))):
+for d, title, ms in (("docci", "DOCCI, photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("squad", "SQuAD, paragraphs, does it answer a reader's question", ("Q4B", "Q9B")), ("mention", "SQuAD, paragraphs, does it mention a phrase", ("Q0.8B", "Q2B", "Q4B", "Q9B"))):
     rows.append(r"\multicolumn{8}{@{}l}{\emph{" + title + r"}} \\")
     for m in ms:
         b = B[m, d]; rows.append(f"{NAME[m]} & {b['right'][0]} & " + " & ".join(cell(b.get(c)) for c in cols) + r" \\")
@@ -96,7 +96,7 @@ for ln in L:
     m = re.match(r"D\d+ (\S+) (\S+) N(\d) \| (.*?) \| [A-Z]{3}", ln)
     if m: D[m[1], m[2], int(m[3])] = {k: (int(v), int(p)) for k, v, p in re.findall(r"(\S+) (\d+)\+-(\d+)", m[4])}      # the later file line wins: the run with all four sizes
 c2 = lambda t: f"{t[0]} {{\\tiny$\\pm${t[1]}}}"; rows = []
-for d, title, ms in (("docci", "DOCCI photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("mention", "SQuAD paragraphs, does it mention a phrase", ("Q4B", "Q9B"))):
+for d, title, ms in (("docci", "DOCCI photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("mention", "SQuAD paragraphs, does it mention a phrase", ("Q0.8B", "Q4B", "Q9B"))):
     rows.append(r"\multicolumn{7}{@{}l}{\emph{" + title + r"}} \\")
     for m in ms:
         for n in (2, 4, 8):
@@ -105,26 +105,39 @@ for d, title, ms in (("docci", "DOCCI photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B
 rows[-1] = r"\bottomrule"
 (G / "rows_apart.tex").write_text(HEAD + "\n".join(rows) + "\n")
 
-# ---- the two words apart
-S = json.loads((R / "squad_words_apart.json").read_text()); rng = np.random.default_rng(0); I = rng.integers(0, 300, (4000, 300)); facts = {}
-def H(x): x = np.asarray(x, float); return (x[:, 0, 0] - x[:, 0, 1] - x[:, 1, 0] + x[:, 1, 1]) / 2
-t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=8.0cm,height=3.55cm,ybar,bar width=7pt,xmin=0.4,xmax=6.6,ymin=-1.1,ymax=1.45,axis x line=none,axis y line*=left,ytick={-1,0,1},tick label style={font=\scriptsize},ylabel={follows the word},ylabel style={font=\scriptsize,yshift=-7pt},clip=false,"
-     r"legend style={draw=none,font=\scriptsize,at={(0.5,1.0)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=6pt}},legend image code/.code={\fill[#1] (0,-0.07) rectangle (0.2,0.09);}]"]
-pts = {"first": [], "last": []}; ann = []; x = 0.0
-for M in ("0.8B", "4B"):
-    u = (H(S[M]["first|usual"]) + H(S[M]["last|usual"])) / 2
-    for c, nm in (("usual", "usual"), ("rw", "reset"), ("sw_passage", "another's")):
-        x += 1; h = {w: H(S[M][f"{w}|{c}"]) for w in pts}
-        for w in pts:
-            b = h[w][I].mean(1) / u[I].mean(1); v = h[w].mean() / u.mean(); pts[w].append((x, v, *np.percentile(b, [2.5, 97.5])))
-        ann.append((x, nm)); f, l = h["first"], h["last"]
-        facts[M, c] = dict(first=round(float(f.mean() / u.mean()), 3), last=round(float(l.mean() / u.mean()), 3), W=round(float((f + l).mean() / 2 / u.mean()), 3), D=round(float((l - f).mean() / 2 / u.mean()), 3), both=float(np.mean((f > 0) & (l > 0))), later=float(np.mean((f < 0) & (l > 0))))
-for w, col in (("first", "black!75"), ("last", "black!30")):
-    t.append(rf"\addplot[draw=none,fill={col}] coordinates {{" + " ".join(f"({a:.0f},{b:.3f})" for a, b, *_ in pts[w]) + rf"}};")
-    a = dict(first=2.4, last=3.5)[w]; t.append(rf"\node[fill={col},minimum width=6pt,minimum height=5pt,inner sep=0pt] at (axis cs:{a},1.75) {{}}; \node[anchor=west,font=\scriptsize\itshape,inner sep=1pt] at (axis cs:{a + .12},1.75) {{{w}}};")
-t.append(r"\draw[black!50] (axis cs:0.4,0)--(axis cs:6.6,0);")
-for xx, nm in ann: t.append(rf"\node[anchor=north,font=\scriptsize] at (axis cs:{xx:.0f},-1.08) {{{nm}}};")
-for xx, nm in ((2, "0.8B"), (5, "4B")): t.append(rf"\node[anchor=north,font=\scriptsize\bfseries] at (axis cs:{xx},-1.42) {{{nm}}};")
-t += [r"\end{axis}", r"\end{tikzpicture}"]
+# ---- the default: both words pick the later input
+E = {}
+for ln in L:
+    m = re.match(r"E\d+ (\S+) (\S+) \| n(\d+) \| (.*) \| [A-Z]{3}$", ln)
+    if m:
+        for c, f, fp, l, lp, d, dp, late in re.findall(r"([\w,-]+) f([+-]\d+)\+-(\d+) l([+-]\d+)\+-(\d+) D([+-]\d+)\+-(\d+) later(\d+)", m[4]):
+            E[m[1], m[2], c] = dict(n=int(m[3]), f=(int(f), int(fp)), l=(int(l), int(lp)), D=(int(d), int(dp)), later=int(late))      # the later line wins: the run with all 200 pairs
+CN = [("usual", "usual"), ("other-past", "marks, other past"), ("quest-exch", "question's state exchanged"), ("marks-off", "marks removed"), ("no-overwriting", r"\quad and no overwriting"), ("no-fading", r"\quad and no fading"),
+      ("neither", r"\quad and neither"), ("neither,no-attention", r"\quad and neither, no attention")]
+rows = []
+for d, title in (("docci", "DOCCI photographs"), ("mention", "SQuAD paragraphs, does it mention a phrase"), ("squad", "SQuAD paragraphs, does it answer a reader's question")):
+    for m in NAME:
+        if (m, d, "marks-off") in E:
+            rows.append(r"\multicolumn{6}{@{}l}{\emph{" + NAME[m] + ", " + title + r"}} \\")
+            for c, nm in CN:
+                if (m, d, c) in E:
+                    e = E[m, d, c]; rows.append(f"{nm} & {e['n']} & {cell(e['f'])} & {cell(e['l'])} & {cell(e['D'])} & {e['later']} " + r"\\")
+            rows.append(r"\midrule")
+rows[-1] = r"\bottomrule"
+(G / "rows_default.tex").write_text(HEAD + "\n".join(rows) + "\n")
+ms = [m for m in ("Q0.8B", "Q2B", "Q4B", "Q9B") if (m, "mention", "marks-off") in E]
+t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[name=a,width=4.85cm,height=3.7cm,ybar,bar width=5pt,xmin=0.4,xmax=" + f"{2*len(ms)+.6}" + r",ymin=-1.4,ymax=1.75,axis x line=none,axis y line*=left,ytick={-1,0,1},tick label style={font=\scriptsize},ylabel={follows the word},ylabel style={font=\scriptsize,yshift=-5pt},clip=false]"]
+for w, key, col in (("first", "f", "black!75"), ("last", "l", "black!30")):
+    t.append(rf"\addplot[draw=none,fill={col}] coordinates {{" + " ".join(f"({2*i+j+1},{E[m, 'mention', c][key][0]/100:.2f})" for i, m in enumerate(ms) for j, c in enumerate(("usual", "marks-off"))) + "};")
+    x = dict(first=0.7, last=2.2)[w]; t.append(rf"\node[fill={col},minimum width=6pt,minimum height=5pt,inner sep=0pt] at (axis cs:{x},1.95) {{}}; \node[anchor=west,font=\scriptsize\itshape,inner sep=1pt] at (axis cs:{x+.15},1.95) {{{w}}};")
+t.append(rf"\draw[black!50] (axis cs:0.4,0)--(axis cs:{2*len(ms)+.6},0);")
+for i, m in enumerate(ms):
+    for j, nm in enumerate(("usual", "no mark")): t.append(rf"\node[anchor=north,font=\tiny,inner sep=1pt] at (axis cs:{2*i+j+1},-1.42) {{{nm}}};")
+    t.append(rf"\node[anchor=north,font=\scriptsize\bfseries,inner sep=1pt] at (axis cs:{2*i+1.5},-1.75) {{{m[1:]}}};")
+t += [r"\node[anchor=south west,font=\scriptsize\bfseries,inner sep=0pt] at (axis cs:-0.35,1.8) {a};", r"\end{axis}"]
+b = [(c, nm) for c, nm in (("marks-off", "no mark"), ("no-overwriting", "+ no overwriting"), ("no-fading", "+ no fading"), ("neither", "+ neither"), ("neither,no-attention", "+ no attention")) if ("Q0.8B", "mention", c) in E]
+t += [r"\begin{axis}[at={(a.south east)},anchor=south west,xshift=1.62cm,width=3.5cm,height=3.7cm,xbar,bar width=5pt,xmin=0,xmax=1.6,ymin=" + f"{-len(b)+.4}" + r",ymax=0.6,axis x line*=bottom,axis y line*=left,ytick={" + ",".join(str(-i) for i in range(len(b))) + "},yticklabels={" + ",".join(nm for _, nm in b) + r"},ytick style={draw=none},xtick={0,1},tick label style={font=\scriptsize},yticklabel style={font=\tiny},xlabel={lean to the later},xlabel style={font=\scriptsize,yshift=4pt},clip=false]",
+      r"\addplot[draw=none,fill=rstate!75,error bars/.cd,x dir=both,x explicit,error bar style={black!70}] coordinates {" + " ".join(f"({E['Q0.8B', 'mention', c]['D'][0]/100:.2f},{-i}) +- ({E['Q0.8B', 'mention', c]['D'][1]/100:.2f},0)" for i, (c, _) in enumerate(b)) + "};",
+      r"\node[anchor=south west,font=\scriptsize\bfseries,inner sep=0pt] at (axis cs:-1.35,0.75) {b};", r"\end{axis}", r"\end{tikzpicture}"]
 (G / "fig_words.tex").write_text(HEAD + "\n".join(t) + "\n")
-print(json.dumps({" ".join(k): v for k, v in facts.items()}, indent=0)); print({k: v["n"] for k, v in A.items()})
+print({" ".join(k): v for k, v in E.items()})

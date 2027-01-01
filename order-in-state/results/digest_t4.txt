@@ -7,7 +7,23 @@ A5 Q2B mention | n200 follows 93 right 64 logit 0.8 | S 67+-2 A 7+-1 P 4+-1 Q 22
 A6 Q2B squad | n199 follows 55 right 60 logit 0.3 | S 62+-3 A 5+-1 P 3+-1 Q 29+-3 | all -100+-1 S-only -25+-4 bend 1 err 0.000 | KUM
 == B ONE ROUTE AT A TIME: signal left
 B1 Q0.8B mention | follows 72 all-words 78 right 57+-1 | marks-off 12+-4 att-cut 87+-3 other-past 98+-5 marks-exch -52+-6 quest-exch 66+-5 pos-exch 95+-2 | KCW
+B2 Q0.8B mention | follows 70 all-words 77 right 57+-1 | marks-off 12+-3 att-cut 87+-3 other-past 100+-4 | VYF
+B3 Q2B mention | follows 93 all-words 90 right 61+-1 | marks-off 14+-2 att-cut 81+-2 other-past 104+-3 | HGF
 == C RIGHT PER ORDER WORD, ordinary prompt
 C1 Q0.8B mention | first 60 earliest 59 earlier 64 last 55 later 55 recent 47 former 51 latter 61 | MEZ
-== E TWO SIGNS: words for the first (f) and the last (l) place, 100 = usual word use
-E1 Q0.8B mention | usual f+150 l+50 | marks-off f-157 l+184 | att-cut f+86 l+88 | other-past f+153 l+44 | marks-exch f-282 l+181 | quest-exch f+273 l-144 | pos-exch f+133 l+56 | JXE
+C2 Q0.8B mention | first 60 earliest 58 earlier 63 last 55 later 56 recent 47 former 53 latter 63 | JPV
+C3 Q2B mention | first 52 earliest 53 earlier 50 last 75 later 68 recent 57 former 52 latter 79 | JHM
+== D READ APART: right on order questions
+D1 Q0.8B docci N2 | together 73+-4 apart 50+-2 one-mark 74+-4 counted 74+-4 apart-labels 54+-2 | VGA
+D2 Q0.8B docci N4 | together 63+-2 apart 49+-3 one-mark 55+-2 counted 61+-2 apart-labels 53+-2 | CQE
+D3 Q0.8B docci N8 | together 58+-3 apart 53+-3 one-mark 53+-2 counted 58+-3 apart-labels 52+-2 | DZV
+D4 Q0.8B mention N2 | together 57+-4 apart 53+-3 one-mark 56+-3 counted 56+-3 apart-labels 52+-2 | NJE
+D5 Q0.8B mention N4 | together 48+-2 apart 50+-3 one-mark 52+-3 counted 49+-2 apart-labels 56+-3 | GAZ
+D6 Q0.8B mention N8 | together 49+-3 apart 54+-3 one-mark 52+-3 counted 48+-3 apart-labels 58+-3 | HQZ
+D7 Q2B docci N2 | together 84+-4 apart 52+-2 one-mark 77+-4 counted 77+-4 apart-labels 53+-3 | GMR
+D8 Q2B docci N4 | together 82+-3 apart 50+-2 one-mark 64+-2 counted 75+-3 apart-labels 51+-2 | KYB
+D9 Q2B docci N8 | together 73+-4 apart 52+-3 one-mark 62+-4 counted 69+-4 apart-labels na | BTD
+== E THE DEFAULT: first (f), last (l), lean to the later input (D), 100 = usual word use; later = pairs on which both words pick the later input
+E1 Q0.8B mention | n158 | usual f+141+-12 l+59+-12 D-41+-12 later4 | marks-off f-119+-13 l+152+-14 D+136+-13 later97 | no-fading f-56+-8 l+72+-9 D+64+-8 later83 | no-overwriting f-108+-10 l+140+-12 D+124+-11 later97 | neither f-39+-5 l+51+-6 D+45+-6 later85 | neither,no-attention f-14+-5 l+25+-6 D+19+-5 later64 | other-past f+147+-14 l+51+-13 D-48+-13 later3 | quest-exch f+226+-16 l-113+-17 D-170+-16 later1 | HMP
+E2 Q0.8B mention | n200 | usual f+146+-11 l+54+-11 D-46+-11 later4 | marks-off f-119+-12 l+150+-12 D+135+-11 later96 | other-past f+150+-13 l+49+-12 D-50+-12 later3 | BVC
+E3 Q2B mention | n200 | usual f+55+-5 l+145+-5 D+45+-5 later7 | marks-off f-35+-4 l+71+-5 D+53+-4 later94 | other-past f+63+-5 l+145+-5 D+41+-4 later5 | JNV

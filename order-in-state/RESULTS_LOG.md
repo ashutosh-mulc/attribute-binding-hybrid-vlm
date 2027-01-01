@@ -150,3 +150,29 @@ would change one appendix sentence.
 
 Pilot so far (CPU, 0.8B, float32, not enough pairs to read by the rule): DOCCI, 2 pairs: entries only 93, state only -1, neither -8. SQuAD phrase, 3 pairs: 88, 23, 29. The version for Olmo Hybrid and Granite
 gives the ordinary pass exactly (error 0.000, one Granite pair). Decision: full run on the H100 (4B, 9B, 0.8B) and Olmo Hybrid. Nothing about it is in the draft yet. The draft names it as open in the Limitations.
+
+## CORRECTION, 1 Jan 2027, 05:45: the E021 and E012 rows above were mislabelled
+
+- The rows "SQuAD 0.8B / 4B, reset (E021)" are **not SQuAD**. E021's short format is one template sentence per passage ("There is {caption}."), built from scene captions. Draft commits 5294e39 to c4743ed showed
+  them in Figure 4, the abstract and Section 6.1 as SQuAD paragraphs. That was wrong. The figure, the numbers and the data file are removed.
+- This is also the answer to the second review's W1: +0.105 is the run on SQuAD paragraphs (E024), -0.10 was the run on one-sentence captions. They are different texts, not two runs of one test.
+- The rows "CLEVR 4B / 0.8B (E012)" are twin scenes from the repository's own renderer, not CLEVR. They were never in the draft.
+- Cause: the file was chosen by its question frame, which E024 shares, without reading the experiment's record.
+
+## 1 Jan 2027, 05:50, Kaggle `ois-combos-fast`, rest (200 pairs, float32, complete) and the default on real paragraphs
+
+SQuAD phrase question, eight words: marks removed leaves 12+-3 (0.8B) and **14+-2 (2B)**. Both miss the removal limit of 10. Another past 100+-4 and 104+-3. Attention cut 87+-3, 81+-2.
+
+*First* and *last* apart, marks removed, both inputs still in the question's state (digest section E, share of the usual word use):
+
+| | *first* | *last* | lean to the later | both pick the later |
+|---|---|---|---|---|
+| 0.8B, 200 pairs | -119+-12 | +150+-12 | +135+-11 | 96 % |
+| 2B, 200 pairs | -35+-4 | +71+-5 | +53+-4 | 94 % |
+| 0.8B, and no overwriting (158 pairs) | -108 | +140 | +124+-11 | 97 % |
+| 0.8B, and no fading (158) | -56 | +72 | **+64+-8** | 83 % |
+| 0.8B, and neither (158) | -39 | +51 | +45+-6 | 85 % |
+| 0.8B, and neither, no attention (158) | -14 | +25 | +19+-5 | 64 % |
+
+- **Holds on real text:** Proposition "Default and choice". **Fading accounts for about half of the default at 0.8B** (paired: 53 %), overwriting for about 9 %. The rest is not fading. This comparison was chosen after the resets were known.
+- To do without a GPU: the same rows for 4B and 9B, DOCCI and the reader's question, from the pods' first `results/` (section E of the new digest).

@@ -125,6 +125,33 @@ def _signs(rows, base):
     return f"f{100 * m[0]:+.0f} l{100 * m[1]:+.0f}"
 
 
+DEFAULT = {"R1E1F1": "usual", "R0E1F1": "marks-off", "R0E1F0": "no-fading", "R0E0F1": "no-overwriting", "R0E0F0": "neither", "attention cut + routes off": "neither,no-attention",
+           "unrelated input": "other-past", "transplant carried state": "quest-exch"}
+
+
+def default(by, n=2000):
+    """first and last only. f, l: H of each word. D: half their difference, the lean to the later input. All in % of the usual word use, with
+    95 % half-widths over pairs. later: share of pairs on which both words pick the later input. no-fading and no-overwriting: marks are removed,
+    and the memory of the first input is kept from fading, or from being overwritten, while the second is read."""
+    H = {}
+    for c, s in DEFAULT.items():
+        k = {}
+        for r in by.get(c, []):
+            if r["about"] in (0, 1) and r["word"] in ("first", "last"):
+                k.setdefault((r["cluster"], r["word"]), []).append(r["margin"])
+        if k:
+            H[s] = {q: np.mean(v) for q, v in k.items() if len(v) == 4}
+    cl = sorted(q for q in {q for q, _ in H["usual"]} if all((q, w) in h for h in H.values() for w in ("first", "last")))
+    X = {s: np.array([[h[q, "first"], h[q, "last"]] for q in cl]) for s, h in H.items()}
+    I = np.random.default_rng(0).integers(0, len(cl), (n, len(cl))); u, U = X["usual"].mean(), X["usual"].mean(1)[I].mean(1)
+    hw = lambda v: 50 * np.subtract(*np.percentile(v[I].mean(1) / U, [97.5, 2.5]))
+    out = []
+    for s, x in X.items():
+        d = (x[:, 1] - x[:, 0]) / 2
+        out.append(f"{s} f{100 * x[:, 0].mean() / u:+.0f}+-{hw(x[:, 0]):.0f} l{100 * x[:, 1].mean() / u:+.0f}+-{hw(x[:, 1]):.0f} D{100 * d.mean() / u:+.0f}+-{hw(d):.0f} later{100 * np.mean((x[:, 0] < 0) & (x[:, 1] > 0)):.0f}")
+    return f"n{len(cl)} | " + " | ".join(out)
+
+
 def _pc(x):
     return "na" if x != x else str(round(x))
 
@@ -149,7 +176,7 @@ def lines(results):
                 base = by["R1E1F1"]
                 fol = follows(base)
                 B.append(f"{who} | follows {_pc(fol[0])} all-words {_pc(fol[1])} right {_pm(boot(base, right))} | " + " ".join(f"{s} {_pm(boot_ratio(by[k], base, 2000))}" for k, s in SHORT.items() if k in by))
-                E.append(f"{who} | usual {_signs(base, base)} | " + " | ".join(f"{s} {_signs(by[k], base)}" for k, s in SHORT.items() if k in by))
+                E.append(f"{who} | {default(by)}")
                 W = {}
                 for r in base:
                     W.setdefault(r["word"], []).append(right(r))
@@ -165,7 +192,7 @@ def lines(results):
                     D.append(f"{who} N{N} | " + " ".join(f"{s} {_pm(g(k))}" for k, s in {"together": "together", "apart": "apart", "apart + one mark": "one-mark", "apart + counted marks": "counted"}.items() if any(r["cond"] == k for r in P)) + (f" apart-labels {_pm(g('apart', True))}" if any(r["labelled"] and r["cond"] == "apart" for r in P) else ""))
     out = []
     for tag, title, ls in (("A", "ALL COMBINATIONS: share of the full reversal per route", A), ("B", "ONE ROUTE AT A TIME: signal left", B), ("C", "RIGHT PER ORDER WORD, ordinary prompt", C), ("D", "READ APART: right on order questions", D),
-                           ("E", "TWO SIGNS: words for the first (f) and the last (l) place, 100 = usual word use", E), ("F", "WHERE IS THE MARK: signal left, then the two signs", F)):
+                           ("E", "THE DEFAULT: first (f), last (l), lean to the later input (D), 100 = usual word use; later = pairs on which both words pick the later input", E), ("F", "WHERE IS THE MARK: signal left, then the two signs", F)):
         if ls:
             out.append(f"== {tag} {title}")
             out += [f"{tag}{i + 1} {x} | {code(f'{tag}{i + 1} {x}')}" for i, x in enumerate(ls)]
