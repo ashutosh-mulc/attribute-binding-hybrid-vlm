@@ -541,9 +541,9 @@ With four or eight photographs, asked about by \emph{first} to \emph{eighth}, on
 \paragraph{One shift for all contents.} These tests use drawn scenes and template passages, 300 items each (Appendix~\ref{app:mark}). Over 100 pairs of unrelated scenes we average what the inherited state changes in the stored keys and values of the later image, one vector per layer and head. Added after a reset at 4B, it takes \emph{first} from 17 to 100\% right, and a random shift of the same size to 29\%. The shift of the keys alone does the same (100\%), that of the values does not (55\%).
 With \emph{first} and \emph{last} it only moves the default to the first image, with \emph{image 1} and \emph{image 2} it gives back the choice on 75\% of scenes. Moved from the later to the earlier image in an ordinary pass, it reverses both words on 44 and 67\% of scenes, a random shift on none.
 
-\paragraph{Set early, stored mostly in the entries.} A reset of the first third of the layers leaves \emph{first} right on 8 and 17\% of scenes (0.8B, 4B), of all others on 84 and 96\%. If inputs are computed apart, the stored entries of the ordinary pass alone bring back 0.21 to 0.81 of the sensitivity on passages in five hybrids, and its final state alone nothing (within 0.06 of zero). On SQuAD, Olmo Hybrid keeps 0.58 and 0.43 of the signal with the mark only in the entries, 0.22 and 0.30 with it only in the final state, so there both carry it.
+\paragraph{Set early, stored mostly in the entries.} A reset of the first third of the layers leaves \emph{first} right on 8 and 17\% of scenes (0.8B, 4B), of all others on 84 and 96\%. If inputs are computed apart, the stored entries of the ordinary pass alone bring back 0.21 to 0.81 of the sensitivity on passages in five hybrids, and its final state alone nothing (within 0.06 of zero). On SQuAD, Olmo Hybrid keeps 0.58 and 0.43 of the signal with the mark only in the entries, 0.22 and 0.30 with it only in the state, so both carry it.
 
-\paragraph{The same in two more hybrids.} On pairs of passages, a reset leaves no item right for both words in Olmo Hybrid 7B and in Granite 4.0-H 1B, and the state of an unrelated passage brings back 99 and 100\%. On SQuAD, Olmo Hybrid keeps 0.11 and 0.08 of the signal after a reset and 1.10 and 0.99 with another paragraph's state (Appendix Table~\ref{tab:place}).
+\paragraph{The same in two more hybrids.} On pairs of passages, a reset leaves no item right for both words in Olmo Hybrid 7B and in Granite 4.0-H 1B, and an unrelated passage's state brings back 99 and 100\%. On SQuAD, Olmo Hybrid keeps 0.11 and 0.08 of the signal after a reset and 1.10 and 0.99 with another paragraph's state (Appendix Table~\ref{tab:place}).
 
 \subsection{Inputs made by people}
 \label{sec:people}
@@ -554,7 +554,7 @@ right answer over both orders. We read a model only where it follows order words
 and order survives as a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Figure~\ref{fig:words}a). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\% (Figure~\ref{fig:words}b). 
 With three photographs, 4B and 9B get at least 93\% right for every place. Without marks they fall to 37 and 32\% for \emph{first} and stay above chance only for late places, at 65 and 69\% for \emph{last} (Appendix Table~\ref{tab:places}).
 
-\paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs content suffers too (91 to 68\% and 96 to 77\%), and another image's state restores it.
+\paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs content suffers too (91 to 68\% and 96 to 77\%), and another image restores it.
 
 \paragraph{The four routes account for the whole reversal.} We ran all combinations of exchanges for \emph{first} and \emph{last}
 (Figure~\ref{fig:size}, Appendix Table~\ref{tab:combos}). With all exchanged, the answers equal
@@ -574,7 +574,7 @@ grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the st
 \label{sec:conclusion}
 
 In the hybrids we tested, the state that the later input inherits carries most of the order. Without it, order survives only as a default toward the later input. The state of an unrelated input of the same kind restores the choice. The mark says that an input came before, not what it held.
-Photographs computed apart lack it, and one borrowed state helps two of them.
+Two photographs computed apart lack this mark, and one borrowed state restores most of it.
 
 \section*{Limitations}
 
