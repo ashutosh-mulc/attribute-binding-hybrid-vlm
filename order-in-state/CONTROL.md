@@ -48,3 +48,7 @@ Granite 4.0-H 1B follows both words on 58 and 52 % of pairs, below the limit of 
 - All three are reported, whatever they show. A model is read where it follows both words on at least 60 % of pairs and the interval of the signal lies above zero.
 - **What would support the paper:** the marks carry the largest share of the reversal, a reset leaves a signal within 0.10 of zero (interval within 0.15), another paragraph's state restores it (0.75 or more, interval above 0.65).
 - If the marks do not lead in a Mamba-2 hybrid that follows the words, the abstract keeps its limit to Gated DeltaNet hybrids and the result goes into the main text.
+
+## Addition, 1 January 2027, evening, before any result of these runs was seen
+
+Runs with inputs computed apart show that right answers about content can fall because the model says yes less often, while a statement that is true of an input still scores above one that is true of none. For content we therefore also report the share of all comparisons of a true and a false statement in which the true one has the higher score for yes, from the stored margins. The accuracy rule above is unchanged and stays the gate. If the two disagree, both are reported.

@@ -1,0 +1,2806 @@
+{
+ "seed": 20261231,
+ "dev": 100,
+ "pairs": [
+  {
+   "index": 0,
+   "image_0": "test_01950.jpg",
+   "image_1": "test_00877.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, medium, eye level shot of a brown leather cowboy boot placed upside on top of a wooden fence post with barbed wire running horizontally across the post.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a large multicolor mural of a woman painted on the side of a white building made up of bricks.\"?"
+  },
+  {
+   "index": 1,
+   "image_0": "test_04968.jpg",
+   "image_1": "test_00600.jpg",
+   "question_0": "Does the image match this description: \"A view looking down at a wet concrete sidewalk.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a big, golden frame with patterns and a painting of a giant, light gray, mountain, with white snow covering the tip of the mountain.\"?"
+  },
+  {
+   "index": 2,
+   "image_0": "test_02802.jpg",
+   "image_1": "test_01145.jpg",
+   "question_0": "Does the image match this description: \"A front view angled down of an orange construction cone on a brown wood chip-covered area on the ground.\"?",
+   "question_1": "Does the image match this description: \"A top down view of two plastic white buckets and 3 empty paint cans placed on top of a dirty stained piece of plywood.\"?"
+  },
+  {
+   "index": 3,
+   "image_0": "test_03848.jpg",
+   "image_1": "test_03706.jpg",
+   "question_0": "Does the image match this description: \"An indoor view of a Mega Wrex monster truck landing on a line of smashed red cars in a row.\"?",
+   "question_1": "Does the image match this description: \"A front-long shot view of dark water with ripples and multiple skyscrapers going across with lights glowing on them.\"?"
+  },
+  {
+   "index": 4,
+   "image_0": "test_00633.jpg",
+   "image_1": "test_01928.jpg",
+   "question_0": "Does the image match this description: \"A view of a shadow on the concrete of a stop sign.\"?",
+   "question_1": "Does the image match this description: \"A low-angle zoomed in view of a water tower and a white sign held up by two metal poles.\"?"
+  },
+  {
+   "index": 5,
+   "image_0": "test_03908.jpg",
+   "image_1": "test_04201.jpg",
+   "question_0": "Does the image match this description: \"An indoor shot of a gray short-haired tabby cat curled up with its face toward the frame, over a gray blanket.\"?",
+   "question_1": "Does the image match this description: \"A close-up shot of a drawing done by a little kid.\"?"
+  },
+  {
+   "index": 6,
+   "image_0": "test_01214.jpg",
+   "image_1": "test_01865.jpg",
+   "question_0": "Does the image match this description: \"A medium view of the inside of a car looking in through the passenger window.\"?",
+   "question_1": "Does the image match this description: \"A section of chain-link fence is seen up close on a sunny day.\"?"
+  },
+  {
+   "index": 7,
+   "image_0": "test_02736.jpg",
+   "image_1": "test_03102.jpg",
+   "question_0": "Does the image match this description: \"A monster truck is in the air and jumping over a line of red crushed cars.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot of two rows of outdoor lighting on tall metal poles over a tennis court.\"?"
+  },
+  {
+   "index": 8,
+   "image_0": "test_01809.jpg",
+   "image_1": "test_02061.jpg",
+   "question_0": "Does the image match this description: \"On a tall wooden pole, a distorted graffiti face is painted in white, black and pink colors.\"?",
+   "question_1": "Does the image match this description: \"A close-up view of a gray tabby cat that is sitting on a wood floor in a dark room.\"?"
+  },
+  {
+   "index": 9,
+   "image_0": "test_02440.jpg",
+   "image_1": "test_04365.jpg",
+   "question_0": "Does the image match this description: \"An indoor, close up, worm's eye view of a black Anole climbing on the upper edge of a black screen placed over a window.\"?",
+   "question_1": "Does the image match this description: \"A zoomed-in shot of a blurry katydid perched on a Texas live oak leaf.\"?"
+  },
+  {
+   "index": 10,
+   "image_0": "test_01019.jpg",
+   "image_1": "test_00806.jpg",
+   "question_0": "Does the image match this description: \"Two archery targets are placed next to each other, with a decent-sized space in between them.\"?",
+   "question_1": "Does the image match this description: \"A black jeep and a black eighteen wheeler driving on a bridge with a gray road.\"?"
+  },
+  {
+   "index": 11,
+   "image_0": "test_00302.jpg",
+   "image_1": "test_00751.jpg",
+   "question_0": "Does the image match this description: \"A close up view of a brick wall with graffiti art on it.\"?",
+   "question_1": "Does the image match this description: \"From a worm's-eye perspective, the heads of two somewhat blurry cats are visible as they sit on a gray cupboard, framed by a yellow wall and a gray ceiling.\"?"
+  },
+  {
+   "index": 12,
+   "image_0": "test_02911.jpg",
+   "image_1": "test_01703.jpg",
+   "question_0": "Does the image match this description: \"A close-up view from within a car of a front windshield getting splashed with soap and water as the car goes through a car wash.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, close up, eye level view of a dark brown peahen walking on a dirt road with mud visible above and below the peahen.\"?"
+  },
+  {
+   "index": 13,
+   "image_0": "test_03975.jpg",
+   "image_1": "test_03386.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view of part of a city.\"?",
+   "question_1": "Does the image match this description: \"An eye-level close up view of a vivianite crystal embedded into the top of a brown rock placed on a black surface.\"?"
+  },
+  {
+   "index": 14,
+   "image_0": "test_00379.jpg",
+   "image_1": "test_02712.jpg",
+   "question_0": "Does the image match this description: \"A small rustic wood desk is seen from an adult's eye level in front of a stone wall with a small window.\"?",
+   "question_1": "Does the image match this description: \"A white cat with black patches of fur on top of its head and its tail is laying on top of a window sill.\"?"
+  },
+  {
+   "index": 15,
+   "image_0": "test_03876.jpg",
+   "image_1": "test_04441.jpg",
+   "question_0": "Does the image match this description: \"Low-angle view of a white Harlequin cat and a gray tabby cat, indoors.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a cluster of flowers on green stems.\"?"
+  },
+  {
+   "index": 16,
+   "image_0": "test_00865.jpg",
+   "image_1": "test_02049.jpg",
+   "question_0": "Does the image match this description: \"A high angled view of a city with numerous buildings, trees, and vehicles.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium close-up view of a transparent transaction glass window that has a white CRL No-Draft Speak Thru circle mounted towards the top center of it.\"?"
+  },
+  {
+   "index": 17,
+   "image_0": "test_02341.jpg",
+   "image_1": "test_02304.jpg",
+   "question_0": "Does the image match this description: \"Daytime, front-facing view of a giant, cartoonish sitting chair that is styled to resemble a red human hand.\"?",
+   "question_1": "Does the image match this description: \"An outdoor frontal view of a black light pole mounted on a concrete square inlaid in a red brick sidewalk.\"?"
+  },
+  {
+   "index": 18,
+   "image_0": "test_00778.jpg",
+   "image_1": "test_04539.jpg",
+   "question_0": "Does the image match this description: \"Five deer on a large grassy sunny lawn.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, zoomed out view of a grassy hill in Piedmont Park.\"?"
+  },
+  {
+   "index": 19,
+   "image_0": "test_02152.jpg",
+   "image_1": "test_03282.jpg",
+   "question_0": "Does the image match this description: \"A shot from below of a dramatic chandelier hanging from the ceiling in a corridor with three stories.\"?",
+   "question_1": "Does the image match this description: \"A small waterfall starting near the top of the image leads into a small pond extending diagonally toward the bottom right corner of the image.\"?"
+  },
+  {
+   "index": 20,
+   "image_0": "test_00779.jpg",
+   "image_1": "test_00199.jpg",
+   "question_0": "Does the image match this description: \"A front view of a cream-colored wall with a short, narrow alcove on it.\"?",
+   "question_1": "Does the image match this description: \"An outdoor angled up view of a sky that is almost completely covered with gray and white clouds.\"?"
+  },
+  {
+   "index": 21,
+   "image_0": "test_00217.jpg",
+   "image_1": "test_02224.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of a multicolored chalk drawing of a cartoon cat.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot of a large broken tree branch protruding from the middle of a brown flowing body of water.\"?"
+  },
+  {
+   "index": 22,
+   "image_0": "test_02282.jpg",
+   "image_1": "test_03968.jpg",
+   "question_0": "Does the image match this description: \"A wooden smooth sculpture of a horse is on a black display platform.\"?",
+   "question_1": "Does the image match this description: \"A close-up view of a reddish-brown, metallic, rusted, panel.\"?"
+  },
+  {
+   "index": 23,
+   "image_0": "test_02900.jpg",
+   "image_1": "test_00684.jpg",
+   "question_0": "Does the image match this description: \"A medium close-up view from within a car of a dashboard screen displaying a back-up camera that is showing three long grass plants placed side by side.\"?",
+   "question_1": "Does the image match this description: \"A long view down a gray dirt path.\"?"
+  },
+  {
+   "index": 24,
+   "image_0": "test_04091.jpg",
+   "image_1": "test_00591.jpg",
+   "question_0": "Does the image match this description: \"A white and black spotted toy horse and a dark brown toy horse are on a carousel facing the right side of the image.\"?",
+   "question_1": "Does the image match this description: \"A side view of a pond with a tree on the left with its branches sticking out over it.\"?"
+  },
+  {
+   "index": 25,
+   "image_0": "test_00680.jpg",
+   "image_1": "test_00117.jpg",
+   "question_0": "Does the image match this description: \"A dark gray Rally Fighter car with black, yellow, and white detail.\"?",
+   "question_1": "Does the image match this description: \"A view of a wooden log with signs attached to it next to a stone path on the left.\"?"
+  },
+  {
+   "index": 26,
+   "image_0": "test_01850.jpg",
+   "image_1": "test_02996.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a body of water and a sunrise.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a black rectangular shelf that is made up of two metal slabs that run horizontally.\"?"
+  },
+  {
+   "index": 27,
+   "image_0": "test_01273.jpg",
+   "image_1": "test_03970.jpg",
+   "question_0": "Does the image match this description: \"An outdoor downward image is seen of a tennis ball on the ground surrounding chalk during an overcast day.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daytime close up view of a traditional running brick wall.\"?"
+  },
+  {
+   "index": 28,
+   "image_0": "test_04839.jpg",
+   "image_1": "test_03330.jpg",
+   "question_0": "Does the image match this description: \"A night time look down at a double fish sculpture.\"?",
+   "question_1": "Does the image match this description: \"A gray Tabby cat with green eyes is sitting in an open cardboard box with a brown box liner crumpled on the right side of the box.\"?"
+  },
+  {
+   "index": 29,
+   "image_0": "test_03952.jpg",
+   "image_1": "test_01906.jpg",
+   "question_0": "Does the image match this description: \"A wide shot of a field with vibrant green treetops stretches out beneath a deep blue sky.\"?",
+   "question_1": "Does the image match this description: \"A high-angle view of the inside of a small rectangular boat in front of a wooden dock seen from the vantage point of a person on the dock.\"?"
+  },
+  {
+   "index": 30,
+   "image_0": "test_01681.jpg",
+   "image_1": "test_01154.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a passenger side mirror.\"?",
+   "question_1": "Does the image match this description: \"Outdoor three-quarter view of a light brown shetland pony with blonde mane, standing in a dried grass patch behind a wire fence.\"?"
+  },
+  {
+   "index": 31,
+   "image_0": "test_01744.jpg",
+   "image_1": "test_04823.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of a red star over a gray foam mat.\"?",
+   "question_1": "Does the image match this description: \"The word \"THOU\" in black letters has an O shaped like a \"@\" symbol with a green light shining behind it.\"?"
+  },
+  {
+   "index": 32,
+   "image_0": "test_03834.jpg",
+   "image_1": "test_03420.jpg",
+   "question_0": "Does the image match this description: \"A white clay figure of a rabbit sitting down and holding a carrot, The rabbit is placed on a cubic surface slightly adjusted to the right.\"?",
+   "question_1": "Does the image match this description: \"An artwork is drawn on blue colored pavement.\"?"
+  },
+  {
+   "index": 33,
+   "image_0": "test_00336.jpg",
+   "image_1": "test_03838.jpg",
+   "question_0": "Does the image match this description: \"A medium side view of a small white colored electric vehicle that is orientated and parked toward the left in the middle of the view.\"?",
+   "question_1": "Does the image match this description: \"An outdoor front view of a wooden brown bench placed in front of a beige building with three large windows.\"?"
+  },
+  {
+   "index": 34,
+   "image_0": "test_02382.jpg",
+   "image_1": "test_01861.jpg",
+   "question_0": "Does the image match this description: \"An overhead angled view of cracked pavement at a curb with some thin white spray painted arrows and the word,\"SHADE\".\"?",
+   "question_1": "Does the image match this description: \"A lowered view of a ferris wheel at a carnival.\"?"
+  },
+  {
+   "index": 35,
+   "image_0": "test_03774.jpg",
+   "image_1": "test_03728.jpg",
+   "question_0": "Does the image match this description: \"Two green, white, and black electric scooters are seen across the street on a sidewalk.\"?",
+   "question_1": "Does the image match this description: \"Low-angle view of a tall crane pulling up a metal frame, in a construction area near a highway.\"?"
+  },
+  {
+   "index": 36,
+   "image_0": "test_02815.jpg",
+   "image_1": "test_04929.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close up view of a pair of sunglasses set on a concrete curb.\"?",
+   "question_1": "Does the image match this description: \"A top down close up view of a blue and tan colored cloth.\"?"
+  },
+  {
+   "index": 37,
+   "image_0": "test_02560.jpg",
+   "image_1": "test_01353.jpg",
+   "question_0": "Does the image match this description: \"A drum set is seen on a platform on the right, while a large mirror hangs at an angle on the left, showing the other side of the drums.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daytime view of a stack of five bricks on a beach.\"?"
+  },
+  {
+   "index": 38,
+   "image_0": "test_04961.jpg",
+   "image_1": "test_00012.jpg",
+   "question_0": "Does the image match this description: \"A downward angled shot of a brown leather wallet placed on top of a pile of ice.\"?",
+   "question_1": "Does the image match this description: \"A distant view of two boats on a calm body of water with small ripples throughout.\"?"
+  },
+  {
+   "index": 39,
+   "image_0": "test_02687.jpg",
+   "image_1": "test_01152.jpg",
+   "question_0": "Does the image match this description: \"A slightly downward-angled view of a wheelbarrow that is parked near the curb in front of the lowered gate of a utility trailer is seen on an overcast day.\"?",
+   "question_1": "Does the image match this description: \"A close up, eye level view of Two Bangai Cardinal fish swimming in a fish tank.\"?"
+  },
+  {
+   "index": 40,
+   "image_0": "test_00820.jpg",
+   "image_1": "test_00512.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a dirt trail that is cutting through a forest.\"?",
+   "question_1": "Does the image match this description: \"A medium shot of a brown wooden wall with a webbed fence on the left side of the view.\"?"
+  },
+  {
+   "index": 41,
+   "image_0": "test_02353.jpg",
+   "image_1": "test_04585.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a forest that is covered in snow.\"?",
+   "question_1": "Does the image match this description: \"A large sculpture consists of fifteen identically sized frames stacked upon each other; each frame is slightly staggered, creating an uneven stack.\"?"
+  },
+  {
+   "index": 42,
+   "image_0": "test_00875.jpg",
+   "image_1": "test_04432.jpg",
+   "question_0": "Does the image match this description: \"A close up view of a big black vulture.\"?",
+   "question_1": "Does the image match this description: \"A night-time view of a road with a red metal sign sitting on the concrete that has a star at the top and horseshoes on each side of it.\"?"
+  },
+  {
+   "index": 43,
+   "image_0": "test_03068.jpg",
+   "image_1": "test_01983.jpg",
+   "question_0": "Does the image match this description: \"A blue and green outdoor tennis court is seen with a basketball goal along the corner of a covered chain-link fence.\"?",
+   "question_1": "Does the image match this description: \"A side view of a dark blue Huffy Cranbrook Cruiser Bicycle parked on a tiled concrete floor and attached to black bike rack while orientated to the left.\"?"
+  },
+  {
+   "index": 44,
+   "image_0": "test_04873.jpg",
+   "image_1": "test_00746.jpg",
+   "question_0": "Does the image match this description: \"A closeup view of two images of a reproduction of a clay Benin head on a black table from a three-quarter angle and a side angle.\"?",
+   "question_1": "Does the image match this description: \"A common spotted whiptail is seen extremely close across an abandoned piece of wood.\"?"
+  },
+  {
+   "index": 45,
+   "image_0": "test_01282.jpg",
+   "image_1": "test_03692.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of a painted cement wall with graffiti art spray-painted on it.\"?",
+   "question_1": "Does the image match this description: \"A small rabbit is seen beyond a chain-link fence.\"?"
+  },
+  {
+   "index": 46,
+   "image_0": "test_01715.jpg",
+   "image_1": "test_00112.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of a chubby squirrel that is facing slightly to the right and is sitting on a small tree branch with its rear paws.\"?",
+   "question_1": "Does the image match this description: \"An indoor medium close-up front view of a doorway that has a white wooden frame and a white door that is currently swung open to the left side.\"?"
+  },
+  {
+   "index": 47,
+   "image_0": "test_03945.jpg",
+   "image_1": "test_01557.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of a black and white cat that is lying on its back in a white bathtub.\"?",
+   "question_1": "Does the image match this description: \"An eye-level close up view of a crystal on display on a black surface.\"?"
+  },
+  {
+   "index": 48,
+   "image_0": "test_02794.jpg",
+   "image_1": "test_04826.jpg",
+   "question_0": "Does the image match this description: \"An aged copper sculpture is seen from the side and up close.\"?",
+   "question_1": "Does the image match this description: \"There are eight vintage toy cars stacked on one another and placed on a tan wooden flooring.\"?"
+  },
+  {
+   "index": 49,
+   "image_0": "test_00436.jpg",
+   "image_1": "test_02769.jpg",
+   "question_0": "Does the image match this description: \"A painting of a blue and green peacock on a large canvas leaning against a white brick wall.\"?",
+   "question_1": "Does the image match this description: \"An outdoor view from the front side of a DJ sound stage.\"?"
+  },
+  {
+   "index": 50,
+   "image_0": "test_00748.jpg",
+   "image_1": "test_04399.jpg",
+   "question_0": "Does the image match this description: \"A low-angle close up view of a fox squirrel sitting on the side of a tree trunk facing the right side of the image.\"?",
+   "question_1": "Does the image match this description: \"A close up view slightly looking downward at a purple kale plant with two stems with leaves spouting from the front of it.\"?"
+  },
+  {
+   "index": 51,
+   "image_0": "test_03279.jpg",
+   "image_1": "test_04920.jpg",
+   "question_0": "Does the image match this description: \"A front view of a gray porcelain tile wall with three metal crosses on it.\"?",
+   "question_1": "Does the image match this description: \"An outdoor upwards angled view of a large trunk of a tree that has been covered with bright warm illuminating Christmas lights.\"?"
+  },
+  {
+   "index": 52,
+   "image_0": "test_03327.jpg",
+   "image_1": "test_02063.jpg",
+   "question_0": "Does the image match this description: \"A frontal close-up view of a white stone rectangular monument.\"?",
+   "question_1": "Does the image match this description: \"An indoor view from a tall building looking out of a large window panel at a large diagonally positioned river that consists of dark blue water.\"?"
+  },
+  {
+   "index": 53,
+   "image_0": "test_01620.jpg",
+   "image_1": "test_00821.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up view of the front of Meanderwing art installation placed in a brown concrete sidewalk with 3 lights embedded into the sidewalk.\"?",
+   "question_1": "Does the image match this description: \"An indoor close-up shot of a small catapult made from wooden sticks and dowels with blue rubber bands fastening the pieces together.\"?"
+  },
+  {
+   "index": 54,
+   "image_0": "test_00894.jpg",
+   "image_1": "test_03560.jpg",
+   "question_0": "Does the image match this description: \"An indoor top-down view of a large brown colored letter,\"W\", that is made up of small broken up pieces of tile.\"?",
+   "question_1": "Does the image match this description: \"An outdoor longshot view of five long straight train tracks that are placed are placed side by side and unevenly spaced apart, all of the tracks curve towards the left.\"?"
+  },
+  {
+   "index": 55,
+   "image_0": "test_03934.jpg",
+   "image_1": "test_00954.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, closeup, eye level view of a gray concrete ascending stairway with black metal handrails on either side of the stairs.\"?",
+   "question_1": "Does the image match this description: \"An outdoor long shot of an early morning before sunrise view of a city skyline from the 25th floor of a skyscraper, viewing towards the east.\"?"
+  },
+  {
+   "index": 56,
+   "image_0": "test_01535.jpg",
+   "image_1": "test_03370.jpg",
+   "question_0": "Does the image match this description: \"A view of part of a bignonia plant in front of a wood wall.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a parking spot painted red, white, and black.\"?"
+  },
+  {
+   "index": 57,
+   "image_0": "test_03719.jpg",
+   "image_1": "test_02883.jpg",
+   "question_0": "Does the image match this description: \"An eye-level view of a gray stone sticking out above the surface of a body of water.\"?",
+   "question_1": "Does the image match this description: \"Two taxidermied snowy owls are perched on wooden stumps.\"?"
+  },
+  {
+   "index": 58,
+   "image_0": "test_00412.jpg",
+   "image_1": "test_02476.jpg",
+   "question_0": "Does the image match this description: \"A rectangular Bike Lane street sign in black and white.\"?",
+   "question_1": "Does the image match this description: \"A set of tall, skinny shutters is seen straight on a tan stucco wall with a small yellow sign.\"?"
+  },
+  {
+   "index": 59,
+   "image_0": "test_01163.jpg",
+   "image_1": "test_02554.jpg",
+   "question_0": "Does the image match this description: \"A close up, slightly blurry view of a beige dragon sculpture with dark discoloration marks.\"?",
+   "question_1": "Does the image match this description: \"An eye level view of a blue fish-like sculpture in a very shallow rippling body of water.\"?"
+  },
+  {
+   "index": 60,
+   "image_0": "test_04695.jpg",
+   "image_1": "test_01656.jpg",
+   "question_0": "Does the image match this description: \"A front view of a single black metal lamp, its shader is shaped like a wide half sphere, the lamp has an incandescent light bulb.\"?",
+   "question_1": "Does the image match this description: \"Side view of a red children's playground fire truck over a patch of grass in gravel, around a park.\"?"
+  },
+  {
+   "index": 61,
+   "image_0": "test_03173.jpg",
+   "image_1": "test_03109.jpg",
+   "question_0": "Does the image match this description: \"A close-up, high-level view of a glass of beer.\"?",
+   "question_1": "Does the image match this description: \"A low-angle three-quarters view of a large, vertically extending, rectangular window facing the left side of the image.\"?"
+  },
+  {
+   "index": 62,
+   "image_0": "test_03877.jpg",
+   "image_1": "test_04642.jpg",
+   "question_0": "Does the image match this description: \"An indoor, closeup, eye level view of the front of a small brown stuffed sloth animal placed on a black rounded stool with a back rest.\"?",
+   "question_1": "Does the image match this description: \"A nearly life-size mermaid carving lies on a short stone planter.\"?"
+  },
+  {
+   "index": 63,
+   "image_0": "test_00488.jpg",
+   "image_1": "test_00920.jpg",
+   "question_0": "Does the image match this description: \"An indoor medium-close-up view of a white cat with black ears, tail, and a patch over its left eye is lying on her right side on wooden treads.\"?",
+   "question_1": "Does the image match this description: \"A welding torch and electrode are seen up close, with brown fabric on the left and multiple objects like vases in the background on the right.\"?"
+  },
+  {
+   "index": 64,
+   "image_0": "test_03962.jpg",
+   "image_1": "test_02746.jpg",
+   "question_0": "Does the image match this description: \"An eye-level zoomed in view of graffiti on the side of a metal rail car taking up the majority of the image.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium close up shot of two Queen butterflies facing the left, each standing on the tip of a green plant with small purple flower petals.\"?"
+  },
+  {
+   "index": 65,
+   "image_0": "test_00793.jpg",
+   "image_1": "test_00638.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime view of three River Otters looking out of their captivity enclosure.\"?",
+   "question_1": "Does the image match this description: \"A right side view of an owl statue facing towards the left of the image.\"?"
+  },
+  {
+   "index": 66,
+   "image_0": "test_02648.jpg",
+   "image_1": "test_00998.jpg",
+   "question_0": "Does the image match this description: \"A top-down view of a white mug of light brown cappuccino.\"?",
+   "question_1": "Does the image match this description: \"A medium shot of spray-painted graffiti on the side of a grey concrete wall.\"?"
+  },
+  {
+   "index": 67,
+   "image_0": "test_03052.jpg",
+   "image_1": "test_00241.jpg",
+   "question_0": "Does the image match this description: \"A medium shot of an abstract art piece of repeating rectangular frames.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a black grackle that is facing towards the right with its head held slightly up.\"?"
+  },
+  {
+   "index": 68,
+   "image_0": "test_02854.jpg",
+   "image_1": "test_00977.jpg",
+   "question_0": "Does the image match this description: \"There are three steel outdoor trashcans sitting in a row, positioned horizontally, in a wooded area.\"?",
+   "question_1": "Does the image match this description: \"A slightly tilted downward view of an outdoor wooden walkway through a green lawn that meets an asphalt lot near the bottom of the image.\"?"
+  },
+  {
+   "index": 69,
+   "image_0": "test_00579.jpg",
+   "image_1": "test_02755.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a river flowing strongly through a bunch of big black rocks.\"?",
+   "question_1": "Does the image match this description: \"An indoor close-up view of 2 different shaped clear glass decorative jars sitting on a marble table side by side.\"?"
+  },
+  {
+   "index": 70,
+   "image_0": "test_01263.jpg",
+   "image_1": "test_03155.jpg",
+   "question_0": "Does the image match this description: \"An orca jumping out of a large tank of water.\"?",
+   "question_1": "Does the image match this description: \"A blue 2016 BMW 428i M Sport is parked on the side of a gray asphalt road facing the left side of the image.\"?"
+  },
+  {
+   "index": 71,
+   "image_0": "test_03368.jpg",
+   "image_1": "test_02354.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium long shot three-quarter back right side view of a long cargo train pulling many large identical black cylindrical shaped containers.\"?",
+   "question_1": "Does the image match this description: \"A display of the fossil of a mammoth at a museum, the mammoth is facing the left direction of the showroom.\"?"
+  },
+  {
+   "index": 72,
+   "image_0": "test_04022.jpg",
+   "image_1": "test_00286.jpg",
+   "question_0": "Does the image match this description: \"An outdoor long shot view of a black metal baseball scoreboard with white text that reads,\"GUEST\",\"INNING\",\"HOME\",\"TIME\",\"BALL\",\"STRIKE\", and \"OUT\" and red LED numbers reading,\"0\",\"1\",\"0\",\"81:35\", and \"2\".\"?",
+   "question_1": "Does the image match this description: \"An outdoor, downward angled shot of the backside of a peregrine falcon walking along a wooden walkway away from the camera.\"?"
+  },
+  {
+   "index": 73,
+   "image_0": "test_01857.jpg",
+   "image_1": "test_01740.jpg",
+   "question_0": "Does the image match this description: \"An outdoor low light view of a gray tabby cat with a tiger expression.\"?",
+   "question_1": "Does the image match this description: \"A black Porsche is seen with two white Porsche SUVs inside a showroom, each parked between two white lines on the floor.\"?"
+  },
+  {
+   "index": 74,
+   "image_0": "test_03440.jpg",
+   "image_1": "test_04069.jpg",
+   "question_0": "Does the image match this description: \"A blurry view up of the sky with the moon in the middle.\"?",
+   "question_1": "Does the image match this description: \"An indoor view of a white with two visible pieces of art on it.\"?"
+  },
+  {
+   "index": 75,
+   "image_0": "test_00429.jpg",
+   "image_1": "test_03942.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up, eye level view of a brown cardboard box tipped over on its side on top of the end of a yellow median.\"?",
+   "question_1": "Does the image match this description: \"An outdoor nighttime medium shot front view of bright yellow string lights hung on black poles.\"?"
+  },
+  {
+   "index": 76,
+   "image_0": "test_00803.jpg",
+   "image_1": "test_01183.jpg",
+   "question_0": "Does the image match this description: \"An exterior wall is seen up close, with a black cut-out piece of material over the light faux wood tile.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of the corner of a white room.\"?"
+  },
+  {
+   "index": 77,
+   "image_0": "test_02487.jpg",
+   "image_1": "test_03647.jpg",
+   "question_0": "Does the image match this description: \"A close up view of a stylized numeral two, which is made up of two unconnected lines.\"?",
+   "question_1": "Does the image match this description: \"Three-quarter, long shot view of a statue sculpted near stone pillars.\"?"
+  },
+  {
+   "index": 78,
+   "image_0": "test_04903.jpg",
+   "image_1": "test_03264.jpg",
+   "question_0": "Does the image match this description: \"Overhead view of a small toy ball with a smiley face printed on the ball, and a person holding it, indoors.\"?",
+   "question_1": "Does the image match this description: \"A high angled medium close up view of a robin that's orientated and facing toward the left side of the view.\"?"
+  },
+  {
+   "index": 79,
+   "image_0": "test_04161.jpg",
+   "image_1": "test_03605.jpg",
+   "question_0": "Does the image match this description: \"A medium view of an artistic robot that is gray and yellow.\"?",
+   "question_1": "Does the image match this description: \"An outdoor view of a weathered bench sitting on the ground, surrounded by dirt, white rocks and some dried-up grass.\"?"
+  },
+  {
+   "index": 80,
+   "image_0": "test_00364.jpg",
+   "image_1": "test_02624.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view of a skyline at sunset.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of an optometrist's eye chart that is white.\"?"
+  },
+  {
+   "index": 81,
+   "image_0": "test_01836.jpg",
+   "image_1": "test_01129.jpg",
+   "question_0": "Does the image match this description: \"A view of an open old wood door that has metal squares all over it with bolts in the middle of each one.\"?",
+   "question_1": "Does the image match this description: \"An eye-level close-up center shot of a pale pink rose on a bush in front of a house.\"?"
+  },
+  {
+   "index": 82,
+   "image_0": "test_03217.jpg",
+   "image_1": "test_03574.jpg",
+   "question_0": "Does the image match this description: \"An extreme zoom shot of cars in a reflection on a glass skyscraper.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a handwritten note on white paper with multiple vertical lines, with the words \"Sold Out / See You Monday!\"?"
+  },
+  {
+   "index": 83,
+   "image_0": "test_02037.jpg",
+   "image_1": "test_01225.jpg",
+   "question_0": "Does the image match this description: \"A low angle nighttime view of the light black sky with multiple small white stars spread all around.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a tabby cat laying down on a cardboard thick square shaped surface on the hardwood floor below.\"?"
+  },
+  {
+   "index": 84,
+   "image_0": "test_02992.jpg",
+   "image_1": "test_04232.jpg",
+   "question_0": "Does the image match this description: \"A slightly upward-tilted close-up of a gray tabby cat facing forward with its head looking slightly to the right, a ceiling with large wooden beams is above in the background.\"?",
+   "question_1": "Does the image match this description: \"A silver Alpha Romeo SUV is seen parked on a street with a police-type car parked on the sidewalk across the street in front of a large white historical building.\"?"
+  },
+  {
+   "index": 85,
+   "image_0": "test_02914.jpg",
+   "image_1": "test_03914.jpg",
+   "question_0": "Does the image match this description: \"A white dog sitting on its hind legs on a colorful carpet, the dog has beige tones and curls in it's fur.\"?",
+   "question_1": "Does the image match this description: \"A view of a very tall tree is seen from across a tennis court.\"?"
+  },
+  {
+   "index": 86,
+   "image_0": "test_04711.jpg",
+   "image_1": "test_02579.jpg",
+   "question_0": "Does the image match this description: \"A front three-quarter view of a black Ford F-250 parked on concrete in a parking spot with white lines on each side of it on the concrete.\"?",
+   "question_1": "Does the image match this description: \"An outdoor worm's eye view of a large white metal 10-winged ceiling fan mounted from the wooden rafters of a metal structure with a sheet metal roof.\"?"
+  },
+  {
+   "index": 87,
+   "image_0": "test_00306.jpg",
+   "image_1": "test_02927.jpg",
+   "question_0": "Does the image match this description: \"A view of a grassy area with small, bushy plants all around.\"?",
+   "question_1": "Does the image match this description: \"An outdoor view of a prickly pear cactus, over brown soil in a field with other plants, on a bright sunny day.\"?"
+  },
+  {
+   "index": 88,
+   "image_0": "test_00945.jpg",
+   "image_1": "test_00486.jpg",
+   "question_0": "Does the image match this description: \"Upper-angle view of a gray stone, carrying three Sauropod footprints embedded in the stone.\"?",
+   "question_1": "Does the image match this description: \"A white BMW x3 is facing forward slightly toward the left corner of the image parked on the side of a gray cement road.\"?"
+  },
+  {
+   "index": 89,
+   "image_0": "test_00752.jpg",
+   "image_1": "test_04444.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, zoomed out, eye level of the front of a mural of a pink lotus flower on top of a green lily pad.\"?",
+   "question_1": "Does the image match this description: \"A close-up shot of a red traffic cone, on which a bright green tennis ball has been placed.\"?"
+  },
+  {
+   "index": 90,
+   "image_0": "test_03292.jpg",
+   "image_1": "test_01618.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a short dark gray tree with no leaves only branches and twigs.\"?",
+   "question_1": "Does the image match this description: \"A low-angle view of a large cream colored and light blue clock carved into the side of a white building.\"?"
+  },
+  {
+   "index": 91,
+   "image_0": "test_02065.jpg",
+   "image_1": "test_00026.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, zoomed out, eye level view of a flock of black birds flying in the sky with layered cumulus clouds behind them.\"?",
+   "question_1": "Does the image match this description: \"An indoor close up shot of a small, plastic red toy car floating in a white bathtub.\"?"
+  },
+  {
+   "index": 92,
+   "image_0": "test_00968.jpg",
+   "image_1": "test_03458.jpg",
+   "question_0": "Does the image match this description: \"A close up image of a Teira batfish swimming to the right of the image, with a smaller school of Acanthuroidei fish in the background.\"?",
+   "question_1": "Does the image match this description: \"A picture from inside a subway station shows the subway in motion.\"?"
+  },
+  {
+   "index": 93,
+   "image_0": "test_00313.jpg",
+   "image_1": "test_00515.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, closeup, bird's eye view of a brown sandal placed on a gray concrete floor with specks of brown.\"?",
+   "question_1": "Does the image match this description: \"An airplane with \"FedEx\" on the side of it is soaring through the sky.\"?"
+  },
+  {
+   "index": 94,
+   "image_0": "test_03071.jpg",
+   "image_1": "test_02373.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime three-quarter front left side close-up view of a cream-colored labradoodle laying down on its stomach.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot of a black metal pole on a cracked stone sidewalk.\"?"
+  },
+  {
+   "index": 95,
+   "image_0": "test_01804.jpg",
+   "image_1": "test_03402.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view of the ocean and a low-resolution sunrise.\"?",
+   "question_1": "Does the image match this description: \"A front three-quarter view of the right side of a white and grey llama.\"?"
+  },
+  {
+   "index": 96,
+   "image_0": "test_02126.jpg",
+   "image_1": "test_03517.jpg",
+   "question_0": "Does the image match this description: \"Two gray rusted trucks and a black Honda Element are parked in a grass area on the side of a gravel road.\"?",
+   "question_1": "Does the image match this description: \"A white letter sign with a black frame placed on a dirt filled yard at night with a singular tree directly behind the sign.\"?"
+  },
+  {
+   "index": 97,
+   "image_0": "test_02418.jpg",
+   "image_1": "test_01207.jpg",
+   "question_0": "Does the image match this description: \"A close up front view of a tiny white colored sculpture mounted on a wall.\"?",
+   "question_1": "Does the image match this description: \"Two metal bins are outside in the sunlight.\"?"
+  },
+  {
+   "index": 98,
+   "image_0": "test_01106.jpg",
+   "image_1": "test_01648.jpg",
+   "question_0": "Does the image match this description: \"A vintage orange Chevrolet truck parked on a dark brown brick driveway.\"?",
+   "question_1": "Does the image match this description: \"An overhead shot of a chalk drawing in the middle of a concrete sidewalk.\"?"
+  },
+  {
+   "index": 99,
+   "image_0": "test_01200.jpg",
+   "image_1": "test_03095.jpg",
+   "question_0": "Does the image match this description: \"A dark brown cat is laying on a black table cloth spread out on a wooden cable spool table.\"?",
+   "question_1": "Does the image match this description: \"A bronze sculpture titled \"First Love\" that is in a park and set on cement and gravel with dirt and twigs.\"?"
+  },
+  {
+   "index": 100,
+   "image_0": "test_01741.jpg",
+   "image_1": "test_03880.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a forest that is made up of really tall trees.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of the backside of a plastic Teenage Mutant Ninja Turtle.\"?"
+  },
+  {
+   "index": 101,
+   "image_0": "test_02699.jpg",
+   "image_1": "test_01919.jpg",
+   "question_0": "Does the image match this description: \"An indoor, closeup, bird's eye view of a brown iron dumpster filled with planks, plastic bags, pallets, and various other forms of trash.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a T-Rex lawn ornament standing on the sidewalk.\"?"
+  },
+  {
+   "index": 102,
+   "image_0": "test_03792.jpg",
+   "image_1": "test_00373.jpg",
+   "question_0": "Does the image match this description: \"Indoor shot of three tennis rackets leaning against a white door inside a home.\"?",
+   "question_1": "Does the image match this description: \"A left side view of a white Bentley parked on a cream and gray cement ground.\"?"
+  },
+  {
+   "index": 103,
+   "image_0": "test_04130.jpg",
+   "image_1": "test_01382.jpg",
+   "question_0": "Does the image match this description: \"A front view of a colorful cartoon rabbit sculpture on a mini golf course that is sitting on concrete with a green turf area underneath it.\"?",
+   "question_1": "Does the image match this description: \"An indoor view down a long escalator to a tiled landing.\"?"
+  },
+  {
+   "index": 104,
+   "image_0": "test_01984.jpg",
+   "image_1": "test_02782.jpg",
+   "question_0": "Does the image match this description: \"Side view of a red Ferrari Portofino under a curved tan parking shade.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close-up view of a ground floor made up of broken up, white colored pieces of fossils scattered all throughout the floor and dissolved into the dark colored soil.\"?"
+  },
+  {
+   "index": 105,
+   "image_0": "test_02185.jpg",
+   "image_1": "test_00192.jpg",
+   "question_0": "Does the image match this description: \"An outdoor view of four water fountains in a row sprouting out of a green body of water.\"?",
+   "question_1": "Does the image match this description: \"A high-angle side view of a large transparent tube starting at the left side of the image and extending to the right side of the image out of view.\"?"
+  },
+  {
+   "index": 106,
+   "image_0": "test_04364.jpg",
+   "image_1": "test_01006.jpg",
+   "question_0": "Does the image match this description: \"A nighttime broadside view of a Nissan Rogue parallel parked on the street in front of a wooden fence.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, close up, eye level view of a black rhinoceros beetle crawling on top of a broken piece of a seashell placed on a sandy surface.\"?"
+  },
+  {
+   "index": 107,
+   "image_0": "test_01375.jpg",
+   "image_1": "test_02969.jpg",
+   "question_0": "Does the image match this description: \"An outdoor night time view of a multi-colored painted wall, of plants and foreign objects.\"?",
+   "question_1": "Does the image match this description: \"A close-up eye-level view of a metal \"G\".\"?"
+  },
+  {
+   "index": 108,
+   "image_0": "test_04175.jpg",
+   "image_1": "test_01669.jpg",
+   "question_0": "Does the image match this description: \"An outdoor left frontal view of a green M1 Abrams tank on display at the Texas military forces museum.\"?",
+   "question_1": "Does the image match this description: \"An eye-level view of a quetzalcoatlus fossil attached to an exposed ceiling by metal wires.\"?"
+  },
+  {
+   "index": 109,
+   "image_0": "test_02501.jpg",
+   "image_1": "test_00794.jpg",
+   "question_0": "Does the image match this description: \"A group of purple hyacinth flowers is growing out of a patch of brown dirt in the middle of a grass area.\"?",
+   "question_1": "Does the image match this description: \"A high-angle view of a white plate and a glass placed on a black table with white streaks painted onto it.\"?"
+  },
+  {
+   "index": 110,
+   "image_0": "test_00621.jpg",
+   "image_1": "test_00699.jpg",
+   "question_0": "Does the image match this description: \"A mosaic sculpture of a dragon with its neck extending up from the bottom left portion of the image, only its neck and head are in view.\"?",
+   "question_1": "Does the image match this description: \"Side view of a grey tabby cat standing on a hardwood floor, watching a picture on a green wall while facing away from the camera.\"?"
+  },
+  {
+   "index": 111,
+   "image_0": "test_03513.jpg",
+   "image_1": "test_01914.jpg",
+   "question_0": "Does the image match this description: \"An indoor, close up, worm's eye view of the ceiling of a red and white curved room with a circular window in the center of the ceiling.\"?",
+   "question_1": "Does the image match this description: \"An aerial view across some water front land.\"?"
+  },
+  {
+   "index": 112,
+   "image_0": "test_03075.jpg",
+   "image_1": "test_02247.jpg",
+   "question_0": "Does the image match this description: \"A light green totem pole cactus is growing out of a bed of dirt in a black pot.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a multi colored opal stone that is shaped like a truncated cone with a rounded top.\"?"
+  },
+  {
+   "index": 113,
+   "image_0": "test_00229.jpg",
+   "image_1": "test_02289.jpg",
+   "question_0": "Does the image match this description: \"A front view of a metal fence with an image in it that resembles a puzzle.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of a mosquito on a green concrete surface.\"?"
+  },
+  {
+   "index": 114,
+   "image_0": "test_04930.jpg",
+   "image_1": "test_03239.jpg",
+   "question_0": "Does the image match this description: \"The side view of a silver car which is parked on a concrete floor with some white line painted on it.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, zoomed out, worm's eye view of 4 black birds flying in the sky.\"?"
+  },
+  {
+   "index": 115,
+   "image_0": "test_00710.jpg",
+   "image_1": "test_04578.jpg",
+   "question_0": "Does the image match this description: \"An eye-level three-quarters view of the arrival and departure drop off areas at the Austin-Bergstorm Airport.\"?",
+   "question_1": "Does the image match this description: \"An indoor view looking up at two large golden lion heads.\"?"
+  },
+  {
+   "index": 116,
+   "image_0": "test_00157.jpg",
+   "image_1": "test_03620.jpg",
+   "question_0": "Does the image match this description: \"A front view of a blue metal structure that shows the letter \"A\" on a concrete slab.\"?",
+   "question_1": "Does the image match this description: \"An outdoor view of a street corner, on the corner are two bright orange signs next to a small orange and white colored folding traffic barricade.\"?"
+  },
+  {
+   "index": 117,
+   "image_0": "test_03198.jpg",
+   "image_1": "test_02279.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of an Ornithopod footprint imprinted into a gray stone surface.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of a slanted rectangular slab of concrete with the letters \"A E / C L R\" spray-painted in red in the middle of the slab.\"?"
+  },
+  {
+   "index": 118,
+   "image_0": "test_02834.jpg",
+   "image_1": "test_02818.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a rectangular teal engraving on a gray cement wall.\"?",
+   "question_1": "Does the image match this description: \"An eye-level view of a bronze statue of Stevie Ray Vaughan placed on a beige stone slab on a dirt surface.\"?"
+  },
+  {
+   "index": 119,
+   "image_0": "test_03351.jpg",
+   "image_1": "test_03710.jpg",
+   "question_0": "Does the image match this description: \"Light brown text is scratched into a dark brown wooden plank.\"?",
+   "question_1": "Does the image match this description: \"A low-angle, wide shot of three skyscrapers in downtown Austin, TX.\"?"
+  },
+  {
+   "index": 120,
+   "image_0": "test_00756.jpg",
+   "image_1": "test_01655.jpg",
+   "question_0": "Does the image match this description: \"In outdoor nighttime, medium shot of a fine arts installation of solid colored sculptures mounted on the top of large metal poles in front of a tan apartment building.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daylight close up view of a wolf spider on a small branch.\"?"
+  },
+  {
+   "index": 121,
+   "image_0": "test_00838.jpg",
+   "image_1": "test_01213.jpg",
+   "question_0": "Does the image match this description: \"An indoor front view of two picture frames placed side by side in a dimly lit room, the frames are mounted to a beige colored, textured wall.\"?",
+   "question_1": "Does the image match this description: \"Front view of a white wooden tic-tac-toe grid on a black-painted board.\"?"
+  },
+  {
+   "index": 122,
+   "image_0": "test_03502.jpg",
+   "image_1": "test_00802.jpg",
+   "question_0": "Does the image match this description: \"An outdoor long shot view looking down a light gray gravel trail that curves slightly to the left.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daytime view and close up of a full frame of the ground cover, Dichondra.\"?"
+  },
+  {
+   "index": 123,
+   "image_0": "test_02194.jpg",
+   "image_1": "test_00504.jpg",
+   "question_0": "Does the image match this description: \"A view of the side of a railroad wagon.\"?",
+   "question_1": "Does the image match this description: \"A long-shot view of two doe in a tall green grass field.\"?"
+  },
+  {
+   "index": 124,
+   "image_0": "test_04195.jpg",
+   "image_1": "test_03221.jpg",
+   "question_0": "Does the image match this description: \"A low resolution and distant view of a tarmac, with a jet taking off and one taxiing toward the runway.\"?",
+   "question_1": "Does the image match this description: \"A top down view of the words \"SKEETER / BUZZ\", in a lavender colored purple chalk on a gray concrete surface.\"?"
+  },
+  {
+   "index": 125,
+   "image_0": "test_04316.jpg",
+   "image_1": "test_03525.jpg",
+   "question_0": "Does the image match this description: \"Indoor side view of a white cat with black tail and black head, wearing a collar with metal tag.\"?",
+   "question_1": "Does the image match this description: \"A close-up view of a tree trunk that is lying horizontally on the ground The bark is gray, and there are many lines and creases in it going across.\"?"
+  },
+  {
+   "index": 126,
+   "image_0": "test_02633.jpg",
+   "image_1": "test_00989.jpg",
+   "question_0": "Does the image match this description: \"Upper-angle, indoor view of two cats over a brown hardwood floor next to a white wardrobe and toys.\"?",
+   "question_1": "Does the image match this description: \"An indoor medium close up of a pork chop plated on a white ceramic dinner plate under a dim blue light.\"?"
+  },
+  {
+   "index": 127,
+   "image_0": "test_01802.jpg",
+   "image_1": "test_02394.jpg",
+   "question_0": "Does the image match this description: \"A close up view of two metal flower beds next to each other and suspended off the ground by wires attached to the ceiling.\"?",
+   "question_1": "Does the image match this description: \"A side shot of a large grassy hill that slopes downward to the right.\"?"
+  },
+  {
+   "index": 128,
+   "image_0": "test_04932.jpg",
+   "image_1": "test_04686.jpg",
+   "question_0": "Does the image match this description: \"An indoor view of a clear cylinder with a human brain in it on display in a case.\"?",
+   "question_1": "Does the image match this description: \"A look at the exit doors from inside a New York City subway car.\"?"
+  },
+  {
+   "index": 129,
+   "image_0": "test_01396.jpg",
+   "image_1": "test_04315.jpg",
+   "question_0": "Does the image match this description: \"A baby blue colored cruiser bicycle with cream-colored wheels leaned against a chain link fence on a patch of dry grass.\"?",
+   "question_1": "Does the image match this description: \"A close up, top-down view of a white circular plate with sliced white onions.\"?"
+  },
+  {
+   "index": 130,
+   "image_0": "test_01590.jpg",
+   "image_1": "test_03799.jpg",
+   "question_0": "Does the image match this description: \"A high-angle three-quarters view of a wooden bench placed on a gray wooden surface against a cream-colored marble wall facing the bottom right corner of the image.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close up of a blue metal board with a yellow covering bolted to it, with four rows of labeled musical notes printed on its face.\"?"
+  },
+  {
+   "index": 131,
+   "image_0": "test_00155.jpg",
+   "image_1": "test_00890.jpg",
+   "question_0": "Does the image match this description: \"A brown cardboard box with red text and a red stripe going straight up on the left and right side of the box.\"?",
+   "question_1": "Does the image match this description: \"A top down 3/4 view of a Warhammer figure from the Age of Sigmar placed on top of a tabletop map meant to resemble a dungeon.\"?"
+  },
+  {
+   "index": 132,
+   "image_0": "test_00425.jpg",
+   "image_1": "test_03565.jpg",
+   "question_0": "Does the image match this description: \"A medium view of two silver fences with multiple vines growing on it.\"?",
+   "question_1": "Does the image match this description: \"Medium-view of a hanging potted plant in an office setting, with a big window in the background.\"?"
+  },
+  {
+   "index": 133,
+   "image_0": "test_04129.jpg",
+   "image_1": "test_03299.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up, eye level view of an antique brown brass pocket watch nailed against the back wall of a small wooden structure that is mounted on a tree.\"?",
+   "question_1": "Does the image match this description: \"A front-angled view of the side of a rocky dirt hill.\"?"
+  },
+  {
+   "index": 134,
+   "image_0": "test_02320.jpg",
+   "image_1": "test_00542.jpg",
+   "question_0": "Does the image match this description: \"A small human skeleton and a small dog skeleton sit on the top step of a porch.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, closeup, overhead view of a black stink bug crawling on the back of a brown skinned hand.\"?"
+  },
+  {
+   "index": 135,
+   "image_0": "test_00722.jpg",
+   "image_1": "test_04060.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of part of a tree trunk.\"?",
+   "question_1": "Does the image match this description: \"A parked white Ferrari Roma outside on a concrete driveway, The car appears to be parked at an angle with only the back and side profile revealed.\"?"
+  },
+  {
+   "index": 136,
+   "image_0": "test_01622.jpg",
+   "image_1": "test_03638.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium shot of a massive Stone laying on the edge of a concrete platform, with a newly paved cement walkway visible in the lower left corner.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot side view of a black engine of a train traveling from right to left on a railroad track.\"?"
+  },
+  {
+   "index": 137,
+   "image_0": "test_02873.jpg",
+   "image_1": "test_02225.jpg",
+   "question_0": "Does the image match this description: \"An outdoor evening shot of a slatted bench on a brick patio section, and behind a stone curb.\"?",
+   "question_1": "Does the image match this description: \"A close up outdoor look at a large boulder that is covered with different colors of lichen.\"?"
+  },
+  {
+   "index": 138,
+   "image_0": "test_01272.jpg",
+   "image_1": "test_02926.jpg",
+   "question_0": "Does the image match this description: \"A small tree is seen on a sunny day in a recreational park area.\"?",
+   "question_1": "Does the image match this description: \"A three quarter view of an orange Lamborghini parked in an indoor parking lot.\"?"
+  },
+  {
+   "index": 139,
+   "image_0": "test_02023.jpg",
+   "image_1": "test_03743.jpg",
+   "question_0": "Does the image match this description: \"A view of a semi tanker truck pulling away to the left.\"?",
+   "question_1": "Does the image match this description: \"A close up of a tiny blurry sculpture mounted to a white wall.\"?"
+  },
+  {
+   "index": 140,
+   "image_0": "test_03585.jpg",
+   "image_1": "test_01274.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up, bird's eye view of an ornamental kale cabbage placed in the center of a patch of dark brown dirt.\"?",
+   "question_1": "Does the image match this description: \"An indoor top-down view of a white cat with black spots laying on its left side wrapped in a rainbow ribbon attached to a clear acrylic pole.\"?"
+  },
+  {
+   "index": 141,
+   "image_0": "test_02748.jpg",
+   "image_1": "test_00733.jpg",
+   "question_0": "Does the image match this description: \"An outdoors upwards angled view of a squirrel monkey resting on a black crossbar and a black cage.\"?",
+   "question_1": "Does the image match this description: \"A close-up view of a yellow diamond sign connected to a concrete pole.\"?"
+  },
+  {
+   "index": 142,
+   "image_0": "test_02642.jpg",
+   "image_1": "test_00732.jpg",
+   "question_0": "Does the image match this description: \"A close up view of a red colored octagon shaped stop sign with white text that reads \"STOP\", the sign also has a white border.\"?",
+   "question_1": "Does the image match this description: \"An outdoor view looking up at the underside of a curved highway overpass.\"?"
+  },
+  {
+   "index": 143,
+   "image_0": "test_03081.jpg",
+   "image_1": "test_02378.jpg",
+   "question_0": "Does the image match this description: \"A slightly high angle view of a Highline walkway in New York City extending across the image.\"?",
+   "question_1": "Does the image match this description: \"A green 1977 Ford F-100 is parked on the side of a gray concrete road.\"?"
+  },
+  {
+   "index": 144,
+   "image_0": "test_01319.jpg",
+   "image_1": "test_04299.jpg",
+   "question_0": "Does the image match this description: \"A stone black cylinder shaped object is on a ground with dirt on it.\"?",
+   "question_1": "Does the image match this description: \"An indoor eye level view of a rectangular shaped coloring poster with flower petals, leaves, and tree shapes on it.\"?"
+  },
+  {
+   "index": 145,
+   "image_0": "test_02323.jpg",
+   "image_1": "test_01529.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of an impression of a man's face who is wearing sunglasses in a 3D pin impression wall.\"?",
+   "question_1": "Does the image match this description: \"A window is seen from inside a structure with a hanging stained-glass accent.\"?"
+  },
+  {
+   "index": 146,
+   "image_0": "test_01980.jpg",
+   "image_1": "test_00837.jpg",
+   "question_0": "Does the image match this description: \"A back square shaped sign with a grey border placed in a segment of concrete floor where two sections met.\"?",
+   "question_1": "Does the image match this description: \"A low angle view of a model of an old ship in a glass box with a wooden base.\"?"
+  },
+  {
+   "index": 147,
+   "image_0": "test_01086.jpg",
+   "image_1": "test_00471.jpg",
+   "question_0": "Does the image match this description: \"An olive green Jeep Wrangler is parked in the street, towing a white trailer behind it.\"?",
+   "question_1": "Does the image match this description: \"An overhead view from the vantage point of an airplane of a thick group of cumulus clouds.\"?"
+  },
+  {
+   "index": 148,
+   "image_0": "test_04257.jpg",
+   "image_1": "test_03474.jpg",
+   "question_0": "Does the image match this description: \"Outdoor, nighttime view of a tall building under construction in a city.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of a brown dirt surface.\"?"
+  },
+  {
+   "index": 149,
+   "image_0": "test_03793.jpg",
+   "image_1": "test_00956.jpg",
+   "question_0": "Does the image match this description: \"A Common starling with a brown body and yellow beak standing in a patch of green foliage next to a street curb.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of a group of purple verbena flowers growing over an area densely covered in leaves and grass.\"?"
+  },
+  {
+   "index": 150,
+   "image_0": "test_01771.jpg",
+   "image_1": "test_01800.jpg",
+   "question_0": "Does the image match this description: \"A slightly downward tilted side view of a dark Blue 1970's Volkswagen Beetle parked on the side of a street with its front passenger wheel turned to the left.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot of a rock formation in the middle of a river that creates a small waterfall.\"?"
+  },
+  {
+   "index": 151,
+   "image_0": "test_04885.jpg",
+   "image_1": "test_01427.jpg",
+   "question_0": "Does the image match this description: \"A front view of a stone sculpture of a Trojan warrior with a Trojan helmet, shield on his left hand with dirt on it, and a metal spear.\"?",
+   "question_1": "Does the image match this description: \"An indoor top-down medium close-up view of a white and black cat that is laying down on its stomach facing towards the left.\"?"
+  },
+  {
+   "index": 152,
+   "image_0": "test_04807.jpg",
+   "image_1": "test_02172.jpg",
+   "question_0": "Does the image match this description: \"A small cruise boat is seen flowing towards the right across a body of water in the early evening.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close up view of a Toyota hubcap and front driver's side wheel of a shiny gray car.\"?"
+  },
+  {
+   "index": 153,
+   "image_0": "test_04261.jpg",
+   "image_1": "test_00852.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close-up view of a green Jack-in-the-pulpit plant sprouting out of the ground extremely close to a large tree truck to the back left.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a big, bright, casino game table.\"?"
+  },
+  {
+   "index": 154,
+   "image_0": "test_04111.jpg",
+   "image_1": "test_01879.jpg",
+   "question_0": "Does the image match this description: \"A front-angled view down of a green tennis court with two small yellow cones on it.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a pancake placed on a white circular plate that has a brown border along its edge.\"?"
+  },
+  {
+   "index": 155,
+   "image_0": "test_04641.jpg",
+   "image_1": "test_00007.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close up view of two paintings on a window panel or frame.\"?",
+   "question_1": "Does the image match this description: \"A view of a black metal round light fixture that is hanging from the inside of a white tent.\"?"
+  },
+  {
+   "index": 156,
+   "image_0": "test_04941.jpg",
+   "image_1": "test_04256.jpg",
+   "question_0": "Does the image match this description: \"A slightly low angled close up view of a street pole with signal lights attached, two in the front and two in the back.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of the shore of a body of water, across the bottom of the image is a wet dirt surface that slopes down into the water.\"?"
+  },
+  {
+   "index": 157,
+   "image_0": "test_01015.jpg",
+   "image_1": "test_00494.jpg",
+   "question_0": "Does the image match this description: \"An image is showing a beach with a beach dune at the bottom of the image.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, worm's eye view of the corner of a beige castle wall.\"?"
+  },
+  {
+   "index": 158,
+   "image_0": "test_02704.jpg",
+   "image_1": "test_04568.jpg",
+   "question_0": "Does the image match this description: \"A closeup, bird's eye view of two marshmallows placed on the end of two sticks roasting over burning logs placed inside a recessed fire pit.\"?",
+   "question_1": "Does the image match this description: \"An outdoor view of a country dirt lane in the early morning.\"?"
+  },
+  {
+   "index": 159,
+   "image_0": "test_02013.jpg",
+   "image_1": "test_02236.jpg",
+   "question_0": "Does the image match this description: \"An outdoor elevated view of a a brown Vizsla dog.\"?",
+   "question_1": "Does the image match this description: \"A deer stuffed animal is seen standing in front of a white TV cabinet at a low angle.\"?"
+  },
+  {
+   "index": 160,
+   "image_0": "test_03017.jpg",
+   "image_1": "test_01168.jpg",
+   "question_0": "Does the image match this description: \"A close-up view down of nine green fake apples sitting on a gray and white woven surface.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a taxidermied hawk that is sitting in front of a large photograph of large rock formations.\"?"
+  },
+  {
+   "index": 161,
+   "image_0": "test_00809.jpg",
+   "image_1": "test_03482.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of three turtles sitting on a large tree branch that is floating in a lake.\"?",
+   "question_1": "Does the image match this description: \"A view of some gray rocks together, surrounded by dark water, with one turtle lying on it.\"?"
+  },
+  {
+   "index": 162,
+   "image_0": "test_02696.jpg",
+   "image_1": "test_01697.jpg",
+   "question_0": "Does the image match this description: \"A mosaic of two fish made up of different sized pieces of tile.\"?",
+   "question_1": "Does the image match this description: \"A side view of black vulture perched on a black picnic table placed in a grass field.\"?"
+  },
+  {
+   "index": 163,
+   "image_0": "test_01107.jpg",
+   "image_1": "test_03140.jpg",
+   "question_0": "Does the image match this description: \"An outdoor high angled medium view of a sitting white cat on a soil and dried leaf surface.\"?",
+   "question_1": "Does the image match this description: \"An extreme close-up view of a common field grasshopper on top of the green surface of a tennis court.\"?"
+  },
+  {
+   "index": 164,
+   "image_0": "test_02338.jpg",
+   "image_1": "test_01604.jpg",
+   "question_0": "Does the image match this description: \"A low-angle view of the Eagles and Prey sculpture located in Central Park in Manhattan, New York.\"?",
+   "question_1": "Does the image match this description: \"A high-angle medium shot of a grey hippo statue facing and looking to the right.\"?"
+  },
+  {
+   "index": 165,
+   "image_0": "test_01884.jpg",
+   "image_1": "test_01374.jpg",
+   "question_0": "Does the image match this description: \"A medium close up elevated view of a clump of five Inky cap mushrooms growing.\"?",
+   "question_1": "Does the image match this description: \"An indoor top-down view of a wooden Statue of Liberty on a wooden table with 3 wooden cars and 1 wooden limo next to it.\"?"
+  },
+  {
+   "index": 166,
+   "image_0": "test_03235.jpg",
+   "image_1": "test_03935.jpg",
+   "question_0": "Does the image match this description: \"A close view of a drawing of Sailor Moon is seen on a wood bookshelf.\"?",
+   "question_1": "Does the image match this description: \"A close up shot of a small wooden sign attached to a green wooden post with brown pokadots spiked into the dirt.\"?"
+  },
+  {
+   "index": 167,
+   "image_0": "test_00964.jpg",
+   "image_1": "test_02973.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a white hand towel hanging from a black ring, hand towel holder built into the white wall.\"?",
+   "question_1": "Does the image match this description: \"An outdoor upwards angle close up of the Jesus figure of the Tympanum Jesus and the Four Evangelists Church of the Guardian Angel engraving.\"?"
+  },
+  {
+   "index": 168,
+   "image_0": "test_02029.jpg",
+   "image_1": "test_02058.jpg",
+   "question_0": "Does the image match this description: \"Outdoor, medium view of looking at the underside of sports bleachers.\"?",
+   "question_1": "Does the image match this description: \"A side view of a brass tribal art elephant statue on the left that is facing to the right.\"?"
+  },
+  {
+   "index": 169,
+   "image_0": "test_01591.jpg",
+   "image_1": "test_00999.jpg",
+   "question_0": "Does the image match this description: \"A side view of a brown tabby kitten and a gray tabby cat sitting on a workout bench facing each other.\"?",
+   "question_1": "Does the image match this description: \"Indoor view of a cup filled with various kitchen tools, and two coffee cups, with a small antler in between them.\"?"
+  },
+  {
+   "index": 170,
+   "image_0": "test_02422.jpg",
+   "image_1": "test_02145.jpg",
+   "question_0": "Does the image match this description: \"An outdoor slightly low angled long shot view of a large high rise building from a street far away.\"?",
+   "question_1": "Does the image match this description: \"An eye-level view of a large number of trees and plants that have grown out of the surface of the water in the image.\"?"
+  },
+  {
+   "index": 171,
+   "image_0": "test_01259.jpg",
+   "image_1": "test_01038.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close up shot of a granite stone surface with engraved numbers that read,\"1995\".\"?",
+   "question_1": "Does the image match this description: \"A white seagull is flying with its wings pointed up as they are flapping, the seagull is flying toward the right side of the image.\"?"
+  },
+  {
+   "index": 172,
+   "image_0": "test_02084.jpg",
+   "image_1": "test_04303.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium view of a long wooden plank form bench in a surrounding area of dirt, plants, grass, and tall partially visible trees.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a large scorpion that is made up of pumpkins that have been cut and put together to resemble the scorpion.\"?"
+  },
+  {
+   "index": 173,
+   "image_0": "test_02611.jpg",
+   "image_1": "test_03595.jpg",
+   "question_0": "Does the image match this description: \"Front, indoor view of a blue sofa, with a black and white vase next to a wall.\"?",
+   "question_1": "Does the image match this description: \"An outdoor top down view of multi-colored painted shapes and lines going in different directions on a dark gray colored paved surface.\"?"
+  },
+  {
+   "index": 174,
+   "image_0": "test_02153.jpg",
+   "image_1": "test_03316.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a fallen traffic cone that is facing left is on a grass field.\"?",
+   "question_1": "Does the image match this description: \"An outdoor top down view ground of gravel on a dirty road.\"?"
+  },
+  {
+   "index": 175,
+   "image_0": "test_02399.jpg",
+   "image_1": "test_02239.jpg",
+   "question_0": "Does the image match this description: \"A hazy view of an airport tower and part of an airport.\"?",
+   "question_1": "Does the image match this description: \"A top-down outside view of a round diamond blade laying on the ground with dirt on it and around it.\"?"
+  },
+  {
+   "index": 176,
+   "image_0": "test_04959.jpg",
+   "image_1": "test_02592.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium close-up front view of home with a gazebo type entrance, the gazebo is completely covered with vertical vines that have green leaves attached to them.\"?",
+   "question_1": "Does the image match this description: \"A close-up top-down view of a small green cucumber that is lying on the ground on the right.\"?"
+  },
+  {
+   "index": 177,
+   "image_0": "test_03628.jpg",
+   "image_1": "test_03821.jpg",
+   "question_0": "Does the image match this description: \"A high-angle close-up shot of a Pallid-winged grasshopper on gray-textured concrete.\"?",
+   "question_1": "Does the image match this description: \"A close up side view of a spot-fin porcupinefish swimming in an aquarium facing the right side of the image.\"?"
+  },
+  {
+   "index": 178,
+   "image_0": "test_01675.jpg",
+   "image_1": "test_03318.jpg",
+   "question_0": "Does the image match this description: \"An outdoor angled up view of a white faded moon that is showing during the daytime, the sky surrounding the moon is clear and is a light blue color.\"?",
+   "question_1": "Does the image match this description: \"A medium outdoor view of a large lake that is green.\"?"
+  },
+  {
+   "index": 179,
+   "image_0": "test_04767.jpg",
+   "image_1": "test_03956.jpg",
+   "question_0": "Does the image match this description: \"A medium shot from the left rear of a brown cow standing facing a large green bucket with its head turned back facing the camera.\"?",
+   "question_1": "Does the image match this description: \"An indoor angled down close-up view of a transparent pint cup that is around a quarter full of dark stout beer, the cup is placed on a black rigid surface.\"?"
+  },
+  {
+   "index": 180,
+   "image_0": "test_01539.jpg",
+   "image_1": "test_04795.jpg",
+   "question_0": "Does the image match this description: \"An indoor view of a black and white cat playing with a cricket on a brown wooden floor.\"?",
+   "question_1": "Does the image match this description: \"A side view of a Rudy turnstone bird walking on the shore of a beach, the gray sand surface is currently being washed over by the end of a wave.\"?"
+  },
+  {
+   "index": 181,
+   "image_0": "test_00833.jpg",
+   "image_1": "test_04565.jpg",
+   "question_0": "Does the image match this description: \"An outdoor top down view of many multi-colored chalk markings and drawings on a dark gray colored cement surface, the surface consists of several dark markings and spots from weathering.\"?",
+   "question_1": "Does the image match this description: \"An orange tractor parked in a grass area with patches of dirt and wrapped in yellow Christmas lights from front to back.\"?"
+  },
+  {
+   "index": 182,
+   "image_0": "test_02831.jpg",
+   "image_1": "test_01032.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close up of a stadium ticket booth made of a cream and tan colored brick wall.\"?",
+   "question_1": "Does the image match this description: \"A tall statue is seen closely from behind on a dark pedestal.\"?"
+  },
+  {
+   "index": 183,
+   "image_0": "test_02606.jpg",
+   "image_1": "test_04592.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up shot of a cat that has been taken from outside and through a window.\"?",
+   "question_1": "Does the image match this description: \"A rectangular strip of altocumulus stretching from left to right in the middle of a blue sky.\"?"
+  },
+  {
+   "index": 184,
+   "image_0": "test_04666.jpg",
+   "image_1": "test_02310.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium close up three-quarter left side view of old wooden stables that are made up of wooden boards colored different shades of gray.\"?",
+   "question_1": "Does the image match this description: \"A high angled close up view of numerous purple pansy flowers in an area with green plants and leaves around.\"?"
+  },
+  {
+   "index": 185,
+   "image_0": "test_04430.jpg",
+   "image_1": "test_00910.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a light gray couch with light orange dots, light orange borders and dark brown wooden stands.\"?",
+   "question_1": "Does the image match this description: \"A high angled view of three ducks orientated toward the right with their tails pointed toward the left side of the view.\"?"
+  },
+  {
+   "index": 186,
+   "image_0": "test_02073.jpg",
+   "image_1": "test_00291.jpg",
+   "question_0": "Does the image match this description: \"An outdoor top-down view of a green plant growing along the left middle section of a rocky surface.\"?",
+   "question_1": "Does the image match this description: \"A medium shot of palm trees and a sunset.\"?"
+  },
+  {
+   "index": 187,
+   "image_0": "test_00575.jpg",
+   "image_1": "test_01139.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, pulled back, eye level of the left side of the LBJ Presidential Library at University of Texas at Austin.\"?",
+   "question_1": "Does the image match this description: \"Outdoor view of a sidewalk path under tree leaves lit up by LED lights, at night.\"?"
+  },
+  {
+   "index": 188,
+   "image_0": "test_00103.jpg",
+   "image_1": "test_00540.jpg",
+   "question_0": "Does the image match this description: \"An outdoor shot of a red brick building with USA flags mounted between the six green arched tinted windows of the second level.\"?",
+   "question_1": "Does the image match this description: \"A high-angle view of a person's feet standing over a surface completely covered in seashells.\"?"
+  },
+  {
+   "index": 189,
+   "image_0": "test_00431.jpg",
+   "image_1": "test_02562.jpg",
+   "question_0": "Does the image match this description: \"A brick wall painted orange with a blue parrot and a small black Darth Vader spray painted on it.\"?",
+   "question_1": "Does the image match this description: \"A front-angled view of a metal fence attached to an old wood post.\"?"
+  },
+  {
+   "index": 190,
+   "image_0": "test_02080.jpg",
+   "image_1": "test_01115.jpg",
+   "question_0": "Does the image match this description: \"A yellow plastic sign with black text attached to a small black stake stuck in a field of grass.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, medium view of the downtown Austin Skyline at nighttime.\"?"
+  },
+  {
+   "index": 191,
+   "image_0": "test_03744.jpg",
+   "image_1": "test_02753.jpg",
+   "question_0": "Does the image match this description: \"An indoor, close up, overhead view of a gray floor made of concrete tiles with multiple wet footprints visible on the surface of the floor.\"?",
+   "question_1": "Does the image match this description: \"Long shot, slightly blurry view of a white \"LIQUOR\" sign next to a tall parking lot light post.\"?"
+  },
+  {
+   "index": 192,
+   "image_0": "test_04072.jpg",
+   "image_1": "test_01355.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a bone on the left and a long brown pine cone on the right.\"?",
+   "question_1": "Does the image match this description: \"A side view of a large white marble fountain with multiple white marble statues in and around it.\"?"
+  },
+  {
+   "index": 193,
+   "image_0": "test_01429.jpg",
+   "image_1": "test_03527.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up, eye level view of a concrete sidewalk that crosses the frame horizontally left to right.\"?",
+   "question_1": "Does the image match this description: \"A small rabbit is seen sniffing through the grass in front of a slope of jagged stones on a sunny day.\"?"
+  },
+  {
+   "index": 194,
+   "image_0": "test_01749.jpg",
+   "image_1": "test_01823.jpg",
+   "question_0": "Does the image match this description: \"An upper angle view of a Yorkshire terrier.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of the word \"NAIVE\" written in graffiti text on a wooden wall that runs horizontally.\"?"
+  },
+  {
+   "index": 195,
+   "image_0": "test_02876.jpg",
+   "image_1": "test_01360.jpg",
+   "question_0": "Does the image match this description: \"Low-angle view of tall palm trees, with power lines next to them.\"?",
+   "question_1": "Does the image match this description: \"A large white art structure is seen from below.\"?"
+  },
+  {
+   "index": 196,
+   "image_0": "test_04065.jpg",
+   "image_1": "test_01460.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of the head of a gray cat and its paws, as well as an insect.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close up of a square metal pole with a rectangular white decal with the bold black number,\"6\" in the center of its camera side face.\"?"
+  },
+  {
+   "index": 197,
+   "image_0": "test_00463.jpg",
+   "image_1": "test_00058.jpg",
+   "question_0": "Does the image match this description: \"A medium-long shot view of downtown Chicago, Illinois, with a view of the Chicago River.\"?",
+   "question_1": "Does the image match this description: \"In indoor upwards angled view at a large round mirror mounted in the top corner of a concrete parking garage.\"?"
+  },
+  {
+   "index": 198,
+   "image_0": "test_04047.jpg",
+   "image_1": "test_04515.jpg",
+   "question_0": "Does the image match this description: \"A front view of two brown quilted chairs on a black tile floor.\"?",
+   "question_1": "Does the image match this description: \"A high angle front view of a Barred Owl in the center of the view sitting on a tree branch.\"?"
+  },
+  {
+   "index": 199,
+   "image_0": "test_01405.jpg",
+   "image_1": "test_00943.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a white metal bridge that has train tracks along the top portion of it.\"?",
+   "question_1": "Does the image match this description: \"A blue Ford truck with a black grille guard attached to the front of it is parked on the side of a dark gray asphalt road.\"?"
+  },
+  {
+   "index": 200,
+   "image_0": "test_01754.jpg",
+   "image_1": "test_01031.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of the front of an all-black electric bike is seen during the day.\"?",
+   "question_1": "Does the image match this description: \"A large painting is hung on an outdoor fence next to a set of red table and chairs.\"?"
+  },
+  {
+   "index": 201,
+   "image_0": "test_04605.jpg",
+   "image_1": "test_03729.jpg",
+   "question_0": "Does the image match this description: \"A brown and white horse standing in a dirt area oriented in a three-quarters position facing the bottom left corner of the image.\"?",
+   "question_1": "Does the image match this description: \"A medium, high angle shot of a spray-painted mural on the top of a grey concrete gutter.\"?"
+  },
+  {
+   "index": 202,
+   "image_0": "test_00358.jpg",
+   "image_1": "test_02089.jpg",
+   "question_0": "Does the image match this description: \"A daytime outdoor medium shot of a wooden bench with a green base and brown painted seating planks.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, close up, eye view of the front of a tall chain link fence with a chain link door in the center of the fence.\"?"
+  },
+  {
+   "index": 203,
+   "image_0": "test_02658.jpg",
+   "image_1": "test_01689.jpg",
+   "question_0": "Does the image match this description: \"A closeup view of the top of a black metal lamp post with a large ovular white bulb placed at the top of it.\"?",
+   "question_1": "Does the image match this description: \"A Tom Torrens bird feeder is standing on the ground in a dirt patch with some green grass.\"?"
+  },
+  {
+   "index": 204,
+   "image_0": "test_02328.jpg",
+   "image_1": "test_03489.jpg",
+   "question_0": "Does the image match this description: \"A medium shot of a car in the center of the frame parked in a gray concrete.\"?",
+   "question_1": "Does the image match this description: \"A medium shot of two white stretch limos to the left of a silver stretch limo in a gray asphalt parking lot.\"?"
+  },
+  {
+   "index": 205,
+   "image_0": "test_02514.jpg",
+   "image_1": "test_04408.jpg",
+   "question_0": "Does the image match this description: \"An angled top-down view of three balls on top of blue water.\"?",
+   "question_1": "Does the image match this description: \"A view of an outdoor piece of artwork, eight cream colored suitcases placed in front of a brown and gray brick wall.\"?"
+  },
+  {
+   "index": 206,
+   "image_0": "test_02793.jpg",
+   "image_1": "test_04759.jpg",
+   "question_0": "Does the image match this description: \"A slightly high angled close up view of a stainless steel sink with a glass bowl of dry ice in it.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of cement flooring that is shaped like puzzle pieces, and they each fit perfectly onto each other.\"?"
+  },
+  {
+   "index": 207,
+   "image_0": "test_04693.jpg",
+   "image_1": "test_01883.jpg",
+   "question_0": "Does the image match this description: \"An outdoor view of a white canopy in the middle of a soccer field with three metal benches under it.\"?",
+   "question_1": "Does the image match this description: \"Long shot view of large barren mountains, with a small settlement below at the bottom.\"?"
+  },
+  {
+   "index": 208,
+   "image_0": "test_01989.jpg",
+   "image_1": "test_04510.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, zoomed out, bird's eye view of multiple kites flying in a bright, clear sky.\"?",
+   "question_1": "Does the image match this description: \"The top of a wooden door is seen with a message on it.\"?"
+  },
+  {
+   "index": 209,
+   "image_0": "test_01483.jpg",
+   "image_1": "test_00023.jpg",
+   "question_0": "Does the image match this description: \"A close up of an electric pole made of wood and six black wire covers that are attached to three white tanks in a triangular shape.\"?",
+   "question_1": "Does the image match this description: \"A view looking directly up at the daytime sky.\"?"
+  },
+  {
+   "index": 210,
+   "image_0": "test_01606.jpg",
+   "image_1": "test_02893.jpg",
+   "question_0": "Does the image match this description: \"An outdoor bright sunlit shot of two large hawks on a big wooden rustic deck attached to a wood-planked building.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close up of a rock formation with an ammonite fossil in the center.\"?"
+  },
+  {
+   "index": 211,
+   "image_0": "test_02497.jpg",
+   "image_1": "test_00143.jpg",
+   "question_0": "Does the image match this description: \"A No Parking sign is laying on the ground.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a Warhammer Age of Sigmar figurine can be seen on a tan colored carpet.\"?"
+  },
+  {
+   "index": 212,
+   "image_0": "test_02754.jpg",
+   "image_1": "test_04657.jpg",
+   "question_0": "Does the image match this description: \"A red hexagonal sign attached to a long rod with holes.\"?",
+   "question_1": "Does the image match this description: \"A carton tuxedo cat with a red background is painted on a parking spot.\"?"
+  },
+  {
+   "index": 213,
+   "image_0": "test_03170.jpg",
+   "image_1": "test_04417.jpg",
+   "question_0": "Does the image match this description: \"Birds eye three-quarter view of a right-facing small wooden catapult, where each joint is held together by blue rubber bands.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view from below of two skyscrapers that are made mostly of glass, along the glass there are ridges that make up the building.\"?"
+  },
+  {
+   "index": 214,
+   "image_0": "test_04689.jpg",
+   "image_1": "test_04552.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime slightly angled up view of a large vintage clock built into a wall, the clock arms are pointed in a way showing the time to be 2:30.\"?",
+   "question_1": "Does the image match this description: \"A close-up front view of a wall that has a large mural sized painting of the Sydney Opera House in Australia painted onto its surface spanning from left to right.\"?"
+  },
+  {
+   "index": 215,
+   "image_0": "test_02315.jpg",
+   "image_1": "test_03358.jpg",
+   "question_0": "Does the image match this description: \"A few cirrus clouds are stretched far vertically across the sky above an urban area.\"?",
+   "question_1": "Does the image match this description: \"A high-angle shot of three sweet potatoes on a wooden table.\"?"
+  },
+  {
+   "index": 216,
+   "image_0": "test_02847.jpg",
+   "image_1": "test_04055.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view of the front side of the Hoover Dam.\"?",
+   "question_1": "Does the image match this description: \"A front view of 2 pieces of art up against a black and dark blue wall.\"?"
+  },
+  {
+   "index": 217,
+   "image_0": "test_03783.jpg",
+   "image_1": "test_03993.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a layered cake that is brown.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a rectangular boulder that is covered completely in moss.\"?"
+  },
+  {
+   "index": 218,
+   "image_0": "test_02632.jpg",
+   "image_1": "test_02845.jpg",
+   "question_0": "Does the image match this description: \"In the medium-wide shot, the view is from behind a large, inflated kite shaped like an astronaut, facing towards the left.\"?",
+   "question_1": "Does the image match this description: \"A rear three quarters view of a large red tanker truck along the road.\"?"
+  },
+  {
+   "index": 219,
+   "image_0": "test_00948.jpg",
+   "image_1": "test_00265.jpg",
+   "question_0": "Does the image match this description: \"A cream colored labrador puppy standing on a concrete floor in front of a corner of a chain link fence placed on the edge of a baseball field.\"?",
+   "question_1": "Does the image match this description: \"Long-shot view of a sunset overwaters with the Statue of Liberty in view.\"?"
+  },
+  {
+   "index": 220,
+   "image_0": "test_03106.jpg",
+   "image_1": "test_00583.jpg",
+   "question_0": "Does the image match this description: \"A neon-unlit sign is seen from below, hanging upside down from a small shelf on a white wall.\"?",
+   "question_1": "Does the image match this description: \"A wide angle long shot view showing a highway with numerous cars driving on it and leading to a large city in the background with large buildings.\"?"
+  },
+  {
+   "index": 221,
+   "image_0": "test_00093.jpg",
+   "image_1": "test_02403.jpg",
+   "question_0": "Does the image match this description: \"An indoor 3/4's shot of the front exterior of a tractor mounted on a black metal frame in the center of a room.\"?",
+   "question_1": "Does the image match this description: \"A side view of a Huffy Norwood 700c bicycle on a wooden floor facing the right side of the image.\"?"
+  },
+  {
+   "index": 222,
+   "image_0": "test_00709.jpg",
+   "image_1": "test_03119.jpg",
+   "question_0": "Does the image match this description: \"Aerial, nighttime view of the Las Vegas strip, seen from the southeast.\"?",
+   "question_1": "Does the image match this description: \"Long-shot view of a long roadway, above water, the setting is mostly foggy.\"?"
+  },
+  {
+   "index": 223,
+   "image_0": "test_02541.jpg",
+   "image_1": "test_02318.jpg",
+   "question_0": "Does the image match this description: \"A three quarter front right view of a white horse walking forward, the horse has gray colored hooves, a cream colored tail, and a pinkish snout.\"?",
+   "question_1": "Does the image match this description: \"A black bird is seen from below in the framing of an exterior, open structure.\"?"
+  },
+  {
+   "index": 224,
+   "image_0": "test_01612.jpg",
+   "image_1": "test_03484.jpg",
+   "question_0": "Does the image match this description: \"A medium downward angled View of an alligator floating in a brown body of water towards the bottom right with only its head above the surface.\"?",
+   "question_1": "Does the image match this description: \"A foggy aerial view of dark gray mountains.\"?"
+  },
+  {
+   "index": 225,
+   "image_0": "test_04978.jpg",
+   "image_1": "test_02358.jpg",
+   "question_0": "Does the image match this description: \"An outdoor look-up view of a stadium light sitting behind a tree.\"?",
+   "question_1": "Does the image match this description: \"An outdoor longshot slightly angled down view of a gray colored long train traveling on a railroad track underneath an elevated cement bridge.\"?"
+  },
+  {
+   "index": 226,
+   "image_0": "test_00669.jpg",
+   "image_1": "test_03117.jpg",
+   "question_0": "Does the image match this description: \"A high-angle view of a gray tabby cat laying underneath a brown painted wooden bench that lines the edge of a wooden deck that has also been painted brown.\"?",
+   "question_1": "Does the image match this description: \"A close up of white white wall with 2 signs mounted on it.\"?"
+  },
+  {
+   "index": 227,
+   "image_0": "test_02030.jpg",
+   "image_1": "test_02494.jpg",
+   "question_0": "Does the image match this description: \"A black and white Muscovy duck is standing on a wooden deck.\"?",
+   "question_1": "Does the image match this description: \"A slightly low angled indoor view of a floral style chandelier on a white painted ceiling.\"?"
+  },
+  {
+   "index": 228,
+   "image_0": "test_02246.jpg",
+   "image_1": "test_01840.jpg",
+   "question_0": "Does the image match this description: \"A view looking down through water of Bluegill fish camouflaged within a bed of aquatic plants.\"?",
+   "question_1": "Does the image match this description: \"A police car is seen from the back passenger corner while driving on a divided highway at dusk.\"?"
+  },
+  {
+   "index": 229,
+   "image_0": "test_02691.jpg",
+   "image_1": "test_03034.jpg",
+   "question_0": "Does the image match this description: \"A low-angle view of a group of very fine and faint cirrus clouds spread throughout the sky seen from the vantage point of a person on the ground.\"?",
+   "question_1": "Does the image match this description: \"A long shot view of a dark brown steel bridge crossing over a land of tall light green long grass.\"?"
+  },
+  {
+   "index": 230,
+   "image_0": "test_03035.jpg",
+   "image_1": "test_04492.jpg",
+   "question_0": "Does the image match this description: \"An outdoor view from below of a children's play structure.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of five billiard balls are lined up in a horizontal row in a gray concrete floor.\"?"
+  },
+  {
+   "index": 231,
+   "image_0": "test_01935.jpg",
+   "image_1": "test_02867.jpg",
+   "question_0": "Does the image match this description: \"A slightly low angled medium side view of a black horse statue that's orientated and facing toward the right.\"?",
+   "question_1": "Does the image match this description: \"A large painted power box is seen from a distant angle, zoomed in.\"?"
+  },
+  {
+   "index": 232,
+   "image_0": "test_02561.jpg",
+   "image_1": "test_03177.jpg",
+   "question_0": "Does the image match this description: \"An outside view of a large cumulonimbus cloud in a blue sky.\"?",
+   "question_1": "Does the image match this description: \"Low-angle view of four lights, mounted on the back wall, in a low light setting.\"?"
+  },
+  {
+   "index": 233,
+   "image_0": "test_02175.jpg",
+   "image_1": "test_04067.jpg",
+   "question_0": "Does the image match this description: \"A bronze armadillo statue is on gray concrete tiles.\"?",
+   "question_1": "Does the image match this description: \"A view of a tennis court with many neon colored balls scattered around the green tennis court floor.\"?"
+  },
+  {
+   "index": 234,
+   "image_0": "test_00845.jpg",
+   "image_1": "test_00545.jpg",
+   "question_0": "Does the image match this description: \"A large Didone Room number font \"7\" is seen below, painted on a sports track.\"?",
+   "question_1": "Does the image match this description: \"A low-angle shot of the cylindrical building in front of the Country Music Hall of Fame and Museum in Nashville.\"?"
+  },
+  {
+   "index": 235,
+   "image_0": "test_04658.jpg",
+   "image_1": "test_02904.jpg",
+   "question_0": "Does the image match this description: \"A downward angled medium close up of a white paper bowl that contains a scoop of strawberry ice cream and a cone of vanilla ice cream flipped upside down.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, worm's eye side view of the replica of the Statue of Liberty on the Las Vegas strip.\"?"
+  },
+  {
+   "index": 236,
+   "image_0": "test_00541.jpg",
+   "image_1": "test_00138.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of an artistic \"L\" that is mostly white but has black accents.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a drawing and text written on a green surface with white chalk.\"?"
+  },
+  {
+   "index": 237,
+   "image_0": "test_01231.jpg",
+   "image_1": "test_01806.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view from above of a large city that is sitting close to a body of water that is along the left.\"?",
+   "question_1": "Does the image match this description: \"A view at dusk of the two story county courthouse in Johnson City, Texas.\"?"
+  },
+  {
+   "index": 238,
+   "image_0": "test_01314.jpg",
+   "image_1": "test_02387.jpg",
+   "question_0": "Does the image match this description: \"An overhead view looking down at a small white hexagon shaped object on an area of rocky concrete.\"?",
+   "question_1": "Does the image match this description: \"A light brown wooden fence placed in a grass area is directly in front of a brick wall, the bricks are varying shades of brown.\"?"
+  },
+  {
+   "index": 239,
+   "image_0": "test_00520.jpg",
+   "image_1": "test_02235.jpg",
+   "question_0": "Does the image match this description: \"An indoor, close up view of the front of a statue of the Lawbringer from the Planet of The Apes placed in the middle of a movie theater lobby.\"?",
+   "question_1": "Does the image match this description: \"A wooden wall with multiple words and characters scratched into it has a portrait on it.\"?"
+  },
+  {
+   "index": 240,
+   "image_0": "test_00660.jpg",
+   "image_1": "test_00536.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view from below of a black helicopter moving forward and flying closer to the white, fluffy clouds.\"?",
+   "question_1": "Does the image match this description: \"An aerial view of a landscape divided by a river canyon that snakes through it.\"?"
+  },
+  {
+   "index": 241,
+   "image_0": "test_01364.jpg",
+   "image_1": "test_03148.jpg",
+   "question_0": "Does the image match this description: \"An outdoor low resolution and low light view of the top of a Federal Warning Siren.\"?",
+   "question_1": "Does the image match this description: \"A long, wide view of the Nashville city skyline.\"?"
+  },
+  {
+   "index": 242,
+   "image_0": "test_03302.jpg",
+   "image_1": "test_04425.jpg",
+   "question_0": "Does the image match this description: \"A broken off brown wooden stump is sticking out of the surface of a murky dark green body of water.\"?",
+   "question_1": "Does the image match this description: \"A view of the back of a white basketball hoop and board that is attached to a metal pole.\"?"
+  },
+  {
+   "index": 243,
+   "image_0": "test_02190.jpg",
+   "image_1": "test_02724.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a wooden wall with horizontally placed wooden boards is visible with the words \"VEGAN / CUISINE\", in white paint on the center.\"?",
+   "question_1": "Does the image match this description: \"A close-up, top-down view of an orange and pearl white koi fish in a shallow pond.\"?"
+  },
+  {
+   "index": 244,
+   "image_0": "test_02377.jpg",
+   "image_1": "test_02747.jpg",
+   "question_0": "Does the image match this description: \"An indoor medium close-up view of a butterfly standing on a vertically positioned thin brown stem.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of the top of a cardboard box with black text written with a black marker.\"?"
+  },
+  {
+   "index": 245,
+   "image_0": "test_02408.jpg",
+   "image_1": "test_04638.jpg",
+   "question_0": "Does the image match this description: \"A top down view of a school of small white fish swimming in murky water.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close-up view of dark gray sand with two small, black holes on the left and the right.\"?"
+  },
+  {
+   "index": 246,
+   "image_0": "test_00035.jpg",
+   "image_1": "test_02583.jpg",
+   "question_0": "Does the image match this description: \"A long shot view of a forest top with a lot of trees on a top down view.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close-up view of a dead, dark brown and orange-yellow grasshopper with dark brown eyes and dark brown antennas.\"?"
+  },
+  {
+   "index": 247,
+   "image_0": "test_04241.jpg",
+   "image_1": "test_00327.jpg",
+   "question_0": "Does the image match this description: \"Three-quarter view of a dumpster bin placed next to a house.\"?",
+   "question_1": "Does the image match this description: \"A slightly high angled close up view of a plant with illuminated bright green smooth edged leaves.\"?"
+  },
+  {
+   "index": 248,
+   "image_0": "test_03999.jpg",
+   "image_1": "test_00365.jpg",
+   "question_0": "Does the image match this description: \"A long shot, low angle view of two white airplanes.\"?",
+   "question_1": "Does the image match this description: \"A front view of a mourning dove that is sitting on a black curved pole.\"?"
+  },
+  {
+   "index": 249,
+   "image_0": "test_02758.jpg",
+   "image_1": "test_04994.jpg",
+   "question_0": "Does the image match this description: \"An eye-level slightly angled front view of a basketball hoop that stands by a tennis court that is soaked from the rain.\"?",
+   "question_1": "Does the image match this description: \"An indoor view of a small black bug that is facing towards the left and is sitting on a wooden floor that has planks that run horizontally.\"?"
+  },
+  {
+   "index": 250,
+   "image_0": "test_04815.jpg",
+   "image_1": "test_04238.jpg",
+   "question_0": "Does the image match this description: \"A view of an old tree stump that has two signs posted to it in front of the corner of a house.\"?",
+   "question_1": "Does the image match this description: \"A white-gray obelisk that stands at eye level is positioned at the center of a small, round garden plot.\"?"
+  },
+  {
+   "index": 251,
+   "image_0": "test_04613.jpg",
+   "image_1": "test_01827.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a black metal statue of a horse's head is facing towards the right.\"?",
+   "question_1": "Does the image match this description: \"A yellow-crowned night heron is standing in a shallow area of a body of water near the shore.\"?"
+  },
+  {
+   "index": 252,
+   "image_0": "test_01866.jpg",
+   "image_1": "test_02311.jpg",
+   "question_0": "Does the image match this description: \"A cream colored Labradoodle has a clear colored Elizabethan Collar around its head and looking at the camera.\"?",
+   "question_1": "Does the image match this description: \"A look down at a shop stand blackboard sign.\"?"
+  },
+  {
+   "index": 253,
+   "image_0": "test_00071.jpg",
+   "image_1": "test_04183.jpg",
+   "question_0": "Does the image match this description: \"An extreme close up view of a light gray wooden fence with multiple vertical cracks and scratches.\"?",
+   "question_1": "Does the image match this description: \"A medium view of three large inflatable skulls that are facing forward during the nighttime.\"?"
+  },
+  {
+   "index": 254,
+   "image_0": "test_01133.jpg",
+   "image_1": "test_03115.jpg",
+   "question_0": "Does the image match this description: \"An outdoor zoomed in shot of two raccoons swiftly walking away from the camera across an area of grey dirt and gravel.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daytime angled down view of raindrops splashing on a brick driveway.\"?"
+  },
+  {
+   "index": 255,
+   "image_0": "test_04488.jpg",
+   "image_1": "test_03840.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime view looking down at a grasshopper on gravel.\"?",
+   "question_1": "Does the image match this description: \"A view of a Tiger Shark monster truck that is jumping to the right, over smashed yellow cars.\"?"
+  },
+  {
+   "index": 256,
+   "image_0": "test_03891.jpg",
+   "image_1": "test_01416.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a black monster truck that has a white skull drawn on the passenger door.\"?",
+   "question_1": "Does the image match this description: \"An outdoor long shot view of Las Vegas in the distance from a car driving on a three-lane highway approaching from the east.\"?"
+  },
+  {
+   "index": 257,
+   "image_0": "test_00718.jpg",
+   "image_1": "test_04040.jpg",
+   "question_0": "Does the image match this description: \"A close up indoor shot of a gray cat with white face markings and light gray eyes sitting inside of a square wicker basket placed on a wooden floor.\"?",
+   "question_1": "Does the image match this description: \"A top-down view of a chair and a table that are indoors.\"?"
+  },
+  {
+   "index": 258,
+   "image_0": "test_04132.jpg",
+   "image_1": "test_01424.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of a simple line sketch on a beige surface is seen.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daytime view looking down at a wooden staircase in an excavation site.\"?"
+  },
+  {
+   "index": 259,
+   "image_0": "test_02626.jpg",
+   "image_1": "test_01310.jpg",
+   "question_0": "Does the image match this description: \"A medium view of the graffiti word \"SNARE\", on a white brick wall in the center of the view.\"?",
+   "question_1": "Does the image match this description: \"A three-quarters view of an outdoor sand volleyball court.\"?"
+  },
+  {
+   "index": 260,
+   "image_0": "test_02832.jpg",
+   "image_1": "test_01442.jpg",
+   "question_0": "Does the image match this description: \"In outdoor wide V shot of a large tree with dry green leaves growing in a yellow grass field to the right of an asphalt road.\"?",
+   "question_1": "Does the image match this description: \"A close-up front view of a cat that is in front of a window with horizontal frames on the glass.\"?"
+  },
+  {
+   "index": 261,
+   "image_0": "test_01251.jpg",
+   "image_1": "test_03661.jpg",
+   "question_0": "Does the image match this description: \"A white extended-cab truck is seen from the side facing the right, with a gooseneck trailer attached.\"?",
+   "question_1": "Does the image match this description: \"A three-quarter view of the back of a blue peacock walking towards and area of grass.\"?"
+  },
+  {
+   "index": 262,
+   "image_0": "test_03190.jpg",
+   "image_1": "test_00398.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a red painting of a woman.\"?",
+   "question_1": "Does the image match this description: \"A front view of a road that is under a building.\"?"
+  },
+  {
+   "index": 263,
+   "image_0": "test_01600.jpg",
+   "image_1": "test_04895.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up, eye level view of a theater stage with a single wooden staircase leading to a small stage balcony is placed in the middle of the stage.\"?",
+   "question_1": "Does the image match this description: \"A long-shot view of the hotel Treasure Island in Las Vegas.\"?"
+  },
+  {
+   "index": 264,
+   "image_0": "test_01138.jpg",
+   "image_1": "test_03039.jpg",
+   "question_0": "Does the image match this description: \"An outdoor wide angle shot of a metal stand with a string light display of the frontal view of the Statue of Liberty.\"?",
+   "question_1": "Does the image match this description: \"A top-down view of a combination of Surfinia flowers.\"?"
+  },
+  {
+   "index": 265,
+   "image_0": "test_03338.jpg",
+   "image_1": "test_02068.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of solar panels that are placed on a metal roof and have frost all over them.\"?",
+   "question_1": "Does the image match this description: \"A view of a white stone hippopotamus statue that is sitting sideways on a brown cement.\"?"
+  },
+  {
+   "index": 266,
+   "image_0": "test_04171.jpg",
+   "image_1": "test_00879.jpg",
+   "question_0": "Does the image match this description: \"An outdoor side view of a white and blue trash truck facing towards the right, parked on a gray colored road.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, close-up, bird's eye view of a Blanchard's cricket frog nestled in the middle of a pile of gray rocks.\"?"
+  },
+  {
+   "index": 267,
+   "image_0": "test_00044.jpg",
+   "image_1": "test_00800.jpg",
+   "question_0": "Does the image match this description: \"A daytime close up view looking down at a Pansy flower.\"?",
+   "question_1": "Does the image match this description: \"Two palm trees are seen swaying in the wind, with a sky full of clouds in the background.\"?"
+  },
+  {
+   "index": 268,
+   "image_0": "test_03753.jpg",
+   "image_1": "test_04421.jpg",
+   "question_0": "Does the image match this description: \"A close up top down view of a loose flower laying on a ground floor made up of twigs, dried up leaves, small rocks, and dirt.\"?",
+   "question_1": "Does the image match this description: \"An angled down view from above of a cream colored Toyota Tacoma truck with a black truck toolbox attached to the trucks bed.\"?"
+  },
+  {
+   "index": 269,
+   "image_0": "test_00686.jpg",
+   "image_1": "test_01435.jpg",
+   "question_0": "Does the image match this description: \"A high-angle shot of a row of different-leveled seats on a pale tan wall.\"?",
+   "question_1": "Does the image match this description: \"A high-angle view of a black and brown Yorkshire Terrier laying on a brown wooden floor facing the left side of the image.\"?"
+  },
+  {
+   "index": 270,
+   "image_0": "test_03871.jpg",
+   "image_1": "test_02588.jpg",
+   "question_0": "Does the image match this description: \"A front view of a green and white flag with a red dragon on it.\"?",
+   "question_1": "Does the image match this description: \"A front left three quarter view of a white 2012 Volkswagen Eos parked along a city street curb.\"?"
+  },
+  {
+   "index": 271,
+   "image_0": "test_01325.jpg",
+   "image_1": "test_01821.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of a cluster of sibnite minerals placed on a black surface.\"?",
+   "question_1": "Does the image match this description: \"A view of a wall of speakers is seen from across the room.\"?"
+  },
+  {
+   "index": 272,
+   "image_0": "test_04868.jpg",
+   "image_1": "test_02892.jpg",
+   "question_0": "Does the image match this description: \"Side view of a rusty single-bed truck on top of a car hauler, parked by a suburban curb.\"?",
+   "question_1": "Does the image match this description: \"A high angled medium view of three cleanly cut short tree trunks aligned in a tight triangular pattern.\"?"
+  },
+  {
+   "index": 273,
+   "image_0": "test_01559.jpg",
+   "image_1": "test_04675.jpg",
+   "question_0": "Does the image match this description: \"A three-quarters view of a bed placed on a brown wooden floor.\"?",
+   "question_1": "Does the image match this description: \"A front view of a metal wire fence that is attached to an old wood post in the middle.\"?"
+  },
+  {
+   "index": 274,
+   "image_0": "test_00691.jpg",
+   "image_1": "test_04271.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime view of a shovel standing up with a black and yellow handle sticking in the center and the blade is jammed into the sand.\"?",
+   "question_1": "Does the image match this description: \"An overhead view looking down at brick tiles in the ground.\"?"
+  },
+  {
+   "index": 275,
+   "image_0": "test_00624.jpg",
+   "image_1": "test_02043.jpg",
+   "question_0": "Does the image match this description: \"An eye-level distant view of the Hoboken skyline.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a black wall sconce.\"?"
+  },
+  {
+   "index": 276,
+   "image_0": "test_02722.jpg",
+   "image_1": "test_04660.jpg",
+   "question_0": "Does the image match this description: \"An indoor semi close-up of a firefly facing the left as it walks across a light wood floor.\"?",
+   "question_1": "Does the image match this description: \"A close-up view looking through a car windshield of red and blue colored soaps radiating outward on the windshield surface while the car goes through a carwash.\"?"
+  },
+  {
+   "index": 277,
+   "image_0": "test_03581.jpg",
+   "image_1": "test_04320.jpg",
+   "question_0": "Does the image match this description: \"A front view of a small concrete bench sitting in front of a tree trunk on some brown mulch.\"?",
+   "question_1": "Does the image match this description: \"A close up high angle view of a slight view of a cats legs and tail.\"?"
+  },
+  {
+   "index": 278,
+   "image_0": "test_03768.jpg",
+   "image_1": "test_01610.jpg",
+   "question_0": "Does the image match this description: \"A medium top-down view of a small ruddy turnstone.\"?",
+   "question_1": "Does the image match this description: \"A top down view of 2 cats curled up on a flat surfaced covered by fabric near a window.\"?"
+  },
+  {
+   "index": 279,
+   "image_0": "test_04906.jpg",
+   "image_1": "test_01796.jpg",
+   "question_0": "Does the image match this description: \"A close-up shot of a Longspur columbine plant.\"?",
+   "question_1": "Does the image match this description: \"A top-down view of a black tadpole with tan spots on it and a small brown-spotted toad sitting on a brown stone.\"?"
+  },
+  {
+   "index": 280,
+   "image_0": "test_01568.jpg",
+   "image_1": "test_03725.jpg",
+   "question_0": "Does the image match this description: \"A close up view of a brick wall with a mural of a light red building with multiple sections and arched windows that are shaded in lightly with black.\"?",
+   "question_1": "Does the image match this description: \"A multicolored statue of a pirate sitting on a stone is on the sidewalk.\"?"
+  },
+  {
+   "index": 281,
+   "image_0": "test_00808.jpg",
+   "image_1": "test_01638.jpg",
+   "question_0": "Does the image match this description: \"A black tire standing against a light beige stone border in a pile of dry brown leaves placed on a gray cement surface.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a green anole that is facing left and is sitting on a dark brown piece of wood that runs horizontally.\"?"
+  },
+  {
+   "index": 282,
+   "image_0": "test_04872.jpg",
+   "image_1": "test_00404.jpg",
+   "question_0": "Does the image match this description: \"A close up, worms eye view of a large USA flag attached to a thin silver pole.\"?",
+   "question_1": "Does the image match this description: \"A top-down view of a light brown paper bag with two pairs of shoes inside of it.\"?"
+  },
+  {
+   "index": 283,
+   "image_0": "test_03329.jpg",
+   "image_1": "test_01118.jpg",
+   "question_0": "Does the image match this description: \"An outdoor long-shot view of a big, tall tree with light green leaves on the left side due to the sunlight and dark green leaves on the right side.\"?",
+   "question_1": "Does the image match this description: \"An angled view of a toilet plunger that is sitting on gray concrete.\"?"
+  },
+  {
+   "index": 284,
+   "image_0": "test_01270.jpg",
+   "image_1": "test_00132.jpg",
+   "question_0": "Does the image match this description: \"A front view of two cats next to each other on a hardwood floor in front of a Christmas tree.\"?",
+   "question_1": "Does the image match this description: \"A red cardboard sign with white text and a white border.\"?"
+  },
+  {
+   "index": 285,
+   "image_0": "test_03658.jpg",
+   "image_1": "test_01369.jpg",
+   "question_0": "Does the image match this description: \"A top-down close-up shot of a brown metal utility access cover with the word \"WATER\" embossed in the middle of the cover, slightly angled down to the right.\"?",
+   "question_1": "Does the image match this description: \"A nighttime view of a white garage door with a four white ghosts projected on it.\"?"
+  },
+  {
+   "index": 286,
+   "image_0": "test_02763.jpg",
+   "image_1": "test_00275.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime view of a community swimming pool.\"?",
+   "question_1": "Does the image match this description: \"An eye-level view of a gray tabby cat sitting under a fluffy gray blanket.\"?"
+  },
+  {
+   "index": 287,
+   "image_0": "test_01238.jpg",
+   "image_1": "test_04218.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a monopoly mural that stretches across the image from left to right on a wall along a sidewalk in a city.\"?",
+   "question_1": "Does the image match this description: \"A view up of a blue sky filled with different white clouds.\"?"
+  },
+  {
+   "index": 288,
+   "image_0": "test_01816.jpg",
+   "image_1": "test_00482.jpg",
+   "question_0": "Does the image match this description: \"A long-shot view of a dirt and stone road.\"?",
+   "question_1": "Does the image match this description: \"An outdoor eye level front view of black and white graffiti art of a Chevrolet Chevelle on a gray colored wall.\"?"
+  },
+  {
+   "index": 289,
+   "image_0": "test_04207.jpg",
+   "image_1": "test_02964.jpg",
+   "question_0": "Does the image match this description: \"An indoor, closeup view of the rear hind leg and a tail of a house cat sticking out from underneath a white dresser.\"?",
+   "question_1": "Does the image match this description: \"A nighttime front view of a red bus with silver trim and grille.\"?"
+  },
+  {
+   "index": 290,
+   "image_0": "test_02949.jpg",
+   "image_1": "test_02217.jpg",
+   "question_0": "Does the image match this description: \"An eye-level side view of an orange 2014 Mazda2 Sport parked on the side of a gray asphalt road facing the left side of the image.\"?",
+   "question_1": "Does the image match this description: \"A seagull is seen standing on a boardwalk, looking out to the water on the right.\"?"
+  },
+  {
+   "index": 291,
+   "image_0": "test_04011.jpg",
+   "image_1": "test_04520.jpg",
+   "question_0": "Does the image match this description: \"A view of a metal pole with an art sculpture made of four thin metal rectangles.\"?",
+   "question_1": "Does the image match this description: \"A top-down view of a wet human footprint in the center of gray cement tiles.\"?"
+  },
+  {
+   "index": 292,
+   "image_0": "test_03145.jpg",
+   "image_1": "test_00363.jpg",
+   "question_0": "Does the image match this description: \"A behind-the-scenes view of a camera on a tripod zoomed into an image hung on a wall is seen.\"?",
+   "question_1": "Does the image match this description: \"An overhead view of a fire extinguisher attached to a red wall.\"?"
+  },
+  {
+   "index": 293,
+   "image_0": "test_04507.jpg",
+   "image_1": "test_01595.jpg",
+   "question_0": "Does the image match this description: \"A black pony is standing in a grass area in the middle of the image.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close-up of a brown leaf with holes from an insect eating away at it in the center and at the bottom, creating a \"9\" shape.\"?"
+  },
+  {
+   "index": 294,
+   "image_0": "test_00393.jpg",
+   "image_1": "test_03773.jpg",
+   "question_0": "Does the image match this description: \"A high-angle view of a circular ladle-shaped black chair hanging over a black carpet surface.\"?",
+   "question_1": "Does the image match this description: \"An outdoor daytime medium close-up front view of a textured wall that has a painting on it depicting a human hand that is showing the universal rock symbol.\"?"
+  },
+  {
+   "index": 295,
+   "image_0": "test_04329.jpg",
+   "image_1": "test_00054.jpg",
+   "question_0": "Does the image match this description: \"A high-angle view of a fake green apple placed on a reflective glass surface.\"?",
+   "question_1": "Does the image match this description: \"An outdoor overhead view of two small yellow plastic cones with black square bases.\"?"
+  },
+  {
+   "index": 296,
+   "image_0": "test_02400.jpg",
+   "image_1": "test_04274.jpg",
+   "question_0": "Does the image match this description: \"A medium shot of a manhole cover in the middle of a raised concrete circular base.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a large purple circle that is being lit up with LED lights outdoors.\"?"
+  },
+  {
+   "index": 297,
+   "image_0": "test_03100.jpg",
+   "image_1": "test_02434.jpg",
+   "question_0": "Does the image match this description: \"A low-angle view of a stone wall outdoors.\"?",
+   "question_1": "Does the image match this description: \"A low-angle long shot of a hill with six tan-colored houses at the top.\"?"
+  },
+  {
+   "index": 298,
+   "image_0": "test_00439.jpg",
+   "image_1": "test_03967.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium view of a black-bellied salamander looking in the right direction in between two large rocks.\"?",
+   "question_1": "Does the image match this description: \"A close up view out of a moving vehicle at the passenger side rearview mirror.\"?"
+  },
+  {
+   "index": 299,
+   "image_0": "test_00089.jpg",
+   "image_1": "test_02543.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of a yellow and black ping pong paddle with a neon yellow ball, a big black beetle, and a car remote on the pad.\"?",
+   "question_1": "Does the image match this description: \"A medium low angle view of four stories of a faded black fire escape.\"?"
+  },
+  {
+   "index": 300,
+   "image_0": "test_02113.jpg",
+   "image_1": "test_03470.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of a large black rubber tire that is on a monster truck.\"?",
+   "question_1": "Does the image match this description: \"Outdoor view of a brown door, under construction, inside a building.\"?"
+  },
+  {
+   "index": 301,
+   "image_0": "test_00066.jpg",
+   "image_1": "test_01555.jpg",
+   "question_0": "Does the image match this description: \"A view of a weathered small wood bench that has cement for its legs and is sitting on some dirty stones that are in the dirt on the ground.\"?",
+   "question_1": "Does the image match this description: \"An eye level medium view of a dirt path in a forested area of large trees with bright green leaves.\"?"
+  },
+  {
+   "index": 302,
+   "image_0": "test_04499.jpg",
+   "image_1": "test_03815.jpg",
+   "question_0": "Does the image match this description: \"A forested area is in front of the camera.\"?",
+   "question_1": "Does the image match this description: \"Looking out of a passenger-side window is a view of the side of a building that is made up of large glass panels.\"?"
+  },
+  {
+   "index": 303,
+   "image_0": "test_02939.jpg",
+   "image_1": "test_01952.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close-up view of a brown metal sign attached to a wooden post with a white decal of a snake and white text that reads,\"WATCH OUT/ FOR SNAKES\".\"?",
+   "question_1": "Does the image match this description: \"An outdoor shot of a white and light orange howitzer sitting on green grass.\"?"
+  },
+  {
+   "index": 304,
+   "image_0": "test_04654.jpg",
+   "image_1": "test_02424.jpg",
+   "question_0": "Does the image match this description: \"An angled-up view of an American flag is seen hanging on the edge of a roof from a white pole.\"?",
+   "question_1": "Does the image match this description: \"A nighttime shot of the side of a police Ford Explorer that is on concrete with its brake lights glowing.\"?"
+  },
+  {
+   "index": 305,
+   "image_0": "test_04015.jpg",
+   "image_1": "test_00627.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime angled down medium close-up view of four gray rectangular bricks that are laid out flat in a horizontal position, and are stacked on top of each other.\"?",
+   "question_1": "Does the image match this description: \"An outdoor high angled close up view of a black and red RX Mojave bike parked on the sidewalk facing toward the left and tied to a black metal pole.\"?"
+  },
+  {
+   "index": 306,
+   "image_0": "test_01284.jpg",
+   "image_1": "test_01413.jpg",
+   "question_0": "Does the image match this description: \"A close up high angled view of a marked and somewhat stained concrete floor.\"?",
+   "question_1": "Does the image match this description: \"High-angle, outdoor view of a small body of water in a swamp.\"?"
+  },
+  {
+   "index": 307,
+   "image_0": "test_02576.jpg",
+   "image_1": "test_02106.jpg",
+   "question_0": "Does the image match this description: \"A view of a black crow standing on a cement surface, the bird is facing towards the right.\"?",
+   "question_1": "Does the image match this description: \"A daytime view of a flat bed tractor truck that has just dropped off a large dumpster bin.\"?"
+  },
+  {
+   "index": 308,
+   "image_0": "test_03263.jpg",
+   "image_1": "test_00466.jpg",
+   "question_0": "Does the image match this description: \"An outdoor view of the front of a building with a sign that has big bold black serif lettering that says,\"BUILDING\".\"?",
+   "question_1": "Does the image match this description: \"An indoor medium-shot view of a casino toy horse race.\"?"
+  },
+  {
+   "index": 309,
+   "image_0": "test_00871.jpg",
+   "image_1": "test_02321.jpg",
+   "question_0": "Does the image match this description: \"An indoor downwards angled view of a black and brown dog sitting down on a light brown hardwood floor facing the lower left.\"?",
+   "question_1": "Does the image match this description: \"A covered wooden wagon is on display on a gray tile floor.\"?"
+  },
+  {
+   "index": 310,
+   "image_0": "test_03374.jpg",
+   "image_1": "test_03931.jpg",
+   "question_0": "Does the image match this description: \"Upper-angle, indoor up view of a small white plate covered in chopped white onion pieces, over a table.\"?",
+   "question_1": "Does the image match this description: \"Low-angle, indoor view of two round ceiling lights hanging under a white ceiling.\"?"
+  },
+  {
+   "index": 311,
+   "image_0": "test_01178.jpg",
+   "image_1": "test_01623.jpg",
+   "question_0": "Does the image match this description: \"An indoor view is seen of an exaggeratedly tall Christmas tree-shaped dessert tower in a mirror corner.\"?",
+   "question_1": "Does the image match this description: \"A medium shot of a wooden cutout with outline paintings of a dog holding a blue leash is mounted on a metal fence.\"?"
+  },
+  {
+   "index": 312,
+   "image_0": "test_04239.jpg",
+   "image_1": "test_03026.jpg",
+   "question_0": "Does the image match this description: \"An outdoor downward angled shot of a medium size halocarpus plant growing above some dry grass with a small body of water visible behind it.\"?",
+   "question_1": "Does the image match this description: \"A top down view of a brown Labradoodle puppy standing to two hind legs leaning on a white wall.\"?"
+  },
+  {
+   "index": 313,
+   "image_0": "test_02227.jpg",
+   "image_1": "test_01573.jpg",
+   "question_0": "Does the image match this description: \"A long shot view of a beach with light blue water.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a topographic map.\"?"
+  },
+  {
+   "index": 314,
+   "image_0": "test_04477.jpg",
+   "image_1": "test_00376.jpg",
+   "question_0": "Does the image match this description: \"A nighttime view of a painted brick wall with art on it.\"?",
+   "question_1": "Does the image match this description: \"An close up shot of a brown sign board with white text reads \"POOL / N THIS AREA ONLY\".\"?"
+  },
+  {
+   "index": 315,
+   "image_0": "test_04569.jpg",
+   "image_1": "test_01286.jpg",
+   "question_0": "Does the image match this description: \"A slightly angled view from below of a white faced clock with a black border, mounted on a multi-colored tiled wall.\"?",
+   "question_1": "Does the image match this description: \"A close-up view down of a hackberry emperor butterfly.\"?"
+  },
+  {
+   "index": 316,
+   "image_0": "test_00897.jpg",
+   "image_1": "test_03070.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of two white seashells that are placed on a light gray sandy beach.\"?",
+   "question_1": "Does the image match this description: \"A high-angle three-quarters view of a wooden swing with a flat rectangular seat, the swing is facing the bottom left corner of the image.\"?"
+  },
+  {
+   "index": 317,
+   "image_0": "test_03671.jpg",
+   "image_1": "test_02784.jpg",
+   "question_0": "Does the image match this description: \"An overhead, closeup view of a pile of ice cubes dumped onto short, green foliage.\"?",
+   "question_1": "Does the image match this description: \"Outdoor side view of a brown pony on a farm, behind a fence.\"?"
+  },
+  {
+   "index": 318,
+   "image_0": "test_04971.jpg",
+   "image_1": "test_00230.jpg",
+   "question_0": "Does the image match this description: \"Large orange steel sculpture sitting on mulch, hard shadow cast towards the front right by the sun, grass, left to right sidewalk, trees, and blue sky in the background.\"?",
+   "question_1": "Does the image match this description: \"View of a black tire swing with chains that is hanging from a blue pole.\"?"
+  },
+  {
+   "index": 319,
+   "image_0": "test_02781.jpg",
+   "image_1": "test_04044.jpg",
+   "question_0": "Does the image match this description: \"An indoor close up side view of the monster truck Mega Wrex driving over 4 yellow crushed cars in a stadium.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, closeup angle of the front of a red fire hydrant placed on a grass lawn.\"?"
+  },
+  {
+   "index": 320,
+   "image_0": "test_03646.jpg",
+   "image_1": "test_04310.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a roasted marshmallow on a wooden stick that has been carved along its front, as you can still see the bark on the stick.\"?",
+   "question_1": "Does the image match this description: \"Close up view of a yellow sign over a black metal pole with a road and a stone curved wall in the background.\"?"
+  },
+  {
+   "index": 321,
+   "image_0": "test_00559.jpg",
+   "image_1": "test_02824.jpg",
+   "question_0": "Does the image match this description: \"A high-angle view of a black and yellow bumblebee flying directly above the seat of a wooden bench that has been painted gray.\"?",
+   "question_1": "Does the image match this description: \"A medium side view of a wet labradoodle that is facing left and is creame colored.\"?"
+  },
+  {
+   "index": 322,
+   "image_0": "test_03770.jpg",
+   "image_1": "test_00224.jpg",
+   "question_0": "Does the image match this description: \"A high angle close up view of a partially visible black alligator with its head sticking out from murky olive-green colored water.\"?",
+   "question_1": "Does the image match this description: \"A front view of metal small train tracks elevated above a public area.\"?"
+  },
+  {
+   "index": 323,
+   "image_0": "test_04484.jpg",
+   "image_1": "test_04531.jpg",
+   "question_0": "Does the image match this description: \"In the outdoor low-angle close-up shot, a centered black and white birdhouse is mounted atop a metal pole.\"?",
+   "question_1": "Does the image match this description: \"A stone-tiled walkway is seen on the other side of an exterior doorway, leading to the small structure of the Temple in Himachal Pradesh.\"?"
+  },
+  {
+   "index": 324,
+   "image_0": "test_02649.jpg",
+   "image_1": "test_01721.jpg",
+   "question_0": "Does the image match this description: \"A white jet with a blue tail is coming in low for a landing over commercial buildings and roads.\"?",
+   "question_1": "Does the image match this description: \"A Ford Bronco is parked at a three-quarter view, the driver's side being on display.\"?"
+  },
+  {
+   "index": 325,
+   "image_0": "test_00648.jpg",
+   "image_1": "test_04485.jpg",
+   "question_0": "Does the image match this description: \"A high-angle three-quarters view of a red 1988 Honda moped parked on the edge of a brown brick sidewalk.\"?",
+   "question_1": "Does the image match this description: \"A yellow Ford Bronco is parked on the side of the next to a concrete curb.\"?"
+  },
+  {
+   "index": 326,
+   "image_0": "test_00289.jpg",
+   "image_1": "test_01422.jpg",
+   "question_0": "Does the image match this description: \"A long distance modern day angle and view of New York City.\"?",
+   "question_1": "Does the image match this description: \"A mid-shot of two dartboards on a brown wall.\"?"
+  },
+  {
+   "index": 327,
+   "image_0": "test_04902.jpg",
+   "image_1": "test_03668.jpg",
+   "question_0": "Does the image match this description: \"A blurry long shot view of a white commercial plane in the air, with buildings and trees in the background.\"?",
+   "question_1": "Does the image match this description: \"A neon green sculpture of a gecko in a three-quarter view, the gecko has brightly colored circular patterns on its head.\"?"
+  },
+  {
+   "index": 328,
+   "image_0": "test_04476.jpg",
+   "image_1": "test_00088.jpg",
+   "question_0": "Does the image match this description: \"Waist-level view of a green staircase on the side leading to a tennis court, behind a metal fence.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, close up, eye view of a colorful cartoon wall graffiti of two round blob shaped monsters.\"?"
+  },
+  {
+   "index": 329,
+   "image_0": "test_04707.jpg",
+   "image_1": "test_04404.jpg",
+   "question_0": "Does the image match this description: \"A medium view of a barn that is made up of wooden planks that run horizontally and are mostly light gray, while the top ones are dark gray.\"?",
+   "question_1": "Does the image match this description: \"A close-up view of the back end of a Chevrolet Corvette (C7) parked in a parking space in a concrete parking lot.\"?"
+  },
+  {
+   "index": 330,
+   "image_0": "test_02636.jpg",
+   "image_1": "test_01312.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime angled down medium close-up front view of a weathered down dark gray cement surface that has thin light purple letters written on its surface with chalk.\"?",
+   "question_1": "Does the image match this description: \"A neon sign with the Lamborghini symbol on a white wall and a small rectangular sign with text cut out in the sign saying \"SERVICE\", below it.\"?"
+  },
+  {
+   "index": 331,
+   "image_0": "test_00335.jpg",
+   "image_1": "test_01393.jpg",
+   "question_0": "Does the image match this description: \"A view from below depicts a red-orange arrow sign with the text \"RETAIL\" written in the middle.\"?",
+   "question_1": "Does the image match this description: \"An outdoor nighttime angled down medium close-up right side view of a cream-colored labradoodle that has a white protective collar cone around its neck.\"?"
+  },
+  {
+   "index": 332,
+   "image_0": "test_02370.jpg",
+   "image_1": "test_00671.jpg",
+   "question_0": "Does the image match this description: \"A view of the side of a train wagon.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, close up view of 3 leaves stuck to an asphalt road with tiny stones mixed into the asphalt.\"?"
+  },
+  {
+   "index": 333,
+   "image_0": "test_01507.jpg",
+   "image_1": "test_04925.jpg",
+   "question_0": "Does the image match this description: \"A look down at a bright interior room at a paint sprayer and two buckets.\"?",
+   "question_1": "Does the image match this description: \"An outdoor, closeup, overhead view of a light brown Gulf Coast Toad resting on top of a crumbled and dried patch of black dirt.\"?"
+  },
+  {
+   "index": 334,
+   "image_0": "test_02756.jpg",
+   "image_1": "test_02817.jpg",
+   "question_0": "Does the image match this description: \"An outdoor long shot partial side view of a black V-shaped sculpture that stands tall above the ground and nearby trees.\"?",
+   "question_1": "Does the image match this description: \"A low-angle view of the white tower in the middle of Harmony Circle located in New Orleans, Louisiana.\"?"
+  },
+  {
+   "index": 335,
+   "image_0": "test_04426.jpg",
+   "image_1": "test_02404.jpg",
+   "question_0": "Does the image match this description: \"A close-up of the inside of an airport, where large 3D letters that read \"JOY\" are on display.\"?",
+   "question_1": "Does the image match this description: \"A shaded view of a black and white tile in a brick-paved area.\"?"
+  },
+  {
+   "index": 336,
+   "image_0": "test_01071.jpg",
+   "image_1": "test_04555.jpg",
+   "question_0": "Does the image match this description: \"A black statue of an Anubis Shrine facing towards the left laying on it's belly with its head up in a parking entrance.\"?",
+   "question_1": "Does the image match this description: \"A zebra-tailed lizard is seen making its way across the gravel.\"?"
+  },
+  {
+   "index": 337,
+   "image_0": "test_00923.jpg",
+   "image_1": "test_02466.jpg",
+   "question_0": "Does the image match this description: \"A low-angle three-quarters view of a wooden house.\"?",
+   "question_1": "Does the image match this description: \"A side back angled view of a firetruck driving down a road.\"?"
+  },
+  {
+   "index": 338,
+   "image_0": "test_03503.jpg",
+   "image_1": "test_03031.jpg",
+   "question_0": "Does the image match this description: \"A close-up slightly angled down top-down view of a light green colored lacewing standing on a cardboard box facing towards the top center.\"?",
+   "question_1": "Does the image match this description: \"A long shot view of a large seven story office building with its upper half covered in glass windows and panels.\"?"
+  },
+  {
+   "index": 339,
+   "image_0": "test_01907.jpg",
+   "image_1": "test_04687.jpg",
+   "question_0": "Does the image match this description: \"A close up interior view of a child's toy blue plastic boat floating near the drain in a bathtub.\"?",
+   "question_1": "Does the image match this description: \"A view of a bunch of prickly pear cacti grouped together in the middle of some green grass and dried weeds.\"?"
+  },
+  {
+   "index": 340,
+   "image_0": "test_01462.jpg",
+   "image_1": "test_04957.jpg",
+   "question_0": "Does the image match this description: \"A large black speaker is mounted on a black tripod facing directly forward on a gray concrete surface.\"?",
+   "question_1": "Does the image match this description: \"A view of two white signs on a metal pole that is stuck in the ground in front of a tree with green grass and plants around it.\"?"
+  },
+  {
+   "index": 341,
+   "image_0": "test_01431.jpg",
+   "image_1": "test_03911.jpg",
+   "question_0": "Does the image match this description: \"An outdoor wide shot of a large community garden sectioned off with several green plants sprouting throughout.\"?",
+   "question_1": "Does the image match this description: \"An aerial bird's eye view of a lake viewed through a layer of clouds during a dusky evening sunset.\"?"
+  },
+  {
+   "index": 342,
+   "image_0": "test_00386.jpg",
+   "image_1": "test_04908.jpg",
+   "question_0": "Does the image match this description: \"Upper-angle view of a patch of orange and white flowers, with green bushes under it.\"?",
+   "question_1": "Does the image match this description: \"A medium close up side view of a silver-colored golf cart with a tan or cream colored cover on the top and on the interior cushions.\"?"
+  },
+  {
+   "index": 343,
+   "image_0": "test_04439.jpg",
+   "image_1": "test_00787.jpg",
+   "question_0": "Does the image match this description: \"A top-down view of a faded white chalk drawing of a character on a cement sidewalk.\"?",
+   "question_1": "Does the image match this description: \"A medium view of a maroon Dodge Caravan that is facing to the side, with the front of the car facing left.\"?"
+  },
+  {
+   "index": 344,
+   "image_0": "test_00812.jpg",
+   "image_1": "test_03746.jpg",
+   "question_0": "Does the image match this description: \"A slightly angled up view from within a dimly lit cave of several beige colored boulder rocks stacked on top of each other.\"?",
+   "question_1": "Does the image match this description: \"The back of a semi-trailer is seen from a straight-on view on a sunny day.\"?"
+  },
+  {
+   "index": 345,
+   "image_0": "test_02477.jpg",
+   "image_1": "test_02612.jpg",
+   "question_0": "Does the image match this description: \"A white cat with patches of black fur is laying down on a dark blue couch.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium side view of a yellow and black backhoe loader.\"?"
+  },
+  {
+   "index": 346,
+   "image_0": "test_04353.jpg",
+   "image_1": "test_03153.jpg",
+   "question_0": "Does the image match this description: \"A front view of a blackberry bush in front of a wood fence.\"?",
+   "question_1": "Does the image match this description: \"Two Babolat pure aero junior tennis rackets leaning against a white wooden door, face down inside a home.\"?"
+  },
+  {
+   "index": 347,
+   "image_0": "test_04033.jpg",
+   "image_1": "test_01684.jpg",
+   "question_0": "Does the image match this description: \"A very close look at the side of a light colored wood log.\"?",
+   "question_1": "Does the image match this description: \"A front view of a large glass window that has an orange overhang above it, and it is on a stone building.\"?"
+  },
+  {
+   "index": 348,
+   "image_0": "test_00401.jpg",
+   "image_1": "test_02938.jpg",
+   "question_0": "Does the image match this description: \"An outdoor view of a white wasp nest, the nest has a papery like appearance and is shaped like an upside down umbrella with numerous holes on its underside.\"?",
+   "question_1": "Does the image match this description: \"An image of a hawk preparing to land on a black post with a platform on top, The hawk has brown, black, and white features on it's feathers.\"?"
+  },
+  {
+   "index": 349,
+   "image_0": "test_04121.jpg",
+   "image_1": "test_04750.jpg",
+   "question_0": "Does the image match this description: \"A medium view of the outside of a pool house and a pool.\"?",
+   "question_1": "Does the image match this description: \"A medium view from below of three Indian peafowl that are resting on a thick brown tree branch.\"?"
+  },
+  {
+   "index": 350,
+   "image_0": "test_01441.jpg",
+   "image_1": "test_00085.jpg",
+   "question_0": "Does the image match this description: \"An outdoor close up front view of a 2017 Volvo XC90 can be seen parked at home in a neighborhood filled with snow.\"?",
+   "question_1": "Does the image match this description: \"A front view of a curved cement entrance into a tunnel over a road.\"?"
+  },
+  {
+   "index": 351,
+   "image_0": "test_04267.jpg",
+   "image_1": "test_02120.jpg",
+   "question_0": "Does the image match this description: \"A red Jeep Wrangler Unlimited Sport is parked on a concrete in a park area.\"?",
+   "question_1": "Does the image match this description: \"A small white propeller plane is flying directly overhead in a clear blue sky.\"?"
+  },
+  {
+   "index": 352,
+   "image_0": "test_04606.jpg",
+   "image_1": "test_04558.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a white and gray cylindrical pillar that has a sticker of a man with the head of a TV.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot of tall, light green banana trees with long, large, rectangular leaves.\"?"
+  },
+  {
+   "index": 353,
+   "image_0": "test_01204.jpg",
+   "image_1": "test_00083.jpg",
+   "question_0": "Does the image match this description: \"A high-up front view of part of a skyscraper.\"?",
+   "question_1": "Does the image match this description: \"A gray and brown tabby kitten is seen from above, looking directly upward.\"?"
+  },
+  {
+   "index": 354,
+   "image_0": "test_03080.jpg",
+   "image_1": "test_00191.jpg",
+   "question_0": "Does the image match this description: \"A front view of a parked blue 2016 BMW 428i M Sport in a parking garage.\"?",
+   "question_1": "Does the image match this description: \"A black dinosaur sculpture is seen with light up boots on its feet.\"?"
+  },
+  {
+   "index": 355,
+   "image_0": "test_01279.jpg",
+   "image_1": "test_04889.jpg",
+   "question_0": "Does the image match this description: \"A close up front view of visible and only partially visible graffiti drawings, words, and letters.\"?",
+   "question_1": "Does the image match this description: \"A close up shot of a bat hanging from the ceiling of a cave.\"?"
+  },
+  {
+   "index": 356,
+   "image_0": "test_03960.jpg",
+   "image_1": "test_02277.jpg",
+   "question_0": "Does the image match this description: \"A medium view, from slightly below, of a large black sign that has white text that reads \"THE STORE\".\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a yellow swallowtail sitting along the middle of the dirt path and a cluster along the right side of the path.\"?"
+  },
+  {
+   "index": 357,
+   "image_0": "test_02731.jpg",
+   "image_1": "test_04702.jpg",
+   "question_0": "Does the image match this description: \"A low-angle shot looking up at a white speed limit sign connected to a square silver metal pole.\"?",
+   "question_1": "Does the image match this description: \"A view of a rocky cliff along with a rocky hill below it.\"?"
+  },
+  {
+   "index": 358,
+   "image_0": "test_04712.jpg",
+   "image_1": "test_00960.jpg",
+   "question_0": "Does the image match this description: \"A view of a gray tabby cat that is laying in a wooden shelf on the wall.\"?",
+   "question_1": "Does the image match this description: \"A high-angle close up view of a green broad winged katydid facing the bottom left corner of the image on a dark gray fleece material surface.\"?"
+  },
+  {
+   "index": 359,
+   "image_0": "test_04782.jpg",
+   "image_1": "test_02516.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime extreme close up view of a Bumblebee on a Ragwort flower.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a dirt field that is covered in deep, wide cracks.\"?"
+  },
+  {
+   "index": 360,
+   "image_0": "test_03384.jpg",
+   "image_1": "test_02121.jpg",
+   "question_0": "Does the image match this description: \"A close up, dark nighttime shot of a person's hand holding the bottom of a large balloon.\"?",
+   "question_1": "Does the image match this description: \"A closeup, eye level view of a silhouette of a man standing on a platform projected onto a wall inside an enclosed cave.\"?"
+  },
+  {
+   "index": 361,
+   "image_0": "test_04785.jpg",
+   "image_1": "test_01611.jpg",
+   "question_0": "Does the image match this description: \"A front-angled view up of white paper round lanterns hanging from a black ceiling.\"?",
+   "question_1": "Does the image match this description: \"A winter daytime view of a city skyline across a body of water.\"?"
+  },
+  {
+   "index": 362,
+   "image_0": "test_04062.jpg",
+   "image_1": "test_03433.jpg",
+   "question_0": "Does the image match this description: \"An interior view of a support pillar in a large parking facility.\"?",
+   "question_1": "Does the image match this description: \"A baby blue robot hung from the ceiling from two wires.\"?"
+  },
+  {
+   "index": 363,
+   "image_0": "test_02270.jpg",
+   "image_1": "test_03641.jpg",
+   "question_0": "Does the image match this description: \"Surface of a poured concrete surface that is dirty from use and exposure to the outdoors.\"?",
+   "question_1": "Does the image match this description: \"A side profile of a black monster truck under the name \"Bone Shaker\", the truck faces the left side parked at a concrete area with baby blue walls.\"?"
+  },
+  {
+   "index": 364,
+   "image_0": "test_03590.jpg",
+   "image_1": "test_04853.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a gold metal statue that is bent down on its left knee and is resting on its right foot.\"?",
+   "question_1": "Does the image match this description: \"A close up shot of the back of a statue of a man facing a chain link fence.\"?"
+  },
+  {
+   "index": 365,
+   "image_0": "test_01356.jpg",
+   "image_1": "test_02196.jpg",
+   "question_0": "Does the image match this description: \"A view looking up at two green plastic discs attached to a wooden structure.\"?",
+   "question_1": "Does the image match this description: \"A view down of a bundle of six yellow bananas on a wood table.\"?"
+  },
+  {
+   "index": 366,
+   "image_0": "test_04304.jpg",
+   "image_1": "test_03216.jpg",
+   "question_0": "Does the image match this description: \"A commercial aircraft is seen flying towards the right from the side below.\"?",
+   "question_1": "Does the image match this description: \"An overhead indoor view of a cream-colored map placed on a gray stone table.\"?"
+  },
+  {
+   "index": 367,
+   "image_0": "test_04673.jpg",
+   "image_1": "test_02563.jpg",
+   "question_0": "Does the image match this description: \"Long shot, side view of a box car on a train, with graffiti on the side, spelling out \"RiDLE\".\"?",
+   "question_1": "Does the image match this description: \"A side view of a parked white BMW 428i Gran Coupe on cement.\"?"
+  },
+  {
+   "index": 368,
+   "image_0": "test_00662.jpg",
+   "image_1": "test_00315.jpg",
+   "question_0": "Does the image match this description: \"A medium view of The Venetian in Las Vegas.\"?",
+   "question_1": "Does the image match this description: \"An outdoor medium shot, looking up at a yellow, weathered, diamond-shaped caution sign with a black horse and buggy facing the right.\"?"
+  },
+  {
+   "index": 369,
+   "image_0": "test_04454.jpg",
+   "image_1": "test_00776.jpg",
+   "question_0": "Does the image match this description: \"A medium-close-up view of a bouquet of flowers that have been painted on a black-tinted window.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a clock on the front of a building with metal designs around it.\"?"
+  },
+  {
+   "index": 370,
+   "image_0": "test_01480.jpg",
+   "image_1": "test_02099.jpg",
+   "question_0": "Does the image match this description: \"A slightly angled down close-up view of a dark blue ceramic coffee mug placed on top of a blue and yellow fabric.\"?",
+   "question_1": "Does the image match this description: \"A nighttime view of a round stone tower with a white light on it at the top.\"?"
+  },
+  {
+   "index": 371,
+   "image_0": "test_04301.jpg",
+   "image_1": "test_04224.jpg",
+   "question_0": "Does the image match this description: \"In the low-angle long shot, the top of a wooden utility pole is in the center right view.\"?",
+   "question_1": "Does the image match this description: \"A view slightly looking upward at two white rusted silos next to each other.\"?"
+  },
+  {
+   "index": 372,
+   "image_0": "test_04875.jpg",
+   "image_1": "test_01678.jpg",
+   "question_0": "Does the image match this description: \"A medium-long shot view of the full moon and a treeline at nighttime.\"?",
+   "question_1": "Does the image match this description: \"A low-angle close up view of a glass windshield that is covered in white soapsuds.\"?"
+  },
+  {
+   "index": 373,
+   "image_0": "test_03745.jpg",
+   "image_1": "test_01389.jpg",
+   "question_0": "Does the image match this description: \"An overhead view of a gray concrete curb with a white painted square that contains a \"X\" in the middle is in the middle of the curb.\"?",
+   "question_1": "Does the image match this description: \"A close up view of the horns from a bull set on top of a dark brown wooden mantle.\"?"
+  },
+  {
+   "index": 374,
+   "image_0": "test_03761.jpg",
+   "image_1": "test_01965.jpg",
+   "question_0": "Does the image match this description: \"A long shot of five bulldozers lined up in a row.\"?",
+   "question_1": "Does the image match this description: \"A cream colored labradoodle standing on a wooden bench painted light brown, a red leash is attached to the dog's collar extending vertically from the bottom of the image.\"?"
+  },
+  {
+   "index": 375,
+   "image_0": "test_01902.jpg",
+   "image_1": "test_01117.jpg",
+   "question_0": "Does the image match this description: \"An indoor closeup view of a white cat with black patches on his tail, head, and left eye, that is standing to the right of a black raven statue.\"?",
+   "question_1": "Does the image match this description: \"Close-up view of a hedge topiary, depicting a peacock, facing to the right.\"?"
+  },
+  {
+   "index": 376,
+   "image_0": "test_00917.jpg",
+   "image_1": "test_02081.jpg",
+   "question_0": "Does the image match this description: \"A view of the side of a white metal building with a gray slanted roof.\"?",
+   "question_1": "Does the image match this description: \"Outdoor, three-quarter view of a white water tank truck over a dirt surface.\"?"
+  },
+  {
+   "index": 377,
+   "image_0": "test_04905.jpg",
+   "image_1": "test_03860.jpg",
+   "question_0": "Does the image match this description: \"A low angled outdoor view of an owl perched in a tree and looking downward.\"?",
+   "question_1": "Does the image match this description: \"A brass plate and a canteen are seen hanging on a white interior wall.\"?"
+  },
+  {
+   "index": 378,
+   "image_0": "test_03508.jpg",
+   "image_1": "test_01657.jpg",
+   "question_0": "Does the image match this description: \"An indoor, close up, eye level of a large illuminated green ball placed on a black tile floor.\"?",
+   "question_1": "Does the image match this description: \"A black mini cooper parked on the side of a dark gray asphalt road in front of a white picket fence.\"?"
+  },
+  {
+   "index": 379,
+   "image_0": "test_01220.jpg",
+   "image_1": "test_02835.jpg",
+   "question_0": "Does the image match this description: \"An outdoor, close up, worm's eye view of the upper half of a cream-colored clock tower with a large white analog clock.\"?",
+   "question_1": "Does the image match this description: \"A medium view from below of a ceiling fan.\"?"
+  },
+  {
+   "index": 380,
+   "image_0": "test_02840.jpg",
+   "image_1": "test_00922.jpg",
+   "question_0": "Does the image match this description: \"A view down a street with a line of safety cones placed equidistant in a line that is angled from the right forefront to the background top left.\"?",
+   "question_1": "Does the image match this description: \"An indoor medium close-up front view of three multi-colored stuffed animals laying on their stomachs, and placed side by side on a large gray cushion.\"?"
+  },
+  {
+   "index": 381,
+   "image_0": "test_04678.jpg",
+   "image_1": "test_04532.jpg",
+   "question_0": "Does the image match this description: \"A view from out the front of a windshield while driving down a highway.\"?",
+   "question_1": "Does the image match this description: \"A close up view of a squirrel and a grackle in the grass, under the shade of a tree, from nearby out of frame towards the left.\"?"
+  },
+  {
+   "index": 382,
+   "image_0": "test_01584.jpg",
+   "image_1": "test_03187.jpg",
+   "question_0": "Does the image match this description: \"An eye-level view of a steel square pegboard mounted to a brick wall with a large assortment of tools hanging from the pegboard.\"?",
+   "question_1": "Does the image match this description: \"A purple bicycle is locked to a bike rack, as seen from a side view.\"?"
+  },
+  {
+   "index": 383,
+   "image_0": "test_02525.jpg",
+   "image_1": "test_01742.jpg",
+   "question_0": "Does the image match this description: \"An outdoor daytime view looking down a long wooden walkway.\"?",
+   "question_1": "Does the image match this description: \"There are two yellow and white jellyfish floating through the deep blue sea.\"?"
+  },
+  {
+   "index": 384,
+   "image_0": "test_04092.jpg",
+   "image_1": "test_02056.jpg",
+   "question_0": "Does the image match this description: \"An outside shot of a concrete walkway going from the left of the image to the right of the image that leads to a glass door of a glass building.\"?",
+   "question_1": "Does the image match this description: \"A top-down view of an elephant rotated sideways, facing down.\"?"
+  },
+  {
+   "index": 385,
+   "image_0": "test_03082.jpg",
+   "image_1": "test_04599.jpg",
+   "question_0": "Does the image match this description: \"A low-angle shot of the MGM Grand Golden Lion statue.\"?",
+   "question_1": "Does the image match this description: \"A view of the front of a brick building that has windows and a glass door on the front of it.\"?"
+  },
+  {
+   "index": 386,
+   "image_0": "test_00084.jpg",
+   "image_1": "test_01863.jpg",
+   "question_0": "Does the image match this description: \"An indoor close-up view of white LED dimensional letters,\"Kick\" mounted on a wood plank wall with a metal electrical wire extending from the upper right and up the wall.\"?",
+   "question_1": "Does the image match this description: \"A medium-close-up view of a brown kitten who is in a defensive crouching posture.\"?"
+  },
+  {
+   "index": 387,
+   "image_0": "test_04182.jpg",
+   "image_1": "test_01603.jpg",
+   "question_0": "Does the image match this description: \"An indoor wide shot view of a large movie screen playing the Techno chicken video with the large white chicken facing the right dancing in the center of the screen.\"?",
+   "question_1": "Does the image match this description: \"A close-up view of a leopard shark swimming inside of a large aquarium with various types of fish swimming behind the shark.\"?"
+  },
+  {
+   "index": 388,
+   "image_0": "test_00016.jpg",
+   "image_1": "test_04410.jpg",
+   "question_0": "Does the image match this description: \"A close-up view of a silver metal wire fence with a see-through mesh black banner on it that says \"FAILURE=SUCCESS\" on it in white.\"?",
+   "question_1": "Does the image match this description: \"The perspective of someone riding on the back of a light brown horse.\"?"
+  },
+  {
+   "index": 389,
+   "image_0": "test_04487.jpg",
+   "image_1": "test_03883.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium close up of a green vine with eight American beauty berries sprouting from it.\"?",
+   "question_1": "Does the image match this description: \"The back view of a tall, tan cement building that is on the right of a dam.\"?"
+  },
+  {
+   "index": 390,
+   "image_0": "test_04377.jpg",
+   "image_1": "test_04168.jpg",
+   "question_0": "Does the image match this description: \"An outdoor wide-angled shot of a concrete bridge that runs left to right, over a large concrete ditch with a low level flowing body of brown water.\"?",
+   "question_1": "Does the image match this description: \"An indoor overhead view of a banana bunch with a white watch laid across the top of it.\"?"
+  },
+  {
+   "index": 391,
+   "image_0": "test_01283.jpg",
+   "image_1": "test_02571.jpg",
+   "question_0": "Does the image match this description: \"A white bench is set on top of a green tennis court.\"?",
+   "question_1": "Does the image match this description: \"A close up, eye view of a patch of large, slender trees planted on the edge of a black asphalt road.\"?"
+  },
+  {
+   "index": 392,
+   "image_0": "test_01767.jpg",
+   "image_1": "test_03690.jpg",
+   "question_0": "Does the image match this description: \"A red and white mushroom made of metal has metal wires for its stem.\"?",
+   "question_1": "Does the image match this description: \"A view of a drawing of a broken robot in black on a light brown wood wall.\"?"
+  },
+  {
+   "index": 393,
+   "image_0": "test_00772.jpg",
+   "image_1": "test_01778.jpg",
+   "question_0": "Does the image match this description: \"A slightly low angled medium view of the sun nestled between peaks of a cliff edge that spans across the middle of the view from left to right.\"?",
+   "question_1": "Does the image match this description: \"A three quarter front view of a deer standing in between two trees in the green grass.\"?"
+  },
+  {
+   "index": 394,
+   "image_0": "test_02436.jpg",
+   "image_1": "test_01237.jpg",
+   "question_0": "Does the image match this description: \"An outdoors view of a beige painted wood building with a painting of a blue, green, yellow, orange, and red snow cone with red script text reading \"A Cupful\" above.\"?",
+   "question_1": "Does the image match this description: \"An outdoor close-up view looking up at a painting on a tall worn down gray colored wall that has cracks and dark markings spread throughout its surface.\"?"
+  },
+  {
+   "index": 395,
+   "image_0": "test_00065.jpg",
+   "image_1": "test_03151.jpg",
+   "question_0": "Does the image match this description: \"An outdoor medium-close-up view from behind and the side of a waterfall.\"?",
+   "question_1": "Does the image match this description: \"An outdoor nighttime close-up view of a white outdoor industrial ice cooler that has a drawing on one of its doors.\"?"
+  },
+  {
+   "index": 396,
+   "image_0": "test_00255.jpg",
+   "image_1": "test_02584.jpg",
+   "question_0": "Does the image match this description: \"A body of water with a large piece of wood in the middle of it's surface.\"?",
+   "question_1": "Does the image match this description: \"A front view of a small white brick building with a window showing the dark interior.\"?"
+  },
+  {
+   "index": 397,
+   "image_0": "test_00267.jpg",
+   "image_1": "test_03888.jpg",
+   "question_0": "Does the image match this description: \"A close up view rotated to the left of an aquarium with small fishes and green plants.\"?",
+   "question_1": "Does the image match this description: \"A light-colored wood door is seen with a black plastic sign reading 'The / Office', with a stick figure at a desk and a stick figure standing holding a briefcase.\"?"
+  },
+  {
+   "index": 398,
+   "image_0": "test_00380.jpg",
+   "image_1": "test_04857.jpg",
+   "question_0": "Does the image match this description: \"A view down of a spicebush swallowtail butterfly.\"?",
+   "question_1": "Does the image match this description: \"Two small, perfectly round stone structures are laid in a brown soil scattered with gravel.\"?"
+  },
+  {
+   "index": 399,
+   "image_0": "test_02542.jpg",
+   "image_1": "test_02975.jpg",
+   "question_0": "Does the image match this description: \"An indoor view of 4 plastic figurines sitting on a light wooden table.\"?",
+   "question_1": "Does the image match this description: \"A zoomed-in view from below of a large glass building that is mostly seen along the left side of the view.\"?"
+  }
+ ]
+}

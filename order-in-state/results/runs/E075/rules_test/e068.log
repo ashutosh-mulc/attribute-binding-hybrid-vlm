@@ -1,0 +1,88 @@
+== Qwen3.5-0.8B nb test n 300 valid True {'I68_ids': 0.0, 'I68_plain': 5.3e-05, 'I68_asm': 0.0, 'I68_chain': 0.0, 'I68_mirror': 3.1e-05}
+   readable True usual both 1.00
+   D closed +0.82 +0.14 +0.06 +0.02 -0.00 -0.01 -0.01 -0.01 +0.10 +0.07
+   D open   +0.89 +0.08 +0.05 +0.01 -0.01 -0.01 -0.01 -0.01 +0.04 +0.08
+   gap state    1.00  0.29  0.14  0.09  0.07  0.06  0.06  0.05
+   gap entries  1.00  0.56  0.43  0.38  0.31  0.29  0.28  0.27
+   Q1_state_late_over_k1 (0.19110880354564644, 0.1842600937093981, 0.19834282760930372)
+   Q1_entries_late_over_k1 (0.49718972146954615, 0.48122989821691675, 0.5131936725608098)
+   Q2_closed {'reading': 'unresolved'}
+   Q2_open {'reading': 'the mark only separates the first input from later ones'}
+   Q3 {'k': [1, 2], 'pass': None}
+   Q4 None
+== Qwen3.5-2B nb test n 300 valid True {'I68_ids': 0.0, 'I68_plain': 6.3e-05, 'I68_asm': 0.0, 'I68_chain': 0.0, 'I68_mirror': 2.9e-05}
+   readable True usual both 0.97
+   D closed +0.79 -0.01 +0.02 +0.01 +0.01 +0.01 +0.01 +0.01 -0.02 +0.01
+   D open   +0.90 -0.08 +0.03 +0.01 +0.01 +0.01 +0.01 +0.01 -0.09 +0.02
+   gap state    1.00  0.34  0.17  0.12  0.09  0.07  0.07  0.06
+   gap entries  1.00  0.46  0.35  0.29  0.26  0.24  0.23  0.22
+   Q1_state_late_over_k1 (0.19601881600530024, 0.19024177331321476, 0.20208114980207723)
+   Q1_entries_late_over_k1 (0.49278835587346514, 0.48199324895236983, 0.5038668534329555)
+   Q2_closed {'reading': 'the mark only separates the first input from later ones'}
+   Q2_open {'reading': 'the mark only separates the first input from later ones'}
+   Q3 {'k': [], 'pass': None}
+   Q4 None
+== Qwen3.5-4B nb test n 300 valid True {'I68_ids': 0.0, 'I68_plain': 0.00015, 'I68_asm': 0.0, 'I68_chain': 0.0, 'I68_mirror': 1.7e-05}
+   readable True usual both 1.00
+   D closed +0.61 -0.03 -0.00 +0.00 +0.00 +0.00 +0.00 +0.00 -0.02 -0.00
+   D open   +0.79 -0.10 +0.01 +0.01 +0.00 +0.00 +0.00 +0.00 -0.08 -0.02
+   gap state    1.00  0.46  0.24  0.15  0.11  0.10  0.09  0.08
+   gap entries  1.00  0.47  0.33  0.27  0.23  0.21  0.20  0.19
+   Q1_state_late_over_k1 (0.19681642304788585, 0.18991037483096915, 0.2038507063313171)
+   Q1_entries_late_over_k1 (0.43061271994610256, 0.42164527307449207, 0.43959975229340714)
+   Q2_closed {'reading': 'the mark only separates the first input from later ones'}
+   Q2_open {'reading': 'the mark only separates the first input from later ones'}
+   Q3 {'k': [], 'pass': None}
+   Q4 None
+Qwen3.5 {
+ "Q2": {
+  "pairs": {
+   "Qwen3.5-0.8B|nb": "unresolved",
+   "Qwen3.5-2B|nb": "the mark only separates the first input from later ones",
+   "Qwen3.5-4B|nb": "the mark only separates the first input from later ones"
+  },
+  "claim": "no single reading"
+ },
+ "Q2_open": {
+  "pairs": {
+   "Qwen3.5-0.8B|nb": "the mark only separates the first input from later ones",
+   "Qwen3.5-2B|nb": "the mark only separates the first input from later ones",
+   "Qwen3.5-4B|nb": "the mark only separates the first input from later ones"
+  },
+  "claim": "the mark only separates the first input from later ones"
+ },
+ "Q3": {
+  "pairs": {
+   "Qwen3.5-0.8B|nb": null,
+   "Qwen3.5-2B|nb": null,
+   "Qwen3.5-4B|nb": null
+  },
+  "claim": "no single reading"
+ },
+ "Q4": {
+  "pairs": {
+   "Qwen3.5-0.8B|nb": null,
+   "Qwen3.5-2B|nb": null,
+   "Qwen3.5-4B|nb": null
+  },
+  "claim": "no single reading"
+ }
+}
+text_only {
+ "Q2": {
+  "pairs": {},
+  "claim": "no single reading"
+ },
+ "Q2_open": {
+  "pairs": {},
+  "claim": "no single reading"
+ },
+ "Q3": {
+  "pairs": {},
+  "claim": "no single reading"
+ },
+ "Q4": {
+  "pairs": {},
+  "claim": "no single reading"
+ }
+}

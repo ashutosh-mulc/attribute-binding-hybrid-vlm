@@ -334,3 +334,29 @@ Sum rule and two pulls were found at 0.8B and 2B (07:30). This is the first look
 - Cut: the theorem on distant pasts, the proposition on reserved keys, the proposition that one shared mark is enough.
 
 **Waiting for runs:** control for A and B (Qwen3.5, Olmo Hybrid), Granite 4.0-H Micro, Tiny and Small for C. Code: `control.py`, `run_control.sh`. Checked against the earlier code: the same scores to three decimals on Qwen3.5 0.8B, and within 1e-7 on tiny Olmo and Granite models.
+
+## 1 Jan 2027, evening, E075: the CLEVR experiments on DOCCI photographs (found on the Mac)
+
+**What it is.** The scripts of the CLEVR runs (E016, E020 to E023, E067, E068) on 300 pairs of DOCCI photographs with human-written sentences, Qwen3.5 0.8B, 2B, 4B. Run on 31 December. Rules and thresholds unchanged. Data checked: DOCCI only. All nine verdicts recomputed from the raw scores, identical.
+
+**Strengthens the paper (now in Sections 6.2, 6.3, 6.5 and Figure 3)**
+- Reset: 0 % right for both words at all three sizes, sensitivity -0.04 to 0.00. Another image's state: 0.95 to 0.99.
+- **Average change of 64 photographs: 1.01 and 0.98.** Average of 64 drawn scenes on photographs: 0.92 and 0.99. Noise: 0.00. A limitation is gone.
+- **The reset image can still be read:** with the first image hidden, 91 to 95 % right against 81 to 91 % in the usual state (CLEVR and photographs, all sizes). At 4B on photographs its H still falls to 0.78.
+- **One state, one place:** three photographs, one state for both later ones: 0 % right for second against third at every size. Counted states: 89, 84, 75 %.
+- Exchanged states: words for the first place turn on all items, for the second 0 to 20 % stay right.
+
+**New from our own earlier runs.** The loss on content questions at 4B and 9B on photographs is a shift toward "no". Computed apart, right answers fall from 95 to 73 % and 98 to 79 %, but a shown photograph still scores above an absent one in 98 and 99 % of comparisons (99 and 100 % before). Table "yes". Single scores exist for inputs computed apart only, not yet for removed marks.
+
+**CLEVR sentences that did not carry over, changed in the paper**
+- "The mark works near its natural size only": twice the average change is fine on photographs (1.03 and 0.94). Now said for CLEVR at 0.8B only.
+- "Labels keep part of the order on at least 96 % of items at 4B": 79 and 58 % on photographs. Now 58 to 97 %.
+- "A blank image gives back 0.41 to 0.46": 0.62 to 0.74 on photographs. Now 0.41 to 0.74.
+
+**Not used, and said so in Appendix I.1:** the questions of E067 (do later words follow exchanged states less) and E068 (does the mark fade over several earlier images). Neither had a single outcome under its rule.
+
+**Corrected on the way.** Two row names in the table on inputs computed apart were wrong. "First image removed" is a start from nothing, and "one state of the first image" is the state of one fixed image from outside. The numbers were right.
+
+**Limits.** No 9B. 50 of the 600 test photographs are also in the other photograph runs, so this is a second test and not an independent sample.
+
+**Control runs (A6000, H100):** still running. Before any result was seen, CONTROL.md now also asks for the share of comparisons for content. The accuracy rule stays the gate.

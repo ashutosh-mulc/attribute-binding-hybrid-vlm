@@ -1,0 +1,27 @@
+== nb Qwen/Qwen3.5-0.8B e022 n 300 valid True {'I22_noop': 0.0, 'I22_plain': 4.1961669921875e-05}
+  first_last     usual both 1.00 sens   5.96 | rw both 0.00 ratio -0.04 [-0.04, -0.03] -> removes
+  first_second   usual both 1.00 sens   6.30 | rw both 0.00 ratio -0.07 [-0.07, -0.06] -> removes
+  earlier_later  usual both 1.00 sens   5.04 | rw both 0.00 ratio -0.03 [-0.03, -0.03] -> removes
+  numbers        usual both 1.00 sens   6.72 | rw both 0.00 ratio -0.07 [-0.07, -0.06] -> removes
+  word_after     usual both 1.00 sens   3.60 | rw both 0.00 ratio -0.00 [-0.01,  0.00] -> removes
+  chinese        usual both 1.00 sens   5.88 | rw both 0.00 ratio -0.02 [-0.02, -0.02] -> removes
+  picture_label  usual both 1.00 sens   7.01 | rw both 0.17 ratio  0.28 [ 0.27,  0.29] -> partial
+  first_last_labelled usual both 0.94 sens   3.49 | rw both 0.28 ratio  0.30 [ 0.28,  0.31] -> partial
+== nb Qwen/Qwen3.5-2B e022 n 300 valid True {'I22_noop': 0.0, 'I22_plain': 3.62396240234375e-05}
+  first_last     usual both 0.97 sens   4.26 | rw both 0.00 ratio -0.00 [-0.00,  0.00] -> removes
+  first_second   usual both 0.97 sens   4.60 | rw both 0.00 ratio -0.03 [-0.04, -0.03] -> removes
+  earlier_later  usual both 0.98 sens   4.11 | rw both 0.00 ratio -0.00 [-0.00,  0.00] -> removes
+  numbers        usual both 0.99 sens   4.33 | rw both 0.00 ratio -0.03 [-0.03, -0.02] -> removes
+  word_after     usual both 0.99 sens   3.85 | rw both 0.00 ratio  0.01 [ 0.01,  0.01] -> removes
+  chinese        usual both 0.91 sens   3.52 | rw both 0.00 ratio -0.01 [-0.01, -0.00] -> removes
+  picture_label  usual both 1.00 sens   3.45 | rw both 0.01 ratio  0.03 [ 0.03,  0.03] -> removes
+  first_last_labelled usual both 0.91 sens   2.36 | rw both 0.00 ratio  0.05 [ 0.04,  0.05] -> removes
+== nb Qwen/Qwen3.5-4B e022 n 300 valid True {'I22_noop': 0.0, 'I22_plain': 0.03125}
+  first_last     usual both 1.00 sens  14.52 | rw both 0.00 ratio -0.00 [-0.00,  0.00] -> removes
+  first_second   usual both 1.00 sens  15.41 | rw both 0.00 ratio  0.00 [-0.00,  0.00] -> removes
+  earlier_later  usual both 1.00 sens  13.31 | rw both 0.00 ratio -0.00 [-0.00, -0.00] -> removes
+  numbers        usual both 1.00 sens  16.54 | rw both 0.00 ratio -0.01 [-0.01, -0.01] -> removes
+  word_after     usual both 1.00 sens  13.72 | rw both 0.00 ratio  0.01 [ 0.00,  0.01] -> removes
+  chinese        usual both 1.00 sens  11.28 | rw both 0.00 ratio  0.01 [ 0.01,  0.02] -> removes
+  picture_label  usual both 1.00 sens  11.61 | rw both 0.79 ratio  0.29 [ 0.28,  0.30] -> partial
+  first_last_labelled usual both 1.00 sens   9.50 | rw both 0.58 ratio  0.19 [ 0.18,  0.20] -> partial

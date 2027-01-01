@@ -1,0 +1,29 @@
+model Qwen/Qwen3.5-2B
+split test
+n 300
+valid True
+identity {'I11_split': 3.24249267578125e-05, 'I11_noop': 0.0, 'I11_selfstate': 0.0, 'I11_plain': 2.6702880859375e-05, 'I12_nomask': 0.0}
+alone {'pairing': 1.0, 'strict': 0.9966666666666667}
+recall_usual {'pairing': 1.0, 'strict': 0.8766666666666667}
+reset {'a': 1.0, 'b': 0.0, 'diff': 1.0, 'ci': [1.0, 1.0]}
+reset_strict {'a': 0.8766666666666667, 'b': 0.0, 'diff': 0.8766666666666667, 'ci': [0.84, 0.91]}
+swap {'a': 1.0, 'b': 0.9966666666666667, 'diff': 0.0033333333333333335, 'ci': [0.0, 0.01]}
+harm {'a': 1.0, 'b': 1.0, 'diff': 0.0, 'ci': [0.0, 0.0]}
+capture {'pair_usual': 0.9666666666666667, 'pair_usual_R6': 1.0}
+N0_readable True
+N1_reset costs
+N2_swap_keeps True
+N3_harm no cost
+N4_capture False
+alone                pairing 1.00 strict 1.00 H 7.87 answers 0.92 yes 0.43
+harm|rw              pairing 1.00 strict 0.99 H 7.34 answers 0.89 yes 0.40
+harm|usual           pairing 1.00 strict 0.98 H 7.15 answers 0.81 yes 0.31
+pair|rw              pairing 1.00 strict 0.56 H 1.97 answers 0.72 yes 0.59
+pair|rw_R6           pairing 1.00 strict 1.00 H 7.98 answers 0.91 yes 0.42
+pair|sw_other        pairing 0.98 strict 0.54 H 3.10 answers 0.72 yes 0.41
+pair|sw_other_R6     pairing 1.00 strict 0.96 H 5.41 answers 0.80 yes 0.31
+pair|usual           pairing 0.97 strict 0.49 H 2.83 answers 0.70 yes 0.42
+pair|usual_R6        pairing 1.00 strict 0.94 H 5.35 answers 0.81 yes 0.33
+recall|rw            pairing 0.00 strict 0.00 H -1.97 answers 0.30 yes 0.65
+recall|sw_other      pairing 1.00 strict 0.85 H 4.96 answers 0.82 yes 0.35
+recall|usual         pairing 1.00 strict 0.88 H 5.68 answers 0.86 yes 0.39

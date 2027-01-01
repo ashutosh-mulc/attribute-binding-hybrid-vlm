@@ -1,0 +1,24 @@
+== nb Qwen/Qwen3.5-0.8B e022 n 300 valid True {'I23_noop': 0.0, 'I23_zero': 0.0, 'I23_plain': 4.1961669921875e-05}
+  T0 True R0 True
+    usual      both 1.00  sens   5.96  ratio  1.00 [ 1.00,  1.00]  
+    rw         both 0.00  sens  -0.22  ratio -0.04 [-0.04, -0.03]  
+    sw_image   both 1.00  sens   5.90  ratio  0.99 [ 0.98,  1.00]  restores
+    mean_nb    both 1.00  sens   5.99  ratio  1.01 [ 1.00,  1.01]  restores
+    mean_tw    both 1.00  sens   5.51  ratio  0.92 [ 0.91,  0.94]  restores
+    mean_text  both 0.98  sens   3.12  ratio  0.52 [ 0.51,  0.53]  partial
+    half_nb    both 0.56  sens   2.25  ratio  0.38 [ 0.36,  0.39]  partial
+    double_nb  both 0.99  sens   6.12  ratio  1.03 [ 1.01,  1.05]  restores
+    rand_nb    both 0.08  sens  -0.01  ratio -0.00 [-0.00,  0.00]  does not restore
+  vectors {'cos_mean_nb_tw': 0.8685861825942993, 'cos_mean_nb_text': 0.5382823348045349, 'norm': {'nb': 25.10454559326172, 'tw': 23.124216079711914, 'text': 39.12360382080078}, 'norm_prefix_state': 52.62627029418945}
+== nb Qwen/Qwen3.5-4B e022 n 300 valid True {'I23_noop': 0.0, 'I23_zero': 0.0, 'I23_plain': 0.03125}
+  T0 True R0 True
+    usual      both 1.00  sens  14.52  ratio  1.00 [ 1.00,  1.00]  
+    rw         both 0.00  sens  -0.00  ratio -0.00 [-0.00,  0.00]  
+    sw_image   both 1.00  sens  14.16  ratio  0.98 [ 0.97,  0.98]  restores
+    mean_nb    both 1.00  sens  14.22  ratio  0.98 [ 0.97,  0.99]  restores
+    mean_tw    both 1.00  sens  14.37  ratio  0.99 [ 0.98,  1.00]  restores
+    mean_text  both 1.00  sens   9.68  ratio  0.67 [ 0.66,  0.67]  partial
+    half_nb    both 0.83  sens   2.98  ratio  0.21 [ 0.20,  0.21]  does not restore
+    double_nb  both 1.00  sens  13.61  ratio  0.94 [ 0.92,  0.95]  restores
+    rand_nb    both 0.06  sens   0.00  ratio  0.00 [-0.00,  0.00]  does not restore
+  vectors {'cos_mean_nb_tw': 0.8624953031539917, 'cos_mean_nb_text': 0.4558964669704437, 'norm': {'nb': 30.226364135742188, 'tw': 29.294660568237305, 'text': 49.48362350463867}, 'norm_prefix_state': 30.830974578857422}

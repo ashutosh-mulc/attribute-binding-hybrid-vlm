@@ -1,0 +1,48 @@
+== Qwen/Qwen3.5-0.8B nb e020 n 300 valid True {'I20_ids': 0.0, 'I20_assemble': 0.0, 'I20_prefix': 5.7220458984375e-06, 'I20_plain': 5.53131103515625e-05, 'I20_rwmask': 2.6702880859375e-05, 'I20_batch': 5.7220458984375e-05}
+  ref        {'full': '1.00 [1.00, 1.00]', 'empty': '0.00 [0.00, 0.00]', 'prefix': '0.00 [0.00, 0.00]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  ref_label  {'full': '1.00 [1.00, 1.00]', 'empty': '0.02 [0.01, 0.04]', 'prefix': '0.03 [0.01, 0.05]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  content    {'full': '1.00 [1.00, 1.00]', 'empty': '1.00 [1.00, 1.00]', 'prefix': '1.00 [1.00, 1.00]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  ref3 12    {'full': '1.00', 'empty': '0.01', 'prefix': '0.01', 'warm': '1.00', 'count': '1.00', 'chain': '1.00'}
+  ref3 13    {'full': '1.00', 'empty': '0.00', 'prefix': '0.00', 'warm': '0.99', 'count': '1.00', 'chain': '1.00'}
+  ref3 23    {'full': '0.99', 'empty': '0.00', 'prefix': '0.00', 'warm': '0.00', 'count': '0.89', 'chain': '0.99'}
+   F0_measurable true
+   F1_reference_lost {"prefix": {"both": [0.0, 0.0, 0.0], "sens_ratio": [-0.05792380484990966, -0.06117465767344763, -0.05453379634279896], "pass": true}, "empty": {"both": [0.0, 0.0, 0.0], "sens_ratio": [-0.023752265312770186, -0.026342990552838882, -0.021133566747455153], "pass": true}}
+   F2_content_kept {"prefix": {"loss": [0.0, 0.0, 0.0], "pass": true}, "empty": {"loss": [0.0, 0.0, 0.0], "pass": true}}
+   F3_one_state_repairs {"both": [1.0, 1.0, 1.0], "both_full": [1.0, 1.0, 1.0], "sens_ratio": [0.9956295900181283, 0.9822365186249956, 1.0095898505637146], "pass": true}
+   F4_labels {"full": [1.0, 1.0, 1.0], "loss": [0.97, 0.95, 0.9866666666666667], "verdict": "labels do not repair"}
+   F0_three {"12": true, "13": true, "23": true}
+   F5_one_state_first_vs_later {"12": {"loss": [0.0, 0.0, 0.0], "pass": true}, "13": {"loss": [0.006666666666666667, 0.0, 0.02], "pass": true}}
+   F6_one_state_second_vs_third {"loss": [0.9933333333333333, 0.98, 1.0], "verdict": "not ordered"}
+   F7_counted_states_second_vs_third {"loss": [0.10666666666666667, 0.06, 0.15333333333333332], "verdict": "partial"}
+== Qwen/Qwen3.5-2B nb e020 n 300 valid True {'I20_ids': 0.0, 'I20_assemble': 0.0, 'I20_prefix': 1.71661376953125e-05, 'I20_plain': 4.9591064453125e-05, 'I20_rwmask': 2.09808349609375e-05, 'I20_batch': 8.392333984375e-05}
+  ref        {'full': '0.97 [0.95, 0.99]', 'empty': '0.00 [0.00, 0.00]', 'prefix': '0.00 [0.00, 0.00]', 'warm': '1.00 [0.99, 1.00]', 'chain': '0.97 [0.95, 0.99]'}
+  ref_label  {'full': '1.00 [1.00, 1.00]', 'empty': '0.01 [0.00, 0.02]', 'prefix': '0.01 [0.00, 0.02]', 'warm': '1.00 [0.99, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  content    {'full': '1.00 [1.00, 1.00]', 'empty': '1.00 [1.00, 1.00]', 'prefix': '1.00 [1.00, 1.00]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  ref3 12    {'full': '0.98', 'empty': '0.07', 'prefix': '0.04', 'warm': '0.97', 'count': '0.99', 'chain': '0.99'}
+  ref3 13    {'full': '0.98', 'empty': '0.00', 'prefix': '0.00', 'warm': '0.96', 'count': '0.99', 'chain': '0.97'}
+  ref3 23    {'full': '0.99', 'empty': '0.00', 'prefix': '0.00', 'warm': '0.00', 'count': '0.84', 'chain': '0.93'}
+   F0_measurable true
+   F1_reference_lost {"prefix": {"both": [0.0, 0.0, 0.0], "sens_ratio": [-0.02810802147460748, -0.030357305236939528, -0.025955186068353165], "pass": true}, "empty": {"both": [0.0, 0.0, 0.0], "sens_ratio": [-0.016772226304630353, -0.018617026949383858, -0.015073799617514469], "pass": true}}
+   F2_content_kept {"prefix": {"loss": [0.0, 0.0, 0.0], "pass": true}, "empty": {"loss": [0.0, 0.0, 0.0], "pass": true}}
+   F3_one_state_repairs {"both": [0.9966666666666667, 0.99, 1.0], "both_full": [0.97, 0.95, 0.99], "sens_ratio": [0.8959551813651204, 0.8778662229714768, 0.9150003863275511], "pass": true}
+   F4_labels {"full": [1.0, 1.0, 1.0], "loss": [0.99, 0.9766666666666667, 1.0], "verdict": "labels do not repair"}
+   F0_three {"12": true, "13": true, "23": true}
+   F5_one_state_first_vs_later {"12": {"loss": [0.006666666666666667, -0.013333333333333334, 0.02666666666666667], "pass": true}, "13": {"loss": [0.02, -0.006666666666666667, 0.04666666666666667], "pass": true}}
+   F6_one_state_second_vs_third {"loss": [0.9933333333333333, 0.98, 1.0], "verdict": "not ordered"}
+   F7_counted_states_second_vs_third {"loss": [0.15333333333333332, 0.09333333333333334, 0.21333333333333335], "verdict": "partial"}
+== Qwen/Qwen3.5-4B nb e020 n 300 valid True {'I20_ids': 0.0, 'I20_assemble': 0.0, 'I20_prefix': 0.03125, 'I20_plain': 0.046875, 'I20_rwmask': 0.03125, 'I20_batch': 0.046875}
+  ref        {'full': '1.00 [1.00, 1.00]', 'empty': '0.00 [0.00, 0.01]', 'prefix': '0.00 [0.00, 0.00]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  ref_label  {'full': '1.00 [1.00, 1.00]', 'empty': '0.01 [0.00, 0.02]', 'prefix': '0.00 [0.00, 0.01]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  content    {'full': '1.00 [1.00, 1.00]', 'empty': '1.00 [1.00, 1.00]', 'prefix': '1.00 [1.00, 1.00]', 'warm': '1.00 [1.00, 1.00]', 'chain': '1.00 [1.00, 1.00]'}
+  ref3 12    {'full': '1.00', 'empty': '0.02', 'prefix': '0.02', 'warm': '1.00', 'count': '1.00', 'chain': '1.00'}
+  ref3 13    {'full': '1.00', 'empty': '0.00', 'prefix': '0.01', 'warm': '1.00', 'count': '0.99', 'chain': '0.95'}
+  ref3 23    {'full': '1.00', 'empty': '0.00', 'prefix': '0.00', 'warm': '0.00', 'count': '0.75', 'chain': '0.87'}
+   F0_measurable true
+   F1_reference_lost {"prefix": {"both": [0.0, 0.0, 0.0], "sens_ratio": [5.2818121432664076e-05, -0.0005137776202842786, 0.0006003306471912051], "pass": true}, "empty": {"both": [0.0033333333333333335, 0.0, 0.01], "sens_ratio": [-0.005155893741770936, -0.005718791760019839, -0.004597377005700921], "pass": true}}
+   F2_content_kept {"prefix": {"loss": [0.0, 0.0, 0.0], "pass": true}, "empty": {"loss": [0.0, 0.0, 0.0], "pass": true}}
+   F3_one_state_repairs {"both": [1.0, 1.0, 1.0], "both_full": [1.0, 1.0, 1.0], "sens_ratio": [0.752113992492221, 0.7413782128701335, 0.762809551066245], "pass": true}
+   F4_labels {"full": [1.0, 1.0, 1.0], "loss": [0.9966666666666667, 0.99, 1.0], "verdict": "labels do not repair"}
+   F0_three {"12": true, "13": true, "23": true}
+   F5_one_state_first_vs_later {"12": {"loss": [0.0, 0.0, 0.0], "pass": true}, "13": {"loss": [0.0, 0.0, 0.0], "pass": true}}
+   F6_one_state_second_vs_third {"loss": [1.0, 1.0, 1.0], "verdict": "not ordered"}
+   F7_counted_states_second_vs_third {"loss": [0.25333333333333335, 0.18666666666666668, 0.32666666666666666], "verdict": "partial"}

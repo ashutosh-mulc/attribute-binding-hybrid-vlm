@@ -28,10 +28,11 @@ for t, n in (("gate", 100), ("test", 300)):
 p = lambda S, c: 100. * (H(S[f"recall|{c}"]) > 0); out = []
 for m, (_, S) in zip(M, C["test"]):
     k = boot(lambda a, b: a.mean() - b.mean(), p(S, "usual"), p(S, "rw")); out.append(f"Qwen3.5 {m} & {r0(p(S, 'usual').mean())} & {r0(p(S, 'rw').mean())} & {r0(k[0])} {{\\tiny[{r0(k[1])}, {r0(k[2])}]}} & {r0(p(S, 'sw_other').mean())}")
-rows("rows_recall.tex", out)
-rows("rows_fit.tex", [f"Qwen3.5 {m} & {r0(100 * np.mean((H(S['recall|usual']) > 0) & (H(S['pair|usual']) > 0)))} & {r0(right(S['recall|usual']))} & {r0(right(S['pair|usual']))} & {r0(right(S['alone']))} & {np.mean(H(S['recall|usual']) + H(S['pair|usual'])) / 2:.1f}" for m, (_, S) in zip(M, C["gate"])])
+fit = lambda G: [f"Qwen3.5 {m} & {r0(100 * np.mean((H(S['recall|usual']) > 0) & (H(S['pair|usual']) > 0)))} & {r0(right(S['recall|usual']))} & {r0(right(S['pair|usual']))} & {r0(right(S['alone']))} & {np.mean(H(S['recall|usual']) + H(S['pair|usual'])) / 2:.1f}" for m, (_, S) in zip(M, G)]
+PG = [load(f"E075/gate/e016_{k}/g16_summary.json") for k in ("08", "2", "4")]; assert all(len(d["ids"]) == 100 and set(d["sources"]) == {"DOCCI"} for d, _ in PG)
+(H_ / "gen/rows_fit.tex").write_text(HEAD + "\\multicolumn{6}{@{}l}{\\textbf{CLEVR images}} \\\\\n" + " \\\\\n".join(fit(C["gate"])) + " \\\\\n\\midrule\n\\multicolumn{6}{@{}l}{\\textbf{DOCCI photographs}} \\\\\n" + " \\\\\n".join(fit(PG)) + " \\\\\n\\bottomrule\n")
 for c, nm in (("usual", "usual"), ("rw", "reset"), ("sw_other", "another image's state")): bad += [] if nm + " & " + " & ".join(cells(S, "recall", "pair", c, "usual") for _, S in C["test"]) in (H_ / "gen/rows_clevrstate.tex").read_text() else ["rows_clevrstate.tex differs from run e016: " + nm]
-away = [100 * np.mean(H(S["recall|rw"]) < 0) for _, S in C["test"]]; claim(r"now pick the second one on 83 to 92\% of items", (r0(min(away)), r0(max(away))) == ("83", "92"))
+away = [100 * np.mean(H(S["recall|rw"]) < 0) for _, S in C["test"]]; 
 b = lambda S, a1, a2, c: 100 * np.mean((H(S[f"{a1}|{c}"]) > 0) & (H(S[f"{a2}|{c}"]) > 0))
 claim(r"After a reset at most 0.3\% of items stay right for both words at either size", max(round(b(S, "first", "last", "rw"), 1) for _, S in Q) == .3); claim(r"After a reset at most 4\% of items are right for both words", r0(max(b(S, "recall", "pair", "rw") for _, S in C["test"])) == "4")
 print("\n".join(bad) or "the SQuAD table, the calibration table, the first-image table, and the rows usual, reset and another image of the CLEVR table match the raw scores"); sys.exit(bool(bad))

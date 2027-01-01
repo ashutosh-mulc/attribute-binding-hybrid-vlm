@@ -62,7 +62,7 @@ that, for two inputs of equal length, order can reach the answer by four routes 
 input starts from, attention between the inputs, token positions, and the state the question starts from. When routes are exchanged between the two orders, no two
 of them can interact in the order signal, and in trained models the reversal is close to a plain sum over the four. We measure its terms in hybrids with Gated DeltaNet layers, Qwen3.5 at four sizes and Olmo Hybrid, on rendered images, photographs and paragraphs. For \emph{first} and \emph{last}, the state an
 input starts from carries the largest share in every test, from 94\% on photographs at 0.8B to about half on paragraphs at 7B and 9B. Removing it costs more than that share: the other routes then serve the word less and a default for the later input more, and in Qwen3.5 both words pick the later input.
-The state of an unrelated input restores the words, and on images so does an average over 64 others.
+The state of an unrelated input restores the words, and on scenes and photographs so does an average over 64 others.
 One state can mark only one place. With four or eight inputs computed apart we show that their entries then allow at most 69\% right, and the models reach 53 to 66\%. Two paragraphs computed apart
 are told apart as well as together once they carry labels and one borrowed state.
 \end{abstract}
@@ -150,7 +150,7 @@ past in every order, a fading trace gives only a default while a mark gives a ch
 \item \textbf{The inherited state is needed, and which input left it is not.} Order words fail without it and the model leans to the later input. The
 state of an unrelated input of the same kind brings the words back, and on images so does an average state change (Sections~\ref{sec:text} and~\ref{sec:images}).
 \item \textbf{Shares, removal and two pulls.} On photographs and paragraphs, in Qwen3.5 up to 9B and in Olmo Hybrid 7B, the inherited
-state carries the largest share of the reversal, and in Qwen3.5 removing it costs more than that share. The question's state pulls to the later input and the marks to the earlier one (Section~\ref{sec:people}).
+state carries the largest share of the reversal. In Qwen3.5 removing it costs more than that. The question's state pulls to the later input, the marks to the earlier one (Section~\ref{sec:people}).
 \end{itemize}
 
 
@@ -226,7 +226,7 @@ cancels. We
 read two words together. An item is \emph{right for both words} if $H>0$ for both. The \emph{word sensitivity}, the mean
 of the two values of $H$, is zero for a model that ignores the words. We report it relative to its value in the
 usual pass, where it is then one, and it is negative when the words pick the wrong input. Zero does not mean that order is
-absent. A model that always answers from the later input has $H>0$ for \emph{last} and $H<0$ for \emph{first}, and the two cancel.
+absent. If a model always answers from the later input, $H$ has opposite signs for the two words.
 
 \paragraph{Rules.} Each test run has decision rules written before it ran. The one exception is which rows we read in Section~\ref{sec:people} (Appendix~\ref{app:people}). A model \emph{follows the words} if at least 60\% of items are
 right for both and the interval of the sensitivity lies above zero. An edit \emph{removes} the use of order words if at most 10\% are
@@ -255,8 +255,7 @@ layers with their convolutions. Read the other way round, the proposition is our
 first} changes when the inputs are exchanged, then at least one of (1)~the state an input starts from, (2)~attention
 between the inputs, (3)~positions and (4)~the state the question starts from must differ from this setting. That
 isolating inputs removes their order is no surprise \citep{rao2026position}. What the list adds is that there is nothing else to test. It does not say which route a
-trained model uses. Equal length holds for our CLEVR and DOCCI images and for the paragraphs of Section~\ref{sec:people}. The
-paragraphs of Section~\ref{sec:text} differ in length, which could itself hint at order.
+trained model uses. Equal length holds for our images and the paragraphs of Section~\ref{sec:people}. Those of Section~\ref{sec:text} differ in length, which could hint at order.
 
 \subsection{Edits}
 \label{sec:tests}
@@ -299,14 +298,13 @@ has stored are not touched (Figure~\ref{fig:edits}).
 \pick{6.45}{-3}{\ballB}{awrong}\pick{7.3}{-3}{\cubeA}{awrong}
 \end{tikzpicture}}
 \caption{The edits and their outcome at 4B. Orange boxes show whose state an image starts from, $\varnothing$ is the state after the chat prefix.
-The right columns show the image that each word tends to pick. After a reset \emph{first} picks image 2 on 92\% of items, and only 2\% stay right for both words.}
+The right columns show the image that each word tends to pick. After a reset \emph{first} picks image 2 on 92\% of items, and 2\% stay right for both words.}
 \label{fig:edits}
 \end{figure}
 
 \begin{itemize}\setlength\itemsep{1pt}
 \item \textbf{Reset.} The second input starts from the state saved after the chat prefix, as a single input would. Attention between the
-inputs and positions stay as they are. The question starts from whatever state follows, which then lacks the first input as well. Section~\ref{sec:people}
-edits the two apart.
+inputs and positions stay as they are. The question then starts from a state that lacks the first input as well, which Section~\ref{sec:people} avoids.
 \item \textbf{Replace.} The second input starts from a state that something else has left after the chat prefix: an unrelated image or paragraph, a blank image,
 a line of text, the image delimiters alone, or an image without its delimiters.
 \item \textbf{Exchange.} Each input starts from the state meant for the other, and we ask whether the order words follow
@@ -336,7 +334,7 @@ Removing a route is a third setting, $s_i=0$. The signal is still odd, but terms
 \section{Order as an Inverse Problem}
 \label{sec:theory}
 
-Could a model read the order off its final state? Only if it knows the contents, and we show what else it needs.
+Could a model read the order off its final state? Only if it knows the contents, and more.
 
 \paragraph{The memory.} One head of a Gated DeltaNet layer \citep{yang2024delta,yang2025gated} keeps a matrix
 $S\in\R^{d_v\times d_k}$. A token with unit key $k$, value $v$, decay $\alpha\in(0,1]$ and write strength $\beta\in(0,2)$
@@ -351,7 +349,7 @@ S \;\mapsto\; a_X\, S\,T_X + Q_X .
 \label{eq:segment}
 \end{equation}
 Here $a_X$ is the product of the decays, $T_X$ the ordered product of the factors $I-\beta kk^{\top}$, and $Q_X$ what $X$ writes
-into an empty memory. We hold the keys, values and gates of a layer fixed. Proofs are in Appendix~\ref{app:proofs}.
+into an empty memory. We hold the keys, values and gates of a layer fixed (proofs in Appendix~\ref{app:proofs}).
 
 \subsection{What a state says about order}
 \paragraph{Known contents: overlap and fading.}
@@ -375,9 +373,9 @@ order the inputs are read, the final states that can be reached are
 \[
 \{\,aS_0+M:\ \operatorname{row}(M)\subseteq\mathcal{K}\,\},
 \]
-where $a$ is the product of all decays and $\mathcal K$ is the span of all keys.
+where $a$ is the product of all decays and $\mathcal K$ the span of all keys.
 \end{theorem}
-So no reader, trained or not, can name the order from the state of a layer alone without assumptions about the values (Figure~\ref{fig:pasts} in Appendix~\ref{app:proofs}). Real inputs do not have arbitrary values, so a trained reader may guess better than chance (Figure~\ref{fig:marks}a). What the state lacks is a sign of order that holds for every content.
+So no reader, trained or not, can name the order from the state of a layer alone without assumptions about the values (Figure~\ref{fig:pasts} in Appendix~\ref{app:proofs}). Real inputs do not have arbitrary values, so a trained reader may guess better than chance (Figure~\ref{fig:marks}a). The state lacks a sign of order that fits all contents.
 
 \subsection{A trace gives a default, a mark a choice}
 \label{sec:marks}
@@ -405,86 +403,46 @@ marks both words should pick the later input, and less so if the earlier one is 
 
 \begin{figure*}[t]
 \centering\footnotesize
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.50\textwidth}
 \vspace{0pt}
-\textbf{a}\quad What image 2 starts from\\[2pt]
-\begin{tikzpicture}
-\begin{axis}[width=6.0cm,height=5.1cm,xmin=0,xmax=1.15,ymin=-7.6,ymax=0.6,axis x line*=bottom,axis y line*=left,
-  ytick={0,-1,-2,-3,-4,-5,-6,-7},yticklabels={another image,mean of 64 images,bare image tokens,blank image,line of text,delimiters only,random noise,nothing (reset)},
-  xtick={0,0.25,0.5,0.75,1},xticklabels={0,,0.5,,1},tick align=outside,ytick style={draw=none},tick label style={font=\scriptsize},
-  xlabel={order kept (word sensitivity)},xlabel style={font=\scriptsize,yshift=3pt},
-  extra x ticks={1},extra x tick labels={},extra x tick style={grid=major,grid style={densely dashed,black!40}}]
-\addplot[xbar,bar width=3.3pt,draw=none,fill=szS] coordinates {(1.0,0.25) (1.0,-0.75) (0.24,-1.75) (0.41,-2.75) (0.1,-3.75) (0.06,-4.75) (0.01,-5.75) (0.01,-6.75)};\node[fill=szS,minimum width=8pt,minimum height=4pt,inner sep=0pt,anchor=west] at (axis cs:0.74,-5.10) {}; \node[anchor=west,font=\scriptsize,inner sep=0pt] at (axis cs:0.86,-5.10) {0.8B};
-\addplot[xbar,bar width=3.3pt,draw=none,fill=szM] coordinates {(0.99,0.00) (0.06,-2.00) (0.46,-3.00) (0.15,-4.00) (0.1,-5.00) (0.01,-7.00)};\node[fill=szM,minimum width=8pt,minimum height=4pt,inner sep=0pt,anchor=west] at (axis cs:0.74,-5.78) {}; \node[anchor=west,font=\scriptsize,inner sep=0pt] at (axis cs:0.86,-5.78) {2B};
-\addplot[xbar,bar width=3.3pt,draw=none,fill=szL] coordinates {(1.0,-0.25) (1.0,-1.25) (1.07,-2.25) (0.44,-3.25) (0.48,-4.25) (0.41,-5.25) (0.0,-6.25) (0.01,-7.25)};\node[fill=szL,minimum width=8pt,minimum height=4pt,inner sep=0pt,anchor=west] at (axis cs:0.74,-6.46) {}; \node[anchor=west,font=\scriptsize,inner sep=0pt] at (axis cs:0.86,-6.46) {4B};
-\end{axis}
-\end{tikzpicture}
+\textbf{a}\enspace What image 2 starts from\\[2pt]
+\input{gen/fig_images_a}\\[1pt]
+\hspace*{3.2cm}{\scriptsize order kept (word sensitivity)}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.22\textwidth}
-\vspace{0pt}
-\textbf{b}\quad States exchanged\\[4pt]
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\footnotesize
-\begin{tabular}{@{}lccc@{}}
- & 0.8B & 2B & 4B \\
-\emph{first} & \hc{2} & \hc{0} & \hc{0} \\
-\emph{image 1} & \hc{2} & \hc{0} & \hc{0} \\[2pt]
-\emph{last} & \hc{31} & \hc{19} & \hc{1} \\
-\emph{second} & \hc{10} & \hc{18} & \hc{0} \\
-\emph{image 2} & \hc{9} & \hc{17} & \hc{0} \\
-\end{tabular}\\[5pt]
-items (\%) on which the word\\ still picks its own image
-\end{minipage}\hfill
-\begin{minipage}[t]{0.31\textwidth}
-\vspace{0pt}
-\textbf{c}\quad Reset, other wordings\\[4pt]
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\footnotesize
-\begin{tabular}{@{}lccc@{}}
- & 0.8B & 2B & 4B \\
-first / last & \hc{4} & \hc{2} & \hc{2} \\
-first / second & \hc{4} & \hc{1} & \hc{2} \\
-earlier / later & \hc{3} & \hc{1} & \hc{1} \\
-1 / 2 & \hc{0} & \hc{3} & \hc{3} \\
-word at the end & \hc{2} & \hc{0} & \hc{1} \\
-in Chinese & \hc{4} & \hc{1} & \hc{1} \\[2pt]
-\emph{Picture 1}, \emph{2} & \hc{54} & \hc{20} & \hc{97} \\
-the same, first / last & \hc{75} & \hc{14} & \hc{96} \\
-\end{tabular}\\[5pt]
-items (\%) right for both words
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}\raggedleft
+\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.04}\scriptsize
+\input{gen/fig_images_b}
 \end{minipage}
-\caption{\textbf{The inherited state on pairs of CLEVR images}, 300 items, three sizes of Qwen3.5. \textbf{(a)}~Word sensitivity, relative to the usual pass, when the second image starts from
-the state that something else leaves (the mean and the noise at 0.8B and 4B). \textbf{(b)}~Each image starts from the state meant for the other. Words for the first place turn
-completely. \textbf{(c)}~No wording survives a reset unless labels are written before the images.}
+\caption{\textbf{The inherited state on pairs of images}, 300 items of each kind, three sizes of Qwen3.5. \textbf{(a)}~Word sensitivity, relative to the usual pass, when the second image starts from
+the state that something else leaves (the mean and the noise at 0.8B and 4B). \textbf{(b)}~Each image starts from the state meant for the other. \textbf{(c)}~Each wording after a reset. Cells are items in \%.}
 \label{fig:clevr}
 \end{figure*}
 
 \subsection{The inherited state carries order words on text}
 \label{sec:text}
-We put two paragraphs from SQuAD in one prompt and ask whether the
-\emph{first} or the \emph{last} passage mentions a phrase. We edit the state that the second paragraph inherits at 0.8B and 4B.
-Both models get every item right for both words in the usual state (Appendix Table~\ref{tab:squad}).
+We ask whether the \emph{first} or the \emph{last} of two SQuAD paragraphs mentions a phrase, and edit the state that the second one inherits. At 0.8B and 4B every item is right for both words in the usual state (Appendix Table~\ref{tab:squad}).
 
 \paragraph{A reset removes the use of the words, another paragraph's state restores it.} After a reset at most 0.3\% of items stay right for both words at either size. The sensitivity is within 0.02 of zero at 4B, which meets our rule for removal, and 0.105 at 0.8B, just above our limit of 0.10.
 This edit also takes the first paragraph out of the question's state. Section~\ref{sec:people} keeps it in. The state left by an unrelated paragraph keeps at least 98\% of items
-right for both words and 0.98 of the sensitivity at both sizes.
+right for both words and 0.98 of the sensitivity.
 
 \subsection{The same edits on pairs of images}
 \label{sec:images}
 
-Each item has two CLEVR images. In the usual state 81\% of items are right for both words at 0.8B and
-at least 98\% at 2B and 4B (Figure~\ref{fig:clevr}, intervals in Appendix Tables~\ref{tab:clevrstate} to~\ref{tab:clevrwordings}).
+Each item has two CLEVR images or two DOCCI photographs. The photographs came last, under the scripts and rules of the CLEVR runs, and their questions ask whether the named image matches a sentence that a person wrote. In the usual state 81\% of CLEVR items are right for both words at 0.8B and at least 97\% of items in all other cases
+(Figure~\ref{fig:clevr}, intervals in Appendix~\ref{app:state}).
 
 \paragraph{Without the inherited state the words fail.} After a reset at most 4\% of items are right for both words, and
-the sensitivity falls to 0.01 of its usual value, at every size. Asked about the first image, the models now pick the second one on 83 to 92\% of items (Appendix Table~\ref{tab:clevrrecall}).
+the sensitivity is within 0.04 of zero, at every size. Asked about the first image, the models now pick the second one on 83 to 92\% of CLEVR items and on at least 99\% of pairs of photographs (Appendix Table~\ref{tab:clevrrecall}). The image itself can still be read. With the first image hidden from the question, 91 to 95\% of answers about it are right, against 81 to 91\% in the usual state (Table~\ref{tab:hidden}).
 
-\paragraph{Any image will do, and so does an average.} The state left by an unrelated image keeps 0.99 to 1.00 of the
-sensitivity and the full share of items right for both, at every size. It reproduces 95 to 99\% of the variation between items (64 and 71\% on the paragraphs above). The average change that 64 other images make to the state does the same,
-1.00 at 0.8B and at 4B, while random noise of the same size gives nothing (0.01 and 0.00, Appendix Table~\ref{tab:clevrmean}). One shared change of the state thus gives back the choice. The average over 64 drawn scenes still keeps 80 and 99\% of items right for both words, with 0.66 and 0.77 of the sensitivity.
+\paragraph{Any image will do, and so does an average.} The state left by an unrelated image keeps 0.95 to 1.00 of the
+sensitivity. The average change that 64 other images make to the state does the same,
+0.98 to 1.01 at 0.8B and 4B, while random noise of the same size gives nothing (at most 0.01, Appendix Table~\ref{tab:clevrmean}). One shared change of the state thus gives back the choice. Even the average over 64 drawn scenes does so on photographs (0.92 and 0.99), and in part on CLEVR (0.66 and 0.77).
 
-\paragraph{Kind and amount count.} A blank image gives back 0.41 to 0.46 of the sensitivity. A line of text and the
-delimiters alone give back as much at 4B, but only 0.06 to 0.15 at 0.8B and 2B. Half of the average change gives 0.04 at 0.8B and 0.48 at 4B. Twice the change keeps 0.84 and 0.96, but at 0.8B only 6\% of items stay right for both words. The mark does not tell which image came before, but it works near its natural size only.
+\paragraph{Kind and amount count.} A blank image gives back 0.41 to 0.74 of the sensitivity, a line of text or the delimiters alone 0.06 to 0.58, most at 4B, and half of the average change 0.04 to 0.48. Twice the change keeps at least 0.84, but on CLEVR at 0.8B it leaves only 6\% of items right for both words. The mark does not tell which image came before, only that something like an image did.
 
-\paragraph{Words follow exchanged states.} We give each image the starting state meant for the other
-(Figure~\ref{fig:clevr}b). At 4B every word then picks the other image, with at most 1\% of items still right. At 0.8B and 2B words for the first place do the same, words for the second only in part (9 to 31\% stay right).
+\paragraph{Words follow exchanged states.} If each image gets the starting state meant for the other (Figure~\ref{fig:clevr}b), every word picks the other image at 4B, with at most 5\% of items still right. At 0.8B and 2B words for the first place do the same. Words for the second stay right on 9 to 31\% of CLEVR items and on 0 to 20\% of pairs of photographs.
 
 \begin{table*}[t]
 \centering\small
@@ -497,34 +455,34 @@ delimiters alone give back as much at 4B, but only 0.06 to 0.15 at 0.8B and 2B. 
 \midrule
 \csname @@input\endcsname gen/rows_routes 
 \end{tabular}
-\caption{\textbf{One route at a time}, DOCCI and the reader's question on SQuAD, 8 order words, up to 200 pairs, 95\% bootstrap intervals over pairs. \emph{Right}: questions (\%) answered correctly in the usual pass, chance is 50.
-The other columns give the order signal relative to the usual pass (0 is gone, $-1$ is reversed) when the second input does not read the state of the first, cannot attend to it, or reads the state of an unrelated input, and when a route is that of the other order (Appendix~\ref{app:people}). \emph{Midpoint} of 1 and the value with exchanged marks, which is what removal would leave if marks only added a term.}
+\caption{\textbf{One route at a time}, DOCCI and the reader's question on SQuAD, 8 order words, up to 200 pairs, 95\% bootstrap intervals over pairs. \emph{Right}: questions (\%) answered correctly in the usual pass.
+Other columns: order signal relative to the usual pass (0 is gone, $-1$ is reversed) when the second input does not read the state of the first, cannot attend to it, or reads that of an unrelated input, and when a route is that of the other order (Appendix~\ref{app:people}). \emph{Midpoint} of 1 and the value with exchanged marks: what removal leaves if marks only add a term.}
 \label{tab:ois}
 \end{table*}
 
 \paragraph{Many wordings, one mechanism.} Other order words, numbers, an order word at the end and Chinese words
-all fail after a reset (Figure~\ref{fig:clevr}c). Only labels written before the images keep part of the order, on at least 96\% of items at 4B.
+all fail after a reset (Figure~\ref{fig:clevr}c). Only labels written before the images keep part of the order, on 58 to 97\% of items at 4B and on 0 to 75\% at the smaller sizes.
 
 \subsection{Inputs computed apart}
 \label{sec:refer}
-If each input is computed after the chat prefix only, at most 3\% of CLEVR items are right for both words (Appendix Table~\ref{tab:clevrref}). On DOCCI, order questions fall from 73, 85, 96 and 96\% right (0.8B to 9B) to 47 to 49\%, and
-back to 75, 78, 96 and 83\% if every later photograph is read from one fixed state, left by a photograph outside the prompt. Two paragraphs need written labels as well. With one state they then reach 85 and 86\% at 4B and 9B on the reader's question and 100\% on the phrase question, as when computed together (86, 88, 100\%), against 51 to 54\% with labels alone (Appendix Table~\ref{tab:labels}). 
-If all later inputs start from one state, their entries cannot tell which came when, and at most 69\% of these questions can be answered from the entries (Proposition~\ref{prop:cap} in Appendix~\ref{app:cap}). No model exceeds this cap (53 to 66\%, highest at 4B).
-States left by as many photographs as came before lift the cap and do better (57 to 76\%, Appendix Table~\ref{tab:apart}). With eight labelled paragraphs they still fall short at 4B (66 against 95\%, phrase question).
+If each input is computed after the chat prefix only, at most 3\% of CLEVR items and no pair of photographs are right for both words (Appendix Table~\ref{tab:clevrref}). On the photographs of Section~\ref{sec:people}, order questions fall from 73, 85, 96 and 96\% right (0.8B to 9B) to 47 to 49\%, and
+back to 75, 78, 96 and 83\% if every later photograph is read from one fixed state. Two paragraphs need written labels as well. With both they reach 85 and 86\% at 4B and 9B on the reader's question and 100\% on the phrase question, against 51 to 54\% with labels alone and 86, 88 and 100\% in one prompt (Appendix Table~\ref{tab:labels}).
+
+If all later inputs start from one state, their entries cannot tell which came when, and at most 69\% of these questions can be answered from the entries (Proposition~\ref{prop:cap} in Appendix~\ref{app:cap}). No model exceeds this cap (53 to 66\%), and states counted by place do better (57 to 76\%, Appendix Table~\ref{tab:apart}). With three photographs, one state for both later ones leaves no item right for both \emph{second} and \emph{third}, and counted states leave 75 to 89\% (Appendix Table~\ref{tab:threeimg}).
 
 \begin{figure*}[t]
 \centering
 \begin{minipage}[b]{0.47\textwidth}\centering\textbf{\scriptsize a}\hfill\mbox{}\\[-9pt]\input{gen/fig_shares}\end{minipage}\hfill
 \begin{minipage}[b]{0.51\textwidth}\centering\textbf{\scriptsize b}\hfill\mbox{}\\[-9pt]\input{gen/fig_pulls}\end{minipage}
-\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. $^\dagger$Left out by a first screen, see the text. \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual word use, with the pulls of the marks and of the question's state (all terms in Appendix Table~\ref{tab:law}). Open circle: marks removed, a separate edit.}
+\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. $^\dagger$Left out by a first screen, see the text. \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual word use, with the pulls of the marks and of the question's state (Appendix Table~\ref{tab:law}).}
 \label{fig:size}
 \end{figure*}
 
 \subsection{What the mark is}
 \label{sec:what}
-\paragraph{A shared shift in the entries.} These tests use drawn scenes and template passages, 300 items each (Appendix~\ref{app:mark}). Over 100 pairs of unrelated scenes we average what the inherited state changes in the stored keys and values of the later image, one vector per layer and head. Added after a reset at 4B, it takes \emph{first} from 17 to 100\% right, but \emph{last} falls to 3\%. For these words it only moves the default. With \emph{image 1} and \emph{image 2} it gives back the choice on 75\% of scenes. On photographs it was weaker. This does only part of what a shared change of the state does, and Proposition~\ref{prop:default} does not need one shift for all contents.
+\paragraph{A shared shift in the entries.} These tests use drawn scenes and template passages, 300 items each (Appendix~\ref{app:mark}). Over 100 pairs of unrelated scenes we average what the inherited state changes in the stored keys and values of the later image, one vector per layer and head. Added after a reset at 4B, it takes \emph{first} from 17 to 100\% right, but \emph{last} falls to 3\%. For these words it only moves the default. With \emph{image 1} and \emph{image 2} it gives back the choice on 75\% of scenes. On photographs it was weaker, so a shared state change does more.
 
-\paragraph{Set early, read from entries and state.} At 4B a reset of the first third of the layers leaves nothing of $H$ for \emph{first} and \emph{last} on scenes (within 0.01), a reset of all others 0.71 and 0.77 (Appendix Table~\ref{tab:layers}). On photographs and SQuAD the stored entries of the usual pass alone keep 0.43 to 0.92 of the signal in eight rows, its final state alone 0.02 to 0.30. By our rule the mark is in the entries in three rows, and in both in the other five, all at 4B, at 9B or in Olmo Hybrid (Appendix Table~\ref{tab:place}).
+\paragraph{Set early, read from entries and state.} At 4B a reset of the first third of the layers leaves nothing of $H$ for \emph{first} and \emph{last} on scenes (within 0.01), a reset of all others 0.71 and 0.77 (Appendix Table~\ref{tab:layers}). On photographs and SQuAD the stored entries of the usual pass alone keep 0.43 to 0.92 of the signal in eight rows, its final state alone 0.02 to 0.30. By our rule the mark is in the entries in three rows and in both in the other five (Appendix Table~\ref{tab:place}).
 
 \paragraph{The same in two more hybrids.} On pairs of passages, a reset leaves no item right for both words in Olmo Hybrid 7B and in Granite 4.0-H 1B, and an unrelated passage's state brings back 99 and 100\%. On SQuAD, Olmo Hybrid keeps 0.11 and 0.08 of the signal after a reset and 1.10 and 0.99 with another paragraph's state (Appendix Table~\ref{tab:place}). On the phrase question and on passages (0.19) it misses our limit of 0.10.
 
@@ -537,16 +495,16 @@ right answer over both orders. We read a model only where it follows the words (
 and order survives as a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Appendix Figure~\ref{fig:words}). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\%. On photographs attention between the inputs holds another 34 to 55\%, on paragraphs 11 to 19\%. 
 
 
-\paragraph{Removing marks costs more than their share.} If marks only added a term, removing them would leave the midpoint in Table~\ref{tab:ois}, 0.14 to 0.41. At most 0.07 is left. For \emph{first} and \emph{last} we also gave the question its usual state, and 0.02 to 0.30 is left against a midpoint of 0.05 to 0.49, less in all eight rows (Appendix Table~\ref{tab:gate}). The default does the opposite: the lean to the later input exceeds its midpoint in eight of ten rows, by a factor of 1.2 to 4.8. So without marks the other routes serve the word less and the default more. Part of this could be harm done by the edit. Questions about what either input shows do not suffer on paragraphs (81 to 83\% and 87 to 86\% right at 4B and 9B), nor on photographs at 0.8B and 2B. On photographs at 4B and 9B they do (91 to 68\% and 96 to 77\%), so there we cannot tell.
+\paragraph{Removing marks costs more than their share.} If marks only added a term, removing them would leave the midpoint in Table~\ref{tab:ois}, 0.14 to 0.41. At most 0.07 is left. For \emph{first} and \emph{last} we also gave the question its usual state, and 0.02 to 0.30 is left against a midpoint of 0.05 to 0.49, less in all eight rows (Appendix Table~\ref{tab:gate}). The default does the opposite: the lean to the later input exceeds its midpoint in eight of ten rows, by a factor of 1.2 to 4.8. So without marks the other routes serve the word less and the default more. Part of this could be harm done by the edit. Questions about what either input shows suffer on photographs at 4B and 9B only (91 to 68\% and 96 to 77\% right). The models then say \yes{} less often, but the content seems kept. For photographs computed apart such answers fall alike (95 to 73\% and 98 to 79\%), yet a shown photograph still scores above an absent one in 98 and 99\% of comparisons, against 99 and 100\% before (Appendix Table~\ref{tab:yes}).
 
 \paragraph{The reversal is a sum.} We ran all combinations of exchanges for \emph{first} and \emph{last}
-(Figure~\ref{fig:size}a, Appendix Table~\ref{tab:combos}). In the margin of a single answer pairwise terms are 0.11 to 0.39 of the first-order ones. In the order signal they cancel, as Proposition~\ref{prop:sum} requires, and third-order terms come to at most 4\% of the signal (Appendix~\ref{app:sum}). Single exchanges then predict joint ones item by item ($R^2$ of 0.97 to 1.00 at 0.8B and 2B, 0.70 to 0.95 at 4B and 9B). For the lean $R^2$ is at least 0.62, except for 0.19 at 4B on photographs.
+(Figure~\ref{fig:size}a, Appendix Table~\ref{tab:combos}). In the margin of a single answer pairwise terms are 0.11 to 0.39 of the first-order ones. In the order signal they cancel, as Proposition~\ref{prop:sum} requires, and third-order terms come to at most 4\% of the signal (Appendix~\ref{app:sum}). Single exchanges then predict joint ones item by item ($R^2$ of 0.97 to 1.00 at 0.8B and 2B, 0.70 to 0.95 at 4B and 9B).
 
 \paragraph{The marks lead, and less so in larger models.} Marks carry the largest share in all twelve rows of hybrids. On photographs the share falls from 94\% at 0.8B to 70\% at 9B, while that of attention
-grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the state that the question starts from carries 21 to 35\%. In Olmo Hybrid they carry 58 and 51\%, the question's state 40 and 47\%, and on the reader's question the lead is small (difference 0.04 [0.01, 0.08]). With eight order words the shares are about ten points lower on photographs and nine points higher on the reader's question, and fall with size too (Appendix~\ref{app:people}).
+grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the state that the question starts from carries 21 to 35\%. In Olmo Hybrid they carry 58 and 51\%, the question's state 40 and 47\%, and on the reader's question the lead is small (difference 0.04 [0.01, 0.08]). Over eight order words the shares fall with size too (Appendix~\ref{app:people}).
 
 \paragraph{Two pulls oppose each other.} The lean to the later input splits over the routes too (Figure~\ref{fig:size}b). The question's state pulls to the later input and the marks to the earlier one in all twelve rows, by 0.04 to 0.60 and by 0.04 to 0.87. No interval reaches zero.
-The question's state also carries 0.20 to 0.47 of the choice on paragraphs and helps \emph{first} in seven of the twelve rows, so it is no mere trace.
+The question's state also carries 0.20 to 0.47 of the choice on paragraphs and helps \emph{first} in seven of twelve rows.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -555,8 +513,8 @@ Order reaches the answer of these hybrids by four routes. When it is reversed th
 
 \section*{Limitations}
 
-Granite, our one Mamba-2 hybrid, did not follow the words well enough to be read on SQuAD (Appendix~\ref{app:models}), so our results on photographs and paragraphs hold for Gated DeltaNet hybrids only. Removing the marks also costs content on photographs at 4B and 9B, so the loss of order there is partly open to a simpler reading. An average state change was tested on CLEVR and on template passages. The shared shift in the entries was tested on drawn scenes, and it was weaker on photographs (Appendix~\ref{app:mark}).
-The CLEVR questions have at most ten words, a limit set when the smallest model failed on longer ones on calibration items, and all CLEVR runs share 300 test items. On SQuAD plain accuracy is often low (57 to 87\% right, Tables~\ref{tab:ois} and~\ref{tab:phrase}), so relative values rest on a
+Granite, our one Mamba-2 hybrid, did not follow the words well enough to be read on SQuAD (Appendix~\ref{app:models}), so our results on photographs and paragraphs hold for Gated DeltaNet hybrids only. On photographs at 4B and 9B the models also say \yes{} less often without marks. That their content is kept rests on other edits (Table~\ref{tab:hidden} up to 4B and Table~\ref{tab:yes}). An average state change was tested on images and on template passages, not on paragraphs written by people. The shared shift in the entries was tested on drawn scenes, and it was weaker on photographs (Appendix~\ref{app:mark}).
+The CLEVR questions have at most ten words, a limit set when the smallest model failed on longer ones on calibration items, and all CLEVR runs share 300 test items, as do the photographs of Section~\ref{sec:images}. On SQuAD plain accuracy is often low (57 to 87\% right, Tables~\ref{tab:ois} and~\ref{tab:phrase}), so relative values rest on a
 smaller signal there.  Proposition~\ref{prop:routes} covers inputs of
 equal length, and most tests use two inputs. The theorems hold for one layer with its keys and gates held fixed. In a deep network an edit also changes later layers, which only the
 experiments cover. The theory was developed alongside the experiments, and Proposition~\ref{prop:default} after the first resets, so their agreement is not a record of predictions. Propositions~\ref{prop:sum} and~\ref{prop:cap} and the two pulls were worked out on finished runs, first at 0.8B and 2B, before we had looked at single items of the other models. We
@@ -592,7 +550,7 @@ Dataset & What we use & How it was made & Licence & Recent work that uses it \\
 CLEVR v1.0 & validation images, yes/no questions, scene descriptions & images rendered in Blender from random scenes, questions built from templates by program & CC BY 4.0 & \citet{zhang2024mm15}, \citet{liu2024nvila} \\
 SQuAD 1.1 & Wikipedia paragraphs and questions & paragraphs written by Wikipedia editors, questions by crowd workers & CC BY-SA 4.0 & \citet{liu2024chatqa} \\
 DOCCI & test photographs, first sentence of each description & photographs taken and descriptions written by people & CC BY 4.0 & \citet{steiner2024paligemma} \\
-Scenes and passages & drawn shapes and captions (Appendix~\ref{app:mark} only) & rendered and filled by our program & ours & -- \\
+Scenes and passages & drawn shapes and captions (Appendix~\ref{app:mark}, and donors of one average state) & rendered and filled by our program & ours & -- \\
 Toy memories & Figures~\ref{fig:weave}, \ref{fig:pasts} and~\ref{fig:marks} & numerical simulation of Eq.~\eqref{eq:update} & ours & -- \\
 \bottomrule
 \end{tabular}
@@ -613,13 +571,14 @@ personal identifiers. We use no human subjects. All models are open-weight check
 Data & Frame \\
 \midrule
 CLEVR & \texttt{Answer about the \{first|last\} image only. \{question\} Please answer yes or no.} \\
+DOCCI, Section~\ref{sec:images} & the same with \texttt{Does the image match this description: "\{sentence\}"?} as the question \\
 SQuAD, Section~\ref{sec:text} & \texttt{Does the \{first|last\} passage mention "\{phrase\}"? Please answer yes or no.} \\
 DOCCI, Section~\ref{sec:people} & \texttt{Does the \{word\} image show "\{description\}"? Answer Yes or No.} \\
 SQuAD, Section~\ref{sec:people} & \texttt{Does the \{word\} passage answer the question "\{question\}"? Answer Yes or No.} \\
 \quad with \emph{former}, \emph{latter} & \texttt{Of the two \{images|passages\}, does the \{word\} \ldots} \\
 \bottomrule
 \end{tabular}
-\caption{Question frames. The part in braces is filled by rule. Table~\ref{tab:clevrwordings} lists the other order words used on CLEVR.}
+\caption{Question frames. The part in braces is filled by rule. Table~\ref{tab:clevrwordings} lists the other order words used in Section~\ref{sec:images}.}
 \label{tab:frames}
 \end{table*}
 
@@ -904,6 +863,8 @@ running the question's program on that image's scene description, after this rep
 Questions have at most ten words. No image is in two pairs. There are 100 calibration and 300 test items. The two images
 follow each other with no text between them.
 
+\paragraph{DOCCI, Section~\ref{sec:images}.} Photographs come from the test split, at most 448 pixels on the longer side. The sentence is the first one of the description, if it has 8 to 30 words. The two photographs of a pair have the same size, and the content words of their sentences overlap by at most 10\%. The answer is taken to be \emph{no} for the sentence of the other photograph. This is not annotated, but shown one photograph alone the models give 92 to 95\% of the answers that follow from it. No photograph is in two pairs. There are 100 calibration and 300 test items. Items, rules and thresholds were fixed before the runs, and every gate was passed on the calibration items. Of the 600 test photographs 50 are also among the 400 of Section~\ref{sec:people}, so this is a second test and not an independent sample. The scripts held two more questions, whether words for the second place follow exchanged states less than words for the first, and how a mark fades over several earlier images. Neither had a single outcome under its rule, and we draw nothing from them.
+
 \paragraph{SQuAD, Section~\ref{sec:text}.} There are 300 pairs of paragraphs from two different articles, 60 to 200 words
 each. No paragraph is used twice.
 
@@ -941,9 +902,9 @@ Table~\ref{tab:guide} lists them. The word sensitivity and the order signal are 
 
 We run a prompt in pieces: the chat prefix, the first input, the second input and the question, where
 an image comes with its delimiters. At the start of the second input we overwrite the recurrent states with those saved from
-another run and continue. The unrelated input is the first input of the next item. A \textbf{mean change} is the average, over 64 donor images, of the state after the chat prefix and a donor minus
+another run and continue. The unrelated input is the first input of the next item. On CLEVR its state reproduces 95 to 99\% of the variation between items, on SQuAD 64 and 71\%. A \textbf{mean change} is the average, over 64 calibration images, of the state after the chat prefix and a donor minus
 the state after the chat prefix. We add it to the latter at the second image, and compare with
-random noise of the same norm in every layer and head. A reset can also be limited to the matrices or to the convolution buffers. On text the matrices matter most. Without them at most 1\% of items stay right, without the buffers at least 99\% (Table~\ref{tab:squad}). On images both matter (Table~\ref{tab:clevrstate}).
+random noise of the same norm in every layer and head. A reset can also be limited to the matrices or to the convolution buffers. On text the matrices matter most. Without them at most 1\% of items stay right, without the buffers at least 99\% (Table~\ref{tab:squad}). On images both matter (Table~\ref{tab:clevrstate}). To see whether a reset harms the image itself, we hide the first image from the question and ask about the second (Table~\ref{tab:hidden}).
 
 \subsection{Edits of Section~\ref{sec:people}}
 \label{app:people}
@@ -972,7 +933,7 @@ By plain accuracy, 0.8B and 2B would be read on DOCCI only. The change of rule a
 \input{gen/tab_combos}
 
 \paragraph{Inputs computed apart.} In Table~\ref{tab:apart} no input attends to an earlier one, and every later input reads either the state after the chat prefix (\emph{apart}), the state left by one fixed input from outside the
-test set (\emph{one state}), or the state left by as many such inputs as came before it in the prompt (\emph{counted}). \emph{Labels} writes a number before each input. On CLEVR such labels keep order after a reset at 4B (Table~\ref{tab:clevrwordings}). There
+test set (\emph{one state}), or the state left by as many such inputs as came before it in the prompt (\emph{counted}). \emph{Labels} writes a number before each input. On images such labels keep part of the order after a reset at 4B (Table~\ref{tab:clevrwordings}). There
 the second image could still attend to the first and its label. Here it cannot, and labels alone help little. Labels together with one state restore what labels give when the inputs are computed together. For two paragraphs these are 66, 70, 85 and 86\% (0.8B to 9B, reader's question) against 66, 73, 86 and 88\%, for two photographs 75, 70, 89 and 96\% against 76, 73, 89 and 97\%, and for the phrase question 100\% against 100\% at 4B and 9B (Table~\ref{tab:labels}). With four and eight labelled paragraphs, counted states give 85 and 66\% at 4B and 92 and 89\% at 9B on the phrase question, against 99, 95, 100 and 100\% together. The photographs were run again in float32 at 4B and 9B. No value of the table moved by more than 3 points, and the numbers with labels at these sizes are from the second run. Labels are not free. On the same questions about two photographs computed together they cost 12 points at 2B and 7 at 4B. With eight photographs they add 3 to 9 points at every size.
 
 \begin{table*}[t]
@@ -1094,6 +1055,8 @@ It is in the entries at 0.8B on both materials and at 4B on photographs. In the 
 \label{tab:place}
 \end{table}
 
+\paragraph{Sums for the lean.} Single exchanges also predict the lean of joint ones. For the lean $R^2$ is at least 0.62, except for 0.19 at 4B on photographs.
+
 \paragraph{Eight words.} The shares of Table~\ref{tab:combos} are for \emph{first} and \emph{last}. If effects add up, $(1-x)/2$ estimates the share of the marks from a signal of $x$ with exchanged marks. For the eight words of Table~\ref{tab:ois} this gives
 87, 84, 77 and 60\% on photographs (0.8B to 9B), against 94, 91, 88 and 70\% for the two words, and 69 and 60\% on the reader's question (4B and 9B), against 60 and 51\%. The share depends on the words by about ten points. The fall with size does not.
 
@@ -1195,8 +1158,9 @@ one long donor, one donor & 0.11 & $-$0.02 & $-$0.18 \\
 \section{Readiness and Further Tables}
 \label{app:state}
 
-Table~\ref{tab:fit} gives the calibration items on which each size was found fit before the CLEVR test run.
-Tables~\ref{tab:clevrstate} to~\ref{tab:clevrref} give the numbers behind Figure~\ref{fig:clevr} and Section~\ref{sec:refer}.
+Table~\ref{tab:fit} gives the calibration items on which each size was found fit before a test run.
+Tables~\ref{tab:clevrstate} to~\ref{tab:threeimg} give the numbers behind Figure~\ref{fig:clevr} and Section~\ref{sec:refer}.
+Table~\ref{tab:hidden} shows that a reset image is read at least as often correctly as in the usual state, on both kinds of images and at every size. At 4B on photographs its $H$ still falls to 0.78 of the usual value. Table~\ref{tab:yes} takes up the questions about content of Section~\ref{sec:people}. We have single scores for inputs computed apart only. There the models miss statements that are true of an input and hardly ever accept one that is true of none. The order of the scores is kept.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -1207,7 +1171,7 @@ Tables~\ref{tab:clevrstate} to~\ref{tab:clevrref} give the numbers behind Figure
 \midrule
 \csname @@input\endcsname gen/rows_fit 
 \end{tabular}
-\caption{Qwen3.5 on 100 CLEVR calibration items. \emph{Both}: items (\%) right for both order words. \emph{First} and \emph{last}: right answers (\%). \emph{One image}: the same when the prompt holds only the named image. \emph{Sens.}: word sensitivity in logits.}
+\caption{Qwen3.5 on 100 calibration items of each kind. \emph{Both}: items (\%) right for both order words. \emph{First} and \emph{last}: right answers (\%). \emph{One image}: the same when the prompt holds only the named image. \emph{Sens.}: word sensitivity in logits.}
 \label{tab:fit}
 \end{table}
 \begin{table}[t]
@@ -1218,8 +1182,22 @@ Model & usual & reset & cost of reset & other image's state \\
 \midrule
 \csname @@input\endcsname gen/rows_recall 
 \end{tabular}
-\caption{Asked about the first image only, with the second image after it: items (\%) answered correctly for the first image, 300 test items. \emph{Reset}: the second image starts without the inherited state. \emph{Other image's state}: it starts from the state of another image. 95\% interval of the cost in brackets.}
+\caption{Asked about the first image only, with the second image after it: items (\%) answered correctly for the first image, 300 test items of each kind. \emph{Reset}: the second image starts without the inherited state. \emph{Other image's state}: it starts from the state of another image. 95\% interval of the cost in brackets.}
 \label{tab:clevrrecall}
+\end{table}
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{in one prompt} & \multicolumn{3}{c}{computed apart} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & true & false & above & true & false & above \\
+\midrule
+\csname @@input\endcsname gen/rows_yes 
+\end{tabular}
+\caption{Questions whether any of two inputs shows or answers something, 100 pairs. Right answers (\%) where the statement is true of one input and where it is true of neither. \emph{Above}: share (\%) of all comparisons of a true and a false statement in which the true one has the higher score for \yes{}.}
+\label{tab:yes}
 \end{table}
 \begin{table*}[t]
 \centering\small
@@ -1231,7 +1209,7 @@ State at the second image & both (\%) & sensitivity & both (\%) & sensitivity & 
 \midrule
 \csname @@input\endcsname gen/rows_clevrstate 
 \end{tabular}
-\caption{Order words on pairs of CLEVR images, 300 test items. \emph{Both}: items (\%) right for \emph{first} and for \emph{last}. \emph{Sensitivity}: word sensitivity relative to the usual state. 95\% paired bootstrap intervals in brackets.}
+\caption{Order words on pairs of images, 300 test items of each kind. \emph{Both}: items (\%) right for \emph{first} and for \emph{last}. \emph{Sensitivity}: word sensitivity relative to the usual state. 95\% paired bootstrap intervals in brackets.}
 \label{tab:clevrstate}
 \end{table*}
 \begin{table*}[t]
@@ -1244,7 +1222,7 @@ State at the second image & both (\%) & sensitivity & both (\%) & sensitivity \\
 \midrule
 \csname @@input\endcsname gen/rows_clevrmean 
 \end{tabular}
-\caption{A state without a particular image's content, 300 test items. The mean change is the average, over 64 other images, of the change that an image makes to the state after the chat prefix. The drawn scenes are those of Appendix~\ref{app:mark}. Columns as in Table~\ref{tab:clevrstate}.}
+\caption{A state without a particular image's content, 300 test items of each kind. The mean change is the average, over 64 other images of the same kind, of the change that an image makes to the state after the chat prefix. The drawn scenes are those of Appendix~\ref{app:mark}. Columns as in Table~\ref{tab:clevrstate}.}
 \label{tab:clevrmean}
 \end{table*}
 \begin{table*}[t]
@@ -1257,7 +1235,7 @@ Word & usual & exchanged & usual & exchanged & usual & exchanged \\
 \midrule
 \csname @@input\endcsname gen/rows_clevrwords 
 \end{tabular}
-\caption{Items (\%) on which each order word picks the image it names, in the usual pass and after the states that the two images start from are exchanged, 300 test items. A word that follows the state picks the other image, so the share falls toward zero.}
+\caption{Items (\%) on which each order word picks the image it names, in the usual pass and after the states that the two images start from are exchanged, 300 test items of each kind. A word that follows the state picks the other image, so the share falls toward zero.}
 \label{tab:clevrwords}
 \end{table*}
 \begin{table*}[t]
@@ -1270,11 +1248,12 @@ Wording & usual & reset & sens. & usual & reset & sens. & usual & reset & sens. 
 \midrule
 \csname @@input\endcsname gen/rows_clevrwordings 
 \end{tabular}
-\caption{Other wordings of the order words on CLEVR pairs, 300 test items. Items (\%) right for both words in the usual state and after a reset, and the word sensitivity after the reset relative to the usual state.}
+\caption{Other wordings of the order words, 300 test items of each kind. Items (\%) right for both words in the usual state and after a reset, and the word sensitivity after the reset relative to the usual state.}
 \label{tab:clevrwordings}
 \end{table*}
 \begin{table*}[t]
 \centering\scriptsize
+\setlength{\tabcolsep}{3.3pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
  & \multicolumn{2}{c}{Qwen3.5 0.8B} & \multicolumn{2}{c}{Qwen3.5 2B} & \multicolumn{2}{c}{Qwen3.5 4B} \\
@@ -1283,8 +1262,36 @@ What the second image can use & both (\%) & sensitivity & both (\%) & sensitivit
 \midrule
 \csname @@input\endcsname gen/rows_clevrref 
 \end{tabular}
-\caption{Can the second image refer to the first? Items (\%) right for both \emph{first} and \emph{second} (compare Table~\ref{tab:clevrwordings}), and word sensitivity relative to the whole prompt, 300 test items. 95\% paired bootstrap intervals in brackets.}
+\caption{Can the second image refer to the first? Items (\%) right for both \emph{first} and \emph{second} (compare Table~\ref{tab:clevrwordings}), and word sensitivity relative to the whole prompt, 300 test items of each kind. Except in the whole prompt no image attends to the other. 95\% paired bootstrap intervals in brackets.}
 \label{tab:clevrref}
+\end{table*}
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccccccccccccccccc@{}}
+\toprule
+ & \multicolumn{9}{c}{CLEVR images} & \multicolumn{9}{c}{DOCCI photographs} \\
+\cmidrule(lr){2-10}\cmidrule(l){11-19}
+ & \multicolumn{3}{c}{1st or 2nd} & \multicolumn{3}{c}{1st or 3rd} & \multicolumn{3}{c}{2nd or 3rd} & \multicolumn{3}{c}{1st or 2nd} & \multicolumn{3}{c}{1st or 3rd} & \multicolumn{3}{c}{2nd or 3rd} \\
+ & 0.8 & 2 & 4 & 0.8 & 2 & 4 & 0.8 & 2 & 4 & 0.8 & 2 & 4 & 0.8 & 2 & 4 & 0.8 & 2 & 4 \\
+\midrule
+\csname @@input\endcsname gen/rows_clevrthree 
+\end{tabular}
+\caption{Three images, two of them asked about: items (\%) right for both places, 150 items of each kind, Qwen3.5 0.8B, 2B and 4B. \emph{Apart}: every image starts from the chat prefix. \emph{One fixed state}: the second and the third start from the state of the same image from outside the item.}
+\label{tab:threeimg}
+\end{table*}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & shown & \multicolumn{3}{c}{second image, first one hidden from the question} & $H$ kept \\
+\cmidrule(lr){3-5}
+ & alone & usual state & reset & another image's state & after a reset \\
+\midrule
+\csname @@input\endcsname gen/rows_clevrhidden 
+\end{tabular}
+\caption{Does a reset harm the image? Right answers (\%) about the second image, 300 test items of each kind with two questions per image. \emph{$H$ kept}: after a reset relative to the usual state. 95\% bootstrap intervals in brackets.}
+\label{tab:hidden}
 \end{table*}
 
 \end{document}

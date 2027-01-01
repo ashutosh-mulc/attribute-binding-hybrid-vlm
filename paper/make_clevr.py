@@ -1,6 +1,7 @@
-"""CLEVR tables of Sections 6.2 and 6.3 from the raw scores of run E073 (order-in-state/results/runs/E073/test), and checks of Figure 3 and of the tables of Appendix "The Mark Itself"
-against the stored verdicts (E012, E025, E060 to E064, E070, TT1). Writes gen/rows_clevr{state,mean,words,wordings,ref}.tex. Measures and bootstrap as in make_runs.py.
-The job label "nb" in these files is the name of the loader. The items are CLEVR: the scores of the usual pass equal those of the run that stores its sources (checked below)."""
+"""Tables of Sections 6.2 and 6.3 and Figure 3 from the raw scores of the runs E073 (CLEVR) and E075 (DOCCI photographs) in order-in-state/results/runs, and checks of the tables of Appendix "The Mark Itself"
+against the stored verdicts (E012, E025, E060 to E064, E070, TT1). Writes gen/rows_clevr{state,mean,words,wordings,ref,three,hidden}.tex, gen/rows_yes.tex and gen/fig_images.tex. Measures and bootstrap as in make_runs.py.
+The job label "nb" in these files is the name of the loader. The items are CLEVR in E073 and DOCCI in E075:
+the scores of the usual pass equal those of the run that stores its sources (checked below)."""
 import contextlib, io, json, pathlib, re, sys
 import numpy as np
 H_ = pathlib.Path(__file__).resolve().parent
@@ -14,48 +15,92 @@ def claim(t, ok):
     if re.sub(r"\s+", " ", t) not in T: bad.append("NOT IN THE PAPER: " + t)
     elif not ok: bad.append("DOES NOT MATCH: " + t)
 K = ("08", "2", "4"); M = dict(zip(K, ("0.8B", "2B", "4B"))); hu = lambda x, d=2: float(r2(x).replace("$-$", "-"))
-def get(e, f):
+SETS = (("E073", "CLEVR"), ("E075", "DOCCI"))
+def get(x, e, f):
     out = {}
     for k in K:
-        p = f"E073/test/{e}_{k}/{f.format(M[k])}"
+        p = f"{x}/test/{e}_{k}/{f.format(M[k])}"
         if (R / p).exists(): d, out[k] = load(p); assert d["n"] == 300 and all(np.isfinite(v).all() for v in out[k].values())
     return out
-S16 = {k: load(f"E073/test/e016_{k}/g16_summary.json") for k in K}; assert all(set(d["sources"]) == {"CLEVR"} for d, _ in S16.values())
-S21, S22, S23, S20, S67 = get("e021", "g21_nb_Qwen3.5-{}_e021.json"), get("e022", "g22_nb_Qwen3.5-{}_e022.json"), get("e023", "g23_nb_Qwen3.5-{}_e022.json"), get("e020", "g20_Qwen3.5-{}_nb_e020.json"), get("e067", "g69_Qwen3.5-{}_nb_test.json")
-for k in K:
-    for S, a in ((S21, "first|usual"), (S22, "first_last|first|usual"), (S23, "first|usual")):
-        if k in S: assert np.array_equal(S[k][a], S16[k][1]["recall|usual"]), (k, a)
+D = {}
+for x, src in SETS:
+    a16 = {k: load(f"{x}/test/e016_{k}/g16_summary.json") for k in K}; assert all(set(d["sources"]) == {src} and len(d["sources"]) == 300 for d, _ in a16.values())
+    q = D[x] = {"16": {k: v[1] for k, v in a16.items()}, "21": get(x, "e021", "g21_nb_Qwen3.5-{}_e021.json"), "22": get(x, "e022", "g22_nb_Qwen3.5-{}_e022.json"), "23": get(x, "e023", "g23_nb_Qwen3.5-{}_e022.json"), "20": get(x, "e020", "g20_Qwen3.5-{}_nb_e020.json"), "67": get(x, "e067", "g69_Qwen3.5-{}_nb_test.json")}
+    assert [sorted(q[e]) for e in ("21", "22", "23", "20", "67")] == [sorted(K)] * 2 + [sorted(("08", "4"))] + [sorted(K)] * 2
+    for k in K:
+        for S, a in ((q["21"], "first|usual"), (q["22"], "first_last|first|usual"), (q["23"], "first|usual")):
+            if k in S: assert np.array_equal(S[k][a], q["16"][k]["recall|usual"]), (x, k, a)
+def two(name, n, f):           # the same rows for CLEVR and for DOCCI
+    rows(name, [rf"\multicolumn{{{n}}}{{@{{}}l}}{{\textbf{{CLEVR images}}}}"] + f(D["E073"]) + [r"\midrule", rf"\multicolumn{{{n}}}{{@{{}}l}}{{\textbf{{DOCCI photographs}}}}"] + f(D["E075"]))
 ST = [("usual", "usual"), ("rw", "reset"), ("rw_rec", "reset, matrices only"), ("rw_conv", "reset, buffers only"), ("sw_image", "another image's state"), ("sw_blank", "state of a blank image"), ("sw_text", "state of a text line"), ("sw_delim", "state of the delimiters only"), ("sw_naked", "state of the bare image tokens")]
-rows("rows_clevrstate.tex", [nm + " & " + " & ".join(cells(S21[k], "first", "last", c, "usual") for k in K) for c, nm in ST])
+two("rows_clevrstate.tex", 7, lambda q: [nm + " & " + " & ".join(cells(q["21"][k], "first", "last", c, "usual") for k in K) for c, nm in ST])
 MN = [("usual", "usual"), ("rw", "reset"), ("sw_image", "another image's state"), ("mean_nb", "mean change of 64 other images"), ("half_nb", r"\quad half of it"), ("double_nb", r"\quad twice as much"), ("mean_tw", "mean change of 64 drawn scenes"), ("rand_nb", "random state of the same size")]
-rows("rows_clevrmean.tex", [nm + " & " + " & ".join(cells(S23[k], "first", "last", c, "usual") for k in ("08", "4")) for c, nm in MN])
+two("rows_clevrmean.tex", 5, lambda q: [nm + " & " + " & ".join(cells(q["23"][k], "first", "last", c, "usual") for k in ("08", "4")) for c, nm in MN])
 pick = lambda s: r0(100 * np.mean(H(s) > 0)); WD = [("first", "first"), ("last", "last"), ("second", "second"), ("1", "image 1"), ("2", "image 2")]
-rows("rows_clevrwords.tex", [nm + " & " + " & ".join(pick(S67[k][f"{w}|{c}"]) for k in K for c in ("usual", "mpp")) for w, nm in WD])
+two("rows_clevrwords.tex", 7, lambda q: [nm + " & " + " & ".join(pick(q["67"][k][f"{w}|{c}"]) for k in K for c in ("usual", "mpp")) for w, nm in WD])
 both = lambda S, a, b, c: 100 * np.mean((H(S[f"{a}|{c}"]) > 0) & (H(S[f"{b}|{c}"]) > 0)); sens = lambda S, a, b, c, b0: (H(S[f"{a}|{c}"]) + H(S[f"{b}|{c}"])).mean() / (H(S[f"{a}|{b0}"]) + H(S[f"{b}|{b0}"])).mean()
-names = sorted({k.rsplit("|", 2)[0] for k in S22["08"] if k.count("|") == 2}); pair = {n: [x for x in dict.fromkeys(k.split("|")[1] for k in S22["08"] if k.startswith(n + "|"))] for n in names}
 WG = [("first_last", "first / last"), ("first_second", "first / second"), ("earlier_later", "earlier / later"), ("numbers", "1 / 2"), ("word_after", "word placed after the image"), ("chinese", "words in Chinese"), ("picture_label", r"images labelled \emph{Picture 1}, \emph{Picture 2}"), ("first_last_labelled", "first / last, with labels")]
-assert set(n for n, _ in WG) == set(names), pair
-wg = {n: [(both(S22[k], f"{n}|{pair[n][0]}", f"{n}|{pair[n][1]}", "usual"), both(S22[k], f"{n}|{pair[n][0]}", f"{n}|{pair[n][1]}", "rw"), sens(S22[k], f"{n}|{pair[n][0]}", f"{n}|{pair[n][1]}", "rw", "usual")) for k in K] for n, _ in WG if n in pair}
-rows("rows_clevrwordings.tex", [nm + " & " + " & ".join(f"{r0(a)} & {r0(b)} & {r2(c)}" for a, b, c in wg[n]) for n, nm in WG if n in wg])
-RF = [("full", "whole prompt"), ("empty", "first image removed"), ("prefix", "only the chat prefix before the second image"), ("warm", "one state of the first image, then the second"), ("chain", "states passed on image by image")]
-rows("rows_clevrref.tex", [nm + " & " + " & ".join(cells(S20[k], "ref|U|first", "ref|U|second", c, "full") for k in K) for c, nm in RF])
-# ---- Figure 3 and the sentences of Section 6.2
-fig = T[T.index(r"\textbf{a}\quad What image 2 starts from"):T.index(r"\label{fig:clevr}")]; xs = {k: [float(x) for x in re.findall(r"\(([\d.]+),", q)] for k, q in zip(K, re.findall(r"coordinates \{(.*?)\}", fig))}
-se = {k: {c: (H(S[k]["first|" + c]) + H(S[k]["last|" + c])).mean() / (H(S[k]["first|usual"]) + H(S[k]["last|usual"])).mean() for S in (S21, S23) if k in S for c in {q.split("|")[1] for q in S[k]}} for k in K}
-for k in K:
-    o = [hu(se[k][c]) for c in ("sw_image", "mean_nb", "sw_naked", "sw_blank", "sw_text", "sw_delim", "rand_nb", "rw") if c in se[k]]
-    if xs[k] != o: bad.append(f"Figure 3a, {M[k]}: {xs[k]} against {o}")
-hc = [[int(x) for x in re.findall(r"\\hc\{(\d+)\}", r_)] for r_ in re.findall(r"[^\\]*(?:\\hc\{\d+\}[ &]*){3}", fig)]; w6 = {w: [int(pick(S67[k][f"{w}|mpp"])) for k in K] for w, _ in WD}
-want = [w6["first"], w6["1"], w6["last"], w6["second"], w6["2"]] + [[int(r0(x[1])) for x in wg[n]] for n in ("first_last", "first_second", "earlier_later", "numbers", "word_after", "chinese", "picture_label", "first_last_labelled")]
-if hc != want: bad.append(f"Figure 3b, c: {hc} against {want}")
-v = lambda c, ks=K: [hu(se[k][c]) for k in ks]; bo = lambda c, k: int(r0(both(S23[k], "first", "last", c)))
-claim(r"keeps 0.99 to 1.00 of the sensitivity and the full share of items right for both, at every size", (min(v("sw_image")), max(v("sw_image"))) == (.99, 1.0))
-claim(r"The average change that 64 other images make to the state does the same, 1.00 at 0.8B and at 4B", v("mean_nb", ("08", "4")) == [1.0, 1.0]); claim(r"(0.01 and 0.00, Appendix Table~\ref{tab:clevrmean})", v("rand_nb", ("08", "4")) == [.01, 0.0])
-claim(r"The average over 64 drawn scenes still keeps 80 and 99\% of items right for both words, with 0.66 and 0.77 of the sensitivity", [bo("mean_tw", k) for k in ("08", "4")] == [80, 99] and v("mean_tw", ("08", "4")) == [.66, .77])
-claim(r"A blank image gives back 0.41 to 0.46 of the sensitivity", (min(v("sw_blank")), max(v("sw_blank"))) == (.41, .46)); td = [x for c in ("sw_text", "sw_delim") for x in v(c)[:2]]; claim(r"but only 0.06 to 0.15 at 0.8B and 2B", (min(td), max(td)) == (.06, .15) and min(v("sw_text", ("4",)) + v("sw_delim", ("4",))) >= .41)
-claim(r"Half of the average change gives 0.04 at 0.8B and 0.48 at 4B. Twice the change keeps 0.84 and 0.96, but at 0.8B only 6\% of items stay right for both words", v("half_nb", ("08", "4")) == [.04, .48] and v("double_nb", ("08", "4")) == [.84, .96] and bo("double_nb", "08") == 6)
-claim(r"At 4B every word then picks the other image, with at most 1\% of items still right", max(w6[w][2] for w in w6) <= 1); o2 = [w6[w][i] for w in ("last", "second", "2") for i in (0, 1)]; claim(r"words for the second only in part (9 to 31\% stay right)", (min(o2), max(o2)) == (9, 31))
-claim(r"at most 3\% of CLEVR items are right for both words", max(int(r0(both(S20[k], "ref|U|first", "ref|U|second", "prefix"))) for k in K) == 3); claim(r"on at least 96\% of items at 4B", min(x[2][1] for n, x in wg.items() if "label" in n) > 95.5)
+for x, q in D.items():
+    S22 = q["22"]; names = {k.rsplit("|", 2)[0] for k in S22["08"] if k.count("|") == 2}; pair = {n: [z for z in dict.fromkeys(k.split("|")[1] for k in S22["08"] if k.startswith(n + "|"))] for n in names}; assert set(n for n, _ in WG) == names, pair
+    q["wg"] = {n: [(both(S22[k], f"{n}|{pair[n][0]}", f"{n}|{pair[n][1]}", "usual"), both(S22[k], f"{n}|{pair[n][0]}", f"{n}|{pair[n][1]}", "rw"), sens(S22[k], f"{n}|{pair[n][0]}", f"{n}|{pair[n][1]}", "rw", "usual")) for k in K] for n, _ in WG}
+    q["w6"] = {w: [int(pick(q["67"][k][f"{w}|mpp"])) for k in K] for w, _ in WD}
+    q["se"] = {k: {c: (H(S[k]["first|" + c]) + H(S[k]["last|" + c])).mean() / (H(S[k]["first|usual"]) + H(S[k]["last|usual"])).mean() for S in (q["21"], q["23"]) if k in S for c in {z.split("|")[1] for z in S[k]}} for k in K}
+two("rows_clevrwordings.tex", 10, lambda q: [nm + " & " + " & ".join(f"{r0(a)} & {r0(b)} & {r2(c)}" for a, b, c in q["wg"][n]) for n, nm in WG])
+RF = [("full", "whole prompt"), ("empty", "nothing, not even the chat prefix"), ("prefix", "only the chat prefix"), ("warm", "the chat prefix and the state of one fixed image"), ("chain", "the first image's state, no attention to it")]
+two("rows_clevrref.tex", 7, lambda q: [nm + " & " + " & ".join(cells(q["20"][k], "ref|U|first", "ref|U|second", c, "full") for k in K) for c, nm in RF])
+P3 = {"12": ("first", "second"), "13": ("first", "third"), "23": ("second", "third")}; three = lambda q, k, p, c: both(q["20"][k], f"ref3|{p}|{P3[p][0]}", f"ref3|{p}|{P3[p][1]}", c)
+assert all(len(q["20"][k]["ref3|23|second|full"]) == 150 for q in D.values() for k in K)
+rows("rows_clevrthree.tex", [y for c, nm in (("full", "whole prompt"), ("prefix", "apart"), ("warm", "apart, one fixed state"), ("count", "apart, states counted by place")) for y in ([nm + " & " + " & ".join(r0(three(D[x], k, p, c)) for x, _ in SETS for p in P3 for k in K)])])
+acc = lambda s: 100 * ((s[:, [0, 1], [0, 1]] > 0).mean(1) + (s[:, [0, 1], [1, 0]] < 0).mean(1)) / 2; kept = lambda q, k: boot(lambda a, b: a.mean() / b.mean(), H(q["16"][k]["pair|rw_R6"]), H(q["16"][k]["pair|usual_R6"]))
+ac = lambda s: (lambda v: f"{r0(v[0])} {{\\tiny[{r0(v[1])}, {r0(v[2])}]}}")(boot(np.mean, acc(s))); hid = {(x, k, c): acc(D[x]["16"][k][f"pair|{c}_R6"]).mean() for x in D for k in K for c in ("usual", "rw", "sw_other")}
+two("rows_clevrhidden.tex", 6, lambda q: [f"Qwen3.5 {M[k]} & {ac(q['16'][k]['alone'])} & " + " & ".join(ac(q["16"][k][f"pair|{c}_R6"]) for c in ("usual", "rw", "sw_other")) + " & " + (lambda v: f"{r2(v[0])} {{\\tiny[{r2(v[1])}, {r2(v[2])}]}}")(kept(q, k)) for k in K])
+p16 = lambda S, c: 100. * (H(S[f"recall|{c}"]) > 0)
+two("rows_recall.tex", 5, lambda q: [f"Qwen3.5 {M[k]} & {r0(p16(S, 'usual').mean())} & {r0(p16(S, 'rw').mean())} & {r0(w[0])} {{\\tiny[{r0(w[1])}, {r0(w[2])}]}} & {r0(p16(S, 'sw_other').mean())}" for k in K for S in (q["16"][k],) for w in (boot(lambda a, b: a.mean() - b.mean(), p16(S, "usual"), p16(S, "rw")),)])
+# ---- Figure 3, written from the scores
+XL = (("sw_image", "another image"), ("mean_nb", "mean of 64 images"), ("sw_naked", "bare image tokens"), ("sw_blank", "blank image"), ("sw_text", "line of text"), ("sw_delim", "delimiters only"), ("rand_nb", "random noise"), ("rw", "nothing (reset)")); col = dict(zip(K, ("szS", "szM", "szL")))
+def axis(q, title, opt, leg):
+    o = [r"\begin{axis}[" + opt + r"scale only axis,width=2.55cm,height=3.75cm,xmin=0,xmax=1.15,ymin=-7.6,ymax=0.6,axis x line*=bottom,axis y line*=left,title={" + title + r"},title style={font=\footnotesize,yshift=-7pt},",
+         r"  ytick={0,-1,-2,-3,-4,-5,-6,-7},xtick={0,0.5,1},xticklabels={0,0.5,1},tick align=outside,ytick style={draw=none},tick label style={font=\scriptsize},",
+         r"  extra x ticks={1},extra x tick labels={},extra x tick style={grid=major,grid style={densely dashed,black!40}}]"]
+    for i, k in enumerate(K):
+        here = [j for j, (c, _) in enumerate(XL) if c in q["se"][k]]; off = (.25, 0, -.25)[i]
+        o.append(rf"\addplot[xbar,bar width=3pt,draw=none,fill={col[k]}] coordinates {{" + " ".join(f"({max(0, hu(q['se'][k][XL[j][0]]))},{-j + (off if len([1 for z in K if XL[j][0] in q['se'][z]]) == 3 else off * .6):.2f})" for j in here) + "};")
+        if leg: o.append(rf"\node[fill={col[k]},minimum width=7pt,minimum height=4pt,inner sep=0pt,anchor=west] at (axis cs:0.62,{-5.6 - .6 * i:.2f}) {{}}; \node[anchor=west,font=\scriptsize,inner sep=0pt] at (axis cs:0.78,{-5.6 - .6 * i:.2f}) {{{M[k]}}};")
+    return o + [r"\end{axis}"]
+lab = "yticklabels={" + ",".join(n for _, n in XL) + "},"
+pic = [r"\begin{tikzpicture}"] + axis(D["E073"], "CLEVR images", lab, True) + axis(D["E075"], "DOCCI photographs", "xshift=2.95cm,yticklabels={},", False) + [r"\end{tikzpicture}"]
+hc = lambda v: " & ".join(rf"\hc{{{x}}}" for x in v); W3 = (("first", r"\emph{first}"), ("1", r"\emph{image 1}"), ("last", r"\emph{last}"), ("second", r"\emph{second}"), ("2", r"\emph{image 2}"))
+WN = dict(first_last="first / last", first_second="first / second", earlier_later="earlier / later", numbers="1 / 2", word_after="word at the end", chinese="in Chinese", picture_label=r"\emph{Picture 1}, \emph{2}", first_last_labelled="the same, first / last")
+tb = [r"\begin{tabular}{@{}l@{\hspace{4pt}}ccc@{\hspace{9pt}}ccc@{}}", r" & \multicolumn{3}{c}{CLEVR} & \multicolumn{3}{c}{DOCCI} \\", " & " + " & ".join([*M.values()] * 2) + r" \\[2pt]", r"\multicolumn{7}{@{}l}{\textbf{b}\enspace States exchanged: word still picks its image} \\"]
+tb += [nm + " & " + hc(D["E073"]["w6"][w]) + " & " + hc(D["E075"]["w6"][w]) + r" \\" for w, nm in W3] + [r"\\[-5pt]", r"\multicolumn{7}{@{}l}{\textbf{c}\enspace Reset, other wordings: right for both words} \\"]
+tb += [WN[n] + " & " + hc([int(r0(x[1])) for x in D["E073"]["wg"][n]]) + " & " + hc([int(r0(x[1])) for x in D["E075"]["wg"][n]]) + r" \\" for n, _ in WG] + [r"\end{tabular}"]
+(H_ / "gen/fig_images_a.tex").write_text("% Generated by make_clevr.py. Do not edit.\n" + "\n".join(pic) + "%\n"); (H_ / "gen/fig_images_b.tex").write_text("% Generated by make_clevr.py. Do not edit.\n" + "\n".join(tb) + "%\n")
+# ---- the sentences of Sections 6.2 and 6.3
+C, P = D["E073"], D["E075"]; v = lambda c, ks=K, q=None: [hu(z["se"][k][c]) for z in ([q] if q else (C, P)) for k in ks]; bo = lambda q, c, k: int(r0(both(q["23"][k], "first", "last", c))); E2 = ("08", "4"); rg = lambda x: (min(x), max(x)); flat = lambda q, ws, i: [q["w6"][w][j] for w in ws for j in i]
+us = [int(r0(x[0])) for q in (C, P) for x in q["wg"]["first_last"]]; claim(r"81\% of CLEVR items are right for both words at 0.8B and at least 97\% of items in all other cases", us[0] == 81 and min(us[1:]) == 97)
+claim(r"After a reset at most 4\% of items are right for both words, and the sensitivity is within 0.04 of zero, at every size", max(int(r0(x[1])) for q in (C, P) for x in q["wg"]["first_last"]) == 4 and max(abs(x) for x in v("rw")) == .04)
+aw = {x: [100 * np.mean(H(D[x]["16"][k]["recall|rw"]) < 0) for k in K] for x in D}; claim(r"now pick the second one on 83 to 92\% of CLEVR items and on at least 99\% of pairs of photographs", rg([int(r0(z)) for z in aw["E073"]]) == (83, 92) and min(aw["E075"]) >= 99)
+claim(r"91 to 95\% of answers about it are right, against 81 to 91\% in the usual state", rg([int(r0(hid[x, k, "rw"])) for x in D for k in K]) == (91, 95) and rg([int(r0(hid[x, k, "usual"])) for x in D for k in K]) == (81, 91) and all(hid[x, k, "rw"] > hid[x, k, "usual"] for x in D for k in K))
+claim(r"The state left by an unrelated image keeps 0.95 to 1.00 of the sensitivity", rg(v("sw_image")) == (.95, 1.0)); claim(r"The average change that 64 other images make to the state does the same, 0.98 to 1.01 at 0.8B and 4B", rg(v("mean_nb", E2)) == (.98, 1.01)); claim("random noise of the same size gives nothing (at most 0.01", max(abs(x) for x in v("rand_nb", E2)) == .01)
+claim(r"Even the average over 64 drawn scenes does so on photographs (0.92 and 0.99), and in part on CLEVR (0.66 and 0.77)", (v("mean_tw", E2, P), v("mean_tw", E2, C)) == ([.92, .99], [.66, .77]))
+claim(r"A blank image gives back 0.41 to 0.74 of the sensitivity, a line of text or the delimiters alone 0.06 to 0.58, most at 4B, and half of the average change 0.04 to 0.48", rg(v("sw_blank")) == (.41, .74) and rg(v("sw_text") + v("sw_delim")) == (.06, .58) and min(v("sw_text", ("4",)) + v("sw_delim", ("4",))) > max(v("sw_text", ("08", "2")) + v("sw_delim", ("08", "2"))) and rg(v("half_nb", E2)) == (.04, .48))
+claim(r"Twice the change keeps at least 0.84, but on CLEVR at 0.8B it leaves only 6\% of items right for both words", min(v("double_nb", E2)) == .84 and bo(C, "double_nb", "08") == 6 and min(bo(C, "double_nb", "4"), *(bo(P, "double_nb", k) for k in E2)) >= 99)
+ea, la = ("first", "1"), ("last", "second", "2"); claim(r"every word picks the other image at 4B, with at most 5\% of items still right", max(flat(q, ea + la, (2,)) [i] for q in (C, P) for i in range(5)) == 5)
+claim(r"At 0.8B and 2B words for the first place do the same. Words for the second stay right on 9 to 31\% of CLEVR items and on 0 to 20\% of pairs of photographs", max(flat(C, ea, (0, 1)) + flat(P, ea, (0, 1))) <= 2 and rg(flat(C, la, (0, 1))) == (9, 31) and rg(flat(P, la, (0, 1))) == (0, 20))
+lb = lambda i: [int(r0(q["wg"][n][j][1])) for q in (C, P) for n in ("picture_label", "first_last_labelled") for j in i]; claim(r"on 58 to 97\% of items at 4B and on 0 to 75\% at the smaller sizes", (rg(lb((2,))), rg(lb((0, 1)))) == ((58, 97), (0, 75)))
+claim(r"at most 3\% of CLEVR items and no pair of photographs are right for both words", max(int(r0(both(C["20"][k], "ref|U|first", "ref|U|second", "prefix"))) for k in K) == 3 and max(both(P["20"][k], "ref|U|first", "ref|U|second", "prefix") for k in K) == 0)
+t3 = lambda q, c: rg([int(r0(three(q, k, "23", c))) for k in K]); claim(r"With three photographs, one state for both later ones leaves no item right for both \emph{second} and \emph{third}, and counted states leave 75 to 89\%", t3(P, "warm") == (0, 0) and t3(P, "count") == (75, 89))
+S16 = {k: (None, C["16"][k]) for k in K}
+# ---- questions about content, inputs computed apart
+Y = json.loads((R.parent / "content_apart.json").read_text())
+def yes(k, c): z = Y[k][c]; y, n = np.array([a[1] for a in z["yes"].values()]), -np.array([a[1] for a in z["no"].values()]); assert len(y) == len(n) == 100; return 100 * np.mean(y > 0), 100 * np.mean(n < 0), 100 * ((y[:, None] > n[None]).mean() + .5 * (y[:, None] == n[None]).mean())
+yl = []
+for d_, nm in (("docci", "DOCCI photographs"), ("squad", "SQuAD, reader's question")):
+    yl += ([r"\midrule"] if yl else []) + [rf"\multicolumn{{7}}{{@{{}}l}}{{\textbf{{{nm}}}}}"] + [f"Qwen3.5 {m} & " + " & ".join(r0(x) for cc in ("together", "apart") for x in yes(f"run1/{m}/{d_}", cc)) for m in ("0.8B", "2B", "4B", "9B")]
+rows("rows_yes.tex", yl)
+yy = {(m, cc): yes(f"run1/{m}/docci", cc) for m in ("4B", "9B") for cc in ("together", "apart")}; rt = lambda z: int(r0((z[0] + z[1]) / 2))
+claim(r"For photographs computed apart such answers fall alike (95 to 73\% and 98 to 79\%), yet a shown photograph still scores above an absent one in 98 and 99\% of comparisons, against 99 and 100\% before", [rt(yy[m, cc]) for m in ("4B", "9B") for cc in ("together", "apart")] == [95, 73, 98, 79] and [int(r0(yy[m, cc][2])) for cc in ("apart", "together") for m in ("4B", "9B")] == [98, 99, 99, 100])
+al = [int(r0(acc(D["E075"]["16"][k]["alone"]).mean())) for k in K]; claim(r"shown one photograph alone the models give 92 to 95\% of the answers that follow from it", rg(al) == (92, 95)); claim(r"At 4B on photographs its $H$ still falls to 0.78 of the usual value", hu(kept(P, "4")[0]) == .78)
 # ---- Appendix "The Mark Itself", against the stored verdicts
 J = lambda p: json.loads((R / p).read_text()); tab = lambda l: [x for x in (H_ / "main.tex").read_text().split(r"\label{" + l + "}")[0].split(r"\begin{tabular}")[-1].split(r"\\")]
 def cell(l, row, j): return [x for x in tab(l) if re.sub(r"^(\s|\\midrule|\\quad)+", "", x).startswith(row)][0].split("&")[j].strip()

@@ -1,0 +1,31 @@
+== Qwen3.5-0.8B nb test n 300 valid True {'I63_ids': 0.0, 'I63_plain': 5.3e-05, 'I63_asm': 0.0, 'I63_chain': 0.0, 'I63_hide': 1.9e-05, 'I63_mirror': 7.1e-05}
+   word first  E +1.04  A +0.01  R(mpp) -1.04  picks right: usual 1.00, exchanged 0.00
+   word last   E +0.74  A +0.07  R(mpp) -0.55  picks right: usual 1.00, exchanged 0.02
+   word second E +0.83  A +0.06  R(mpp) -0.70  picks right: usual 1.00, exchanged 0.00
+   word 1      E +1.01  A +0.04  R(mpp) -0.99  picks right: usual 1.00, exchanged 0.00
+   word 2      E +0.85  A +0.05  R(mpp) -0.74  picks right: usual 1.00, exchanged 0.00
+   first_last   readable True  both 1.00  gap +0.30 [+0.28, +0.32]  present
+   first_second readable True  both 1.00  gap +0.22 [+0.20, +0.23]  present
+   numbers      readable True  both 1.00  gap +0.16 [+0.15, +0.18]  present
+== Qwen3.5-2B nb test n 300 valid True {'I63_ids': 0.0, 'I63_plain': 6.3e-05, 'I63_asm': 0.0, 'I63_chain': 0.0, 'I63_hide': 1.1e-05, 'I63_mirror': 9.3e-05}
+   word first  E +1.01  A +0.04  R(mpp) -1.00  picks right: usual 1.00, exchanged 0.00
+   word last   E +0.64  A +0.17  R(mpp) -0.39  picks right: usual 0.97, exchanged 0.20
+   word second E +0.82  A +0.12  R(mpp) -0.68  picks right: usual 0.97, exchanged 0.07
+   word 1      E +1.01  A +0.05  R(mpp) -1.02  picks right: usual 1.00, exchanged 0.00
+   word 2      E +0.81  A +0.08  R(mpp) -0.68  picks right: usual 0.99, exchanged 0.02
+   first_last   readable True  both 0.97  gap +0.37 [+0.34, +0.40]  present
+   first_second readable True  both 0.97  gap +0.19 [+0.16, +0.22]  present
+   numbers      readable True  both 0.99  gap +0.20 [+0.17, +0.22]  present
+== Qwen3.5-4B nb test n 300 valid True {'I63_ids': 0.0, 'I63_plain': 0.00015, 'I63_asm': 0.0, 'I63_chain': 0.0, 'I63_hide': 2.5e-05, 'I63_mirror': 8.2e-05}
+   word first  E +0.92  A +0.07  R(mpp) -0.82  picks right: usual 1.00, exchanged 0.00
+   word last   E +0.56  A +0.16  R(mpp) -0.24  picks right: usual 1.00, exchanged 0.05
+   word second E +0.79  A +0.12  R(mpp) -0.58  picks right: usual 1.00, exchanged 0.00
+   word 1      E +0.93  A +0.06  R(mpp) -0.85  picks right: usual 1.00, exchanged 0.00
+   word 2      E +0.94  A +0.04  R(mpp) -0.87  picks right: usual 1.00, exchanged 0.00
+   first_last   readable True  both 1.00  gap +0.36 [+0.35, +0.38]  present
+   first_second readable True  both 1.00  gap +0.13 [+0.12, +0.14]  present
+   numbers      readable True  both 1.00  gap -0.01 [-0.01, +0.00]  absent
+first_last: not testable (3/3 readable pairs)
+first_second: not testable (3/3 readable pairs)
+numbers: not testable (2/3 readable pairs)
+outcome: by wording | all nine pairs present: False

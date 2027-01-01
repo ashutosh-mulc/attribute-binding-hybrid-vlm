@@ -65,7 +65,7 @@ qc = [w_(k)["t"][0][3][0] for k in P if k[0] != "docci"]; claim(r"0.20 to 0.47 o
 # ---- the two pulls
 S_, Q_ = [w_(k)["t"][1][0] for k in P], [w_(k)["t"][1][3] for k in P]
 claim(r"The question's state pulls to the later input and the marks to the earlier one in all twelve rows", len(P) == 12 and all(x[1] > 0 for x in Q_) and all(x[2] < 0 for x in S_)); claim(r"by 0.04 to 0.60 and by 0.04 to 0.87", tuple(round(f(abs(x[0]) for x in v)) for v in (Q_, S_) for f in (min, max)) == (4, 60, 4, 87)); claim(r"No interval reaches zero", all(x[1] > 0 for x in Q_) and all(x[2] < 0 for x in S_))
-fl = {k: (w_(k)["t"][0][3][0] - w_(k)["t"][1][3][0], w_(k)["t"][0][3][0] + w_(k)["t"][1][3][0]) for k in P}; nneg = sum(a < 0 for a, _ in fl.values()); claim(r"helps \emph{first} in seven of the twelve rows", nneg == 5 and len(fl) == 12); assert all(b > a and b > 0 for a, b in fl.values())
+fl = {k: (w_(k)["t"][0][3][0] - w_(k)["t"][1][3][0], w_(k)["t"][0][3][0] + w_(k)["t"][1][3][0]) for k in P}; nneg = sum(a < 0 for a, _ in fl.values()); claim(r"helps \emph{first} in seven of twelve rows", nneg == 5 and len(fl) == 12); assert all(b > a and b > 0 for a, b in fl.values())
 off = {k: E[k[1], k[0], "marks-off"]["D"][0] for k in P if (k[1], k[0], "marks-off") in E}; rank = lambda x: np.argsort(np.argsort(x)); rho = np.corrcoef(rank([w_(k)["t"][1][3][0] for k in off]), rank(list(off.values())))[0, 1]; print("rows", len(off), "rho", rho, "first lowered in", nneg, {k: tuple(round(x) for x in v) for k, v in fl.items()})
 t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.9cm,height=4.95cm,xmin=-1.0,xmax=1.45,ymin=-15.3,ymax=0.5,clip=false,axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick=\empty,xtick={-0.5,0,0.5,1},tick align=outside,tick label style={font=\scriptsize},",
      r"  xlabel={lean to the later input},xlabel style={font=\scriptsize,yshift=3pt}]"]
@@ -95,7 +95,7 @@ for n, sp in ((4, (0, 1, 2, 3)), (8, (0, 1, 4, 7))):
             v = [tot(L[f"{m} docci"][n, c, p]) for p in sp]; assert abs(100 * sum(a_ for a_, _ in v) / sum(b_ for _, b_ in v) - D_[m, "docci", n]["one-mark" if nm == "one state" else "counted"][0]) <= .51; rows.append(f"{NAME[m]}, {nm} & " + " & ".join(f"{up(100 * a_ / b_)}" for a_, b_ in v) + f" & {D_[m, 'docci', n]['one-mark' if nm == 'one state' else 'counted'][0]} " + r"\\")
     rows.append(r"\midrule"); assert abs(np.mean(cap) - 68.75) < 1e-9
 rows[-1] = r"\bottomrule"; (G / "rows_lists.tex").write_text(HEAD + "\n".join(rows) + "\n")
-ph = [D_[m, "docci", n]["one-mark"][0] for m in SZ for n in (4, 8)]; claim(r"at most 69\% of these questions can be answered from the entries", max(ph) <= 69); claim(r"(53 to 66\%, highest at 4B)", (min(ph), max(ph)) == (53, 66) and max(ph) == D_["Q4B", "docci", 4]["one-mark"][0])
+ph = [D_[m, "docci", n]["one-mark"][0] for m in SZ for n in (4, 8)]; claim(r"at most 69\% of these questions can be answered from the entries", max(ph) <= 69); claim(r"No model exceeds this cap (53 to 66\%)", (min(ph), max(ph)) == (53, 66) and max(ph) == D_["Q4B", "docci", 4]["one-mark"][0])
 def pooled(n, p):      # over the four sizes, groups resampled
     g_ = sorted({x for m in SZ for x in L[f"{m} docci"][n, "apart + one mark", p]}); a_ = np.array([np.divide(*[sum(L[f"{m} docci"][n, "apart + one mark", p].get(x, (0, 0))[z] for m in SZ) for z in (0, 1)]) for x in g_]); return [round(100 * float(x)) for x in boot(np.mean, a_)]
 claim(r"At 4B \emph{first} is then right on 99 and 95\% of questions", (round(pc("Q4B docci", 4, "apart + one mark", 0) + .01), round(pc("Q4B docci", 8, "apart + one mark", 0) + .01)) == (99, 95) or print(pc("Q4B docci", 4, "apart + one mark", 0), pc("Q4B docci", 8, "apart + one mark", 0)))
@@ -106,7 +106,7 @@ H = lambda s: (s[:, 0, 0] - s[:, 0, 1] - s[:, 1, 0] + s[:, 1, 1]) / 2
 def same(p, a_, b_, c):
     S = {k: np.array(v) for k, v in json.loads((R / "runs" / p).read_text())["scores"].items()}; x, y = (H(S[f"{a_}|usual"]) + H(S[f"{b_}|usual"])) / 2, (H(S[f"{a_}|{c}"]) + H(S[f"{b_}|{c}"])) / 2; return 100 * (1 - np.var(y - x) / np.var(x))
 cl = [same(f"E073/test/e016_{k}/g16_summary.json", "recall", "pair", "sw_other") for k in ("08", "2", "4")]; sq = [same(p, "first", "last", "sw_passage") for p in ("E024/main_08b/out/g24_Qwen3.5-0.8B_squad_test.json", "E024/main_4b/out/g24_Qwen3.5-4B_squad_test.json")]
-claim(r"It reproduces 95 to 99\% of the variation between items (64 and 71\% on the paragraphs above)", (round(min(cl)), round(max(cl))) == (95, 99) and [round(x) for x in sq] == [64, 71])
+claim(r"On CLEVR its state reproduces 95 to 99\% of the variation between items, on SQuAD 64 and 71\%", (round(min(cl)), round(max(cl))) == (95, 99) and [round(x) for x in sq] == [64, 71])
 z = 2.807 / 1.96; ten = [(m, "docci") for m in ("Q0.8B", "Q2B", "Q4B", "Q9B")] + [(m, "squad") for m in ("Q4B", "Q9B")] + [(m, "mention") for m in ("Q0.8B", "Q2B", "Q4B", "Q9B")]
 claim(r"Every interval lies within 0.90 to 1.10, also when corrected for ten rows", all(90 < v - h * z and v + h * z < 110 for v, h in (B_[k]["other-past"] for k in ten)))
 print("\n".join(bad) or "all claims of make_law.py match the data"); sys.exit(bool(bad))
