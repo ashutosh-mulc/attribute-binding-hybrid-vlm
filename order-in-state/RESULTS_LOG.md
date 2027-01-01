@@ -198,7 +198,7 @@ SQuAD phrase question, eight words: marks removed leaves 12+-3 (0.8B) and **14+-
 - Could not be read and is not cited: arXiv 2609.33093, suggested by a reviewer.
 - To come without new runs: `results/report.md` of the pods (three inputs, single layers and content questions under every edit, on DOCCI and SQuAD up to 9B).
 
-## 1 Jan 2027, 06:45, H100 and A6000: sections E and F, and report.md of the first run
+## 1 Jan 2027, about 06:25, H100 and A6000: sections E and F, and report.md of the first run
 
 Files: `results/digest_h100_EF.txt` (15 lines, all check codes intact) and `results/report_excerpt.json` (copied from report.md, no check codes).
 
@@ -225,4 +225,11 @@ Qwen3.5 (4B, 9B) has not been sent yet.
 
 **Fading helps words for the last place and not those for the first** in all eight rows of the word table (difference 0.24 to 0.97 logits), as Proposition "Default and choice" says.
 
-**Draft changes, 1 Jan, 07:15.** Figure 4 and Table 10 now cover all rows that follow the words. New Tables 11 (three inputs, content) and 12 (place of the mark in Olmo Hybrid). Weaker than before and stated in the paper: content also falls on photographs at 4B and 9B, and the mark is not only in the entries in Olmo Hybrid. Caught before sending: a caption said intervals of 4 points with no source, removed.
+**Draft changes, 1 Jan, 06:30.** Figure 4 and Table 10 now cover all rows that follow the words. New Tables 11 (three inputs, content) and 12 (place of the mark in Olmo Hybrid). Weaker than before and stated in the paper: content also falls on photographs at 4B and 9B, and the mark is not only in the entries in Olmo Hybrid. Caught before sending: a caption said intervals of 4 points with no source, removed.
+
+## 1 Jan 2027, 06:40, two open points before release
+
+- Olmo Hybrid revision `ec62da5af0106ab4e83a60e07c4796ff358fd204`: confirmed by the author for the A6000 run.
+- Section 6.1 and its table (E024, SQuAD reset): the numbers come from the internal draft, where `paper_internal_review/make_squad.py` generated the table. This repository still lists E024 as "registered, not run" and holds no result file.
+  The same holds for the CLEVR tables (`make_clevr.py`) and the calibration table (`make_fit.py`). Their result files are to be found on the internal machine through the paths in these scripts.
+- If E024 is lost it has to be run again with the registered items and rules, because the table would have no data behind it. It would add no new claim: the new SQuAD runs already cover the reset at four sizes.
