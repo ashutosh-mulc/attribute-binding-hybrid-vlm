@@ -197,3 +197,32 @@ SQuAD phrase question, eight words: marks removed leaves 12+-3 (0.8B) and **14+-
 - Not changed: claims on fading (now backed by the switch-off test at 0.8B) and on content (an unrelated input, and the mean of 64, restore the words).
 - Could not be read and is not cited: arXiv 2609.33093, suggested by a reviewer.
 - To come without new runs: `results/report.md` of the pods (three inputs, single layers and content questions under every edit, on DOCCI and SQuAD up to 9B).
+
+## 1 Jan 2027, 06:45, H100 and A6000: sections E and F, and report.md of the first run
+
+Files: `results/digest_h100_EF.txt` (15 lines, all check codes intact) and `results/report_excerpt.json` (copied from report.md, no check codes).
+
+**The default, marks removed, both inputs in the question's state.** Rows that follow the words:
+
+| | both words pick the later | lean (100 = usual word use) | left without overwriting | left without fading | neither | neither, no attention |
+|---|---|---|---|---|---|---|
+| DOCCI 0.8B, 2B, 4B, 9B | 97, 98, 98, 98 % | 50, 29, 11, 22 | .94 .97 1.0 .95 | **.38 .52 .64 .64** | .44 .55 .55 .59 | .10 .03 .09 .05 |
+| SQuAD question 4B, 9B | 84, 88 % | 81, 34 | .86 .94 | **.64 .62** | .36 .38 | .25 .24 |
+| SQuAD phrase 0.8B, 2B, 4B, 9B | 96, 94, 74, 71 % | 135, 53, 21, 10 | .92 (0.8B) | **.47** (0.8B) | .33 | .14 |
+
+- **Holds in every row.** The fading test was chosen after the 0.8B phrase row and then read on six rows that had not been looked at. Fading accounts for 36 to 62 % of the lean, overwriting for at most 14 %.
+- The draft's "about half" becomes "a third to two thirds". The default now also holds on photographs, where the lean is small (11 to 50).
+
+**Where is the mark, Olmo Hybrid, SQuAD (registered 04:12).** Phrase: entries only 58+-3, state only 22+-2, neither 11+-3. Question: 43+-4, 30+-3, 8+-3. The rule for *in the entries* (at least 75 and at most 25) **fails**. By the rule
+the mark is **in both**, more in the entries. Another past: 110+-5 and 99+-6. So on real paragraphs the marks are needed in a second hybrid (neither: 11 misses the limit of 10 by one point, 8 meets it), and their content is not.
+Qwen3.5 (4B, 9B) has not been sent yet.
+
+**Three inputs, 60 triples, first / second / third / last right (chance 50).** DOCCI 4B 98 97 97 97, marks removed 37 44 61 65. 9B 95 93 98 97, then 32 46 64 69. 2B 89 80 82 81, then 37 46 63 63. The default again favours later places.
+
+**Content questions ("either input") with marks removed.** SQuAD 4B 81 to 83, 9B 87 to 86: unharmed. DOCCI 2B 73 to 71, **4B 91 to 68, 9B 96 to 77: content suffers too**, and comes back with another image's state (91, 96). So on photographs the edit is not selective at the larger sizes, and the paper says so.
+
+**Labels and one state together, two paragraphs computed apart:** 4B 85 and 9B 86 (together with labels 86 and 88, labels alone 54 and 51, one state alone 60 and 63).
+
+**Fading helps words for the last place and not those for the first** in all eight rows of the word table (difference 0.24 to 0.97 logits), as Proposition "Default and choice" says.
+
+**Draft changes, 1 Jan, 07:15.** Figure 4 and Table 10 now cover all rows that follow the words. New Tables 11 (three inputs, content) and 12 (place of the mark in Olmo Hybrid). Weaker than before and stated in the paper: content also falls on photographs at 4B and 9B, and the mark is not only in the entries in Olmo Hybrid. Caught before sending: a caption said intervals of 4 points with no source, removed.

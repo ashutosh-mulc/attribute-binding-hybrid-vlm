@@ -1,0 +1,25 @@
+{"source": "results/report.md on the H100 pod, 1 Jan 2027. R1E1F1 = ordinary pass, R0E1F1 = marks removed.",
+ "three_inputs": {
+  "Q0.8B docci": {"usual": [0.74, 0.56, 0.70, 0.63], "marks_off": [0.39, 0.47, 0.59, 0.60]},
+  "Q0.8B squad": {"usual": [0.56, 0.45, 0.54, 0.57], "marks_off": [0.39, 0.46, 0.63, 0.65]},
+  "Q2B docci": {"usual": [0.89, 0.80, 0.82, 0.81], "marks_off": [0.37, 0.46, 0.63, 0.63]},
+  "Q2B squad": {"usual": [0.53, 0.47, 0.61, 0.68], "marks_off": [0.38, 0.45, 0.61, 0.66]},
+  "Q4B docci": {"usual": [0.98, 0.97, 0.97, 0.97], "marks_off": [0.37, 0.44, 0.61, 0.65]},
+  "Q4B squad": {"usual": [0.59, 0.56, 0.61, 0.62], "marks_off": [0.44, 0.44, 0.59, 0.59]},
+  "Q9B docci": {"usual": [0.95, 0.93, 0.98, 0.97], "marks_off": [0.32, 0.46, 0.64, 0.69]},
+  "Q9B squad": {"usual": [0.66, 0.63, 0.72, 0.73], "marks_off": [0.43, 0.45, 0.59, 0.58]}},
+ "content_right": {
+  "Q0.8B docci": {"usual": 0.57, "marks_off": 0.80, "other_past": 0.57}, "Q2B docci": {"usual": 0.73, "marks_off": 0.71, "other_past": 0.71},
+  "Q4B docci": {"usual": 0.91, "marks_off": 0.68, "other_past": 0.91}, "Q9B docci": {"usual": 0.96, "marks_off": 0.77, "other_past": 0.96},
+  "Q4B squad": {"usual": 0.81, "marks_off": 0.83, "other_past": 0.82}, "Q9B squad": {"usual": 0.87, "marks_off": 0.86, "other_past": 0.88}},
+ "fading_share_logits": {
+  "Q0.8B docci": {"first_words": -0.22, "last_words": 0.32}, "Q0.8B squad": {"first_words": -0.23, "last_words": 0.31},
+  "Q2B docci": {"first_words": -0.07, "last_words": 0.17}, "Q2B squad": {"first_words": -0.18, "last_words": 0.24},
+  "Q4B docci": {"first_words": -0.02, "last_words": 0.40}, "Q4B squad": {"first_words": -0.25, "last_words": 0.46},
+  "Q9B docci": {"first_words": 0.20, "last_words": 0.80}, "Q9B squad": {"first_words": -0.17, "last_words": 0.80}},
+ "two_inputs_with_labels": {
+  "Q0.8B docci": {"together": 0.76, "apart": 0.54, "apart_one_state": 0.75}, "Q2B docci": {"together": 0.73, "apart": 0.52, "apart_one_state": 0.70},
+  "Q4B docci": {"together": 0.89, "apart": 0.55, "apart_one_state": 0.89}, "Q9B docci": {"together": 0.96, "apart": 0.52, "apart_one_state": 0.95},
+  "Q0.8B squad": {"together": 0.66, "apart": 0.52, "apart_one_state": 0.66}, "Q2B squad": {"together": 0.73, "apart": 0.49, "apart_one_state": 0.70},
+  "Q4B squad": {"together": 0.86, "apart": 0.54, "apart_one_state": 0.85}, "Q9B squad": {"together": 0.88, "apart": 0.51, "apart_one_state": 0.86}},
+ "counted_with_labels": {"Q4B docci": {"4": [0.93, 0.85], "8": [0.94, 0.81]}, "Q9B docci": {"4": [0.97, 0.87], "8": [0.96, 0.81]}, "Q4B squad": {"4": [0.84, 0.68], "8": [0.76, 0.57]}, "Q9B squad": {"4": [0.89, 0.74], "8": [0.86, 0.62]}}}
