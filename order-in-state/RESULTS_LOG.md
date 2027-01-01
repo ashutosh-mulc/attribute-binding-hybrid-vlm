@@ -185,3 +185,15 @@ SQuAD phrase question, eight words: marks removed leaves 12+-3 (0.8B) and **14+-
 - **Digest:** sections A to D are identical between the first and the current version on all 28 stored lines. Sections E and F are additions.
 - **Found while checking:** the digest sent at 05:40 crashed on a folder with fewer than one complete pair (smoke folders). Fixed, and tested on finished, half-written, smoke, short, empty, missing and damaged folders.
 - **Rule from now on:** no edit to a computing file until submission (`tests/test_frozen.py`). Every number in the paper from a digest is tied to its line by `paper/check_numbers.py`.
+
+## 1 Jan 2027, 07:00: third and fourth review, and results that were already there
+
+- Both ask for the mark itself, its place, three inputs and a second architecture. The earlier draft (29 Dec) already has these runs on drawn scenes and template passages. They are now Section 6.4 and Appendix H.
+  Sources: `results/earlier_runs.md`. Photographs of those runs are left out (licence), and the paper says that the shared shift is weaker there.
+- **Supports the claims:** one shared shift moves the choice and a random one does not. The first third of the layers sets the mark. Olmo Hybrid and Granite (Mamba-2) lose both words after a reset and regain them with an unrelated passage.
+- **Limits, stated in the paper:** the shift restores *first* but not *last*, a real choice only for *image 1 / image 2* (75 %). The keys alone move the default but do not restore the choice. Olmo keeps 0.19 after a reset.
+- On those short passages the question's state carries almost nothing (at most 0.04), on SQuAD 21 to 47 %. The shares depend on the material.
+- Additivity per pair (0.8B, 2B, 16 combinations): median departure 1 % (photographs) and 3 % (paragraphs) of the mean signal, 95th percentile 3 and 8 %.
+- Not changed: claims on fading (now backed by the switch-off test at 0.8B) and on content (an unrelated input, and the mean of 64, restore the words).
+- Could not be read and is not cited: arXiv 2609.33093, suggested by a reviewer.
+- To come without new runs: `results/report.md` of the pods (three inputs, single layers and content questions under every edit, on DOCCI and SQuAD up to 9B).

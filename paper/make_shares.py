@@ -82,13 +82,14 @@ for ln in L:
     if m: B[m[1], m[2]] = dict(right=(int(m[5]), int(m[6])), **{k: (int(v), int(p)) for k, v, p in re.findall(r"(\S+) (-?\d+)\+-(\d+)", m[7])})
 cell = lambda t: "--" if t is None else f"{dec(t[0])} {{\\tiny$\\pm${t[1]/100:.2f}}}"
 cols = ("marks-off", "att-cut", "other-past", "marks-exch", "quest-exch", "pos-exch"); rows = []
-for d, title, ms in (("docci", "DOCCI, photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("squad", "SQuAD, paragraphs, does it answer a reader's question", ("Q4B", "Q9B")), ("mention", "SQuAD, paragraphs, does it mention a phrase", ("Q0.8B", "Q2B", "Q4B", "Q9B"))):
+for d, title, ms in (("docci", "DOCCI, photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("squad", "SQuAD, paragraphs, does it answer a reader's question", ("Q4B", "Q9B"))):
     rows.append(r"\multicolumn{8}{@{}l}{\emph{" + title + r"}} \\")
     for m in ms:
         b = B[m, d]; rows.append(f"{NAME[m]} & {b['right'][0]} & " + " & ".join(cell(b.get(c)) for c in cols) + r" \\")
     rows.append(r"\midrule")
 rows[-1] = r"\bottomrule"
 (G / "rows_routes.tex").write_text(HEAD + "\n".join(rows) + "\n")
+(G / "rows_phrase.tex").write_text(HEAD + "\n".join(f"{NAME[m]} & {B[m, 'mention']['right'][0]} & " + " & ".join(cell(B[m, "mention"][c]) for c in cols[:3]) + r" \\" for m in ("Q0.8B", "Q2B", "Q4B", "Q9B")) + "\n\\bottomrule\n")
 
 # ---- inputs read apart
 D = {}
