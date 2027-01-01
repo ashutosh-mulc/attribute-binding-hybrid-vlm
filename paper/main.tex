@@ -64,7 +64,7 @@ is close to a plain sum of the four. We measure the terms of this sum in Qwen3.5
 input starts from carries the largest share in every test, from 94\% on photographs at 0.8B to about half on paragraphs at 7B and 9B.
 It acts as a mark that an input came before, and not as a record of what it held: without it the words fail, and the state of an
 unrelated input restores them. The question's state pulls the other way, towards the later input whatever the word. Once the marks are removed this pull is unopposed, and both words pick the later input.
-One state can mark only one place. With four or eight inputs computed apart we show that it allows at most 69\% right, and the models reach 53 to 66\%. Two paragraphs computed apart
+One state can mark only one place. With four or eight inputs computed apart we show that their entries then allow at most 69\% right, and the models reach 53 to 66\%. Two paragraphs computed apart
 are told apart as well as together once they carry labels and one borrowed state.
 \end{abstract}
 
@@ -144,14 +144,14 @@ for any weights (Proposition~\ref{prop:routes}). Order can therefore reach the a
 \end{figure*}
 
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{A complete list that adds up.} Four routes, a proof that there is no fifth, edits that separate them, and a proof that pairwise interactions between them cancel, so that the order signal is a sum over routes up to third-order terms, which are below 1\% where we can measure them
+\item \textbf{A complete list that adds up.} Four routes, a proof that there is no fifth, edits that separate them, and a proof that pairwise interactions between them cancel, so that the order signal is a sum over routes up to third-order terms, which are at most 4\% of the signal
 (Section~\ref{sec:method}).
 \item \textbf{A theory.} A gated delta-rule state fits a
 past in every order, a fading trace gives only a default while a mark gives a choice, and one state can mark only one place (Sections~\ref{sec:theory} and~\ref{sec:refer}).
 \item \textbf{The inherited state is needed, and its content is not.} Order words fail without it and the model leans to the later input. The
 state of an unrelated input brings the words back (Sections~\ref{sec:text} and~\ref{sec:images}). The mark is set in the early layers and read from the stored keys and values (Section~\ref{sec:what}).
 \item \textbf{Two opposing pulls.} On photographs and paragraphs, in Qwen3.5 up to 9B and in Olmo Hybrid 7B, the inherited
-state carries the largest share of the order signal. The question's state pulls to the later input and the other routes to the earlier one, which explains what is left without marks (Section~\ref{sec:people}).
+state carries the largest share of the order signal. The question's state pulls to the later input and the marks to the earlier one, which explains what is left without marks (Section~\ref{sec:people}).
 \end{itemize}
 
 
@@ -362,7 +362,7 @@ one does not is known \citep{schnurr2026tabular}, as is the absence of interfere
 \citep{schlag2021fast,oh2026integral}. What $B$ overwrites of the memory of $A$ is what its keys read from it (Theorem~\ref{thm:leak}), so inputs that never read each other leave only fading as a sign of order.
 
 A reader does not know in advance what the inputs said, and fading then stops being evidence. In Figure~\ref{fig:weave}c a
-faint trace is an old input or a weak one, and trained gates do write with unequal strength (Appendix~\ref{app:gate}). This is not special to fading.
+faint trace is an old input or a weak one. This is not special to fading.
 
 \begin{theorem}[Every state has a past in every order]
 \label{thm:ghost}
@@ -518,14 +518,14 @@ all fail after a reset (Figure~\ref{fig:clevr}c). Only labels written before the
 \label{sec:refer}
 If each input is computed after the chat prefix only, at most 3\% of CLEVR items are right for both words (Appendix Table~\ref{tab:clevrref}). On DOCCI, order questions fall from 73, 85, 96 and 96\% right (0.8B to 9B) to 47 to 49\%, and
 back to 75, 78, 96 and 83\% if every later photograph is read from one fixed state, left by a photograph outside the prompt. On paragraphs the state helps most when the inputs also carry written labels. Two labelled paragraphs then reach 85 and 86\% at 4B and 9B on the reader's question and 100\% on the phrase question, as when computed together (86, 88, 100\%), against 51 to 54\% with labels alone.
-One state has a limit. If all later inputs start from the same state, their entries cannot tell which came when, and at most 69\% of these questions can be answered for four or eight photographs (Proposition~\ref{prop:cap} in Appendix~\ref{app:cap}). No model exceeds this cap (53 to 66\%, highest at 4B). At 2B \emph{first} is then right on 93\% of questions and every place after the second on 49 to 57\%.
+One state has a limit. If all later inputs start from the same state, their entries cannot tell which came when, and at most 69\% of these questions can be answered from the entries (Proposition~\ref{prop:cap} in Appendix~\ref{app:cap}). No model exceeds this cap (53 to 66\%, highest at 4B). At 4B \emph{first} is then right on 99 and 95\% of questions for four and eight photographs, and a middle place on 47 and 49\% (all sizes).
 States left by as many photographs as came before lift the cap and do better (57 to 76\%, Appendix Table~\ref{tab:apart}).
 
 \begin{figure*}[t]
 \centering
 \begin{minipage}[b]{0.47\textwidth}\centering\textbf{\scriptsize a}\hfill\mbox{}\\[-9pt]\input{gen/fig_shares}\end{minipage}\hfill
 \begin{minipage}[b]{0.51\textwidth}\centering\textbf{\scriptsize b}\hfill\mbox{}\\[-9pt]\input{gen/fig_pulls}\end{minipage}
-\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual word use, splits into a pull of the question's state and an opposite pull of the other routes. The circle is the lean once the marks are removed, from a separate edit.}
+\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual word use, with the pulls of the marks and of the question's state (attention and positions add little, Appendix Table~\ref{tab:law}). The open circle is the lean once the marks are removed, from a separate edit.}
 \label{fig:size}
 \end{figure*}
 
@@ -551,13 +551,14 @@ With three photographs, 4B and 9B get at least 93\% right for every place. Witho
 
 \paragraph{The signal is a sum.} We ran all combinations of exchanges for \emph{first} and \emph{last}
 (Figure~\ref{fig:size}a, Appendix Table~\ref{tab:combos}). With all exchanged, the answers equal
-those to the reversed prompt within 0.001 logits. At 0.8B and 2B, where we kept every score, each combination equals its complement on the reversed prompt within 0.00013 logits, as Proposition~\ref{prop:sum} requires, and the third-order terms are below 1\% of the signal. Single exchanges then predict the joint ones item by item ($R^2$ of 0.97 to 1.00). In all other rows the effects add up within 4\% of the signal (Appendix~\ref{app:sum}).
+those to the reversed prompt within 0.001 logits. As Proposition~\ref{prop:sum} requires, each combination equals its complement on the reversed prompt within 0.0008 logits in all six models. The third-order terms come to at most 4\% of the signal, and are below 1\% at 0.8B and 2B and in Olmo Hybrid (Appendix Table~\ref{tab:law}). Single exchanges then predict joint ones item by item ($R^2$ of 0.97 to 1.00 at 0.8B and 2B, 0.70 to 0.95 at 4B and 9B), and on average within 5\% of the signal.
+
 
 \paragraph{The marks lead, and less so in larger models.} Marks carry the largest share in all twelve rows of hybrids. On photographs the share falls from 94\% at 0.8B to 70\% at 9B, while that of attention
 grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the state that the question starts from carries 21 to 35\%. In Olmo Hybrid they carry 58 and 51\%, the question's state 40 and 47\%.
 
-\paragraph{Two pulls oppose each other.} The lean to the later input splits over the routes in the same way (Figure~\ref{fig:size}b). The question's state pulls to the later input in all eight rows, by 0.03 to 0.62. It raises \emph{last} by 0.08 to 0.89 and \emph{first} by at most 0.04, and mostly lowers it, as a trace that does not know the word would (Proposition~\ref{prop:default}). The other routes together pull to the earlier one, though hardly at 9B ($-$0.02). At 0.8B and 2B, where we can single them out, the marks alone do so by 0.07 to 0.87.
-Removing the marks therefore leaves a pull without its counterweight, which is the default above. Where the question's state pulls harder, the lean without marks is larger (rank correlation 0.93 over the eight rows), although the two come from different edits.
+\paragraph{Two pulls oppose each other.} The lean to the later input splits over the routes in the same way (Figure~\ref{fig:size}b). The question's state pulls to the later input and the marks to the earlier one in all twelve rows, by 0.04 to 0.60 and by 0.04 to 0.87. No interval reaches zero. We found this at 0.8B and 2B, and it then held in the other models. A trace that does not know the word would raise \emph{last} and lower \emph{first} (Proposition~\ref{prop:default}). The question's state always raises \emph{last} more, but lowers \emph{first} in only five of the twelve rows, so it also carries some choice.
+Removing the marks leaves its pull without the counterweight, which is the default above. Where it pulls harder, the lean without marks is larger (rank correlation 0.88 over ten rows), although the two come from different edits.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -573,7 +574,7 @@ ten words, a limit chosen after the smallest model failed on longer ones on cali
 300 test items. On SQuAD plain accuracy is often low (57 to 87\% right, Tables~\ref{tab:ois} and~\ref{tab:phrase}), so relative values rest on a
 smaller signal there.  Proposition~\ref{prop:routes} covers inputs of
 equal length, and most tests use two inputs. The theorems hold for one layer with its keys and gates held fixed. In a deep network an edit also changes later layers, which only the
-experiments cover. The theory was developed alongside the experiments, and Proposition~\ref{prop:default} after the first resets, so their agreement is not a record of predictions. Propositions~\ref{prop:sum} and~\ref{prop:cap} and the two pulls were worked out on finished runs. Third-order terms are measured at 0.8B and 2B only. On photographs, removing the marks also costs content at 4B and 9B. We
+experiments cover. The theory was developed alongside the experiments, and Proposition~\ref{prop:default} after the first resets, so their agreement is not a record of predictions. Propositions~\ref{prop:sum} and~\ref{prop:cap} and the two pulls were worked out on finished runs, first at 0.8B and 2B, before we had looked at single items of the other models. On photographs, removing the marks also costs content at 4B and 9B. We
 replace states by those of other inputs and do not test the repairs that serving systems apply. The edits locate what a model uses. They do not show that other training could
 not make it use other routes.
 
@@ -606,8 +607,6 @@ Dataset & What we use & How it was made & Licence & Recent work that uses it \\
 CLEVR v1.0 & validation images, yes/no questions, scene descriptions & images rendered in Blender from random scenes, questions built from templates by program & CC BY 4.0 & \citet{zhang2024mm15}, \citet{liu2024nvila} \\
 SQuAD 1.1 & Wikipedia paragraphs and questions & paragraphs written by Wikipedia editors, questions by crowd workers & CC BY-SA 4.0 & \citet{liu2024chatqa} \\
 DOCCI & test photographs, first sentence of each description & photographs taken and descriptions written by people & CC BY 4.0 & \citet{steiner2024paligemma} \\
-Common Pile v0.1 & small samples of code, books, chat logs, legal opinions and science papers (Appendix~\ref{app:gate} only) & existing public text, collected by its authors & public domain or open, per document & \citet{shetty2026nonmembership}, \citet{wang2026dlmscope} \\
-AMI & word files of meeting transcripts (Appendix~\ref{app:gate} only) & recorded meetings, transcribed by people & CC BY 4.0 & \citet{saon2025granite} \\
 Scenes and passages & drawn shapes and captions (Appendix~\ref{app:mark} only) & rendered and filled by our program & ours & -- \\
 Toy memories & Figures~\ref{fig:weave}, \ref{fig:pasts} and~\ref{fig:marks} & numerical simulation of Eq.~\eqref{eq:update} & ours & -- \\
 \bottomrule
@@ -616,8 +615,7 @@ Toy memories & Figures~\ref{fig:weave}, \ref{fig:pasts} and~\ref{fig:marks} & nu
 \label{tab:data}
 \end{table*}
 
-Table~\ref{tab:data} lists every source. In the order tests, no image, paragraph, description or question content was produced by a generative model. The gate
-measurement of Appendix~\ref{app:gate} reads paragraphs of SQuAD, put back into their articles, and small samples of the Common Pile \citep{kandpal2025common} and the AMI corpus \citep{carletta2005ami} as they are. The questions put to
+Table~\ref{tab:data} lists every source. No image, paragraph, description or question content was produced by a generative model. The questions put to
 the models are fixed frames (Table~\ref{tab:frames}) into which a dataset question, phrase or description is inserted by rule, and correct answers follow
 from the annotations. DOCCI also ships a metadata file with the output of vision models, which we do not use. Its authors blurred faces and other
 personal identifiers. We use no human subjects. All models are open-weight checkpoints under the Apache 2.0 licence and are used for inference only.
@@ -671,8 +669,7 @@ By the induction of Appendix~\ref{app:symmetry} every token then holds the same 
 Every function on $\{-1,1\}^4$ is a unique combination of products of distinct $s_i$, and the products of an even number of them are even in $s$. Their coefficients in $W$ are zero. For the share, exchange the routes one by one in a random order. Exchanging $i$ changes the sum by $2\,(c_i+\sum_{j<k}c_{ijk}s_js_k)$, and $s_js_k$ is $1$ if $i$ comes before or after both $j$ and $k$, which has probability $\tfrac23$, and $-1$ otherwise.
 Its mean is $\tfrac13$, and the whole change is $2W(1)$. \qed
 
-\paragraph{Measured terms.} Table~\ref{tab:law} gives the four terms of the sum for the mean of the two words, the \emph{choice}, and for the lean to the later input. Intervals of the even terms would be empty: they are below $10^{-4}$ logits on every item. Let $b_i$ be half the change that exchanging route $i$ alone makes. The exchanges of two routes are predicted by $\sum_i b_is_i$, which is odd in $s$ like the signal, with nothing fitted. Three of the six are independent given the symmetry, and $R^2$ is the lowest of them.
-For the other rows of Table~\ref{tab:combos} the largest departure from additivity is 4\% of the signal.
+\paragraph{Measured terms.} Table~\ref{tab:law} gives the four terms of the sum for the mean of the two words, the \emph{choice}, and for the lean to the later input. Intervals of the even terms would be empty: they are below $10^{-4}$ logits on every item. Let $b_i$ be half the change that exchanging route $i$ alone makes. The exchanges of two routes are predicted by $\sum_i b_is_i$, which is odd in $s$ like the signal, with nothing fitted. Three of the six are independent given the symmetry, and $R^2$ is the lowest of them. Third-order terms come to at most 4\% of the signal for the choice and up to 9\% of it for the lean. Olmo Hybrid has three routes, so its one third-order term follows from the single exchanges and nothing is left to predict. Qwen3-VL has two routes. Its signal is an exact sum by Proposition~\ref{prop:sum}.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -683,7 +680,7 @@ For the other rows of Table~\ref{tab:combos} the largest departure from additivi
 \midrule
 \csname @@input\endcsname gen/rows_law 
 \end{tabular}
-\caption{Terms of the sum in Proposition~\ref{prop:sum}, relative to the usual word use, 200 pairs, 95\% bootstrap intervals. \emph{Choice} is the mean of $H$ for \emph{first} and \emph{last}, \emph{lean} is $(H_{\text{last}}-H_{\text{first}})/2$, positive towards the later input. \emph{Third order}: sum of the four terms in three routes. $R^2$: joint exchanges predicted from single ones, over pairs, lowest of three.}
+\caption{Terms of the sum in Proposition~\ref{prop:sum}, relative to the usual word use, in every row that follows both words, 200 pairs, 95\% bootstrap intervals. \emph{Choice} is the mean of $H$ for \emph{first} and \emph{last}, \emph{lean} is $(H_{\text{last}}-H_{\text{first}})/2$, positive towards the later input. \emph{Third order}: sum of the four terms in three routes. $R^2$: joint exchanges predicted from single ones, over pairs, lowest of three.}
 \label{tab:law}
 \end{table*}
 
@@ -698,7 +695,7 @@ Let $N$ inputs of equal length be computed apart, the first after the prefix and
 \emph{Proof.} The inputs $2,\dots,N$ start from the same state and do not see each other, so the induction of Appendix~\ref{app:symmetry} holds for every reordering of them. The true question about place $k$ in one order and the false one in the order that exchanges the two inputs involved are then the same question over the same entries. They get the same answer, and one of the two is wrong. \qed
 
 To tell $N$ places apart, the inputs must therefore start from $N$ states that differ. In our lists the wrong statement fits a neighbour of the place asked about, and we ask about places 1, 2, $N/2+1$ and $N$. Place 1 can always be told from its neighbour, place 2 only if the wrong statement comes from place 1, which is the case half of the time, and the others never.
-The best possible shares are 100, 75, 50 and 50\%, with a mean of 69\%. Table~\ref{tab:lists} shows that the models follow this profile. The question's state does differ with the last input, and the cap assumes that it does not help. Inputs computed apart without any borrowed state are at chance (Table~\ref{tab:apart}), so it does not. Written labels differ between inputs and lift the cap.
+The best possible shares are 100, 75, 50 and 50\%, with a mean of 69\%. Table~\ref{tab:lists} shows that the models follow this profile, and that middle places are at chance. The question's state does differ with the last input, which the cap leaves out. It helps a little. Over all sizes the last place is right on 54\% [50, 58] with four photographs and 55\% [52, 59] with eight, slightly above the 50\% that the entries allow. Written labels differ between inputs and lift the cap.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -709,7 +706,7 @@ The best possible shares are 100, 75, 50 and 50\%, with a mean of 69\%. Table~\r
 \midrule
 \csname @@input\endcsname gen/rows_lists 
 \end{tabular}
-\caption{Right answers (\%) by place, photographs computed apart, up to 100 groups, runs on T4. \emph{Counted}: each input starts from a state left by as many photographs as come before it.}
+\caption{Right answers (\%) by place, photographs computed apart, 100 groups, the run of Table~\ref{tab:apart}. \emph{Counted}: each input starts from a state left by as many photographs as come before it.}
 \label{tab:lists}
 \end{table}
 
@@ -905,7 +902,7 @@ edits are not read. In Section~\ref{sec:people}, 0.8B and 2B are read on one of 
 
 \paragraph{A Mamba-2 hybrid.} We ran the same exchanges on Granite 4.0-H 1B \citep{ibm2025granite} with the two SQuAD questions. It is right for both words on 58 and 52\% of pairs, below our limit of 60\%, so we do not read its shares.
 
-\paragraph{Checkpoints.} We use the Hugging Face checkpoints of Qwen3.5, Qwen3-VL-4B-Instruct (VL 4B), Olmo Hybrid and Granite, pinned to the commits recorded with the runs. The Base models are used in Appendix~\ref{app:gate} only.
+\paragraph{Checkpoints.} We use the Hugging Face checkpoints of Qwen3.5, Qwen3-VL-4B-Instruct (VL 4B), Olmo Hybrid and Granite, pinned to the commits recorded with the runs.
 \begin{center}
 \scriptsize
 \setlength{\tabcolsep}{2pt}
@@ -918,9 +915,6 @@ edits are not read. In Section~\ref{sec:people}, 0.8B and 2B are read on one of 
 VL 4B & \texttt{ebb281ec70b05090aa6165b016eac8ec08e71b17} \\
 Olmo & \texttt{ec62da5af0106ab4e83a60e07c4796ff358fd204} \\
 Granite & \texttt{d18cca4c121edb87d022116d281ce212c9136f57} \\
-0.8B-Base & \texttt{dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68} \\
-2B-Base & \texttt{b1485b2fa6dfa1287294f269f5fb618e03d52d7c} \\
-4B-Base & \texttt{1001bb4d826a52d1f399e183466143f4da7b741b} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1012,7 +1006,7 @@ still carried on, so the question starts from a state that has seen both.
 \paragraph{All combinations.} Table~\ref{tab:combos} takes each route from the ordinary or from the reversed prompt, in all combinations, in float32. The share of
 a route is its Shapley value for the reversal. The second question on SQuAD asks whether the first or the last passage mentions a phrase. The phrases are marked SQuAD answers of up to six words
 with a name or a number that occur in one passage only. We first screened these runs by plain accuracy and then applied the rule of Section~\ref{sec:binding}, which reads both words by $H$, as in the rest of the paper.
-The mean signal departs from a sum of four effects by at most 4\%. For single pairs, which we can check at 0.8B and 2B, the largest departure over the 16 combinations is 1\% of the mean signal in the median pair on photographs and 3\% on paragraphs (95th percentile 3 and 8\%). All sizes of Qwen3.5 see the same pairs.
+The mean signal departs from a sum of four effects by at most 4\%. For single pairs at 0.8B and 2B, the largest departure over the 16 combinations is 1\% of the mean signal in the median pair on photographs and 3\% on paragraphs (95th percentile 3 and 8\%). All sizes of Qwen3.5 see the same pairs.
 By plain accuracy above 60\% for each word, the smaller models would be read on DOCCI only. The shares do not depend on this choice. The question's state matters more on paragraphs (98 tokens) than on photographs (196 tokens). At 0.8B this is not due to length: on 25 of the pairs, shown at 49 tokens per photograph, its share is
 6\% ($\pm$1).
 
@@ -1207,72 +1201,6 @@ one long donor, one donor & 0.11 & $-$0.02 & $-$0.18 \\
 \caption{Three inputs, asked about \emph{second} and \emph{third}. Word sensitivity relative to the usual pass. A long donor has about twice the tokens. The other hybrids do not follow these words on this material.}
 \label{tab:three}
 \end{table}
-
-\section{Trained Gates Do Not Keep Time}
-\label{app:gate}
-\label{sec:gate}
-
-Fading could still date an input if all inputs were written with the same strength (Figure~\ref{fig:weave}c). In an exploratory measurement they are not. In
-Qwen3.5 the word that is read explains 35 to 41\% of the variance of the write gate $\beta$, so a faint trace can be an old input or a weakly written one.
-
-\begin{table}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{$\Delta$AUC} & \multicolumn{2}{c}{Within-word AUC} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Base & $\beta$ & ctrl. & $\beta$ & ctrl. \\
-\midrule
-0.8B & .0290 {\tiny[.022, .035]} & .0272 & .581 {\tiny[.559, .595]} & .543 \\
-2B & .0279 {\tiny[.021, .034]} & .0277 & .579 {\tiny[.556, .593]} & .545 \\
-4B & .0263 {\tiny[.020, .032]} & .0156 & .574 {\tiny[.554, .586]} & .542 \\
-\bottomrule
-\end{tabular}
-\caption{The write gate and word reuse on 48 held-out Wikipedia articles from SQuAD (51{,}979 items). \emph{$\Delta$AUC}: gain in predicting reuse when $\beta$ joins surprisal, frequency and position.
-\emph{Within-word}: how often $\beta$ is higher where the same word comes back than where it does not, chance is 0.5. \emph{Ctrl.}: the best of 64 control readouts. 95\% bootstrap
-intervals over articles.}
-\label{tab:gate}
-\end{table}
-
-\begin{table}[t]
-\centering\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Text & Recur & $\Delta$AUC & Within-word AUC & Both \\
-\midrule
-Wikipedia & 15.6 & .029 / .028 / .026 & .581 / .579 / .574 & yes \\
-Books & 12.0 & .015 / .018 / .016 & .534 / .540 / .541 & yes \\
-Chat logs & 14.7 & .049 / .052 / .057 & .548 / .546 / .554 & yes \\
-Code & 27.9 & .031 / .038 / .045 & .512 / .514 / .520 & no \\
-Science & 16.9 & .011 / .013 / .016 & .524 / .532 / .540 & no \\
-Legal & 18.2 & .003 / .005 / .006 & .523 / .521 / .525 & no \\
-Meetings & 19.0 & .003 / .008 / .007 & .514 / .515 / .515 & no \\
-\bottomrule
-\end{tabular}
-\caption{The same tests on other kinds of text, at 0.8B / 2B / 4B Base. \emph{Recur}: items (\%) that come back within 256 tokens. \emph{Both}: both rules hold in at least two of three sizes.}
-\label{tab:gatekinds}
-\end{table}
-
-We ask whether the write gate $\beta$ of Eq.~\eqref{eq:update} treats inputs alike. We read text with the pretraining-only checkpoints Qwen3.5-Base at 0.8B, 2B
-and 4B in float32, in chunks of 1{,}024 tokens from an empty state, with no edits. An item is the first occurrence in a chunk of a word of three or more
-letters that is not among the 100 most frequent ones, at positions 64 to 767. It \emph{recurs} if the same token appears again within the next 256
-tokens. $\beta$ is averaged over all DeltaNet layers and heads.
-
-\paragraph{Tests.} First, on Wikipedia and on each other kind of text, we predict recurrence by logistic regression from surprisal and its square, the word's frequency in the other articles and position, and measure the gain in AUC
-on test articles when $\beta$ is added. Second, we take out what these predictors explain and compare occurrences \emph{of the same word} that do and do not recur. Each test has 64
-controls per size: the same readout with rows of other learned projections of the same layer in place of the gate's own. The rules, written before the run, ask that $\beta$ beats the controls
-($p\le0.05$) in the first test and that in the second its interval lies above 0.5 and it beats every control.
-
-\paragraph{Result.} Both tests pass at all three sizes on 48 Wikipedia articles that no earlier run had used (Table~\ref{tab:gate}). $\beta$ beats all 64 controls in each test
-($p=0.015$, the smallest value possible), at 0.8B and 2B by a small margin in the first. The second test was suggested by an earlier run on 48 other articles and then registered for this one. In that earlier run the first
-test gave 0.023 to 0.026 at the Base models and 0.025 to 0.029 at the post-trained models used in the rest of this paper. There, the identity of the word explained 35 to 41\% of the variance of $\beta$ (exploratory).
-
-\paragraph{Scope.} The effect is modest: $\beta$ raises the AUC from about 0.60 to 0.62. We ran both tests on six more kinds of text (Table~\ref{tab:gatekinds}). They hold for
-books and chat logs and not for code, science papers, legal opinions and meeting transcripts, and how often words recur does not explain which.
-In the exploratory run the gain was carried by lowercase words and was small or absent for capitalised ones. We use the result only to show that writes are not equally strong. It does not show that the
-model relies on these writes later.
 
 \section{Readiness and Further Tables}
 \label{app:state}

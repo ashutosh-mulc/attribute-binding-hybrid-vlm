@@ -11,74 +11,71 @@ def claim(t, ok):
     if re.sub(r"\s+", " ", t) not in T: bad.append("NOT IN THE PAPER: " + t)
     elif not ok: bad.append("DOES NOT MATCH: " + t)
 f2 = lambda x: ("$-$" if round(x, 2) < 0 else "") + f"{abs(x):.2f}"
-S16 = list(itertools.product((0, 1), repeat=4)); sg = 1 - 2 * np.array(S16); ix = {k: i for i, k in enumerate(S16)}; U = [u for d in range(5) for u in itertools.combinations(range(4), d)]
 def boot(f, *a, n=2000):
     r = np.random.default_rng(0); m = len(a[0]); v = [f(*[x[i] for x in a]) for i in (r.integers(0, m, m) for _ in range(n))]; return (f(*a), *np.quantile(v, [.025, .975]))
-W = {}
+ratio = lambda a, b: 100 * a.mean() / b.mean(); W = {}
 for key, v in json.loads((R / "combos_H.json").read_text()).items():
-    X = np.array(v["H"]); C, D = X.mean(1), (X[:, 1] - X[:, 0]) / 2; u = C[:, 0]; co = {u_: [Y @ np.prod(sg[:, list(u_)], axis=1) / 16 for Y in (C, D)] for u_ in U}
-    fit = []
-    for Y in (C, D):
-        b = [(Y[:, 0] - Y[:, ix[tuple(int(j == i) for j in range(4))]]) / 2 for i in range(4)]
-        for k in ((1, 1, 0, 0), (1, 0, 1, 0), (1, 0, 0, 1)):          # the combinations that the symmetry does not already give. Prediction: sum of b_i s_i, which is odd in s as the signal is
-            p = sum(b[i] * (1 - 2 * k[i]) for i in range(4)); y = Y[:, ix[k]]; fit.append(1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum())
-    W[key] = dict(gap=v["gap"], n=len(X), even=max(np.abs(c).max() for u_ in U if len(u_) % 2 == 0 for c in co[u_]), c=[boot(lambda a, b: 100 * a.mean() / b.mean(), co[(i,)][0], u) for i in range(4)], d=[boot(lambda a, b: 100 * a.mean() / b.mean(), co[(i,)][1], u) for i in range(4)],
-                  c3=100 * sum(co[u_][0] for u_ in U if len(u_) == 3).mean() / u.mean(), d3=100 * sum(co[u_][1] for u_ in U if len(u_) == 3).mean() / u.mean(), lean=boot(lambda a, b: 100 * a.mean() / b.mean(), D[:, 0], u), r2=(min(fit[:3]), min(fit[3:])))
-READ = ["Q0.8B docci", "Q2B docci", "Q0.8B mention", "Q2B mention"]
+    X, co = np.array(v["H"]), v["combos"]; act = [i for i in range(4) if co[0][i] != "-"]; n = len(act); s = np.array([[1 - 2 * int(k[i]) for i in act] for k in co]); ix = {k: i for i, k in enumerate(co)}
+    C, D = X.mean(1), (X[:, 1] - X[:, 0]) / 2; u = C[:, 0]; U = [q for d in range(n + 1) for q in itertools.combinations(range(n), d)]
+    coef = {q: [Y @ np.prod(s[:, list(q)], axis=1) / len(co) for Y in (C, D)] for q in U}; zero = np.zeros(len(X)); third = [sum((coef[q][j] for q in U if len(q) == 3), zero) for j in (0, 1)]
+    w = W[key] = dict(gap=v["gap"], n=len(X), even=max(np.abs(c).max() for q in U if len(q) % 2 == 0 for c in coef[q]), lean=ratio(D[:, 0], u), t=[{act[i]: boot(ratio, coef[(i,)][j], u) for i in range(n)} for j in (0, 1)], third=[boot(ratio, x, u) for x in third], r2=[None, None], err=[None, None])
+    if n == 4:      # joint exchanges from single ones: sum of b_i s_i, which is odd in s as the signal is. These three are independent of the single ones given the symmetry
+        for j, Y in enumerate((C, D)):
+            b = [(Y[:, 0] - Y[:, ix["".join("1" if z == i else "0" for z in range(4))]]) / 2 for i in range(4)]; fit = []
+            for k in ("1100", "1010", "1001"): p = sum(b[i] * (1 - 2 * int(k[i])) for i in range(4)); y = Y[:, ix[k]]; fit.append((1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum(), abs(100 * (y - p).mean() / u.mean())))
+            w["r2"][j], w["err"][j] = [x[0] for x in fit], max(x[1] for x in fit)
+SZ = ("Q0.8B", "Q2B", "Q4B", "Q9B"); TT = dict(docci="DOCCI photographs", mention="SQuAD paragraphs, does it mention a phrase", squad="SQuAD paragraphs, does it answer a reader's question")
+P = [("docci", m) for m in SZ] + [("mention", m) for m in (*SZ, "Olmo7B")] + [("squad", m) for m in ("Q4B", "Q9B", "Olmo7B")]; w_ = lambda k: W[f"{k[1]} {k[0]}"]      # the twelve rows that follow both words
 pm = lambda t: f"{f2(t[0] / 100)} {{\\tiny$\\pm${(t[2] - t[1]) / 200:.2f}}}"; rows = []
-TT = dict(docci="DOCCI photographs", mention="SQuAD paragraphs, does it mention a phrase")
-for d in ("docci", "mention"):
-    rows.append(r"\multicolumn{8}{@{}l}{\emph{" + TT[d] + r"}} \\")
-    for m in ("Q0.8B", "Q2B"):
-        w = W[f"{m} {d}"]
-        rows.append(f"{NAME[m]} & choice & " + " & ".join(pm(x) for x in w["c"]) + f" & {f2(w['c3'] / 100)} & {w['r2'][0]:.2f} " + r"\\"); rows.append(f" & lean & " + " & ".join(pm(x) for x in w["d"]) + f" & {f2(w['d3'] / 100)} & {w['r2'][1]:.2f} " + r"\\")
-    rows.append(r"\midrule")
-rows[-1] = r"\bottomrule"; (G / "rows_law.tex").write_text(HEAD + "\n".join(rows) + "\n")
-claim(r"each combination equals its complement on the reversed prompt within 0.00013 logits", max(w["gap"] for w in W.values()) < .00013 and max(w["even"] for w in W.values()) < 1e-4)
-claim(r"third-order terms are below 1\% of the signal", max(abs(w["c3"]) for w in W.values()) < 1)
-claim(r"item by item ($R^2$ of 0.97 to 1.00)", (round(min(W[k]["r2"][0] for k in READ), 2), round(max(W[k]["r2"][0] for k in READ), 2)) == (.97, 1.0))
-# ---- the two pulls, all sizes
-P = [("docci", m) for m in ("Q0.8B", "Q2B", "Q4B", "Q9B")] + [("mention", m) for m in ("Q0.8B", "Q2B")] + [("squad", m) for m in ("Q4B", "Q9B")]; pull = {}
-for d, m in P:
-    us, off, q = E[m, d, "usual"], E[m, d, "marks-off"], E.get((m, d, "quest-exch"))
-    if q: pull[d, m] = dict(lean=us["D"][0], q=(us["D"][0] - q["D"][0]) / 2, f=(us["f"][0] - q["f"][0]) / 2, l=(us["l"][0] - q["l"][0]) / 2, off=off["D"][0])
-    else:
-        v = np.array(json.loads((R / "combos_H.json").read_text())[f"{m} {d}"]["H"]); u0 = v[:, :, 0].mean(); z = 100 * (v[:, :, 0] - v[:, :, ix[0, 0, 0, 1]]).mean(0) / 2 / u0; pull[d, m] = dict(lean=us["D"][0], q=(z[1] - z[0]) / 2, f=z[0], l=z[1], off=off["D"][0])
-    pull[d, m]["rest"] = pull[d, m]["lean"] - pull[d, m]["q"]
-q = [p["q"] for p in pull.values()]; rank = lambda x: np.argsort(np.argsort(x)); a, b = rank(q), rank([p["off"] for p in pull.values()]); rho = np.corrcoef(a, b)[0, 1]
-claim(r"pulls to the later input in all eight rows, by 0.03 to 0.62", len(q) == 8 and (round(min(q)), round(max(q))) == (3, 62)); claim(r"raises \emph{last} by 0.08 to 0.89 and \emph{first} by at most 0.04", (round(min(p["l"] for p in pull.values())), round(max(p["l"] for p in pull.values()))) == (8, 89) and max(p["f"] for p in pull.values()) <= 4)
-claim(r"The other routes together pull to the earlier one", all(p["rest"] < 0 for p in pull.values())); claim(r"though hardly at 9B ($-$0.02)", [p["rest"] for k, p in pull.items() if k[1] == "Q9B"] == [-2, -2]); claim(r"the marks alone do so by 0.07 to 0.87", (round(-max(W[k]["d"][0][0] for k in READ)), round(-min(W[k]["d"][0][0] for k in READ))) == (7, 87) and all(W[k]["d"][0][2] < 0 for k in READ))
-claim(r"(rank correlation 0.93 over the eight rows)", round(rho, 2) == .93)
-t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.9cm,height=5.5cm,xbar stacked,bar width=7pt,xmin=-1.2,xmax=1.45,ymin=-10.9,ymax=0.5,clip=false,axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick=\empty,xtick={-1,-0.5,0,0.5,1},tick align=outside,tick label style={font=\scriptsize},",
+for k, (d, m) in enumerate(P):
+    if k == 0 or P[k - 1][0] != d: rows += ([r"\midrule"] if k else []) + [r"\multicolumn{8}{@{}l}{\emph{" + TT[d] + r"}} \\"]
+    w = w_((d, m))
+    for j, nm in enumerate(("choice", "lean")): rows.append((NAME[m] if j == 0 else "") + f" & {nm} & " + " & ".join(pm(w["t"][j][i]) if i in w["t"][j] else "--" for i in range(4)) + f" & {pm(w['third'][j])} & " + ("--" if w["r2"][j] is None else f"{min(w['r2'][j]):.2f}") + r" \\")
+rows.append(r"\bottomrule"); (G / "rows_law.tex").write_text(HEAD + "\n".join(rows) + "\n")
+claim(r"each combination equals its complement on the reversed prompt within 0.0008 logits in all six models", max(w["gap"] for w in W.values()) < .0008 and max(w["even"] for w in W.values()) < 1e-3 and len({k.split()[0] for k in W}) == 6)
+T3 = [abs(w_(k)["third"][0][0]) for k in P]; claim(r"third-order terms come to at most 4\% of the signal, and are", round(max(T3)) == 4); claim(r"which are at most 4\% of the signal", round(max(T3)) == 4); claim(r"are below 1\% at 0.8B and 2B and in Olmo Hybrid", all(abs(w_(k)["third"][0][0]) < 1 for k in P if k[1] in ("Q0.8B", "Q2B", "Olmo7B")))
+lo = [x for k in P if k[1] in ("Q0.8B", "Q2B") for x in w_(k)["r2"][0]]; hi = [x for k in P if k[1] in ("Q4B", "Q9B") for x in w_(k)["r2"][0]]; er = max(w_(k)["err"][0] for k in P if k[1] != "Olmo7B")
+claim(r"($R^2$ of 0.97 to 1.00 at 0.8B and 2B, 0.70 to 0.95 at 4B and 9B)", tuple(round(f(x), 2) for x in (lo, hi) for f in (min, max)) == (.97, 1.0, .70, .95)); claim(r"and on average within 5\% of the signal", round(er) == 5)
+claim(r"up to 9\% of it for the lean", round(max(abs(w_(k)["third"][1][0]) for k in P)) == 9)
+# ---- the two pulls
+S_, Q_ = [w_(k)["t"][1][0] for k in P], [w_(k)["t"][1][3] for k in P]
+claim(r"The question's state pulls to the later input and the marks to the earlier one in all twelve rows", len(P) == 12 and all(x[1] > 0 for x in Q_) and all(x[2] < 0 for x in S_)); claim(r"by 0.04 to 0.60 and by 0.04 to 0.87", tuple(round(f(abs(x[0]) for x in v)) for v in (Q_, S_) for f in (min, max)) == (4, 60, 4, 87)); claim(r"No interval reaches zero", all(x[1] > 0 for x in Q_) and all(x[2] < 0 for x in S_))
+fl = {k: (w_(k)["t"][0][3][0] - w_(k)["t"][1][3][0], w_(k)["t"][0][3][0] + w_(k)["t"][1][3][0]) for k in P}; nneg = sum(a < 0 for a, _ in fl.values()); claim(r"lowers \emph{first} in only five of the twelve rows", nneg == 5); claim(r"always raises \emph{last} more", all(b > a and b > 0 for a, b in fl.values()))
+off = {k: E[k[1], k[0], "marks-off"]["D"][0] for k in P if (k[1], k[0], "marks-off") in E}; rank = lambda x: np.argsort(np.argsort(x)); rho = np.corrcoef(rank([w_(k)["t"][1][3][0] for k in off]), rank(list(off.values())))[0, 1]; print("rows", len(off), "rho", rho, "first lowered in", nneg, {k: tuple(round(x) for x in v) for k, v in fl.items()})
+t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.9cm,height=5.75cm,xmin=-1.0,xmax=1.45,ymin=-15.3,ymax=0.5,clip=false,axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick=\empty,xtick={-0.5,0,0.5,1},tick align=outside,tick label style={font=\scriptsize},",
      r"  xlabel={lean to the later input},xlabel style={font=\scriptsize,yshift=3pt}]"]
 ys, y, lab = {}, 0, []
 for k, (d, m) in enumerate(P):
-    if k == 0 or P[k - 1][0] != d: lab.append((y - (0 if k == 0 else .25), dict(docci="photographs", mention="phrase", squad="question")[d])); y -= 1 if k == 0 else 1.25
+    if k == 0 or P[k - 1][0] != d: lab.append((y - (0 if k == 0 else .25), dict(docci="photographs", mention="paragraphs, phrase", squad="paragraphs, question")[d])); y -= 1 if k == 0 else 1.25
     ys[d, m] = y; y -= 1
 for k in P:
-    for key, col in (("rest", "rstate"), ("q", "rstate!40")): t.append(rf"\fill[{col}] (axis cs:0,{ys[k] - .32:.2f}) rectangle (axis cs:{pull[k][key] / 100:.3f},{ys[k] + .32:.2f});")
-t.append(r"\draw[black!60] (axis cs:0,0.3)--(axis cs:0,-10.9);")
+    for i, col in ((0, "rstate"), (3, "rstate!40")): t.append(rf"\fill[{col}] (axis cs:0,{ys[k] - .34:.2f}) rectangle (axis cs:{w_(k)['t'][1][i][0] / 100:.3f},{ys[k] + .34:.2f});")
+t.append(r"\draw[black!60] (axis cs:0,0.3)--(axis cs:0,-15.3);")
 for n_, k in enumerate(P):
-    t.append(rf"\coordinate (s{n_}) at (axis cs:{pull[k]['lean'] / 100:.2f},{ys[k]:.2f}); \coordinate (o{n_}) at (axis cs:{pull[k]['off'] / 100:.2f},{ys[k]:.2f});"); t.append(rf"\node[anchor=east,font=\scriptsize,inner sep=1pt] at (axis cs:-1.24,{ys[k]:.2f}) {{{k[1][1:]}}};")
-for yy, s in lab: t.append(rf"\node[anchor=west,font=\scriptsize\itshape,inner sep=1pt] at (axis cs:-1.72,{yy:.2f}) {{{s}}};")
-t += [r"\fill[rstate] (axis cs:-1.1,1.3) rectangle (axis cs:-1.0,1.8); \node[anchor=west,inner sep=1.5pt] at (axis cs:-1.0,1.55) {other routes};", r"\fill[rstate!40] (axis cs:0.02,1.3) rectangle (axis cs:0.12,1.8); \node[anchor=west,inner sep=1.5pt] at (axis cs:0.12,1.55) {question's state};",
-      r"\node[circle,fill=black,inner sep=1.35pt] at (axis cs:-1.05,0.75) {}; \node[anchor=west,inner sep=2.5pt] at (axis cs:-1.03,0.75) {sum, usual pass};", r"\node[circle,draw=black,fill=white,line width=0.7pt,inner sep=1.25pt] at (axis cs:0.07,0.75) {}; \node[anchor=west,inner sep=2.5pt] at (axis cs:0.09,0.75) {marks removed (separate edit)};", r"\end{axis}"] + [rf"\node[circle,draw=black,fill=white,line width=0.7pt,inner sep=1.25pt] at (o{n_}) {{}}; \node[circle,fill=black,inner sep=1.2pt] at (s{n_}) {{}};" for n_ in range(len(P))] + [r"\end{tikzpicture}"]
-(G / "fig_pulls.tex").write_text(HEAD + "\n".join(t) + "\n")
+    t.append(rf"\coordinate (s{n_}) at (axis cs:{w_(k)['lean'] / 100:.2f},{ys[k]:.2f});" + (rf" \coordinate (o{n_}) at (axis cs:{off[k] / 100:.2f},{ys[k]:.2f});" if k in off else "")); t.append(rf"\node[anchor=east,font=\scriptsize,inner sep=1pt] at (axis cs:-1.02,{ys[k]:.2f}) {{{'Olmo Hybrid 7B' if k[1] == 'Olmo7B' else k[1][1:]}}};")
+for yy, s in lab: t.append(rf"\node[anchor=west,font=\scriptsize\itshape,inner sep=1pt] at (axis cs:-1.75,{yy:.2f}) {{{s}}};")
+t += [r"\fill[rstate] (axis cs:-0.95,2.0) rectangle (axis cs:-0.85,2.7); \node[anchor=west,inner sep=1.5pt] at (axis cs:-0.85,2.35) {marks};", r"\fill[rstate!40] (axis cs:0.02,2.0) rectangle (axis cs:0.12,2.7); \node[anchor=west,inner sep=1.5pt] at (axis cs:0.12,2.35) {question's state};",
+      r"\node[circle,fill=black,inner sep=1.35pt] at (axis cs:-0.90,1.2) {}; \node[anchor=west,inner sep=2.5pt] at (axis cs:-0.88,1.2) {usual pass};", r"\node[circle,draw=black,fill=white,line width=0.7pt,inner sep=1.25pt] at (axis cs:0.07,1.2) {}; \node[anchor=west,inner sep=2.5pt] at (axis cs:0.09,1.2) {marks removed (separate edit)};", r"\end{axis}"]
+for n_, k in enumerate(P): t.append((rf"\node[circle,draw=black,fill=white,line width=0.7pt,inner sep=1.15pt] at (o{n_}) {{}}; " if k in off else "") + rf"\node[circle,fill=black,inner sep=1.1pt] at (s{n_}) {{}};")
+t.append(r"\end{tikzpicture}"); (G / "fig_pulls.tex").write_text(HEAD + "\n".join(t) + "\n"); claim(r"(rank correlation 0.88 over ten rows)", round(rho, 2) == .88 and len(off) == 10)
 # ---- one state for all later inputs
-L = {k: {(n, c, p): (a_, b_) for n, c, p, a_, b_ in v} for k, v in json.loads((R / "lists_right.json").read_text()).items()}; pc = lambda m, n, c, p: 100 * L[m][n, c, p][0] / L[m][n, c, p][1]; rows = []
+L = {k: {(n, c, p): v for n, c, p, v in x} for k, x in json.loads((R / "lists_right.json").read_text()).items()}; tot = lambda v: (sum(a for a, _ in v.values()), sum(b for _, b in v.values())); pc = lambda m, n, c, p: 100 * np.divide(*tot(L[m][n, c, p])); rows = []
 for n, sp in ((4, (0, 1, 2, 3)), (8, (0, 1, 4, 7))):
     cap = []
     for p in sp:      # the wrong statement fits a neighbour, drawn evenly. It can be told apart only if one of the two is the first input
-        near = [j for j in (p - 1, p + 1) if 0 <= j < n]; sure = np.mean([(p == 0) != (j == 0) for j in near]); cap.append(50 + 50 * sure)
+        near = [j for j in (p - 1, p + 1) if 0 <= j < n]; cap.append(50 + 50 * np.mean([(p == 0) != (j == 0) for j in near]))
     rows.append(r"\multicolumn{6}{@{}l}{\emph{" + f"{'four' if n == 4 else 'eight'} photographs, places {', '.join(str(p + 1) for p in sp[:-1])} and {sp[-1] + 1}" + r"}} \\"); rows.append("cap for one state & " + " & ".join(f"{x:.0f}" for x in cap) + f" & {np.mean(cap):.0f} " + r"\\")
-    for m in ("Q0.8B docci", "Q2B docci"):
-        for c, nm in (("apart + one mark", "one state"), ("apart + counted marks", "counted")):
-            v = [L[m][n, c, p] for p in sp]; rows.append(f"{NAME[m.split()[0]]}, {nm} & " + " & ".join(f"{100 * a_ / b_:.0f}" for a_, b_ in v) + f" & {100 * sum(a_ for a_, _ in v) / sum(b_ for _, b_ in v):.0f} " + r"\\")
+    for c, nm in (("apart + one mark", "one state"), ("apart + counted marks", "counted")):
+        for m in SZ:
+            v = [tot(L[f"{m} docci"][n, c, p]) for p in sp]; rows.append(f"{NAME[m]}, {nm} & " + " & ".join(f"{100 * a_ / b_:.0f}" for a_, b_ in v) + f" & {100 * sum(a_ for a_, _ in v) / sum(b_ for _, b_ in v):.0f} " + r"\\")
     rows.append(r"\midrule"); assert abs(np.mean(cap) - 68.75) < 1e-9
 rows[-1] = r"\bottomrule"; (G / "rows_lists.tex").write_text(HEAD + "\n".join(rows) + "\n")
-one = [D_[m, d, n]["one-mark"][0] for d in ("docci", "mention") for m in ("Q0.8B", "Q4B", "Q9B") for n in (4, 8)] + [D_["Q2B", "docci", n]["one-mark"][0] for n in (4, 8)]; ph = [D_[m, "docci", n]["one-mark"][0] for m in ("Q0.8B", "Q2B", "Q4B", "Q9B") for n in (4, 8)]
-claim(r"at most 69\% of these questions can be answered", max(one) <= 69); claim(r"(53 to 66\%, highest at 4B)", (min(ph), max(ph)) == (53, 66) and max(ph) == D_["Q4B", "docci", 4]["one-mark"][0])
-claim(r"At 2B \emph{first} is then right on 93\% of questions and every place after the second on 49 to 57\%", {round(pc("Q2B docci", n, "apart + one mark", 0) + .01) for n in (4, 8)} == {93} and (round(min(x := [pc("Q2B docci", n, "apart + one mark", p) for n, p in ((4, 2), (4, 3), (8, 4), (8, 7))])), round(max(x) + .01)) == (49, 57))
+ph = [D_[m, "docci", n]["one-mark"][0] for m in SZ for n in (4, 8)]; claim(r"at most 69\% of these questions can be answered from the entries", max(ph) <= 69); claim(r"(53 to 66\%, highest at 4B)", (min(ph), max(ph)) == (53, 66) and max(ph) == D_["Q4B", "docci", 4]["one-mark"][0])
+def pooled(n, p):      # over the four sizes, groups resampled
+    g_ = sorted({x for m in SZ for x in L[f"{m} docci"][n, "apart + one mark", p]}); a_ = np.array([np.divide(*[sum(L[f"{m} docci"][n, "apart + one mark", p].get(x, (0, 0))[z] for m in SZ) for z in (0, 1)]) for x in g_]); return [round(100 * float(x)) for x in boot(np.mean, a_)]
+claim(r"At 4B \emph{first} is then right on 99 and 95\% of questions", (round(pc("Q4B docci", 4, "apart + one mark", 0) + .01), round(pc("Q4B docci", 8, "apart + one mark", 0) + .01)) == (99, 95) or print(pc("Q4B docci", 4, "apart + one mark", 0), pc("Q4B docci", 8, "apart + one mark", 0)))
+print("pooled", pooled(4, 2), pooled(4, 3), pooled(8, 4), pooled(8, 7))
+claim(r"a middle place on 47 and 49\% (all sizes)", (pooled(4, 2)[0], pooled(8, 4)[0]) == (47, 49)); claim(r"54\% [50, 58] with four photographs and 55\% [52, 59] with eight", pooled(4, 3) == [54, 50, 58] and pooled(8, 7)[0] == 55)
 # ---- another input's state, item by item and as an equivalence
 H = lambda s: (s[:, 0, 0] - s[:, 0, 1] - s[:, 1, 0] + s[:, 1, 1]) / 2
 def same(p, a_, b_, c):

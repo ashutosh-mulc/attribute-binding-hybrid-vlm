@@ -278,3 +278,16 @@ Scripts: `results/compact.py` (shrinks the per-item files), `paper/make_law.py` 
 4. **Another input's state.** All ten intervals within 0.90 to 1.10 after Bonferroni correction (margin chosen afterwards). Item by item it reproduces 95 to 99 % of the variation on CLEVR, 64 and 71 % on SQuAD paragraphs.
 
 Moved to the appendix to make room: the toy figure, the theorem on what order leaves behind, the figure of the default.
+
+## 1 Jan 2027, 15:40, per-item scores of 4B, 9B, Olmo Hybrid and Qwen3-VL (file per_item.tgz)
+
+Sum rule and two pulls were found at 0.8B and 2B (07:30). This is the first look at single items of the other models.
+
+1. **Symmetry: holds in all six models**, largest gap 0.00076 logits.
+2. **Third-order terms: up to 4.2 % of the signal** (4B and 9B), 0.1 % in Olmo Hybrid. So "below 1 %" holds at 0.8B, 2B and in Olmo Hybrid only. For the lean up to 9 %. R2 of joint exchanges from single ones, over pairs: 0.97 to 1.00 at 0.8B and 2B, **0.70 to 0.95 at 4B and 9B**. Mean error at most 5 %.
+3. **Two pulls: confirmed in all 12 rows that follow the words.** Marks to the earlier input (0.04 to 0.87), question's state to the later (0.04 to 0.60), no interval reaches zero. The doubt about 9B is settled (-0.05, -0.16, -0.04, all below zero).
+   The question's state lowers *first* in only 5 of 12 rows, so it is no pure trace of fading. Earlier text claimed more.
+4. **Cap for one state:** middle places at 47 and 49 %, as proved for the entries. **The last place is a little above 50 %** (54 [50, 58], 55 [52, 59]), so the question's state tells a little. The earlier sentence "so it does not" was wrong and is replaced.
+5. Rank correlation between the pull of the question's state and the lean without marks: 0.88 over ten rows (was 0.93 over eight). Exploratory.
+
+**Appendix on the write gate removed**, with its two tables, the Common Pile and AMI entries and the Base checkpoints: no result files can be found. It supported one side remark. Last version with it: commit 5ad7065.
