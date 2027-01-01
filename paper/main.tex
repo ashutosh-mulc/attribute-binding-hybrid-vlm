@@ -225,7 +225,7 @@ which is positive when the answers follow the named input \citep{zhu2026matching
 cancels. We
 read two words together. An item is \emph{right for both words} if $H>0$ for both. The \emph{word sensitivity}, the mean
 of the two values of $H$, is zero for a model that ignores the words. We report it relative to its value in the
-ordinary pass, where it is then one, and it is negative when the words pick the wrong input. Zero does not mean that order is
+usual pass, where it is then one, and it is negative when the words pick the wrong input. Zero does not mean that order is
 absent. A model that always answers from the later input has $H>0$ for \emph{last} and $H<0$ for \emph{first}, and the two cancel.
 
 \paragraph{Rules.} Each test run has decision rules written before it ran. A model \emph{follows the words} if at least 60\% of items are
@@ -498,8 +498,8 @@ delimiters alone give back as much at 4B, but only 0.06 to 0.15 at 0.8B and 2B. 
 \midrule
 \csname @@input\endcsname gen/rows_routes 
 \end{tabular}
-\caption{\textbf{One route at a time}, DOCCI and the reader's question on SQuAD, 8 order words, up to 200 pairs, 95\% bootstrap intervals over pairs. \emph{Right}: questions (\%) answered correctly in the ordinary pass, chance is 50.
-The other columns give the order signal relative to the ordinary pass (1 is unchanged, 0 is gone, $-1$ is reversed) when the second input does not read the state of the first,
+\caption{\textbf{One route at a time}, DOCCI and the reader's question on SQuAD, 8 order words, up to 200 pairs, 95\% bootstrap intervals over pairs. \emph{Right}: questions (\%) answered correctly in the usual pass, chance is 50.
+The other columns give the order signal relative to the usual pass (1 is unchanged, 0 is gone, $-1$ is reversed) when the second input does not read the state of the first,
 cannot attend to it, or reads the state of an unrelated input, and when marks, the question's state or positions are those of the other order (Appendix~\ref{app:people}).}
 \label{tab:ois}
 \end{table*}
@@ -973,11 +973,11 @@ Name & What it is & Unit and chance level \\
 \midrule
 $H$ of a word & half the difference between matching and non-matching scores, over both inputs in the named place and both questions & logits, 0 if the word is ignored \\
 right for both words & share of items with $H>0$ for \emph{first} and for \emph{last} & \% of items \\
-word sensitivity & mean of the two $H$ & relative to the ordinary pass \\
-order signal & mean score of the right over the wrong answer, over both orders and all eight words & logits, or relative to the ordinary pass \\
+word sensitivity & mean of the two $H$ & relative to the usual pass \\
+order signal & mean score of the right over the wrong answer, over both orders and all eight words & logits, or relative to the usual pass \\
 questions right & share of single questions answered correctly & \%, chance 50 \\
 share of a route & Shapley value: the average change of the signal when the route is exchanged, over all orders of exchanging the four & \% of the full reversal, sums to 100 \\
-lean to the later input & half the difference between $H$ of \emph{last} and of \emph{first} & relative to the ordinary pass \\
+lean to the later input & half the difference between $H$ of \emph{last} and of \emph{first} & relative to the usual pass \\
 \bottomrule
 \end{tabular}
 \caption{The measures of this paper.}
@@ -1000,7 +1000,7 @@ random noise of the same norm in every layer and head. A reset can also be limit
 These runs process the whole prompt at once and split the state that the second input meets into the part it \emph{reads} and the
 part it \emph{carries on} to the question. By Eq.~\eqref{eq:segment} this split is exact. It works in every DeltaNet layer as follows. Keys, values, gates and decays of all tokens are recomputed from the hidden states of the edited pass, so later layers see the edit, and nothing but states is copied from another run.
 The output of the second input is what it reads of its own writes plus what it reads of the replaced state. The state passed on is its own writes plus the real inherited state, decayed and overwritten by the same recomputed gates. The first three tokens of the second input see the convolution buffer that belongs to the replaced state. The question
-starts from the state passed on, and its buffer holds the last tokens of the second input. So when marks, attention or positions are removed, the question's state is recomputed from the edited pass. In the runs with all combinations it is instead a route of its own and taken unchanged from the usual or the reversed pass. Two checks separate the read and the carried part: with both taken from the ordinary pass the scores do not change, and with all routes exchanged they equal those of the reversed prompt within 0.001 logits.
+starts from the state passed on, and its buffer holds the last tokens of the second input. So when marks, attention or positions are removed, the question's state is recomputed from the edited pass. In the runs with all combinations it is instead a route of its own and taken unchanged from the usual or the reversed pass. Two checks separate the read and the carried part: with both taken from the usual pass the scores do not change, and with all routes exchanged they equal those of the reversed prompt within 0.001 logits.
 \begin{itemize}\setlength\itemsep{1pt}
 \item \emph{Marks removed}: the second input reads the state from before the first input, with its convolution buffer. The memory of the first input is
 still carried on, so the question starts from a state that has seen both.
@@ -1011,7 +1011,7 @@ still carried on, so the question starts from a state that has seen both.
 \item \emph{Positions exchanged}: the two inputs trade their rotary positions. Token order is unchanged.
 \end{itemize}
 
-\paragraph{All combinations.} Table~\ref{tab:combos} takes each route from the ordinary or from the reversed prompt, in all combinations, in float32. The share of
+\paragraph{All combinations.} Table~\ref{tab:combos} takes each route from the usual or from the reversed prompt, in all combinations, in float32. The share of
 a route is its Shapley value for the reversal. The second question on SQuAD asks whether the first or the last passage mentions a phrase. The phrases are marked SQuAD answers of up to six words
 with a name or a number that occur in one passage only. We first screened these runs by plain accuracy (above 60\% for each word), and then applied the rule of Section~\ref{sec:binding}, which reads both words by $H$, as in the rest of the paper.
 The mean signal departs from a sum of four effects by at most 4\%. For single pairs at 0.8B and 2B, the largest departure over the 16 combinations is 1\% of the mean signal in the median pair on photographs and 3\% on paragraphs (95th percentile 3 and 8\%). All sizes of Qwen3.5 see the same pairs.
@@ -1156,7 +1156,7 @@ These runs came before the ones on inputs made by people. Their conditions were 
 In the terms of Proposition~\ref{prop:default} it then acts as a default for the first image. For \emph{image 1} and \emph{image 2} both words are right on 75\% of scenes, with 0.52 of the sensitivity. Putting back an image's own entries restores 0.48 for \emph{first} and \emph{last}, so that the shift brings back about half of what all stored entries can (0.26). On photographs the same shift, estimated on scenes, acts more weakly and did not reverse
 \emph{first} and \emph{last}. That run used questions that we cannot include for licensing reasons, so we give no numbers.
 
-\paragraph{Entries and final state (Table~\ref{tab:entries}).} The two inputs are computed apart, each after the chat prefix only, and the question then gets either the stored entries or the state of the ordinary pass. This differs from removing the marks, since the inputs do not attend to each other either. The entries alone bring back 0.21 to 0.81 of the sensitivity, the final state alone nothing (within 0.06 of zero). The entries alone never restore the full signal, so the question also needs a state that has read both inputs.
+\paragraph{Entries and final state (Table~\ref{tab:entries}).} The two inputs are computed apart, each after the chat prefix only, and the question then gets either the stored entries or the state of the usual pass. This differs from removing the marks, since the inputs do not attend to each other either. The entries alone bring back 0.21 to 0.81 of the sensitivity, the final state alone nothing (within 0.06 of zero). The entries alone never restore the full signal, so the question also needs a state that has read both inputs.
 
 \paragraph{Olmo Hybrid and Granite (Table~\ref{tab:entries}).} After a reset no item is right for both words. The sensitivity is 0.19 in Olmo Hybrid and 0.05 in Granite, so the former misses our limit of 0.10 for removal. Exchanging the starting states alone turns \emph{first} on all items in both, and \emph{last} on 33\% in Olmo Hybrid and 92\% in Granite. Exchanging states and attention turns both words on all items.
 On these short passages the question's state carries almost nothing when exchanged (at most 0.04) and attention up to 0.39, unlike on SQuAD. How the routes share the order depends on the material. That the marks lead does not.
@@ -1203,7 +1203,7 @@ Granite 4.0-H 1B & 100 & 0 (0.05) & 100 (1.21) & 100 & 92 & 0 (0.00) & 0 (0.34) 
 Olmo Hybrid 7B & 100 & 0 (0.19) & 99 (1.15) & 100 & 33 & 0 (0.08) & 35 (0.58) & 0 (0.01) \\
 \bottomrule
 \end{tabular}
-\caption{Five hybrids on template passages, 300 pairs. Items (\%) right for both words, with the word sensitivity relative to the usual pass in parentheses. \emph{Another}: the state of an unrelated passage. \emph{States exchanged}: items (\%) on which the word then picks the other passage. \emph{+ entries}, \emph{+ final state}: the question gets these from the ordinary pass. Granite has Mamba-2 layers, the others Gated DeltaNet.}
+\caption{Five hybrids on template passages, 300 pairs. Items (\%) right for both words, with the word sensitivity relative to the usual pass in parentheses. \emph{Another}: the state of an unrelated passage. \emph{States exchanged}: items (\%) on which the word then picks the other passage. \emph{+ entries}, \emph{+ final state}: the question gets these from the usual pass. Granite has Mamba-2 layers, the others Gated DeltaNet.}
 \label{tab:entries}
 \end{table*}
 
