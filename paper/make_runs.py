@@ -30,7 +30,7 @@ for m, (_, S) in zip(M, C["test"]):
     k = boot(lambda a, b: a.mean() - b.mean(), p(S, "usual"), p(S, "rw")); out.append(f"Qwen3.5 {m} & {r0(p(S, 'usual').mean())} & {r0(p(S, 'rw').mean())} & {r0(k[0])} {{\\tiny[{r0(k[1])}, {r0(k[2])}]}} & {r0(p(S, 'sw_other').mean())}")
 rows("rows_recall.tex", out)
 rows("rows_fit.tex", [f"Qwen3.5 {m} & {r0(100 * np.mean((H(S['recall|usual']) > 0) & (H(S['pair|usual']) > 0)))} & {r0(right(S['recall|usual']))} & {r0(right(S['pair|usual']))} & {r0(right(S['alone']))} & {np.mean(H(S['recall|usual']) + H(S['pair|usual'])) / 2:.1f}" for m, (_, S) in zip(M, C["gate"])])
-for c, nm in (("usual", "usual"), ("rw", "reset"), ("sw_other", "another image's state")): claim(nm + " & " + " & ".join(cells(S, "recall", "pair", c, "usual") for _, S in C["test"]), True)
+for c, nm in (("usual", "usual"), ("rw", "reset"), ("sw_other", "another image's state")): bad += [] if nm + " & " + " & ".join(cells(S, "recall", "pair", c, "usual") for _, S in C["test"]) in (H_ / "gen/rows_clevrstate.tex").read_text() else ["rows_clevrstate.tex differs from run e016: " + nm]
 away = [100 * np.mean(H(S["recall|rw"]) < 0) for _, S in C["test"]]; claim(r"now pick the second one on 83 to 92\% of items", (r0(min(away)), r0(max(away))) == ("83", "92"))
 b = lambda S, a1, a2, c: 100 * np.mean((H(S[f"{a1}|{c}"]) > 0) & (H(S[f"{a2}|{c}"]) > 0))
 claim(r"After a reset at most 0.3\% of items stay right for both words at either size", max(round(b(S, "first", "last", "rw"), 1) for _, S in Q) == .3); claim(r"After a reset at most 4\% of items are right for both words", r0(max(b(S, "recall", "pair", "rw") for _, S in C["test"])) == "4")

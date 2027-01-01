@@ -291,3 +291,23 @@ Sum rule and two pulls were found at 0.8B and 2B (07:30). This is the first look
 5. Rank correlation between the pull of the question's state and the lean without marks: 0.88 over ten rows (was 0.93 over eight). Exploratory.
 
 **Appendix on the write gate removed**, with its two tables, the Common Pile and AMI entries and the Base checkpoints: no result files can be found. It supported one side remark. Last version with it: commit 5ad7065.
+
+## 1 Jan 2027, 15:56, CLEVR files checked, and a third review (Findings 3.0) worked in. No new runs
+
+**Files (clevr_small.tgz).** `paper/make_clevr.py` makes the five CLEVR tables from the raw scores and checks Figure 3 and the tables on the mark.
+- All 32 rows of the CLEVR tables and every number of Figure 3 match.
+- **Passages, another passage's state:** 0.8B is 1.31, the paper said 1.30. 2B was marked "not run" but was run: 100 %, 1.43. Both corrected.
+- **Layer groups (E012):** the paper said *first* stays right on 8 and 17 %. That was a stricter measure (all answers right) than the one the paper defines. Now given in H: first third reset 0.02 and 0.00, all others 0.88 and 0.71. Same reading.
+- **Places in lists:** the table rounded 98.5 down while the text said 99. Fixed.
+- Files of this archive that used other photographs were not copied into the branch and are not used.
+- Not stored anywhere here: the columns "states exchanged" for the five hybrids and the sensitivities of the shared shift.
+
+**New from finished runs.**
+1. **Marks gate the other routes.** If marks only added a term, removing them would leave the midpoint of the usual pass and the pass with exchanged marks. Eight words: midpoint 0.14 to 0.41, left 0.07 at most. *First* and *last* with the question's state kept: midpoint 0.05 to 0.49, left 0.02 to 0.30, below it in 8 of 8 rows. So the share of the marks is a share of the reversal, and they are needed beyond it.
+2. **Pairwise terms are not small before the two orders are compared:** 0.11 to 0.39 of the first-order terms in single margins. They cancel in the order signal, as proved.
+3. **Olmo Hybrid, reader's question:** marks minus question's state 0.04 [0.01, 0.08]. Still the largest share, barely.
+4. **Mean change of 64 drawn scenes on CLEVR (E023):** 80 and 99 % right for both words, 0.66 and 0.77 of the sensitivity (0.8B, 4B). Partial at 0.8B by our rule. Half of the CLEVR mean: 0.04 and 0.48.
+5. Largest single third-order term: 2.3 % (choice), 7.2 % (lean, marks with attention and question's state, 4B).
+
+**Review points that were right, and what changed.** Exchange and removal were mixed up (now separate, with proof and table). "Whatever the word" was wrong for the question's state (dropped). The shared shift in the entries only moves the default for *first* and *last* (now said, and the shared change of the state is the evidence for a shared mark). "Not a record of what it held" was too strong (kind and amount count). The first screen by plain accuracy is now in the main text, and its two rows carry a dagger. Claims are limited to Gated DeltaNet hybrids.
+**Defended:** the loss of order is not a general failure (content on paragraphs unharmed), and the marks lead in all twelve rows.

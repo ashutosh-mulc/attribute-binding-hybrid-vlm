@@ -19,6 +19,7 @@ for ln in L:
     if m:
         s = {k: None if v == "-" else (int(v), int(p)) for k, v, p in re.findall(r"([SAPQ]) (-?\d+|-)(?:\+-(\d+))?(?: |$)", m[7])}
         A[m[1], m[2]] = dict(n=int(m[3]), follows=int(m[4]), right=int(m[5]), s=s, all=int(m[8]), alone=int(m[9]), bend=int(m[11]))
+SCREEN, DG = (("Q0.8B", "mention"), ("Q2B", "mention")), r"$^{\dagger}$"      # left out by the first screen on plain accuracy, read by the rule of the paper
 pm = lambda t: "--" if t is None else f"{num(t[0])} {{\\tiny$\\pm${t[1]}}}"
 rows = []
 for d, title in DATA:
@@ -26,7 +27,7 @@ for d, title in DATA:
     for m, nm in NAME.items():
         if (m, d) in A:
             a = A[m, d]; s = a["s"]; vl = m == "VL4B"
-            rows.append(f"{nm}{'' if a['follows'] >= 60 else r'$^{\circ}$'} & {a['follows']} & {a['right']} & {pm(s['S'])} & {pm(s['A'])} & {pm(s['P'])} & {pm(s['Q'])} & {'--' if vl else num(a['alone'])} & {num(a['all'])} " + r"\\")
+            rows.append(f"{nm}{(DG if (m, d) in SCREEN else '') if a['follows'] >= 60 else r'$^{\circ}$'} & {a['follows']} & {a['right']} & {pm(s['S'])} & {pm(s['A'])} & {pm(s['P'])} & {pm(s['Q'])} & {'--' if vl else num(a['alone'])} & {num(a['all'])} " + r"\\")
     rows.append(r"\midrule")
 rows[-1] = r"\bottomrule"
 (G / "tab_combos.tex").write_text(HEAD + r"""\begin{table*}[t]
@@ -43,7 +44,7 @@ rows[-1] = r"\bottomrule"
 \caption{All 16 combinations of exchanged routes (four for Qwen3-VL, which has no state, and eight for Olmo Hybrid, which has no positions), \emph{first} and \emph{last}, 200 pairs
 (199 for 2B in the last block), with 95\% bootstrap intervals over pairs. The share of a route is its average effect over all orders of
 adding the exchanges, so the shares sum to the whole reversal. \emph{Right for both words} uses $H$ (Section~\ref{sec:binding}), in which a preference for \yes{} or \no{} cancels. \emph{Questions right} is plain
-accuracy, chance is 50. $^{\circ}$Does not follow the words, so not read.}
+accuracy, chance is 50. $^{\circ}$Does not follow the words, so not read. $^{\dagger}$Added by the change of rule in the text.}
 \label{tab:combos}
 \end{table*}
 """)
@@ -55,13 +56,13 @@ for d, title in (("docci", "photographs"), ("mention", "paragraphs, phrase"), ("
     for m, nm in NAME.items():
         a = A.get((m, d))
         if a and a["follows"] >= 60:
-            lab.append((y, nm.replace("Qwen3.5 ", ""), False))
+            lab.append((y, nm.replace("Qwen3.5 ", "") + (r"\smash{" + DG + "}" if (m, d) in SCREEN else ""), False))
             for k in "SAPQ": cs[k].append((max(0, (a["s"][k] or (0, 0))[0]), y))
             y -= 1
     y -= 0.35
 COL = dict(S="rstate", A="rattn", P="rmute!45", Q="rstate!40"); LEG = dict(S="marks", A="attention", P="positions", Q="question's state")
 order = "SQAP"
-t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.55cm,height=" + f"{0.255*len(lab)+1.0:.2f}" + r"cm,xbar stacked,bar width=4.9pt,xmin=0,xmax=101,ymin=" + f"{y+0.6:.2f}" + r",ymax=0.5,clip=false,"
+t = [r"\begin{tikzpicture}[font=\scriptsize]", r"\begin{axis}[width=6.55cm,height=" + f"{0.232*len(lab)+1.0:.2f}" + r"cm,xbar stacked,bar width=4.5pt,xmin=0,xmax=101,ymin=" + f"{y+0.6:.2f}" + r",ymax=0.5,clip=false,"
      r"axis x line*=bottom,axis y line*=left,y axis line style={draw=none},ytick=\empty,xtick={0,25,50,75,100},tick align=outside,tick label style={font=\scriptsize},",
      r"  xlabel={share of the reversal (\%)},xlabel style={font=\scriptsize,yshift=3pt},legend style={draw=none,font=\scriptsize,at={(0.38,1.0)},anchor=south,legend columns=4,/tikz/every even column/.append style={column sep=4pt},inner sep=1pt},",
      r"  legend image code/.code={\fill[#1] (0,-0.07) rectangle (0.2,0.09);}]"]
@@ -89,7 +90,7 @@ for d, title, ms in (("docci", "DOCCI, photographs", ("Q0.8B", "Q2B", "Q4B", "Q9
     rows.append(r"\midrule")
 rows[-1] = r"\bottomrule"
 (G / "rows_routes.tex").write_text(HEAD + "\n".join(rows) + "\n")
-(G / "rows_phrase.tex").write_text(HEAD + "\n".join(f"{NAME[m]} & {B[m, 'mention']['right'][0]} & " + " & ".join(cell(B[m, "mention"][c]) for c in cols[:3]) + r" \\" for m in ("Q0.8B", "Q2B", "Q4B", "Q9B")) + "\n\\bottomrule\n")
+(G / "rows_phrase.tex").write_text(HEAD + "\n".join(f"{NAME[m]}{DG if (m, 'mention') in SCREEN else ''} & {B[m, 'mention']['right'][0]} & " + " & ".join(cell(B[m, "mention"][c]) for c in cols[:3]) + r" \\" for m in ("Q0.8B", "Q2B", "Q4B", "Q9B")) + "\n\\bottomrule\n")
 
 # ---- inputs read apart
 D, where = {}, {}
@@ -160,4 +161,8 @@ for d, title in (("docci", "DOCCI photographs"), ("squad", "SQuAD, reader's ques
     rows.append(r"\midrule")
 rows[-1] = r"\bottomrule"
 (G / "rows_three.tex").write_text(HEAD + "\n".join(rows) + "\n")
+ci = lambda v: f"{100 * v[0]:.0f} {{\\tiny[{100 * v[1]:.0f}, {100 * v[2]:.0f}]}}"; rows = []
+for d, title, ms in (("docci", "DOCCI photographs", ("Q0.8B", "Q2B", "Q4B", "Q9B")), ("mention", "SQuAD, mentions a phrase", ("Q4B", "Q9B")), ("squad", "SQuAD, reader's question", ("Q0.8B", "Q2B", "Q4B", "Q9B"))):
+    rows += [r"\multicolumn{4}{@{}l}{\emph{" + title + r"}} \\"] + [f"{NAME[m]} & " + " & ".join(ci(v) for v in X["label_intervals"][f"{m} {d}"]) + r" \\" for m in ms] + [r"\midrule"]
+rows[-1] = r"\bottomrule"; (G / "rows_labels.tex").write_text(HEAD + "\n".join(rows) + "\n")
 print({" ".join(k): v["D"] for k, v in E.items()}, F)

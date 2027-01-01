@@ -16,8 +16,8 @@ Qwen3.5 9B & 100 & 98 & 70 {\tiny$\pm$1} & 21 {\tiny$\pm$1} & 0 {\tiny$\pm$1} & 
 Qwen3-VL 4B & 100 & 82 & -- & 83 {\tiny$\pm$1} & 17 {\tiny$\pm$1} & -- & -- & $-$100 \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{SQuAD paragraphs, does it mention a phrase}} \\
-Qwen3.5 0.8B & 70 & 57 & 71 {\tiny$\pm$2} & 4 {\tiny$\pm$1} & 4 {\tiny$\pm$1} & 21 {\tiny$\pm$2} & $-$44 & $-$100 \\
-Qwen3.5 2B & 93 & 64 & 67 {\tiny$\pm$2} & 7 {\tiny$\pm$1} & 4 {\tiny$\pm$1} & 22 {\tiny$\pm$2} & $-$33 & $-$100 \\
+Qwen3.5 0.8B$^{\dagger}$ & 70 & 57 & 71 {\tiny$\pm$2} & 4 {\tiny$\pm$1} & 4 {\tiny$\pm$1} & 21 {\tiny$\pm$2} & $-$44 & $-$100 \\
+Qwen3.5 2B$^{\dagger}$ & 93 & 64 & 67 {\tiny$\pm$2} & 7 {\tiny$\pm$1} & 4 {\tiny$\pm$1} & 22 {\tiny$\pm$2} & $-$33 & $-$100 \\
 Qwen3.5 4B & 98 & 67 & 62 {\tiny$\pm$2} & 10 {\tiny$\pm$1} & 6 {\tiny$\pm$1} & 23 {\tiny$\pm$2} & $-$26 & $-$100 \\
 Qwen3.5 9B & 100 & 88 & 54 {\tiny$\pm$2} & 10 {\tiny$\pm$1} & 5 {\tiny$\pm$1} & 31 {\tiny$\pm$2} & $-$10 & $-$100 \\
 Olmo Hybrid 7B & 97 & 81 & 58 {\tiny$\pm$2} & 2 {\tiny$\pm$1} & -- & 40 {\tiny$\pm$2} & $-$15 & $-$100 \\
@@ -35,6 +35,6 @@ Qwen3-VL 4B & 96 & 75 & -- & 60 {\tiny$\pm$1} & 40 {\tiny$\pm$1} & -- & -- & $-$
 \caption{All 16 combinations of exchanged routes (four for Qwen3-VL, which has no state, and eight for Olmo Hybrid, which has no positions), \emph{first} and \emph{last}, 200 pairs
 (199 for 2B in the last block), with 95\% bootstrap intervals over pairs. The share of a route is its average effect over all orders of
 adding the exchanges, so the shares sum to the whole reversal. \emph{Right for both words} uses $H$ (Section~\ref{sec:binding}), in which a preference for \yes{} or \no{} cancels. \emph{Questions right} is plain
-accuracy, chance is 50. $^{\circ}$Does not follow the words, so not read.}
+accuracy, chance is 50. $^{\circ}$Does not follow the words, so not read. $^{\dagger}$Added by the change of rule in the text.}
 \label{tab:combos}
 \end{table*}

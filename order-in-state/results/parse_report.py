@@ -22,8 +22,13 @@ def column(body, table, row, col=0):
     return float(re.findall(r"(-?\d+\.\d+)(?: \[| \||$)", m[1])[col]) if m else None
 
 
+def interval(body, table, row, col=0):
+    m = re.search(r"^\| " + re.escape(row) + r" \|(.*)$", body[body.index(table):].split("\n\n")[0], re.M)
+    return tuple(float(x) for x in re.findall(r"(-?\d+\.\d+) \[(-?\d+\.\d+), (-?\d+\.\d+)\]", m[1])[col])
+
+
 def read():
-    S, out = sections(), dict(three_inputs={}, content_right={}, fading_share_logits={}, two_inputs_with_labels={}, labels={})
+    S, out = sections(), dict(three_inputs={}, content_right={}, fading_share_logits={}, two_inputs_with_labels={}, labels={}, label_intervals={})
     for k, b in S.items():
         if "| Three inputs" in b:
             out["three_inputs"][k] = {n: [column(b, "| Three inputs", f"{w} | {c}") for w in ("first", "second", "third", "last")] for n, c in (("usual", "R1E1F1"), ("marks_off", "R0E1F1"))}
@@ -34,5 +39,6 @@ def read():
         if "| Which input" in b:
             row = lambda c: [column(b, "| Which input", c, j) for j in (0, 1, 2)]
             out["labels"][k] = L = dict(together=row("together + labels"), apart=row("apart + labels"), one_state=row("apart + one mark + labels"), counted=row("apart + counted marks + labels"))
+            out["label_intervals"][k] = [interval(b, "| Which input", c) for c in ("together + labels", "apart + labels", "apart + one mark + labels")]
             out["two_inputs_with_labels"][k] = dict(together=L["together"][0], apart=L["apart"][0], apart_one_state=L["one_state"][0])
     return out
