@@ -209,7 +209,7 @@ when the inputs trade places. The order tests use three public datasets. In \tex
 rendered from scene descriptions, and a question reads \texttt{Answer about the first image only}, followed by a CLEVR yes/no question. In
 \textbf{SQuAD} \citep{rajpurkar2016squad} the inputs are two paragraphs from different Wikipedia articles, and in \textbf{DOCCI}
 \citep{onoe2024docci} two photographs with descriptions written by people. All questions are fixed frames filled by rule.
-No image, text or question content in this paper comes from a generative model (Appendix~\ref{app:data}). We score the
+No image, text or question in our test data comes from a generative model (Appendix~\ref{app:data}). We score the
 difference between the logits of \yes{} and \no{} \citep{lin2024vqascore}.
 
 \subsection{Measures}
@@ -738,8 +738,6 @@ Let $a_w$ and $b_w$ be the weights of $A$ and $B$ when read first, before normal
 Its sign is that of $\tau_w(A)+\tau_w(B)$. \qed
 
 Suppose that the question also attends to tokens that say nothing about either input, with weight $r$ before normalising, and that $\alpha,\beta>0$. Then $\mu'-\lambda$ has the sign of $b_w(e^{\tau_w(A)+\tau_w(B)}-1)+r(e^{\tau_w(A)}-1)$, and $\mu-\lambda'$ that of the same term with $A$ and $B$ exchanged. Both claims still hold whenever $\tau_w(A)$ and $\tau_w(B)$ have the same sign.
-
-\paragraph{Machine check.} All proofs can be followed by hand. As an extra check, the released code holds Lean~4 versions of Proposition~\ref{prop:routes}, the cancellation in Proposition~\ref{prop:sum}, Theorems~\ref{thm:order} and~\ref{thm:ghost}, and part (ii) of Proposition~\ref{prop:default}.
 
 \paragraph{Fading as a default.} If the keys of $A$ and $B$ do not overlap, Theorem~\ref{thm:order} gives the final state as $S_{AB}=a_BQ_A+Q_B$, plus a term from $S_0$ that is the same in both orders. A linear read-out of $S\,q_w$ is
 then of the form in Proposition~\ref{prop:default} with $\mu_w=1$ and $\lambda_w=a_B$, whatever $q_w$ is. If the decays of $A$ and $B$ differ, the weights differ between the two orders but stay at most one, and the signs in (i) hold

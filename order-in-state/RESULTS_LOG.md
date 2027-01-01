@@ -360,3 +360,7 @@ Sum rule and two pulls were found at 0.8B and 2B (07:30). This is the first look
 **Limits.** No 9B. 50 of the 600 test photographs are also in the other photograph runs, so this is a second test and not an independent sample.
 
 **Control runs (A6000, H100):** still running. Before any result was seen, CONTROL.md now also asks for the share of comparisons for content. The accuracy rule stays the gate.
+
+## 1 Jan 2027, 20:00, Lean removed
+
+The Lean note and the folder `lean` are out of the paper and the branch (last version in commit 469010e). The proofs in the appendix stand by themselves. Also reworded: "No image, text or question in our test data comes from a generative model". The old sentence could be read as a statement about the text of the paper.
