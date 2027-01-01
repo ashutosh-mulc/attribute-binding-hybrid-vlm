@@ -9,91 +9,116 @@ A7 Q4B mention | n200 follows 98 right 67 logit 1.4 | S 62+-2 A 10+-1 P 6+-1 Q 2
 A8 Q4B squad | n200 follows 82 right 62 logit 0.6 | S 60+-2 A 9+-1 P 4+-1 Q 27+-2 | all -100+-1 S-only -25+-4 bend 4 err 0.000 | FZA
 A9 Q9B docci | n200 follows 100 right 98 logit 4.3 | S 70+-1 A 21+-1 P 0+-1 Q 9+-1 | all -100+-1 S-only -39+-2 bend 2 err 0.000 | PUY
 A10 Q9B mention | n200 follows 100 right 88 logit 2.9 | S 54+-2 A 10+-1 P 5+-1 Q 31+-2 | all -100+-1 S-only -10+-3 bend 2 err 0.000 | UAQ
-A11 Q9B squad | n179 follows 96 right 78 logit 1.6 | S 50+-2 A 9+-1 P 5+-1 Q 35+-2 | all -100+-1 S-only -6+-3 bend 4 err 0.000 | ULJ
+A11 Q9B squad | n200 follows 92 right 77 logit 1.5 | S 51+-2 A 9+-1 P 5+-1 Q 35+-2 | all -100+-1 S-only -6+-3 bend 4 err 0.000 | FBG
 == B ONE ROUTE AT A TIME: signal left
-B1 VL4B mention | follows 100 all-words 98 right 79+-2 |  | DDZ
-B2 Q4B mention | follows 98 all-words 98 right 74+-2 | marks-off 2+-2 att-cut 68+-2 other-past 105+-3 | RVQ
-B3 Q9B mention | follows 100 all-words 100 right 87+-1 | marks-off 7+-1 att-cut 75+-2 other-past 104+-3 | GXZ
-B4 VL4B docci | follows 100 all-words 100 right 82+-3 | pos-exch 69+-2 | TTU
-B5 VL4B squad | follows 96 all-words 90 right 69+-2 | pos-exch 23+-2 | QQD
-B6 Q0.8B docci | follows 100 all-words 100 right 72+-2 | marks-off -1+-1 att-cut 87+-2 other-past 99+-1 marks-exch -73+-2 quest-exch 92+-1 pos-exch 101+-1 | ACS
-B7 Q0.8B squad | follows 57 all-words 68 right 52+-1 | marks-off 25+-5 att-cut 82+-3 other-past 99+-5 marks-exch -30+-6 quest-exch 36+-6 pos-exch 97+-3 | BZL
-B8 Q0.8B docci (smoke) | follows 100 all-words 100 right 89+-8 | marks-off 1+-3 att-cut 87+-1 other-past 102+-2 marks-exch -72+-3 quest-exch 95+-1 pos-exch 103+-1 | SVZ
-B9 Q0.8B squad (smoke) | follows 50 all-words 69 right 56+-0 | marks-off 47+-35 att-cut 97+-16 other-past 109+-4 marks-exch -37+-30 quest-exch 38+-31 pos-exch 92+-11 | KJS
-B10 Q2B docci | follows 100 all-words 100 right 82+-2 | marks-off -1+-1 att-cut 81+-2 other-past 100+-1 marks-exch -68+-2 quest-exch 94+-1 pos-exch 99+-1 | BCW
-B11 Q2B squad | follows 52 all-words 70 right 57+-1 | marks-off 8+-3 att-cut 80+-3 other-past 99+-4 marks-exch -46+-4 quest-exch 56+-4 pos-exch 95+-2 | JZT
-B12 Q4B docci | follows 100 all-words 100 right 95+-2 | marks-off 0+-1 att-cut 77+-2 other-past 100+-1 marks-exch -54+-2 quest-exch 93+-1 pos-exch 101+-1 | GDC
-B13 Q4B squad | follows 81 all-words 86 right 61+-2 | marks-off 2+-2 att-cut 68+-2 other-past 104+-4 marks-exch -38+-3 quest-exch 54+-4 pos-exch 94+-2 | KRL
-B14 Q9B docci | follows 100 all-words 100 right 93+-1 | marks-off 1+-1 att-cut 44+-2 other-past 100+-1 marks-exch -21+-1 quest-exch 84+-1 pos-exch 99+-1 | PHN
-B15 Q9B squad | follows 91 all-words 91 right 73+-2 | marks-off 7+-1 att-cut 66+-2 other-past 101+-3 marks-exch -19+-2 quest-exch 27+-3 pos-exch 89+-2 | MAP
+B1 VL4B docci | follows 100 all-words 100 right 82+-3 | pos-exch 69+-2 | FTN
+B2 VL4B squad | follows 96 all-words 90 right 69+-2 | pos-exch 23+-2 | VMT
+B3 Q0.8B docci | follows 100 all-words 100 right 72+-2 | marks-off -1+-1 att-cut 87+-2 other-past 99+-1 marks-exch -73+-2 quest-exch 92+-1 pos-exch 101+-1 | RHJ
+B4 Q0.8B squad | follows 57 all-words 68 right 52+-1 | marks-off 25+-5 att-cut 82+-3 other-past 99+-5 marks-exch -30+-6 quest-exch 36+-6 pos-exch 97+-3 | KLG
+B5 Q0.8B docci (smoke) | follows 100 all-words 100 right 89+-8 | marks-off 1+-3 att-cut 87+-1 other-past 102+-2 marks-exch -72+-3 quest-exch 95+-1 pos-exch 103+-1 | LME
+B6 Q0.8B squad (smoke) | follows 50 all-words 69 right 56+-0 | marks-off 47+-35 att-cut 97+-16 other-past 109+-4 marks-exch -37+-30 quest-exch 38+-31 pos-exch 92+-11 | EJK
+B7 Q2B docci | follows 100 all-words 100 right 82+-2 | marks-off -1+-1 att-cut 81+-2 other-past 100+-1 marks-exch -68+-2 quest-exch 94+-1 pos-exch 99+-1 | SLL
+B8 Q2B squad | follows 52 all-words 70 right 57+-1 | marks-off 8+-3 att-cut 80+-3 other-past 99+-4 marks-exch -46+-4 quest-exch 56+-4 pos-exch 95+-2 | MEA
+B9 Q4B docci | follows 100 all-words 100 right 95+-2 | marks-off 0+-1 att-cut 77+-2 other-past 100+-1 marks-exch -54+-2 quest-exch 93+-1 pos-exch 101+-1 | LCF
+B10 Q4B squad | follows 81 all-words 86 right 61+-2 | marks-off 2+-2 att-cut 68+-2 other-past 104+-4 marks-exch -38+-3 quest-exch 54+-4 pos-exch 94+-2 | ABE
+B11 Q9B docci | follows 100 all-words 100 right 93+-1 | marks-off 1+-1 att-cut 44+-2 other-past 100+-1 marks-exch -21+-1 quest-exch 84+-1 pos-exch 99+-1 | AFB
+B12 Q9B squad | follows 91 all-words 91 right 73+-2 | marks-off 7+-1 att-cut 66+-2 other-past 101+-3 marks-exch -19+-2 quest-exch 27+-3 pos-exch 89+-2 | FAL
+B13 VL4B mention | follows 100 all-words 98 right 79+-2 |  | EAK
+B14 Q4B mention | follows 98 all-words 98 right 74+-2 | marks-off 2+-2 att-cut 68+-2 other-past 105+-3 | NTH
+B15 Q9B mention | follows 100 all-words 100 right 87+-1 | marks-off 7+-1 att-cut 75+-2 other-past 104+-3 | KDW
 == C RIGHT PER ORDER WORD, ordinary prompt
-C1 VL4B mention | first 80 earliest 69 earlier 53 last 95 later 92 recent 69 former 76 latter 96 | AGE
-C2 Q4B mention | first 65 earliest 79 earlier 58 last 68 later 94 recent 64 former 71 latter 91 | SME
-C3 Q9B mention | first 87 earliest 93 earlier 64 last 89 later 99 recent 78 former 86 latter 98 | GYY
-C4 VL4B docci | first 82 earliest 82 earlier 82 last 79 later 79 recent 82 former 84 latter 84 | ZCY
-C5 VL4B squad | first 64 earliest 53 earlier 51 last 86 later 82 recent 65 former 63 latter 86 | RMB
-C6 Q0.8B docci | first 76 earliest 69 earlier 73 last 66 later 70 recent 63 former 83 latter 77 | QVK
-C7 Q0.8B squad | first 54 earliest 47 earlier 51 last 57 later 56 recent 51 former 46 latter 57 | MFN
-C8 Q0.8B docci (smoke) | first 100 earliest 100 earlier 88 last 88 later 88 recent 75 former 75 latter 100 | JJS
-C9 Q0.8B squad (smoke) | first 62 earliest 50 earlier 62 last 50 later 50 recent 50 former 50 latter 75 | PTL
-C10 Q2B docci | first 87 earliest 85 earlier 87 last 76 later 81 recent 72 former 86 latter 80 | MVU
-C11 Q2B squad | first 50 earliest 47 earlier 47 last 66 later 66 recent 59 former 50 latter 68 | MEK
-C12 Q4B docci | first 96 earliest 97 earlier 96 last 95 later 95 recent 95 former 93 latter 96 | WHT
-C13 Q4B squad | first 59 earliest 59 earlier 54 last 63 later 69 recent 56 former 64 latter 66 | SPG
-C14 Q9B docci | first 96 earliest 89 earlier 88 last 98 later 98 recent 98 former 80 latter 98 | DZE
-C15 Q9B squad | first 69 earliest 72 earlier 47 last 83 later 86 recent 77 former 65 latter 82 | EWM
+C1 VL4B docci | first 82 earliest 82 earlier 82 last 79 later 79 recent 82 former 84 latter 84 | FLL
+C2 VL4B squad | first 64 earliest 53 earlier 51 last 86 later 82 recent 65 former 63 latter 86 | PSH
+C3 Q0.8B docci | first 76 earliest 69 earlier 73 last 66 later 70 recent 63 former 83 latter 77 | CYU
+C4 Q0.8B squad | first 54 earliest 47 earlier 51 last 57 later 56 recent 51 former 46 latter 57 | AZC
+C5 Q0.8B docci (smoke) | first 100 earliest 100 earlier 88 last 88 later 88 recent 75 former 75 latter 100 | BKY
+C6 Q0.8B squad (smoke) | first 62 earliest 50 earlier 62 last 50 later 50 recent 50 former 50 latter 75 | UTW
+C7 Q2B docci | first 87 earliest 85 earlier 87 last 76 later 81 recent 72 former 86 latter 80 | VDG
+C8 Q2B squad | first 50 earliest 47 earlier 47 last 66 later 66 recent 59 former 50 latter 68 | HVM
+C9 Q4B docci | first 96 earliest 97 earlier 96 last 95 later 95 recent 95 former 93 latter 96 | GWB
+C10 Q4B squad | first 59 earliest 59 earlier 54 last 63 later 69 recent 56 former 64 latter 66 | WRF
+C11 Q9B docci | first 96 earliest 89 earlier 88 last 98 later 98 recent 98 former 80 latter 98 | KKB
+C12 Q9B squad | first 69 earliest 72 earlier 47 last 83 later 86 recent 77 former 65 latter 82 | MHW
+C13 VL4B mention | first 80 earliest 69 earlier 53 last 95 later 92 recent 69 former 76 latter 96 | JAZ
+C14 Q4B mention | first 65 earliest 79 earlier 58 last 68 later 94 recent 64 former 71 latter 91 | UAB
+C15 Q9B mention | first 87 earliest 93 earlier 64 last 89 later 99 recent 78 former 86 latter 98 | JBV
 == D READ APART: right on order questions
-D1 VL4B docci N2 | together 82+-4 apart 49+-2 apart-labels 59+-3 | WGT
-D2 VL4B docci N4 | together 80+-3 apart 49+-2 apart-labels 51+-2 | YSS
-D3 VL4B docci N8 | together 80+-3 apart 50+-2 apart-labels 50+-2 | ZBX
-D4 VL4B mention N2 | together 87+-3 apart 52+-4 apart-labels 56+-3 | YWB
-D5 VL4B mention N4 | together 62+-3 apart 50+-2 apart-labels 54+-3 | QWA
-D6 VL4B mention N8 | together 56+-2 apart 52+-3 apart-labels 54+-3 | LCV
-D7 Q4B docci N2 | together 96+-2 apart 49+-2 one-mark 96+-2 counted 96+-2 apart-labels 56+-3 | UKE
-D8 Q4B docci N4 | together 96+-2 apart 50+-1 one-mark 65+-2 counted 76+-2 apart-labels 52+-2 | UEY
-D9 Q4B docci N8 | together 86+-2 apart 50+-1 one-mark 66+-3 counted 72+-3 apart-labels 51+-2 | DYP
-D10 Q4B mention N2 | together 72+-4 apart 52+-3 one-mark 62+-3 counted 62+-3 apart-labels 53+-3 | LGH
-D11 Q4B mention N4 | together 57+-2 apart 51+-2 one-mark 55+-2 counted 55+-2 apart-labels 51+-2 | PJJ
-D12 Q4B mention N8 | together 52+-2 apart 52+-3 one-mark 52+-3 counted 52+-2 apart-labels 54+-3 | XUN
-D13 Q9B docci N2 | together 98+-2 apart 50+-3 one-mark 82+-4 counted 82+-4 apart-labels 52+-2 | VXJ
-D14 Q9B docci N4 | together 96+-2 apart 50+-2 one-mark 59+-3 counted 73+-3 apart-labels 53+-3 | UCZ
-D15 Q9B docci N8 | together 91+-2 apart 51+-2 one-mark 58+-3 counted 65+-3 apart-labels 54+-4 | MTD
-D16 Q9B mention N2 | together 90+-3 apart 52+-3 one-mark 75+-4 counted 75+-4 apart-labels 51+-1 | WMA
-D17 Q9B mention N4 | together 66+-3 apart 49+-2 one-mark 59+-2 counted 57+-2 apart-labels 49+-2 | THZ
-D18 Q9B mention N8 | together 58+-2 apart 51+-3 one-mark 57+-2 counted 55+-2 apart-labels 52+-2 | HQJ
-D19 VL4B docci N2 | together 82+-4 apart 48+-2 apart-labels 59+-3 | QWL
-D20 VL4B docci N4 | together 80+-3 apart 48+-2 apart-labels 50+-2 | GDV
-D21 VL4B docci N8 | together 81+-3 apart 50+-2 apart-labels 50+-2 | YVZ
-D22 VL4B squad N2 | together 76+-3 apart 52+-3 apart-labels 54+-3 | SEC
-D23 VL4B squad N4 | together 59+-3 apart 50+-3 apart-labels 52+-3 | JUG
-D24 VL4B squad N8 | together 54+-3 apart 51+-3 apart-labels 55+-3 | RUA
-D25 Q0.8B docci N2 | together 73+-4 apart 49+-2 one-mark 75+-4 counted 75+-4 apart-labels 54+-3 | HSC
-D26 Q0.8B docci N4 | together 63+-3 apart 49+-2 one-mark 54+-2 counted 60+-2 apart-labels 52+-2 | FRZ
-D27 Q0.8B docci N8 | together 58+-2 apart 52+-3 one-mark 53+-2 counted 57+-3 apart-labels 52+-2 | EHA
-D28 Q0.8B squad N2 | together 56+-3 apart 47+-3 one-mark 52+-3 counted 52+-3 apart-labels 52+-2 | CFM
-D29 Q0.8B squad N4 | together 50+-2 apart 50+-3 one-mark 50+-3 counted 50+-3 apart-labels 52+-3 | WWH
-D30 Q0.8B squad N8 | together 48+-4 apart 50+-3 one-mark 49+-3 counted 48+-4 apart-labels 53+-3 | YWL
-D31 Q0.8B docci (smoke) N2 | together 100+-0 apart 50+-0 one-mark 100+-0 counted 100+-0 apart-labels 50+-0 | ELL
-D32 Q0.8B docci (smoke) N4 | together 62+-13 apart 62+-0 one-mark 62+-13 counted 62+-13 apart-labels 56+-7 | BDZ
-D33 Q0.8B docci (smoke) N8 | together 69+-7 apart 62+-13 one-mark 50+-0 counted 62+-0 apart-labels 56+-7 | BBU
-D34 Q0.8B squad (smoke) N2 | together 75+-25 apart 62+-13 one-mark 62+-13 counted 62+-13 apart-labels 50+-0 | JGW
-D35 Q0.8B squad (smoke) N4 | together 44+-7 apart 56+-7 one-mark 69+-7 counted 56+-7 apart-labels 62+-13 | UJV
-D36 Q0.8B squad (smoke) N8 | together 50+-0 apart 56+-7 one-mark 50+-0 counted 44+-7 apart-labels 50+-0 | RKU
-D37 Q2B docci N2 | together 85+-4 apart 48+-2 one-mark 78+-4 counted 78+-4 apart-labels 52+-2 | SEE
-D38 Q2B docci N4 | together 81+-3 apart 50+-2 one-mark 63+-2 counted 74+-3 apart-labels 50+-2 | HAN
-D39 Q2B docci N8 | together 71+-3 apart 51+-2 one-mark 61+-3 counted 68+-3 apart-labels 52+-3 | XKK
-D40 Q2B squad N2 | together 57+-3 apart 47+-3 one-mark 54+-3 counted 54+-3 apart-labels 49+-2 | QMW
-D41 Q2B squad N4 | together 52+-3 apart 50+-2 one-mark 51+-3 counted 51+-3 apart-labels 51+-2 | RJT
-D42 Q2B squad N8 | together 50+-3 apart 50+-3 one-mark 48+-3 counted 48+-3 apart-labels 50+-2 | EMH
-D43 Q4B docci N2 | together 96+-2 apart 48+-3 one-mark 96+-2 counted 96+-2 apart-labels 55+-2 | LJL
-D44 Q4B docci N4 | together 97+-2 apart 49+-1 one-mark 66+-2 counted 76+-2 apart-labels 52+-2 | GUS
-D45 Q4B docci N8 | together 85+-2 apart 50+-1 one-mark 65+-3 counted 73+-2 apart-labels 51+-2 | GUE
-D46 Q4B squad N2 | together 64+-3 apart 49+-3 one-mark 60+-3 counted 60+-3 apart-labels 54+-3 | LMW
-D47 Q4B squad N4 | together 54+-2 apart 48+-3 one-mark 50+-2 counted 51+-3 apart-labels 49+-3 | HUU
-D48 Q4B squad N8 | together 50+-3 apart 49+-3 one-mark 49+-3 counted 49+-3 apart-labels 51+-3 | VTQ
-D49 Q9B docci N2 | together 96+-2 apart 47+-3 one-mark 83+-4 counted 83+-4 apart-labels 52+-2 | UER
-D50 Q9B docci N4 | together 96+-2 apart 50+-2 one-mark 58+-3 counted 75+-3 apart-labels 51+-3 | ZPR
-D51 Q9B docci N8 | together 90+-2 apart 50+-2 one-mark 56+-3 counted 65+-3 apart-labels 52+-3 | KWN
-D52 Q9B squad N2 | together 76+-4 apart 51+-3 one-mark 63+-3 counted 63+-3 apart-labels 51+-3 | GPP
-D53 Q9B squad N4 | together 57+-3 apart 48+-3 one-mark 54+-3 counted 52+-2 apart-labels 49+-3 | WQP
-D54 Q9B squad N8 | together 53+-3 apart 50+-3 one-mark 51+-3 counted 50+-3 apart-labels 51+-3 | AXY
+D1 VL4B docci N2 | together 82+-4 apart 48+-2 apart-labels 59+-3 | WEX
+D2 VL4B docci N4 | together 80+-3 apart 48+-2 apart-labels 50+-2 | UBK
+D3 VL4B docci N8 | together 81+-3 apart 50+-2 apart-labels 50+-2 | KWF
+D4 VL4B squad N2 | together 76+-3 apart 52+-3 apart-labels 54+-3 | JBT
+D5 VL4B squad N4 | together 59+-3 apart 50+-3 apart-labels 52+-3 | ZCP
+D6 VL4B squad N8 | together 54+-3 apart 51+-3 apart-labels 55+-3 | USL
+D7 Q0.8B docci N2 | together 73+-4 apart 49+-2 one-mark 75+-4 counted 75+-4 apart-labels 54+-3 | CCN
+D8 Q0.8B docci N4 | together 63+-3 apart 49+-2 one-mark 54+-2 counted 60+-2 apart-labels 52+-2 | EER
+D9 Q0.8B docci N8 | together 58+-2 apart 52+-3 one-mark 53+-2 counted 57+-3 apart-labels 52+-2 | TCJ
+D10 Q0.8B squad N2 | together 56+-3 apart 47+-3 one-mark 52+-3 counted 52+-3 apart-labels 52+-2 | RGY
+D11 Q0.8B squad N4 | together 50+-2 apart 50+-3 one-mark 50+-3 counted 50+-3 apart-labels 52+-3 | ULU
+D12 Q0.8B squad N8 | together 48+-4 apart 50+-3 one-mark 49+-3 counted 48+-4 apart-labels 53+-3 | PTW
+D13 Q0.8B docci (smoke) N2 | together 100+-0 apart 50+-0 one-mark 100+-0 counted 100+-0 apart-labels 50+-0 | LWM
+D14 Q0.8B docci (smoke) N4 | together 62+-13 apart 62+-0 one-mark 62+-13 counted 62+-13 apart-labels 56+-7 | RLL
+D15 Q0.8B docci (smoke) N8 | together 69+-7 apart 62+-13 one-mark 50+-0 counted 62+-0 apart-labels 56+-7 | BGA
+D16 Q0.8B squad (smoke) N2 | together 75+-25 apart 62+-13 one-mark 62+-13 counted 62+-13 apart-labels 50+-0 | TRK
+D17 Q0.8B squad (smoke) N4 | together 44+-7 apart 56+-7 one-mark 69+-7 counted 56+-7 apart-labels 62+-13 | SBG
+D18 Q0.8B squad (smoke) N8 | together 50+-0 apart 56+-7 one-mark 50+-0 counted 44+-7 apart-labels 50+-0 | ZDH
+D19 Q2B docci N2 | together 85+-4 apart 48+-2 one-mark 78+-4 counted 78+-4 apart-labels 52+-2 | SAN
+D20 Q2B docci N4 | together 81+-3 apart 50+-2 one-mark 63+-2 counted 74+-3 apart-labels 50+-2 | XZA
+D21 Q2B docci N8 | together 71+-3 apart 51+-2 one-mark 61+-3 counted 68+-3 apart-labels 52+-3 | KCX
+D22 Q2B squad N2 | together 57+-3 apart 47+-3 one-mark 54+-3 counted 54+-3 apart-labels 49+-2 | QVH
+D23 Q2B squad N4 | together 52+-3 apart 50+-2 one-mark 51+-3 counted 51+-3 apart-labels 51+-2 | PAC
+D24 Q2B squad N8 | together 50+-3 apart 50+-3 one-mark 48+-3 counted 48+-3 apart-labels 50+-2 | QUG
+D25 Q4B docci N2 | together 96+-2 apart 48+-3 one-mark 96+-2 counted 96+-2 apart-labels 55+-2 | LWV
+D26 Q4B docci N4 | together 97+-2 apart 49+-1 one-mark 66+-2 counted 76+-2 apart-labels 52+-2 | KDM
+D27 Q4B docci N8 | together 85+-2 apart 50+-1 one-mark 65+-3 counted 73+-2 apart-labels 51+-2 | TGZ
+D28 Q4B squad N2 | together 64+-3 apart 49+-3 one-mark 60+-3 counted 60+-3 apart-labels 54+-3 | PWS
+D29 Q4B squad N4 | together 54+-2 apart 48+-3 one-mark 50+-2 counted 51+-3 apart-labels 49+-3 | YTY
+D30 Q4B squad N8 | together 50+-3 apart 49+-3 one-mark 49+-3 counted 49+-3 apart-labels 51+-3 | CWE
+D31 Q9B docci N2 | together 96+-2 apart 47+-3 one-mark 83+-4 counted 83+-4 apart-labels 52+-2 | EWP
+D32 Q9B docci N4 | together 96+-2 apart 50+-2 one-mark 58+-3 counted 75+-3 apart-labels 51+-3 | VYE
+D33 Q9B docci N8 | together 90+-2 apart 50+-2 one-mark 56+-3 counted 65+-3 apart-labels 52+-3 | ZZZ
+D34 Q9B squad N2 | together 76+-4 apart 51+-3 one-mark 63+-3 counted 63+-3 apart-labels 51+-3 | ZZW
+D35 Q9B squad N4 | together 57+-3 apart 48+-3 one-mark 54+-3 counted 52+-2 apart-labels 49+-3 | EEE
+D36 Q9B squad N8 | together 53+-3 apart 50+-3 one-mark 51+-3 counted 50+-3 apart-labels 51+-3 | NKF
+D37 VL4B docci N2 | together 82+-4 apart 49+-2 apart-labels 59+-3 | TZZ
+D38 VL4B docci N4 | together 80+-3 apart 49+-2 apart-labels 51+-2 | NKE
+D39 VL4B docci N8 | together 80+-3 apart 50+-2 apart-labels 50+-2 | UGT
+D40 VL4B mention N2 | together 87+-3 apart 52+-4 apart-labels 56+-3 | BWW
+D41 VL4B mention N4 | together 62+-3 apart 50+-2 apart-labels 54+-3 | YHP
+D42 VL4B mention N8 | together 56+-2 apart 52+-3 apart-labels 54+-3 | RVQ
+D43 Q4B docci N2 | together 96+-2 apart 49+-2 one-mark 96+-2 counted 96+-2 apart-labels 56+-3 | WZE
+D44 Q4B docci N4 | together 96+-2 apart 50+-1 one-mark 65+-2 counted 76+-2 apart-labels 52+-2 | XVM
+D45 Q4B docci N8 | together 86+-2 apart 50+-1 one-mark 66+-3 counted 72+-3 apart-labels 51+-2 | YUJ
+D46 Q4B mention N2 | together 72+-4 apart 52+-3 one-mark 62+-3 counted 62+-3 apart-labels 53+-3 | YRM
+D47 Q4B mention N4 | together 57+-2 apart 51+-2 one-mark 55+-2 counted 55+-2 apart-labels 51+-2 | VNN
+D48 Q4B mention N8 | together 52+-2 apart 52+-3 one-mark 52+-3 counted 52+-2 apart-labels 54+-3 | ECG
+D49 Q9B docci N2 | together 98+-2 apart 50+-3 one-mark 82+-4 counted 82+-4 apart-labels 52+-2 | VMP
+D50 Q9B docci N4 | together 96+-2 apart 50+-2 one-mark 59+-3 counted 73+-3 apart-labels 53+-3 | CEK
+D51 Q9B docci N8 | together 91+-2 apart 51+-2 one-mark 58+-3 counted 65+-3 apart-labels 54+-4 | KZP
+D52 Q9B mention N2 | together 90+-3 apart 52+-3 one-mark 75+-4 counted 75+-4 apart-labels 51+-1 | UFN
+D53 Q9B mention N4 | together 66+-3 apart 49+-2 one-mark 59+-2 counted 57+-2 apart-labels 49+-2 | YEV
+D54 Q9B mention N8 | together 58+-2 apart 51+-3 one-mark 57+-2 counted 55+-2 apart-labels 52+-2 | KVZ
+== E THE DEFAULT: first (f), last (l), lean to the later input (D), 100 = usual word use; later = pairs on which both words pick the later input
+E1 VL4B docci | n200 | usual f+102+-1 l+98+-1 D-2+-1 later0 | EJE
+E2 VL4B squad | n200 | usual f+62+-4 l+138+-4 D+38+-4 later4 | HAS
+E3 Q0.8B docci | n200 | usual f+116+-2 l+84+-2 D-16+-2 later0 | marks-off f-59+-3 l+41+-3 D+50+-3 later97 | no-fading f-23+-3 l+15+-2 D+19+-2 later80 | no-overwriting f-53+-3 l+42+-2 D+47+-2 later100 | neither f-24+-1 l+19+-1 D+22+-1 later100 | neither,no-attention f-5+-1 l+4+-1 D+5+-1 later68 | other-past f+118+-2 l+80+-2 D-19+-2 later0 | quest-exch f+132+-2 l+47+-3 D-43+-2 later0 | HGR
+E4 Q0.8B squad | n200 | usual f+80+-17 l+120+-17 D+20+-17 later25 | marks-off f-223+-21 l+275+-23 D+249+-22 later96 | no-fading f-98+-14 l+120+-15 D+109+-15 later85 | no-overwriting f-220+-18 l+274+-20 D+247+-19 later97 | neither f-91+-9 l+114+-11 D+102+-9 later93 | neither,no-attention f-36+-7 l+47+-8 D+42+-7 later68 | other-past f+100+-17 l+97+-16 D-2+-16 later20 | quest-exch f+285+-18 l-224+-20 D-254+-18 later0 | AVF
+E5 Q0.8B docci (smoke) | n2 too few complete pairs | ACZ
+E6 Q0.8B squad (smoke) | n2 too few complete pairs | BYW
+E7 Q2B docci | n200 | usual f+130+-2 l+70+-2 D-30+-2 later0 | marks-off f-30+-2 l+27+-2 D+29+-2 later98 | no-fading f-16+-2 l+15+-2 D+15+-2 later88 | no-overwriting f-29+-2 l+27+-2 D+28+-2 later100 | neither f-16+-1 l+15+-1 D+16+-1 later99 | neither,no-attention f-1+-0 l+1+-0 D+1+-0 later50 | other-past f+131+-2 l+68+-2 D-31+-2 later0 | quest-exch f+143+-2 l+28+-3 D-58+-2 later0 | ZMT
+E8 Q2B squad | n200 | usual f+11+-11 l+189+-11 D+89+-11 later44 | marks-off f-143+-16 l+164+-15 D+154+-15 later94 | no-fading f-77+-12 l+87+-12 D+82+-11 later81 | no-overwriting f-139+-14 l+156+-13 D+147+-13 later97 | neither f-61+-8 l+74+-8 D+68+-7 later88 | neither,no-attention f-29+-6 l+34+-6 D+31+-5 later71 | other-past f+18+-11 l+183+-12 D+82+-11 later40 | quest-exch f+153+-12 l-71+-12 D-112+-11 later2 | PAV
+E9 Q4B docci | n200 | usual f+104+-1 l+96+-1 D-4+-1 later0 | marks-off f-11+-1 l+12+-1 D+11+-1 later98 | no-fading f-7+-1 l+7+-1 D+7+-1 later95 | no-overwriting f-10+-1 l+11+-1 D+11+-1 later98 | neither f-6+-1 l+6+-1 D+6+-1 later98 | neither,no-attention f-1+-0 l+1+-0 D+1+-0 later63 | other-past f+104+-1 l+96+-1 D-4+-1 later0 | quest-exch f+100+-1 l+80+-2 D-10+-1 later0 | BCK
+E10 Q4B squad | n200 | usual f+99+-9 l+101+-9 D+1+-9 later10 | marks-off f-77+-11 l+85+-12 D+81+-11 later84 | no-fading f-51+-8 l+54+-9 D+52+-8 later76 | no-overwriting f-67+-9 l+74+-10 D+70+-9 later85 | neither f-28+-5 l+31+-5 D+29+-5 later68 | neither,no-attention f-19+-4 l+20+-4 D+20+-4 later66 | other-past f+96+-9 l+101+-11 D+3+-9 later12 | quest-exch f+161+-11 l-77+-10 D-119+-10 later2 | UAH
+E11 Q9B docci | n200 | usual f+97+-1 l+103+-1 D+3+-1 later0 | marks-off f-22+-2 l+22+-2 D+22+-2 later98 | no-fading f-14+-1 l+15+-1 D+14+-1 later96 | no-overwriting f-21+-1 l+22+-1 D+21+-1 later100 | neither f-12+-1 l+13+-1 D+13+-1 later98 | neither,no-attention f-1+-0 l+1+-0 D+1+-0 later58 | other-past f+97+-1 l+104+-1 D+3+-1 later0 | quest-exch f+90+-1 l+75+-2 D-7+-1 later0 | XDG
+E12 Q9B squad | n200 | usual f+63+-5 l+137+-5 D+37+-5 later8 | marks-off f-28+-4 l+40+-4 D+34+-4 later88 | no-fading f-19+-3 l+24+-3 D+21+-3 later82 | no-overwriting f-26+-3 l+38+-4 D+32+-4 later92 | neither f-10+-2 l+15+-2 D+13+-2 later74 | neither,no-attention f-7+-2 l+9+-2 D+8+-2 later67 | other-past f+66+-6 l+136+-6 D+35+-5 later6 | quest-exch f+66+-5 l-15+-4 D-41+-4 later2 | TBD
+E13 VL4B mention | n200 | usual f+83+-3 l+117+-3 D+17+-3 later0 | TYS
+E14 Q4B mention | n200 | usual f+110+-5 l+90+-5 D-10+-5 later2 | marks-off f-22+-4 l+21+-4 D+21+-3 later74 | other-past f+120+-6 l+89+-6 D-15+-5 later0 | YFT
+E15 Q9B mention | n200 | usual f+109+-3 l+91+-3 D-9+-3 later0 | marks-off f-5+-1 l+14+-1 D+10+-1 later71 | other-past f+118+-4 l+90+-3 D-14+-2 later0 | CPB
+== F WHERE IS THE MARK: signal left, then the two signs
+F1 Olmo7B mention | n200 | entries-only 58+-3 f-36 l+152 | state-only 22+-2 f+8 l+37 | none 11+-3 f-117 l+139 | other-past 110+-5 f+61 l+159 | err 0.000 | FVX
+F2 Olmo7B squad | n200 | entries-only 43+-4 f-135 l+221 | state-only 30+-3 f+3 l+58 | none 8+-3 f-206 l+221 | other-past 99+-6 f-15 l+213 | err 0.000 | VLF
+F3 Q0.8B docci | n200 | entries-only 92+-2 f+126 l+57 | state-only 2+-1 f-15 l+19 | none -8+-1 f-59 l+42 | err 0.000 | MRQ
+F4 Q0.8B mention | n200 | entries-only 90+-3 f+134 l+46 | state-only 15+-3 f-45 l+75 | none 16+-3 f-119 l+150 | err 0.000 | RLJ
+F5 Q4B docci | n200 | entries-only 76+-2 f+98 l+55 | state-only 2+-1 f-1 l+5 | none 1+-1 f-12 l+13 | err 0.000 | TWJ
+F6 Q4B mention | n200 | entries-only 51+-3 f+60 l+43 | state-only 13+-2 f+13 l+14 | none 0+-2 f-22 l+21 | err 0.000 | QQW
+F7 Q9B docci | n200 | entries-only 51+-1 f+52 l+50 | state-only 3+-1 f-1 l+7 | none 0+-1 f-22 l+22 | err 0.000 | ECP
+F8 Q9B mention | n200 | entries-only 49+-2 f+53 l+45 | state-only 14+-2 f+12 l+17 | none 5+-1 f-5 l+14 | err 0.000 | AZJ

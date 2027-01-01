@@ -533,7 +533,7 @@ all fail after a reset (Figure~\ref{fig:clevr}c). Only labels written before the
 \subsection{Inputs computed apart}
 \label{sec:refer}
 If each input is computed after the chat prefix only, at most 3\% of CLEVR items are right for both words (Appendix Table~\ref{tab:clevrref}). On DOCCI, order questions fall from 73, 85, 96 and 96\% right (0.8B to 9B) to 47 to 49\%, and
-back to 75, 78, 96 and 83\% if every later photograph is read from one fixed state, left by a photograph outside the prompt. On paragraphs the state helps most when the inputs also carry written labels. Two labelled paragraphs then reach 85 and 86\% at 4B and 9B, as when computed together (86 and 88\%), against 54 and 51\% with labels alone.
+back to 75, 78, 96 and 83\% if every later photograph is read from one fixed state, left by a photograph outside the prompt. On paragraphs the state helps most when the inputs also carry written labels. Two labelled paragraphs then reach 85 and 86\% at 4B and 9B on the reader's question and 100\% on the phrase question, as when computed together (86, 88, 100\%), against 51 to 54\% with labels alone.
 With four or eight photographs, asked about by \emph{first} to \emph{eighth}, one state is not enough (53 to 66\%). States left by as many photographs as came before do better (57 to 76\%, Appendix Table~\ref{tab:apart}), so a mark also tells something about how much came before. 
 
 \subsection{What the mark is}
@@ -541,7 +541,7 @@ With four or eight photographs, asked about by \emph{first} to \emph{eighth}, on
 \paragraph{One shift for all contents.} These tests use drawn scenes and template passages, 300 items each (Appendix~\ref{app:mark}). Over 100 pairs of unrelated scenes we average what the inherited state changes in the stored keys and values of the later image, one vector per layer and head. Added after a reset at 4B, it takes \emph{first} from 17 to 100\% right, and a random shift of the same size to 29\%. The shift of the keys alone does the same (100\%), that of the values does not (55\%).
 With \emph{first} and \emph{last} it only moves the default to the first image, with \emph{image 1} and \emph{image 2} it gives back the choice on 75\% of scenes. Moved from the later to the earlier image in an ordinary pass, it reverses both words on 44 and 67\% of scenes, a random shift on none.
 
-\paragraph{Set early, stored mostly in the entries.} A reset of the first third of the layers leaves \emph{first} right on 8 and 17\% of scenes (0.8B, 4B), of all others on 84 and 96\%. If inputs are computed apart, the stored entries of the ordinary pass alone bring back 0.21 to 0.81 of the sensitivity on passages in five hybrids, and its final state alone nothing (within 0.06 of zero). On SQuAD, Olmo Hybrid keeps 0.58 and 0.43 of the signal with the mark only in the entries, 0.22 and 0.30 with it only in the state, so both carry it.
+\paragraph{Set early, stored mostly in the entries.} A reset of the first third of the layers leaves \emph{first} right on 8 and 17\% of scenes (0.8B, 4B), of all others on 84 and 96\%. If inputs are computed apart, the stored entries of the ordinary pass alone bring back 0.21 to 0.81 of the sensitivity on passages in five hybrids, and its final state alone nothing (within 0.06 of zero). On photographs and SQuAD the entries alone keep 0.43 to 0.92 of the signal in eight rows, the final state alone 0.02 to 0.30. By our rule the mark is in the entries in three rows, in both in the other five (Appendix Table~\ref{tab:place}).
 
 \paragraph{The same in two more hybrids.} On pairs of passages, a reset leaves no item right for both words in Olmo Hybrid 7B and in Granite 4.0-H 1B, and an unrelated passage's state brings back 99 and 100\%. On SQuAD, Olmo Hybrid keeps 0.11 and 0.08 of the signal after a reset and 1.10 and 0.99 with another paragraph's state (Appendix Table~\ref{tab:place}).
 
@@ -554,7 +554,7 @@ right answer over both orders. We read a model only where it follows order words
 and order survives as a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Figure~\ref{fig:words}a). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\% (Figure~\ref{fig:words}b). 
 With three photographs, 4B and 9B get at least 93\% right for every place. Without marks they fall to 37 and 32\% for \emph{first} and stay above chance only for late places, at 65 and 69\% for \emph{last} (Appendix Table~\ref{tab:places}).
 
-\paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs content suffers too (91 to 68\% and 96 to 77\%), and another image restores it.
+\paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs it suffers too (91 to 68\% and 96 to 77\%), and another image restores it.
 
 \paragraph{The four routes account for the whole reversal.} We ran all combinations of exchanges for \emph{first} and \emph{last}
 (Figure~\ref{fig:size}, Appendix Table~\ref{tab:combos}). With all exchanged, the answers equal
@@ -563,7 +563,7 @@ those to the reversed prompt within 0.001 logits, as Proposition~\ref{prop:route
 \begin{figure}[t]
 \centering
 \input{gen/fig_shares}
-\caption{\textbf{Share of each route in reversing the order signal}, from all combinations of exchanged routes, 200 pairs (179 for 9B on questions), intervals at most $\pm$2 points.}
+\caption{\textbf{Share of each route in reversing the order signal}, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points.}
 \label{fig:size}
 \end{figure}
 
@@ -578,7 +578,7 @@ Two photographs computed apart lack this mark, and one borrowed state restores m
 
 \section*{Limitations}
 
-Granite, our one Mamba-2 hybrid, did not follow the words well enough to be read on SQuAD (Appendix~\ref{app:models}), so its results rest on template passages. Inputs made by people were used to locate the mark in Olmo Hybrid only. The shared shift was tested on drawn scenes, where it restores a choice only in part, and acts more weakly on photographs (Appendix~\ref{app:mark}).
+Granite, our one Mamba-2 hybrid, did not follow the words well enough to be read on SQuAD (Appendix~\ref{app:models}), so its results rest on template passages. The shared shift was tested on drawn scenes, where it restores a choice only in part, and acts more weakly on photographs (Appendix~\ref{app:mark}).
 The CLEVR questions have at most
 ten words, a limit chosen after the smallest model failed on longer ones on calibration items, and all CLEVR runs share one set of
 300 test items. On SQuAD plain accuracy is often low (57 to 87\% right, Tables~\ref{tab:ois} and~\ref{tab:phrase}), so relative values rest on a
@@ -959,7 +959,7 @@ By plain accuracy above 60\% for each word, the smaller models would be read on 
 
 \paragraph{Inputs computed apart.} In Table~\ref{tab:apart} no input attends to an earlier one, and every later input reads either the state after the chat prefix (\emph{apart}), the state left by one fixed input from outside the
 test set (\emph{one state}), or the state left by as many such inputs as came before it in the prompt (\emph{counted}). \emph{Labels} writes a number before each input. On CLEVR such labels keep order after a reset at 4B (Table~\ref{tab:clevrwordings}). There
-the second image could still attend to the first and its label. Here it cannot, and labels alone help little. Labels together with one state restore what labels give when the inputs are computed together. For two paragraphs these are 66, 70, 85 and 86\% (0.8B to 9B, reader's question) against 66, 73, 86 and 88\%, for two photographs 75, 70, 89 and 95\% against 76, 73, 89 and 96\%.
+the second image could still attend to the first and its label. Here it cannot, and labels alone help little. Labels together with one state restore what labels give when the inputs are computed together. For two paragraphs these are 66, 70, 85 and 86\% (0.8B to 9B, reader's question) against 66, 73, 86 and 88\%, for two photographs 75, 70, 89 and 96\% against 76, 73, 89 and 97\%, and for the phrase question 100\% against 100\% at 4B and 9B. With four and eight labelled paragraphs, counted states give 85 and 66\% at 4B and 92 and 89\% at 9B on the phrase question, against 99, 95, 100 and 100\% together. The photographs were run again in float32 at 4B and 9B. No value of the table moved by more than 3 points, and the numbers with labels at these sizes are from the second run.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -1045,25 +1045,25 @@ turns the lean on the phrase question at 0.8B from $-$0.46 to $-$1.70 and lowers
 \label{tab:places}
 \end{table*}
 
-\paragraph{Where the mark is in Olmo Hybrid (Table~\ref{tab:place}).} The second paragraph is read with the state left by the first or with the state after the chat prefix. The question then gets the stored entries of the second paragraph and the final state from either of the two runs. By a rule fixed before the run, the mark would be \emph{in the entries}
-if these alone kept 0.75 of the signal and the state alone at most 0.25. This is not so. Both carry part of it, the entries more. The final state of the run without the mark also lacks the first paragraph, so this column includes the route of the question's state. With neither, 0.11 of the signal is left on the phrase question, just over our limit of 0.10.
+\paragraph{Where the mark is (Table~\ref{tab:place}).} The second input is read with the state left by the first or with the state after the chat prefix. The question then gets the stored entries of the second input and the final state from either of the two runs. By a rule fixed before any of these runs, the mark is \emph{in the entries} if they alone keep at least 0.75 of the signal (interval above 0.65) and the state alone keeps at most 0.25 (interval below 0.35), in the state if it is the other way round, and in both otherwise.
+It is in the entries at 0.8B on both materials and at 4B on photographs. In the other five rows it is in both. There the entries alone keep about half and the state alone at most 0.30, and at 9B on photographs the two parts add up to 0.54 only, so that they work together. The final state of the run without the mark also lacks the first input, so the first column includes the loss of the question's state. With neither, 0.16 of the signal is left at 0.8B and 0.11 in Olmo Hybrid on the phrase question, above our limit of 0.10.
 
 \begin{table}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lcccc@{}}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccl@{}}
 \toprule
- & entries & final state & neither & another \\
-SQuAD & only & only & (reset) & past \\
+ & entries & final state & neither & another & \\
+ & only & only & (reset) & past & rule \\
 \midrule
 \csname @@input\endcsname gen/rows_place 
 \end{tabular}
-\caption{Olmo Hybrid 7B on SQuAD, \emph{first} and \emph{last}, 200 pairs. Order signal relative to the usual pass when the mark is only in the stored entries of the second paragraph, only in the final state, or in neither.}
+\caption{Where the mark is, \emph{first} and \emph{last}, 200 pairs. Order signal relative to the usual pass when the mark is only in the stored entries of the second input, only in the final state, or in neither. \emph{Rule}: the verdict of the rule in the text. --~Not run here, see Tables~\ref{tab:ois} and~\ref{tab:phrase}.}
 \label{tab:place}
 \end{table}
 
 \paragraph{Eight words.} The shares of Table~\ref{tab:combos} are for \emph{first} and \emph{last}. If effects add up, $(1-x)/2$ estimates the share of the marks from a signal of $x$ with exchanged marks. For the eight words of Table~\ref{tab:ois} this gives
-87, 84, 77 and 60\% on photographs (0.8B to 9B), against 94, 91, 88 and 70\% for the two words, and 69 and 60\% on the reader's question (4B and 9B), against 60 and 50\%. The share depends on the words by about ten points. The fall with size does not.
+87, 84, 77 and 60\% on photographs (0.8B to 9B), against 94, 91, 88 and 70\% for the two words, and 69 and 60\% on the reader's question (4B and 9B), against 60 and 51\%. The share depends on the words by about ten points. The fall with size does not.
 
 \section{The Mark Itself, and Two More Hybrids}
 \label{app:mark}

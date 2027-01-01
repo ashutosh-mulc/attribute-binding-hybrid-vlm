@@ -233,3 +233,26 @@ Qwen3.5 (4B, 9B) has not been sent yet.
 - Section 6.1 and its table (E024, SQuAD reset): the numbers come from the internal draft, where `paper_internal_review/make_squad.py` generated the table. This repository still lists E024 as "registered, not run" and holds no result file.
   The same holds for the CLEVR tables (`make_clevr.py`) and the calibration table (`make_fit.py`). Their result files are to be found on the internal machine through the paths in these scripts.
 - If E024 is lost it has to be run again with the registered items and rules, because the table would have no data behind it. It would add no new claim: the new SQuAD runs already cover the reset at four sizes.
+
+## 1 Jan 2027, 06:55, final digest and report of all H100 and A6000 runs
+
+Files: `results/digest_h100.txt` (now the final digest, 118 lines, all check codes intact, replaces the two earlier files) and `results/report.md` (final report). `results/parse_report.py` reads the report, so no number is copied by hand any more.
+Against the earlier files only seven lines differ: six new rows of section F, and Qwen3.5 9B on the reader's question, now with all 200 pairs (S 51, was 50 with 179).
+
+**Where is the mark (rule of 04:12).** Entries only / final state only / neither:
+
+| | photographs | phrase | question |
+|---|---|---|---|
+| Qwen3.5 0.8B | 92 / 2 / -8, **entries** | 90 / 15 / 16, **entries** | not read |
+| Qwen3.5 4B | 76 / 2 / 1, **entries** | 51 / 13 / 0, both | not run |
+| Qwen3.5 9B | 51 / 3 / 0, both | 49 / 14 / 5, both | not run |
+| Olmo Hybrid 7B | | 58 / 22 / 11, both | 43 / 30 / 8, both |
+
+- The clean answer "it is in the stored entries" holds at 0.8B and on photographs at 4B only. At 9B the two parts alone add up to 54 on photographs, so they work together.
+- The entries carry more than the state in all eight rows. 4B on photographs passes the rule narrowly (76 against 75).
+
+**Labels and one state, phrase question:** two paragraphs computed apart reach 100 % at 4B and 9B, as when computed together. Labels alone: 53 and 51 %. Eight paragraphs with counted states: 66 and 89 % against 95 and 100 %.
+
+**Photographs computed apart, second run (4B, 9B, float32):** within 3 points of the first run (bfloat16). The table keeps the first run, which has all four sizes. The numbers with labels at 4B and 9B come from the second.
+
+No runs are open. Nothing further is planned.
