@@ -552,9 +552,9 @@ right answer over both orders. We read a model only where it follows order words
 
 \paragraph{Without marks only a default is left.} If the second input does not read the state left by the first, the order signal of Qwen3.5 is within 0.07 of zero in every row of Table~\ref{tab:ois}. On a second SQuAD question, which asks for a phrase, it is so at 4B and 9B, while 0.8B and 2B keep 0.12 and 0.14 and miss our limit of 0.10 (Appendix Table~\ref{tab:phrase}). The state of an unrelated input gives back 0.99 to 1.05. The question still starts from a state that holds both inputs,
 and order survives as a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Figure~\ref{fig:words}a). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\% (Figure~\ref{fig:words}b). 
-With three photographs, 4B and 9B get at least 93\% right for every place. Without marks they fall to 37 and 32\% for \emph{first} and stay above chance, at 65 and 69\%, only for late places like \emph{last} (Appendix Table~\ref{tab:places}).
+With three photographs, 4B and 9B get at least 93\% right for every place. Without marks they fall to 37 and 32\% for \emph{first} and stay above chance only for late places, at 65 and 69\% for \emph{last} (Appendix Table~\ref{tab:places}).
 
-\paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs they lose content as well (91 to 68\% and 96 to 77\%), and another image's state brings both back.
+\paragraph{Content.} Asked what either paragraph says, 4B and 9B stay as good without marks (81 to 83\% and 87 to 86\%). On photographs content suffers too (91 to 68\% and 96 to 77\%), and another image's state restores it.
 
 \paragraph{The four routes account for the whole reversal.} We ran all combinations of exchanges for \emph{first} and \emph{last}
 (Figure~\ref{fig:size}, Appendix Table~\ref{tab:combos}). With all exchanged, the answers equal
@@ -573,8 +573,8 @@ grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the st
 \section{Conclusion}
 \label{sec:conclusion}
 
-In the hybrids we tested, the state that the later input inherits carries most of the order signal. Without it, order survives only as a default toward the later input. The state of an unrelated input of the same kind restores the choice, so the mark says that such an input came before, not what it held.
-Two photographs computed apart lose this mark, and one borrowed state restores most of it.
+In the hybrids we tested, the state that the later input inherits carries most of the order. Without it, order survives only as a default toward the later input. The state of an unrelated input of the same kind restores the choice. The mark says that an input came before, not what it held.
+Photographs computed apart lack it, and one borrowed state helps two of them.
 
 \section*{Limitations}
 
