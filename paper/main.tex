@@ -983,12 +983,7 @@ the second image could still attend to the first and its label. Here it cannot, 
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
 State at the second paragraph & both (\%) & sensitivity & both (\%) & sensitivity \\
 \midrule
-usual & 100 {\tiny[100, 100]} & 1.00 {\tiny[1.00, 1.00]} & 100 {\tiny[100, 100]} & 1.00 {\tiny[1.00, 1.00]} \\
-reset & 0 {\tiny[0, 1]} & 0.11 {\tiny[0.10, 0.11]} & 0 {\tiny[0, 1]} & $-$0.02 {\tiny[$-$0.02, $-$0.01]} \\
-reset, matrices only & 0 {\tiny[0, 0]} & 0.15 {\tiny[0.14, 0.16]} & 1 {\tiny[0, 2]} & 0.04 {\tiny[0.04, 0.05]} \\
-reset, buffers only & 100 {\tiny[99, 100]} & 0.86 {\tiny[0.86, 0.87]} & 100 {\tiny[100, 100]} & 1.00 {\tiny[0.99, 1.00]} \\
-another paragraph's state & 98 {\tiny[96, 99]} & 0.98 {\tiny[0.96, 1.00]} & 100 {\tiny[100, 100]} & 0.98 {\tiny[0.97, 0.99]} \\
-\bottomrule
+\csname @@input\endcsname gen/rows_squad 
 \end{tabular}
 \caption{Order words on text: pairs of SQuAD paragraphs, 300 items. \emph{Both}: items (\%) right for \emph{first} and for \emph{last}. \emph{Sensitivity}: word sensitivity relative to the usual state. 95\% paired bootstrap intervals in brackets.}
 \label{tab:squad}
@@ -1223,12 +1218,9 @@ Tables~\ref{tab:clevrstate} to~\ref{tab:clevrref} give the numbers behind Figure
 \toprule
  & \emph{both} & \emph{first} & \emph{last} & one image & sens. \\
 \midrule
-Qwen3.5 0.8B & 80 & 86 & 62 & 96 & 4.4 \\
-Qwen3.5 2B & 97 & 92 & 80 & 96 & 7.1 \\
-Qwen3.5 4B & 99 & 96 & 90 & 97 & 10.9 \\
-\bottomrule
+\csname @@input\endcsname gen/rows_fit 
 \end{tabular}
-\caption{Qwen3.5 on 100 CLEVR calibration items. \emph{Both}: items (\%) right for both order words. \emph{First}, \emph{last} and \emph{one image}: right answers (\%). \emph{Sens.}: word sensitivity in logits.}
+\caption{Qwen3.5 on 100 CLEVR calibration items. \emph{Both}: items (\%) right for both order words. \emph{First} and \emph{last}: right answers (\%). \emph{One image}: the same when the prompt holds only the named image. \emph{Sens.}: word sensitivity in logits.}
 \label{tab:fit}
 \end{table}
 \begin{table}[t]
@@ -1237,10 +1229,7 @@ Qwen3.5 4B & 99 & 96 & 90 & 97 & 10.9 \\
 \toprule
 Model & usual & reset & cost of reset & other image's state \\
 \midrule
-Qwen3.5 0.8B & 99 & 17 & 82 {\tiny[77, 86]} & 99 \\
-Qwen3.5 2B & 100 & 8 & 92 {\tiny[89, 95]} & 100 \\
-Qwen3.5 4B & 100 & 8 & 92 {\tiny[88, 95]} & 100 \\
-\bottomrule
+\csname @@input\endcsname gen/rows_recall 
 \end{tabular}
 \caption{Asked about the first image only, with the second image after it: items (\%) answered correctly for the first image, 300 test items. \emph{Reset}: the second image starts without the inherited state. \emph{Other image's state}: it starts from the state of another image. 95\% interval of the cost in brackets.}
 \label{tab:clevrrecall}

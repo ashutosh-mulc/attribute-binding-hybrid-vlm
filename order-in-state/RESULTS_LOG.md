@@ -256,3 +256,12 @@ Against the earlier files only seven lines differ: six new rows of section F, an
 **Photographs computed apart, second run (4B, 9B, float32):** within 3 points of the first run (bfloat16). The table keeps the first run, which has all four sizes. The numbers with labels at 4B and 9B come from the second.
 
 No runs are open. Nothing further is planned.
+
+## 1 Jan 2027, 07:05, raw scores of the earlier runs, checked
+
+Files: `results/runs/E024` (SQuAD pairs, 300 items, 0.8B and 4B, run on 26 Dec on an A6000) and `results/runs/E073/*/e016_*` (CLEVR, 100 calibration and 300 test items, three sizes, H100). `paper/make_runs.py` now makes or checks the tables from them.
+
+- **SQuAD table: every cell matches.** The registered rule (`scripts/e024_rules.py`) says: valid at both sizes, reset removes at 4B (carrier: recurrent, another paragraph restores), and misses the limit at 0.8B (0.105). This is what the paper says.
+- **CLEVR: the rows usual, reset and another image match at all three sizes**, and so does the table for the first image alone.
+- **Calibration table: the column "one image" did not match** (paper 96, 96, 97, raw 92, 96, 98). Its source is not in the archive. Replaced by the raw values. No claim rests on it.
+- Still without files here: matrices, buffers, blank image, text line, delimiters, bare tokens, mean of 64 images, random state, exchanged states, wordings, inputs computed apart (all CLEVR, E073), and the appendix tables of E012, E025, E060 to E064 and the write gate.
