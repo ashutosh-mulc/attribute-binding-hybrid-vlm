@@ -364,3 +364,11 @@ Sum rule and two pulls were found at 0.8B and 2B (07:30). This is the first look
 ## 1 Jan 2027, 20:00, Lean removed
 
 The Lean note and the folder `lean` are out of the paper and the branch (last version in commit 469010e). The proofs in the appendix stand by themselves. Also reworded: "No image, text or question in our test data comes from a generative model". The old sentence could be read as a statement about the text of the paper.
+
+## 2 Jan 2027, 03:30, new Figures 1 and 2, single items
+
+- **Figure 1** is now the finding, with one real DOCCI pair (test pair 345), the model's own answers and the rate over all 300 pairs. It replaces the sketch of the edits. **Figure 2** shows the four routes with the same photographs. Both are vector drawings. Nothing in them comes from an image generator.
+- **New Appendix "Single Items"**: six pairs of photographs and five pairs of paragraphs, Qwen3.5-4B. The rule for choosing them is in `QUALITATIVE.md`, written before any item was seen, with one change after the counts and one skip, both noted there.
+- **New finding, in Section 6.1 and the appendix.** After a reset the two kinds of input fail differently. Paragraphs: yes to both phrases on 557 of 597 prompts. Photographs: answers about the second one on 272 of 552, yes to both on 222, no to both on 30, still right on 28.
+- **Against us, and said:** where the model says yes to both, the later input still has the higher score in 165 of 222 and 480 of 557 prompts, not in all. H compares scores, so it reports a clearer lean than the plain answers show.
+- No other number or claim of the paper changed.

@@ -1,0 +1,57 @@
+{
+ "41": {
+  "index": 41,
+  "passage_0": "The Calvin cycle starts by using the enzyme Rubisco to fix CO2 into five-carbon Ribulose bisphosphate (RuBP) molecules. The result is unstable six-carbon molecules that immediately break down into three-carbon molecules called 3-phosphoglyceric acid, or 3-PGA. The ATP and NADPH made in the light reactions is used to convert the 3-PGA into glyceraldehyde-3-phosphate, or G3P sugar molecules. Most of the G3P molecules are recycled back into RuBP using energy from more ATP, but one out of every six produced leaves the cycle—the end product of the dark reactions.",
+  "passage_1": "On April 23, 1968, the United Methodist Church was created when the Evangelical United Brethren Church (represented by Bishop Reuben H. Mueller) and The Methodist Church (represented by Bishop Lloyd Christ Wicke) joined hands at the constituting General Conference in Dallas, Texas. With the words, \"Lord of the Church, we are united in Thee, in Thy Church and now in The United Methodist Church\" the new denomination was given birth by the two churches that had distinguished histories and influential ministries in various parts of the world.",
+  "phrase_0": "The Calvin cycle",
+  "phrase_1": "April 23, 1968",
+  "title_0": "Chloroplast",
+  "title_1": "United_Methodist_Church",
+  "qid_0": "572975a3af94a219006aa465",
+  "qid_1": "5730a97a396df9190009625a"
+ },
+ "31": {
+  "index": 31,
+  "passage_0": "The most basic method of checking the primality of a given integer n is called trial division. This routine consists of dividing n by each integer m that is greater than 1 and less than or equal to the square root of n. If the result of any of these divisions is an integer, then n is not a prime, otherwise it is a prime. Indeed, if  is composite (with a and b ≠ 1) then one of the factors a or b is necessarily at most . For example, for , the trial divisions are by m = 2, 3, 4, 5, and 6. None of these numbers divides 37, so 37 is prime. This routine can be implemented more efficiently if a complete list of primes up to  is known—then trial divisions need to be checked only for those m that are prime. For example, to check the primality of 37, only three divisions are necessary (m = 2, 3, and 5), given that 4 and 6 are composite.",
+  "passage_1": "For many years, Sudan had an Islamist regime under the leadership of Hassan al-Turabi. His National Islamic Front first gained influence when strongman General Gaafar al-Nimeiry invited members to serve in his government in 1979. Turabi built a powerful economic base with money from foreign Islamist banking systems, especially those linked with Saudi Arabia. He also recruited and built a cadre of influential loyalists by placing sympathetic students in the university and military academy while serving as minister of education.",
+  "phrase_0": "greater than 1",
+  "phrase_1": "Islamist",
+  "title_0": "Prime_number",
+  "title_1": "Islamism",
+  "qid_0": "57297bc9af94a219006aa4c7",
+  "qid_1": "57302700a23a5019007fce89"
+ },
+ "32": {
+  "index": 32,
+  "passage_0": "As Fortnow & Homer (2003) point out, the beginning of systematic studies in computational complexity is attributed to the seminal paper \"On the Computational Complexity of Algorithms\" by Juris Hartmanis and Richard Stearns (1965), which laid out the definitions of time and space complexity and proved the hierarchy theorems. Also, in 1965 Edmonds defined a \"good\" algorithm as one with running time bounded by a polynomial of the input size.",
+  "passage_1": "Temüjin began his ascent to power by offering himself as an ally (or, according to other sources, a vassal) to his father's anda (sworn brother or blood brother) Toghrul, who was Khan of the Keraites, and is better known by the Chinese title \"Wang Khan\", which the Jurchen Jin dynasty granted him in 1197. This relationship was first reinforced when Börte was captured by the Merkits. Temüjin turned to Toghrul for support, and in response, Toghrul offered his vassal 20,000 of his Keraite warriors and suggested that he also involve his childhood friend Jamukha, who had himself become Khan (ruler) of his own tribe, the Jadaran.",
+  "phrase_0": "Juris Hartmanis and Richard Stearns",
+  "phrase_1": "Toghrul",
+  "title_0": "Computational_complexity_theory",
+  "title_1": "Genghis_Khan",
+  "qid_0": "56e202e9e3433e1400423240",
+  "qid_1": "5726ab47f1498d1400e8e6a2"
+ },
+ "30": {
+  "index": 30,
+  "passage_0": "The revived series has received recognition from critics and the public, across various awards ceremonies. It won five BAFTA TV Awards, including Best Drama Series, the highest-profile and most prestigious British television award for which the series has ever been nominated. It was very popular at the BAFTA Cymru Awards, with 25 wins overall including Best Drama Series (twice), Best Screenplay/Screenwriter (thrice) and Best Actor. It was also nominated for 7 Saturn Awards, winning the only Best International Series in the ceremony's history. In 2009, Doctor Who was voted the 3rd greatest show of the 2000s by Channel 4, behind Top Gear and The Apprentice. The episode \"Vincent and the Doctor\" was shortlisted for a Mind Award at the 2010 Mind Mental Health Media Awards for its \"touching\" portrayal of Vincent van Gogh.",
+  "passage_1": "Many known complexity classes are suspected to be unequal, but this has not been proved. For instance P ⊆ NP ⊆ PP ⊆ PSPACE, but it is possible that P = PSPACE. If P is not equal to NP, then P is not equal to PSPACE either. Since there are many known complexity classes between P and PSPACE, such as RP, BPP, PP, BQP, MA, PH, etc., it is possible that all these complexity classes collapse to one class. Proving that any of these classes are unequal would be a major breakthrough in complexity theory.",
+  "phrase_0": "Best Drama Series",
+  "phrase_1": "between P and PSPACE",
+  "title_0": "Doctor_Who",
+  "title_1": "Computational_complexity_theory",
+  "qid_0": "57283ce72ca10214002da14c",
+  "qid_1": "56e1ee4de3433e1400423210"
+ },
+ "63": {
+  "index": 63,
+  "passage_0": "Politically, Victoria has 37 seats in the Australian House of Representatives and 12 seats in the Australian Senate. At state level, the Parliament of Victoria consists of the Legislative Assembly (the lower house) and the Legislative Council (the upper house). Victoria is currently governed by the Labor Party, with Daniel Andrews the current Premier. The personal representative of the Queen of Australia in the state is the Governor of Victoria, currently Linda Dessau. Local government is concentrated in 79 municipal districts, including 33 cities, although a number of unincorporated areas still exist, which are administered directly by the state.",
+  "passage_1": "Some chloroplasts contain a structure called the chloroplast peripheral reticulum. It is often found in the chloroplasts of C4 plants, though it has also been found in some C3 angiosperms, and even some gymnosperms. The chloroplast peripheral reticulum consists of a maze of membranous tubes and vesicles continuous with the inner chloroplast membrane that extends into the internal stromal fluid of the chloroplast. Its purpose is thought to be to increase the chloroplast's surface area for cross-membrane transport between its stroma and the cell cytoplasm. The small vesicles sometimes observed may serve as transport vesicles to shuttle stuff between the thylakoids and intermembrane space.",
+  "phrase_0": "Legislative Assembly",
+  "phrase_1": "chloroplasts of C4 plants",
+  "title_0": "Victoria_(Australia)",
+  "title_1": "Chloroplast",
+  "qid_0": "570d418dfed7b91900d45dbd",
+  "qid_1": "57296e43af94a219006aa3e5"
+ }
+}

@@ -1,0 +1,43 @@
+% Figure 2, drawn by hand. Photographs: DOCCI (CC BY 4.0), the pair of Figure 1.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=2.1mm]},font=\sffamily\footnotesize,
+  num/.style={circle,inner sep=0pt,minimum size=4.6mm,text=white,font=\sffamily\footnotesize\bfseries},
+  card/.style={draw=black!50,line width=.5pt,rounded corners=3pt,fill=white},
+  cellq/.style={draw=rattn!80,fill=rattn!16,line width=.4pt,rounded corners=.6pt,minimum width=3.7mm,minimum height=2.9mm,inner sep=0pt}]
+% the recurrent state
+\fill[rstate!16,rounded corners=4pt] (0,4.32) rectangle (14.55,4.86);
+\node[text=rstate!80!black] at (1.95,4.59) {recurrent state};
+\foreach \x in {5.2,10.55} {\draw[->,rstate!75,line width=1pt] (\x-.35,4.59)--(\x+.35,4.59);}
+% prefix, two inputs, question, answer
+\node[card,fill=black!5,minimum width=1.35cm,minimum height=1.9cm,align=center] (pre) at (.68,2.32) {chat\\prefix};
+\foreach \x/\k/\n in {4.05/0/a,8.75/1/b} {
+  \node[card,minimum width=2.95cm,minimum height=2.72cm] (c\k) at (\x,2.0) {};
+  \node[inner sep=0pt] at (\x,2.28) {\includegraphics[width=2.62cm]{figs/photos/345_\k.jpg}};
+  \foreach \i in {-2.5,-1.5,-.5,.5,1.5,2.5} {\node[cellq] at (\x+.44*\i,.97) {};}
+}
+\node[card,fill=black!3,text width=2.95cm,minimum height=2.72cm,align=left,inner sep=4pt] (q) at (13.05,2.0) {Answer about the \textbf{first} image only. Does the image match this description: \mbox{``A white cat \ldots''?}};
+\node[card,fill=okc!14,minimum width=1.0cm,minimum height=.72cm] (ans) at (15.6,2.0) {Yes};
+\draw[->,black!55,line width=.7pt] (q.east)--(ans.west);
+\node[text=rattn!85!black,anchor=east,align=right,font=\sffamily\scriptsize] at (2.5,.97) {keys and\\[-1pt]values};
+% what each leaves in the state
+\foreach \x in {1.15,5.35,10.08} {\draw[->,rstate!55,line width=.7pt] (\x,3.42)--(\x,4.3);}
+% route 1
+\foreach \x in {3.0,7.7} {\draw[->,rstate,line width=1.8pt] (\x,4.32)--(\x,3.38); \node[num,fill=rstate] at (\x,3.95) {1};}
+\node[text=rstate!80!black,anchor=west] at (7.97,3.93) {inherited state};
+% route 2
+\draw[->,rattn,line width=1.8pt] (5.37,.97) .. controls (6.3,.97) and (6.2,2.0) .. (7.25,2.0);
+\node[num,fill=rattn] at (6.28,1.5) {2};
+\node[text=rattn!85!black,align=center] at (6.37,2.62) {attention\\[-1pt]between\\[-1pt]inputs};
+% route 3
+\draw[rmute,line width=1pt] (2.58,.12)--(10.22,.12); \foreach \i in {0,...,6} {\draw[rmute,line width=.6pt] (2.83+.44*\i-.1,.12)--+(0,.1); \draw[rmute,line width=.6pt] (7.53+.44*\i-.1,.12)--+(0,.1);}
+\draw[->,rmute,line width=1pt] (10.1,.12)--(10.4,.12);
+\node[num,fill=rmute] at (6.4,.12) {3};
+\node[text=black!70] at (4.05,-.16) {earlier positions}; \node[text=black!70] at (8.75,-.16) {later positions};
+% route 4
+\draw[->,rstate!45,line width=1.8pt] (12.1,4.32)--(12.1,3.38); \node[num,fill=rstate!45,text=black] at (12.1,3.95) {4};
+\node[text=rstate!70!black,anchor=west] at (12.37,3.93) {question's state};
+% the question attends to both inputs
+\draw[->,rattn!75,densely dashed,line width=.6pt] (4.6,.78) .. controls (5.4,.38) and (10.9,.36) .. (12.3,.62);
+\draw[->,rattn!75,densely dashed,line width=.6pt] (10.1,.97)--(11.43,.97);
+\node[text=rattn!85!black,font=\sffamily\scriptsize,anchor=north] at (13.05,.58) {attends to both inputs};
+\end{tikzpicture}}%
