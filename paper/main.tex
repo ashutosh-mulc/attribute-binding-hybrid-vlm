@@ -70,8 +70,8 @@ fold the past into a state of fixed size. How does such a model know which of tw
 that, for two inputs of equal length, order can reach the answer by four routes only, whatever the weights: the state an
 input starts from, attention between the inputs, token positions, and the state the question starts from. Averaged over both orders, interactions between two routes cancel by construction, and in
 trained models at most 4\% of the signal is left beyond a plain sum over the four. We measure its terms in hybrids with Gated DeltaNet layers, Qwen3.5 at four sizes and Olmo Hybrid, on rendered images, photographs and paragraphs. For \emph{first} and \emph{last}, the state an
-input starts from carries the largest share in every test, from 94\% on photographs at 0.8B to about half on paragraphs at 7B and 9B. Without it 2 to 3\% of the signal is left on photographs and 13 to 30\% on paragraphs, and Qwen3.5 leans to the later input for both words.
-The state of an unrelated input restores the words, and on scenes and photographs so does an average over 64 others.
+input starts from carries the largest share in every test, from 94\% on photographs at 0.8B to about half on paragraphs at 7B and 9B. An input needs a past, and whose past it is hardly matters. The state of an unrelated input, or an average over many, restores the words. If neither input has a past, 1 to 3\% of the signal is left on photographs and 9 to 37\% on paragraphs. If both have the same past, larger models still find the right input by the other routes.
+A Mamba-2 hybrid, Granite 4.0-H Micro, shows the same pattern on paragraphs.
 One state can mark only one place. For four or eight photographs computed apart this caps what their entries can answer in our test at 69\%, and the models reach 53 to 66\%. Two paragraphs computed apart
 are told apart as well as together once they carry labels and one borrowed state.
 \end{abstract}
@@ -120,10 +120,9 @@ The possibilities can be listed. Order can reach the answer only through the sta
 (Section~\ref{sec:method}).
 \item \textbf{A theory.} A gated delta-rule state fits a
 past in every order, a fading trace gives only a default while a mark gives a choice, and one state can mark only one place (Sections~\ref{sec:theory} and~\ref{sec:refer}).
-\item \textbf{The inherited state is needed, and which input left it is not.} Without it order words fail on images and keep little of their effect on paragraphs, and Qwen3.5 leans to the later input. The
-state of an unrelated input of the same kind brings the words back, and on images so does an average state change (Sections~\ref{sec:text} and~\ref{sec:images}).
-\item \textbf{Shares, removal and two pulls.} On photographs and paragraphs, in Qwen3.5 up to 9B and in Olmo Hybrid 7B, the inherited
-state carries the largest share of the reversal. Removing a route costs more than its share, for the state and for attention, also in an attention-only model. The question's state pulls to the later input, the marks to the earlier one (Section~\ref{sec:people}).
+\item \textbf{An input needs a past, and whose past it is hardly matters.} Without one, order words fail on images and keep 9 to 37\% of their effect on paragraphs. The state of an unrelated input brings them back, and so does an average over many inputs. If both inputs have the same past, larger models find the right one by the other routes (Sections~\ref{sec:text}, \ref{sec:images} and~\ref{sec:people}).
+\item \textbf{Shares and two pulls.} On photographs and paragraphs, in Qwen3.5 up to 9B and in Olmo Hybrid 7B, the inherited
+state carries the largest share of the reversal. The effects of the two inputs' pasts nearly add up, which explains why removing the marks costs more than their share. The question's state pulls to the later input, the marks to the earlier one (Section~\ref{sec:people}).
 \end{itemize}
 
 
@@ -137,7 +136,7 @@ Hybrid models interleave a few attention layers with many recurrent layers that 
 \citep{afendulev2026recalls,dubovikov2026memory}, and that the recurrent layers help to build what attention uses
 \citep{zeng2026query,cheng2026labor}. Closest to us, \citet{liang2026compute} change what the recurrent layers contribute
 while a context is read and find that the effect reaches the answer through the KV cache, whereas exchanging the final
-state flips no answer. Their counterfactual contexts differ in what the correct answer is. We ask about the order of two
+state flips no answer. We ask about the order of two
 inputs. For vision, \citet{shin2026locating} finds that removing
 the visual KV rows of Qwen3.5-0.8B removes almost all of an image's benefit on reading tasks. Zeroing recurrent buffers
 damages behaviour that states from real contexts preserve \citep{dubovikov2026memory}, so we also use states of other inputs.
@@ -169,7 +168,7 @@ weakness \citep{thrush2022winoground,yuksekgonul2023aro,campbell2024binding,tami
 A hybrid decoder interleaves a few attention layers, which store a key and a value for every token (the \emph{attention
 cache}), with many recurrent layers, which fold every token into a state of fixed size (the \emph{state}). We test
 Qwen3.5 \citep{qwen2026qwen35}, a vision--language hybrid with three Gated DeltaNet layers for every attention layer, at four sizes,
-Olmo Hybrid 7B \citep{merrill2026olmohybrid}, a text model with the same ratio and no position embeddings, and the
+Olmo Hybrid 7B \citep{merrill2026olmohybrid}, a text model with the same ratio and no position embeddings, Granite 4.0-H \citep{ibm2025granite}, a text model with Mamba-2 layers, and the
 attention-only Qwen3-VL as a control. Appendix~\ref{app:models} gives layers, checkpoints, precision, hardware and the data that each model is tested on.
 
 \subsection{Data and task}
@@ -229,16 +228,10 @@ We edit what an input starts from and leave the tokens, their order and the ques
 DeltaNet layer. Later tokens' keys and values are then computed from the edited state, while the entries that the first input
 has stored are not touched (Figure~\ref{fig:edits}).
 
-\begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{Reset.} The second input starts from the state saved after the chat prefix, as a single input would. Attention between the
-inputs and positions stay as they are. The question then starts from a state that lacks the first input as well, which Section~\ref{sec:people} avoids.
-\item \textbf{Replace.} The second input starts from a state that something else has left after the chat prefix: an unrelated image or paragraph, a blank image,
-a line of text, the image delimiters alone, or an image without its delimiters.
-\item \textbf{Exchange.} Each input starts from the state meant for the other, and we ask whether the order words follow
-the states.
-\item \textbf{Other routes.} We block attention between the inputs, exchange their positions, or give the
+A \textbf{reset} starts the second input from the state after the chat prefix, as a single input would. The question then starts from a state that lacks the first input as well, which Section~\ref{sec:people} avoids. To \textbf{replace} the state we use what something else leaves after the chat prefix: an unrelated image or paragraph, an average over many, a blank image,
+a line of text, the image delimiters alone, or an image without them. In an \textbf{exchange} each input starts from the state meant for the other, and we ask whether the order words follow
+the states. We also block attention between the inputs, exchange their positions, or give the
 question the state that the reversed order leaves (Section~\ref{sec:people}).
-\end{itemize}
 
 \subsection{The reversal adds up}
 \label{sec:sum}
@@ -256,7 +249,7 @@ with no constant, no pairwise and no fourth-order term. The share of route $i$ i
 
 The proof is in Appendix~\ref{app:sum}. Effects of single activations usually depend on each other \citep{vaidyanathan2026curse}. Here the pairwise terms cancel for any weights, as a property of the average over both orders and not of the model, whose single answers do have them (Section~\ref{sec:people}). If the terms in three routes are small, four single exchanges give the whole reversal, for each word alone as well.
 
-Removing a route is a third setting, $s_i=0$. Terms $s_i^2s_j$ are then possible: removing route $i$ can change what route $j$ does, which no exchange shows. If a route only adds its own term, removing it leaves the \emph{midpoint}, half the sum of the usual pass and the pass with that route exchanged. Section~\ref{sec:people} compares the two.
+The marks can also be made equal, in two ways: neither input has a past, or both have the same one. If marks only added their own term, both would leave the \emph{midpoint}, half the sum of the usual pass and the pass with exchanged marks. If instead the effects of the two inputs' pasts add up, only the mean of the two settings is the midpoint. Section~\ref{sec:people} tests this.
 
 \section{Order as an Inverse Problem}
 \label{sec:theory}
@@ -292,8 +285,7 @@ If every key of $A$ is orthogonal to every key of $B$ and nothing decays, the tw
 \end{theorem}
 Order thus shows where keys overlap or where the earlier input has faded more (Figure~\ref{fig:weave}). That a delta-rule state depends on order \citep{schnurr2026tabular} and that orthogonal keys do not interfere \citep{schlag2021fast,oh2026integral} is known.
 
-\paragraph{Unknown contents.} A faint trace is an old input or a weak one. This is not special to fading. If the values are arbitrary, every state that one order can end in can also be the end of any other order (Theorem~\ref{thm:ghost} in Appendix~\ref{app:proofs}).
-So no reader can name the order from the state of a layer alone without assumptions about the values (Figure~\ref{fig:pasts}). Real values are not arbitrary, so a trained reader may beat chance (Figure~\ref{fig:marks}a), but the state holds no sign of order that fits all contents.
+\paragraph{Unknown contents.} A faint trace is an old input or a weak one. This is not special to fading. If the values are arbitrary, every state that one order can end in can also be the end of any other order (Theorem~\ref{thm:ghost}, Figure~\ref{fig:pasts}). So the state of a layer holds no sign of order that fits all contents.
 
 \subsection{A trace gives a default, a mark a choice}
 \label{sec:marks}
@@ -337,7 +329,7 @@ the state that something else leaves (the mean and the noise at 0.8B and 4B). \t
 \label{fig:clevr}
 \end{figure*}
 
-\subsection{The inherited state carries order words on text}
+\subsection{Order words on text}
 \label{sec:text}
 We ask whether the \emph{first} or the \emph{last} of two SQuAD paragraphs mentions a phrase, and edit the state that the second one inherits. At 0.8B and 4B every item is right for both words in the usual state (Appendix Table~\ref{tab:squad}).
 
@@ -351,7 +343,7 @@ Each item has two CLEVR images or two DOCCI photographs. The photographs came la
 (Figure~\ref{fig:clevr}, intervals in Appendix~\ref{app:state}).
 
 \paragraph{Without the inherited state the words fail.} After a reset at most 4\% of items are right for both words, and
-the order signal is within 0.04 of zero, at every size. Asked about the first image, the models now pick the second one on 83 to 92\% of CLEVR items and on at least 99\% of pairs of photographs (Appendix Table~\ref{tab:clevrrecall}). The plain answers show two ways to fail (Table~\ref{tab:answers}). On photographs the model answers about the other image or says \yes{} to both sentences. On paragraphs it nearly always says \yes{} to both, as if asked about either one. The image itself can still be read. With the first image hidden from the question, 91 to 95\% of answers about it are right, against 81 to 91\% in the usual state (Table~\ref{tab:hidden}).
+the order signal is within 0.04 of zero, at every size. Asked about the first image, the models now pick the second one on 83 to 92\% of CLEVR items and on at least 99\% of pairs of photographs (Appendix Table~\ref{tab:clevrrecall}). The plain answers show two ways to fail (Table~\ref{tab:answers}). On photographs the model answers about the other image or says \yes{} to both sentences. On paragraphs it nearly always says \yes{} to both, as if asked about either one. The image itself can still be read if the first one is hidden from the question (Table~\ref{tab:hidden}).
 
 \begin{table}[t]
 \centering\footnotesize
@@ -375,19 +367,18 @@ signal. The average change that 64 other images make to the state does the same,
 \paragraph{Words follow exchanged states.} If each image gets the starting state meant for the other (Figure~\ref{fig:clevr}b), every word picks the other image at 4B, with at most 5\% of items still right. At 0.8B and 2B words for the first place do the same. Words for the second stay right on 9 to 31\% of CLEVR items and on 0 to 20\% of pairs of photographs.
 
 \begin{table*}[t]
-\centering\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lcccccccc@{}}
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}lccccccccc@{}}
 \toprule
- & Right & \multicolumn{2}{c}{marks removed} & attention & marks, & \multicolumn{3}{c}{exchanged} \\
-\cmidrule(lr){3-4}\cmidrule(l){7-9}
- & (\%) & left & midpoint & removed & other past & marks & question's state & positions \\
+which input has a past & second & first & \multicolumn{2}{c}{neither} & \multicolumn{2}{c}{both, the same} & mean of the two & \multicolumn{2}{c}{second, average past} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){9-10}
+ & pairs & signal & signal & pairs & signal & pairs & $-$ midpoint & signal & pairs \\
 \midrule
-\csname @@input\endcsname gen/rows_routes 
+\csname @@input\endcsname gen/rows_pasts 
 \end{tabular}
-\caption{\textbf{One route at a time}, DOCCI and the reader's question on SQuAD, 8 order words, up to 200 pairs, 95\% bootstrap intervals over pairs. \emph{Right}: questions (\%) answered correctly in the usual pass.
-Other columns: order signal relative to the usual pass (0 is gone, $-1$ is reversed) when the second input does not read the state of the first, cannot attend to it, or reads that of an unrelated input, and when a route is that of the other order (Appendix~\ref{app:people}). \emph{Midpoint} of 1 and the value with exchanged marks: what removal leaves if marks only add a term.}
-\label{tab:ois}
+\caption{\textbf{An input needs a past.} Order signal for \emph{first} and \emph{last} relative to the usual pass, in which only the second input has one, and \emph{pairs} (\%) right for both words. \emph{First}: marks exchanged. \emph{Both} and \emph{average past}: the input reads the average state that 200 other inputs leave. The question's state is that of the usual pass, except under \emph{average past}. \emph{Mean of the two}: neither and both, zero if the effects of the two pasts add up. 200 pairs, 95\% bootstrap intervals.}
+\label{tab:pasts}
 \end{table*}
 
 \paragraph{Many wordings, one mechanism.} Other order words, numbers, an order word at the end and Chinese words
@@ -404,25 +395,28 @@ With four or eight inputs, one state for all later ones tells only the first fro
 \centering
 \begin{minipage}[b]{0.47\textwidth}\centering\textbf{\scriptsize a}\hfill\mbox{}\\[-9pt]\input{gen/fig_shares}\end{minipage}\hfill
 \begin{minipage}[b]{0.51\textwidth}\centering\textbf{\scriptsize b}\hfill\mbox{}\\[-9pt]\input{gen/fig_pulls}\end{minipage}
-\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. $^\dagger$Left out by a first screen, see the text. \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual order signal, with the pulls of the marks and of the question's state (Appendix Table~\ref{tab:law}).}
+\caption{\textbf{Order as a sum over routes.} \textbf{(a)}~Share of each route in reversing the order signal, from all combinations of exchanged routes, 200 pairs, intervals at most $\pm$2 points. $^\dagger$Left out by a first screen (Appendix~\ref{app:people}). \textbf{(b)}~The lean to the later input, $(H_{\text{last}}-H_{\text{first}})/2$ relative to the usual order signal, with the pulls of the marks and of the question's state (Appendix Table~\ref{tab:law}).}
 \label{fig:size}
 \end{figure*}
 
 \subsection{What the mark is}
 \label{sec:what}
-\paragraph{Set early, read from entries and state.} On drawn scenes a reset of the first third of the layers leaves nothing of $H$ for \emph{first} and \emph{last} at 4B (within 0.01), a reset of all others 0.71 and 0.77 (Appendix Table~\ref{tab:layers}). On photographs and SQuAD the stored entries of the usual pass alone keep 0.43 to 0.92 of the signal in eight rows, its final state alone 0.02 to 0.30. By our rule the mark is in the entries in three rows and in both in the other five (Appendix Table~\ref{tab:place}). One shift of the entries, averaged over other scenes, moves the default of \emph{first} and \emph{last} but does not give back the choice (Appendix~\ref{app:mark}).
+\paragraph{Set early, read from entries and state.} On drawn scenes a reset of the first third of the layers leaves nothing of $H$ for \emph{first} and \emph{last} at 4B (within 0.01), a reset of all others 0.71 and 0.77 (Appendix Table~\ref{tab:layers}). On photographs and SQuAD the stored entries of the usual pass alone keep 0.43 to 0.92 of the signal in eight rows, its final state alone 0.02 to 0.30. By our rule the mark is in the entries in three rows and in both in the other five (Appendix Table~\ref{tab:place}). One shift of the entries per layer and head, averaged over other pairs, restores the words in Granite, but on photographs in Qwen3.5 it only moves the default to the first image (Appendix Table~\ref{tab:shiftpeople}).
 
-\paragraph{The same in two more hybrids.} On pairs of passages, a reset leaves no item right for both words in Olmo Hybrid 7B and in Granite 4.0-H 1B, and an unrelated passage's state brings back 99 and 100\%. On SQuAD, Olmo Hybrid keeps 0.11 and 0.08 of the signal after a reset and 1.10 and 0.99 with another paragraph's state (Appendix Table~\ref{tab:place}). On the phrase question and on passages (0.19) it misses our limit of 0.10.
+\paragraph{The same in other hybrids.} On pairs of template passages, a reset leaves no item right for both words in Olmo Hybrid 7B and in Granite 4.0-H 1B, and an unrelated passage's state brings back 99 and 100\% (Appendix Table~\ref{tab:entries}). Table~\ref{tab:pasts} has both families on paragraphs written by people.
 
 \subsection{Inputs made by people}
 \label{sec:people}
-We repeat the edits on DOCCI photographs and SQuAD paragraphs of equal length, on each route by itself. We read a model only where it follows the words (Section~\ref{sec:binding}). Our first screen, by plain accuracy, had left out 0.8B and 2B on the phrase question, marked $\dagger$ (Appendix~\ref{app:people}).
+We repeat the edits on DOCCI photographs and SQuAD paragraphs of equal length, on each route by itself. We read a model only where it follows the words (Section~\ref{sec:binding}).
 
-\paragraph{Without marks little but a default is left.} We remove the marks in two ways. First, only the second input is kept from reading the state of the first, and the question gets its usual state. This leaves 0.02 to 0.03 of the order signal on photographs and 0.13 to 0.30 on paragraphs (Appendix Table~\ref{tab:gate}). So on paragraphs the other routes still serve the words a little, above our limit of 0.10. Second, the question's state is recomputed after the edit and still holds both inputs. Over eight words the signal is then within 0.07 of zero in every row of Table~\ref{tab:ois}, and 0.02 to 0.14 on a second SQuAD question, which asks for a phrase (Appendix Table~\ref{tab:phrase}). The state of an unrelated input gives back 0.99 to 1.05.
-What stays is a default. In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Appendix Figure~\ref{fig:words}). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\%. On photographs attention between the inputs holds another 34 to 55\%, on paragraphs 11 to 19\%.
+\paragraph{An input needs a past, and whose past it is hardly matters.} In the usual pass only the second input has a past. If it reads the average state that 200 other inputs leave, the whole signal is there (1.00 to 1.26, Table~\ref{tab:pasts}). Only on the reader's question do Olmo Hybrid and Granite then lose pairs for \emph{first}. One unrelated input does as well (0.99 to 1.05 over eight words, Appendix Table~\ref{tab:ois}). If neither input has a past, 0.01 to 0.03 of the signal is left on photographs and 0.09 to 0.37 on paragraphs. If both read the same average past, the marks are equal too, yet 0.21 to 0.77 is left on photographs and 0.30 to 0.77 on paragraphs, and more in larger Qwen3.5 models. At 4B and 9B every pair of photographs is then still right for both words. So the other routes can carry order too, but only between inputs that have a past.
 
-\paragraph{Removing a route costs more than its share.} If marks only added a term, removing them would leave the midpoint, 0.05 to 0.49. Less is left in all eight rows (Appendix Table~\ref{tab:gate}). With the question's state recomputed the same holds in all ten rows, though in four of them a reader that saturates could explain it (Appendix~\ref{app:sum}). This is not special to marks. On the phrase question, removing attention leaves 0.83 and 0.79 at 0.8B and 2B, against midpoints of 0.95 and 0.93. In the attention-only Qwen3-VL it leaves nothing ($-$0.01 to 0.05), against 0.17 to 0.42. There positions carry 17 to 42\% of the reversal and still give no order by themselves. A share says what a route does in the reversal and not what the others can do without it. The lean goes the other way. Without marks it exceeds its midpoint in eight of ten rows, by a factor of 1.2 to 4.8.
-Part of this could be harm done by the edit, as questions about what either input shows suffer on photographs at 4B and 9B (91 to 68\% and 96 to 77\% right). This seems a shift toward \no{} and not lost content (Appendix Table~\ref{tab:yes}).
+\paragraph{The effects of two pasts nearly add up.} The mean of the two settings lies within 0.06 of the midpoint in 10 of 14 rows and 0.08 to 0.16 above it in the others. This explains why a reset costs more than the share of the marks. It takes away the difference between the inputs and also the past that the other routes need.
+On photographs part of it may be harm done by the edit. Questions about what either image shows fall from 91 to 63\% right at 4B and from 97 to 80\% at 9B if neither image has a past, and to 75 and 98\% if both have one. On paragraphs the loss is at most 4 points.
+Removing attention also leaves less than its midpoint, 0.83 and 0.79 against 0.95 and 0.93 at 0.8B and 2B on the phrase question. In the attention-only Qwen3-VL it leaves nothing, though positions carry 17 to 42\% of the reversal there (Appendix~\ref{app:sum}).
+
+\paragraph{Without any past a default is left.} If the question's state is recomputed after a reset as well, the signal over eight words is within 0.07 of zero in every row of Appendix Table~\ref{tab:ois}, and 0.02 to 0.14 on the phrase question (Appendix Table~\ref{tab:phrase}).
+In all ten rows, \emph{first} and \emph{last} both pick the later input on most pairs (71 to 98\%, Appendix Figure~\ref{fig:words}). If the memory of the first input is kept from fading while the second is read, 36 to 62\% of the lean to the later input disappear, at every size. Keeping it from being overwritten removes at most 14\%. On photographs attention between the inputs holds another 34 to 55\%, on paragraphs 11 to 19\%.
 
 \paragraph{The reversal is a sum.} We ran all combinations of exchanges for \emph{first} and \emph{last}
 (Figure~\ref{fig:size}a, Appendix Table~\ref{tab:combos}). In the margin of a single answer pairwise terms are 0.11 to 0.39 of the first-order ones, so routes do interact in the model. In the order signal these terms cancel by construction, and what we measure is that third-order terms come to at most 4\% of it (Appendix~\ref{app:sum}). Single exchanges then predict each of the three joint ones item by item ($R^2$ of 0.97 to 1.00 at 0.8B and 2B, 0.70 to 0.95 at 4B and 9B).
@@ -431,16 +425,16 @@ Part of this could be harm done by the edit, as questions about what either inpu
 grows from 2 to 21\%. On paragraphs it falls from 71 to 54\% (phrase) and the state that the question starts from carries 21 to 35\%. In Olmo Hybrid they carry 58 and 51\%, the question's state 40 and 47\%, and on the reader's question the lead is small (difference 0.04 [0.01, 0.08]).
 
 \paragraph{Two pulls oppose each other.} The lean to the later input splits over the routes too (Figure~\ref{fig:size}b). The question's state pulls to the later input and the marks to the earlier one in all twelve rows, by 0.04 to 0.60 and by 0.04 to 0.87. No interval reaches zero.
-The question's state also carries 0.20 to 0.47 of the choice on paragraphs and helps \emph{first} in seven of twelve rows.
+
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Order reaches the answer of these hybrids by four routes. When it is reversed their effects nearly add up. The largest is that of the state the later input inherits, which marks that an input came before. Which one hardly matters, its kind and amount do. Without marks Qwen3.5 leans to the later input for both words. One borrowed state restores one mark.
+Order reaches the answer of these hybrids by four routes, whose effects nearly add up when it is reversed. The largest is that of the state the later input inherits. An input needs a past to be found by its place. Whose past it is hardly matters, its kind and amount do. Where both inputs have the same one, larger models find the right input by the other routes.
 
 \section*{Limitations}
 
-Granite, our one Mamba-2 hybrid, did not follow the words well enough to be read on SQuAD (Appendix~\ref{app:models}), so our results on photographs and paragraphs hold for Gated DeltaNet hybrids only. On photographs at 4B and 9B fewer questions about content are right without marks. That the content is kept rests on other edits (Table~\ref{tab:hidden} up to 4B and Table~\ref{tab:yes}). An average state change was tested on images and on template passages, not on paragraphs written by people.
+Our one Mamba-2 hybrid that follows the words, Granite 4.0-H Micro, reads text only, and for it we have the settings of Table~\ref{tab:pasts} and not all combinations of routes. Shares and photographs are therefore limited to Gated DeltaNet hybrids. On photographs at 4B and 9B fewer questions about content are right without a past. That the content is kept rests on other edits (Table~\ref{tab:hidden} up to 4B and Table~\ref{tab:yes}).
 The CLEVR questions have at most ten words, a limit set when the smallest model failed on longer ones on calibration items, and all CLEVR runs share 300 test items, as do the photographs of Section~\ref{sec:images}. On SQuAD plain accuracy is often low (57 to 87\% right, Tables~\ref{tab:ois} and~\ref{tab:phrase}), so relative values rest on a
 smaller signal there.  Proposition~\ref{prop:routes} covers inputs of
 equal length, and most tests use two inputs. Our inputs are short, 96 tokens for the paragraphs and about 196 for the photographs of Section~\ref{sec:people}, and fading depends on length. The theorems hold for one layer with its keys and gates held fixed. In a deep network an edit also changes later layers, which only the
@@ -537,7 +531,7 @@ Every function on $\{-1,1\}^4$ is a unique combination of products of distinct $
 Its mean is $\tfrac13$, and the whole change is $2W(1)$. \qed
 
 \paragraph{Exchange and removal.} Let $s_i=0$ mean that route $i$ is removed, for instance that both inputs start from the state after the chat prefix. This treats the two inputs alike, so the argument above still gives $W(-s)=-W(s)$, now on $\{-1,0,1\}^4$. A function on this set is a unique combination of monomials with exponents 0, 1 and 2, and oddness leaves those of odd degree. Besides $s_i$ and $s_is_js_k$ these include $s_i^2s_j$, which equals $s_j$ whenever route $i$ is given or exchanged and is zero when it is removed. All such terms are part of $c_j$ in Proposition~\ref{prop:sum}.
-Terms that are odd in $s_i$ cancel in the midpoint $\tfrac12\,(W(1,r)+W(-1,r))$ over the setting of route $i$, with the other routes at $r$. Hence the midpoint minus $W(0,r)$ is the sum of all terms with $s_i^2$. If marks acted only by terms that are odd in $s_i$, this would be zero. Table~\ref{tab:gate} gives both sides.
+Terms that are odd in $s_i$ cancel in the midpoint $\tfrac12\,(W(1,r)+W(-1,r))$ over the setting of route $i$, with the other routes at $r$. Hence the midpoint minus $W(0,r)$ is the sum of all terms with $s_i^2$. If marks acted only by terms that are odd in $s_i$, this would be zero. Table~\ref{tab:gate} gives both sides. With the question's state kept, 0.02 to 0.30 is left after a reset against a midpoint of 0.05 to 0.49, less in all eight rows. With this state recomputed less than the midpoint is left in all ten rows. The lean to the later input does the opposite. It exceeds its midpoint in eight of ten rows, by a factor of 1.2 to 4.8.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -559,7 +553,10 @@ Terms that are odd in $s_i$ cancel in the midpoint $\tfrac12\,(W(1,r)+W(-1,r))$ 
 
 \paragraph{The same for attention.} For \emph{first} and \emph{last} on the phrase question we can also set the removal of attention against its midpoint. At 0.8B exchange leaves 0.91 and removal 0.83, at 2B 0.86 and 0.79. The gap to the midpoint is $-$0.13 [$-$0.14, $-$0.11] and $-$0.14 [$-$0.15, $-$0.13], as large as that of the marks on the same pairs with the question's state recomputed ($-$0.13 and $-$0.15). Qwen3-VL 4B has no recurrent state, so computing its inputs apart removes attention and leaves the positions alone. Exchanging attention gives $-$0.65 on photographs, $-$0.16 on the phrase question and $-$0.20 on the reader's question. Removing it gives $-$0.01, 0.05 and 0.05 against midpoints of 0.17, 0.42 and 0.40. That removal costs more than the share is thus no special property of marks.
 
-\paragraph{Measured terms.} Table~\ref{tab:law} gives the four terms of the sum for the mean of the two words, the \emph{choice}, and for the lean to the later input. As Proposition~\ref{prop:sum} requires, each combination equals its complement on the reversed prompt within 0.0008 logits in all six models. Let $b_i$ be half the change that exchanging route $i$ alone makes. The exchanges of two routes are predicted by $\sum_i b_is_i$, which is odd in $s$ like the signal, with nothing fitted, and on average within 5\% of the signal. Three of the six are independent given the symmetry. $R^2$ in the table is the lowest of these three, while Section~\ref{sec:people} gives the range over all three. The third-order terms together come to at most 4\% of the signal for the choice and up to 9\% of it for the lean. For the choice they are below 1\% at 0.8B and 2B and in Olmo Hybrid. No single one exceeds 2.3\% for the choice and 7.2\% for the lean. The largest for the lean is that of marks, attention and the question's state at 4B on the reader's question. Before the two orders are compared, pairwise terms are not small: over single questions their root mean square is 0.11 to 0.39 of that of the first-order terms. Olmo Hybrid has three routes, so its one third-order term follows from the single exchanges and nothing is left to predict. Qwen3-VL has two routes. Its signal is an exact sum by Proposition~\ref{prop:sum}.
+\paragraph{Neither or both.} Let $p_i$ be 1 if input $i$ has a past. The usual pass is $(p_1,p_2)=(0,1)$ and exchanged marks are $(1,0)$. Marks are equal at $(0,0)$ and at $(1,1)$, so removal is not one setting but two. If the signal is $e+\alpha p_2-\beta p_1$, the mean of the two is $e+(\alpha-\beta)/2$, which is the midpoint. Table~\ref{tab:pasts} gives the difference.
+Before these runs we read the gap after a reset as a gate that marks open for the other routes, and a reviewer of an earlier draft objected that damage by the edit would look the same. We therefore fixed a rule in advance: the reading holds only if the signal stays below the midpoint when both inputs have the same past. It does not. In all 14 rows of Table~\ref{tab:pasts} the signal is then above the midpoint, by 0.02 to 0.47, with the average past and with that of one unrelated input alike. By the same rules the edit must keep answers about content within 5 points. It does not on photographs at 0.8B (6 points lost) and 4B (15 and 17), nor with one unrelated input in Olmo Hybrid on the reader's question (9), so these rows count less. What the other routes need is a past and not a difference between the two. For one unrelated input the mean of the two settings lies between 0.08 below and 0.18 above the midpoint.
+
+\paragraph{Measured terms.} Table~\ref{tab:law} gives the four terms of the sum for the mean of the two words, the \emph{choice}, and for the lean to the later input. As Proposition~\ref{prop:sum} requires, each combination equals its complement on the reversed prompt within 0.0008 logits in all six models. Let $b_i$ be half the change that exchanging route $i$ alone makes. The exchanges of two routes are predicted by $\sum_i b_is_i$, which is odd in $s$ like the signal, with nothing fitted, and on average within 5\% of the signal. Three of the six are independent given the symmetry. $R^2$ in the table is the lowest of these three, while Section~\ref{sec:people} gives the range over all three. The third-order terms together come to at most 4\% of the signal for the choice and up to 9\% of it for the lean. For the choice they are below 1\% at 0.8B and 2B and in Olmo Hybrid. No single one exceeds 2.3\% for the choice and 7.2\% for the lean. The question's state also carries 0.20 to 0.47 of the choice on paragraphs and helps \emph{first} in seven of twelve rows. The largest for the lean is that of marks, attention and the question's state at 4B on the reader's question. Before the two orders are compared, pairwise terms are not small: over single questions their root mean square is 0.11 to 0.39 of that of the first-order terms. Olmo Hybrid has three routes, so its one third-order term follows from the single exchanges and nothing is left to predict. Qwen3-VL has two routes. Its signal is an exact sum by Proposition~\ref{prop:sum}.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -748,7 +745,7 @@ edits are not read. In Section~\ref{sec:people}, 0.8B and 2B are read on one of 
 \label{tab:models}
 \end{table}
 
-\paragraph{A Mamba-2 hybrid.} We ran the same exchanges on Granite 4.0-H 1B \citep{ibm2025granite} with the two SQuAD questions. It is right for both words on 58 and 52\% of pairs, below our limit of 60\%, so we do not read its shares.
+\paragraph{A Mamba-2 hybrid.} We ran the same exchanges on Granite 4.0-H 1B \citep{ibm2025granite} with the two SQuAD questions. It is right for both words on 58 and 52\% of pairs, below our limit of 60\%, so we do not read its shares. Granite 4.0-H Micro with 3B parameters is right on every pair. We ran the settings of Table~\ref{tab:pasts} on it, without all combinations of routes.
 
 \paragraph{Checkpoints.} We use the Hugging Face checkpoints of Qwen3.5, Qwen3-VL-4B-Instruct (VL 4B), Olmo Hybrid and Granite, pinned to the commits recorded with the runs.
 \begin{center}
@@ -911,6 +908,22 @@ State at the second paragraph & both (\%) & signal & both (\%) & signal \\
 \label{tab:squad}
 \end{table*}
 
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & Right & \multicolumn{2}{c}{marks removed} & attention & marks, & \multicolumn{3}{c}{exchanged} \\
+\cmidrule(lr){3-4}\cmidrule(l){7-9}
+ & (\%) & left & midpoint & removed & other past & marks & question's state & positions \\
+\midrule
+\csname @@input\endcsname gen/rows_routes 
+\end{tabular}
+\caption{\textbf{One route at a time}, DOCCI and the reader's question on SQuAD, 8 order words, up to 200 pairs, 95\% bootstrap intervals over pairs. \emph{Right}: questions (\%) answered correctly in the usual pass.
+Other columns: order signal relative to the usual pass (0 is gone, $-1$ is reversed) when the second input does not read the state of the first, cannot attend to it, or reads that of an unrelated input, and when a route is that of the other order (Appendix~\ref{app:people}). \emph{Midpoint} of 1 and the value with exchanged marks: what removal leaves if marks only add a term.}
+\label{tab:ois}
+\end{table*}
+
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -954,7 +967,7 @@ turns the lean on the phrase question at 0.8B from $-$0.46 to $-$1.70 and lowers
 \label{tab:default}
 \end{table*}
 
-\paragraph{Three inputs, and content.} Table~\ref{tab:places} removes the marks of the second and the third of three inputs (60 triples, each input in each place), and gives the questions about content from the runs of Table~\ref{tab:ois}, which ask whether \emph{either} input shows something. With three photographs, 4B and 9B get at least 93\% right for every place. Without marks it is 37 and 32\% for \emph{first} and 65 and 69\% for \emph{last}.
+\paragraph{Three inputs, and content.} Table~\ref{tab:places} removes the marks of the second and the third of three inputs (60 triples, each input in each place), and gives the questions about content from the runs of Table~\ref{tab:ois}, which ask whether \emph{either} input shows something. On photographs at 4B and 9B they fall from 91 to 68\% and from 96 to 77\% when the second input has no past and the question's state is recomputed. With three photographs, 4B and 9B get at least 93\% right for every place. Without marks it is 37 and 32\% for \emph{first} and 65 and 69\% for \emph{last}.
 
 \begin{table*}[t]
 \centering\footnotesize
@@ -971,7 +984,7 @@ turns the lean on the phrase question at 0.8B from $-$0.46 to $-$1.70 and lowers
 \end{table*}
 
 \paragraph{Where the mark is (Table~\ref{tab:place}).} The second input is read with the state left by the first or with the state after the chat prefix. The question then gets the stored entries of the second input and the final state from either of the two runs. By a rule fixed before any of these runs, the mark is \emph{in the entries} if they alone keep at least 0.75 of the signal (interval above 0.65) and the state alone keeps at most 0.25 (interval below 0.35), in the state if it is the other way round, and in both otherwise.
-It is in the entries at 0.8B on both materials and at 4B on photographs. In the other five rows it is in both. There the entries alone keep about half and the state alone at most 0.30, and at 9B on photographs the two parts add up to 0.54 only, so that they work together. The final state of the run without the mark also lacks the first input, so the first column includes the loss of the question's state. With neither, 0.16 of the signal is left at 0.8B and 0.11 in Olmo Hybrid on the phrase question, above our limit of 0.10.
+It is in the entries at 0.8B on both materials and at 4B on photographs. In the other five rows it is in both. There the entries alone keep about half and the state alone at most 0.30, and at 9B on photographs the two parts add up to 0.54 only, so that they work together. The final state of the run without the mark also lacks the first input, so the first column includes the loss of the question's state. With neither, 0.16 of the signal is left at 0.8B and 0.11 in Olmo Hybrid on the phrase question, above our limit of 0.10. On SQuAD, Olmo Hybrid keeps 0.11 and 0.08 of the signal after a reset and 1.10 and 0.99 with another paragraph's state.
 
 \begin{table}[t]
 \centering\scriptsize
@@ -1037,7 +1050,24 @@ These runs came before the ones on inputs made by people. Their conditions were 
 \textbf{Template passages} hold such a caption in one or three fixed sentences, in passage tags. Olmo Hybrid runs in float16 here. Measures are those of Section~\ref{sec:binding}. At 0.8B and 2B the models do not follow \emph{last} on scenes, so only \emph{first} is read there.
 
 \paragraph{The shared shift (Table~\ref{tab:shift}).} The rules asked that the shift restore at least half of the above-chance accuracy on \emph{first}, that a random shift restore at most a tenth, and that moving the shift to the other image leave \emph{first} right on at most 25\% of scenes. All hold at 0.8B and 4B. Moving a random shift also lowers the signal, to 0.57 and 0.63, but reverses no scene. Moved from the later to the earlier image in a usual pass, the shift turns both words on 44\% [39, 50] and 67\% [62, 73] of scenes (\emph{first} and \emph{last}, \emph{image 1} and \emph{image 2}, 300 other scenes), a random shift on none. The shift does not restore both words: after a reset \emph{last} falls from 71 to 3\%.
-In the terms of Proposition~\ref{prop:default} both words then give the later image less weight, so the shift acts as a default for the first image. For \emph{image 1} and \emph{image 2} both words are right on 75\% of scenes, with 0.52 of the signal. Putting back an image's own entries restores 0.48 for \emph{first} and \emph{last}, so that the shift brings back about half of what all stored entries can (0.26). An earlier run on photographs used questions that we cannot include for licensing reasons. The shift, estimated on scenes, acted more weakly there and did not reverse \emph{first} and \emph{last}, so we claim nothing for it beyond drawn scenes. Two features of the test work against the shift. A reset also takes the first image out of the question's state, and even an image's own entries then bring back only half of the word use. And what a past does to the entries may not be one vector per head.
+In the terms of Proposition~\ref{prop:default} both words then give the later image less weight, so the shift acts as a default for the first image. For \emph{image 1} and \emph{image 2} both words are right on 75\% of scenes, with 0.52 of the signal. Putting back an image's own entries restores 0.48 for \emph{first} and \emph{last}, so that the shift brings back about half of what all stored entries can (0.26). Table~\ref{tab:shiftpeople} has the same test on inputs made by people. Two features of the test work against the shift. A reset also takes the first image out of the question's state, and even an image's own entries then bring back only half of the word use. And what a past does to the entries may not be one vector per head.
+
+\paragraph{The shared shift on inputs made by people (Table~\ref{tab:shiftpeople}).} Here neither input has a past, the question keeps its usual state, and every token of the second input gets one vector per layer and head, the average change over the pairs of the other half. With the question's state in place an input's own entries bring back the usual answer, so the shift can be read by itself. By the rule of Section~\ref{sec:binding} it restores the words in Granite on both questions, does so in part on paragraphs in the other models and on photographs at 0.8B and 2B, and does not at 4B and 9B on photographs. On photographs it makes \emph{first} right on at least 99\% of pairs and \emph{last} on 2 to 18\% at every size, so it is a default for the first image as on the scenes. What a past does to the entries is close to one vector in Granite and more than that in Qwen3.5.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{shared shift} & \multicolumn{3}{c}{random shift} & \multicolumn{2}{c}{both, one past} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+ & signal & \emph{first} & \emph{last} & signal & \emph{first} & \emph{last} & signal & both \\
+\midrule
+\csname @@input\endcsname gen/rows_shiftpeople 
+\end{tabular}
+\caption{One shared shift of the second input's entries on inputs made by people, 200 pairs, 95\% bootstrap intervals. Order signal relative to the usual pass and pairs (\%) right for \emph{first} and \emph{last}. \emph{Both, one past}: both inputs read the state of the same unrelated input, with pairs right for both words.}
+\label{tab:shiftpeople}
+\end{table}
 
 \paragraph{Layers (Table~\ref{tab:layers}).} The second image starts from the state after the chat prefix in the first third of the layers only, or in all others only. The first third carries the mark, for both words.
 
@@ -1131,7 +1161,7 @@ one long donor, one donor & 0.11 & $-$0.02 & $-$0.18 \\
 Table~\ref{tab:fit} gives the calibration items on which each size was found fit before a test run.
 Tables~\ref{tab:clevrstate} to~\ref{tab:threeimg} give the numbers behind Figure~\ref{fig:clevr} and Section~\ref{sec:refer}.
 The bare image tokens leave every order word usable on 99\% of pairs of photographs at 4B, but with 0.35 of the signal, while on CLEVR they bring back all of it. We have no explanation for this difference.
-Table~\ref{tab:hidden} shows that a reset image is read at least as often correctly as in the usual state, on both kinds of images and at every size. At 4B on photographs its $H$ still falls to 0.78 of the usual value. Table~\ref{tab:yes} takes up the questions about content of Section~\ref{sec:people}. We have single scores for inputs computed apart only. There the models miss statements that are true of an input and hardly ever accept one that is true of none. The order of the scores is kept: on photographs a shown one still scores above an absent one in 98 and 99\% of comparisons at 4B and 9B, against 99 and 100\% in one prompt.
+Table~\ref{tab:hidden} shows that a reset image is read at least as often correctly as in the usual state, on both kinds of images and at every size. With the first image hidden from the question, 91 to 95\% of answers about it are right, against 81 to 91\% in the usual state. At 4B on photographs its $H$ still falls to 0.78 of the usual value. Table~\ref{tab:yes} takes up the questions about content of Section~\ref{sec:people}. We have single scores for inputs computed apart only. There the models miss statements that are true of an input and hardly ever accept one that is true of none. The order of the scores is kept: on photographs a shown one still scores above an absent one in 98 and 99\% of comparisons at 4B and 9B, against 99 and 100\% in one prompt.
 
 \begin{table}[t]
 \centering\footnotesize

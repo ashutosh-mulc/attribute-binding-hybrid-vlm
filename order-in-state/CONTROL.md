@@ -52,3 +52,7 @@ Granite 4.0-H 1B follows both words on 58 and 52 % of pairs, below the limit of 
 ## Addition, 1 January 2027, evening, before any result of these runs was seen
 
 Runs with inputs computed apart show that right answers about content can fall because the model says yes less often, while a statement that is true of an input still scores above one that is true of none. For content we therefore also report the share of all comparisons of a true and a false statement in which the true one has the higher score for yes, from the stored margins. The accuracy rule above is unchanged and stays the gate. If the two disagree, both are reported.
+
+## Outcome, 2 January 2027
+
+Gate of part 1: does not hold in any of the 14 rows that follow the words, with `foreign` and with `mean both`. The word gating is dropped. Numbers and the other parts: RESULTS_LOG.md, entry of 2 January, 11:20, and Table 2 of the paper. The sum of the effects of the two pasts was noticed after the runs.

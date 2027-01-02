@@ -390,3 +390,16 @@ Figure 2 now shows test pair 337 (fire truck, wooden house), Figure 1 keeps pair
 - **Also.** Wang et al. (ICLR 2025) cited, empty appendix heading gone, range of R2 explained, no explanation claimed for bare image tokens.
 - **Registered, not run yet:** removal, length (96, 384, 1536 tokens), open question and the attention-only control (`EXTRA.md`). Kaggle: 2B and 4B (in the queue since 09:45). H100: `run_extra.sh` for 9B and Qwen3-VL 8B.
 
+## 2 January 2027, 11:20: control runs of CONTROL.md arrived (H100 and A6000)
+
+Stored in `results/control/`, checked by `paper/make_control.py`. 200 pairs, *first* and *last*, signal relative to the usual pass.
+
+- **The registered gate does not hold.** If both inputs read the same past, the signal lies above the midpoint in all 14 rows that follow the words (by 0.02 to 0.47), not below it. The reading "marks open a gate for the other routes" is dropped. So is the sentence "removing marks costs more than their share" as a claim about marks.
+- **What holds instead: an input needs a past, and whose past it is hardly matters.** Neither input has a past: 0.01 to 0.03 left on photographs, 0.09 to 0.37 on paragraphs. Both have the same average past: 0.21, 0.32, 0.57, 0.77 on photographs from 0.8B to 9B and 0.30 to 0.77 on paragraphs. At 4B and 9B every pair of photographs is then still right for both words.
+- **The effects of the two pasts nearly add up.** The mean of the two settings is within 0.06 of the midpoint in 10 of 14 rows, 0.08 to 0.16 above in the others. Found after the runs, not predicted.
+- **Average past** for the second input: restores by the rule in every Qwen3.5 row and on the phrase question in Olmo Hybrid and Granite. On the reader's question both keep the signal (1.18, 1.15) but lose pairs for *first* (64 and 75 % right for both), so partial.
+- **Shared shift:** restores in Granite (0.86, 0.94), partial on paragraphs elsewhere, does not restore on photographs at 4B and 9B (0.14, 0.15), where it only moves the default to the first image.
+- **Content:** kept on paragraphs (at most 4 points lost, 9 with one unrelated input in Olmo Hybrid on the reader's question). On photographs not kept at 0.8B (6 points) and 4B (15 to 17), kept at 9B (98 against 97 %), where a reset loses 17 points.
+- **Granite 4.0-H Micro (Mamba-2)** follows both words on every pair. Exchanged marks -0.40 and -0.32, neither past 0.27 and 0.37, same past 0.43 and 0.48. The reset misses our limit of 0.10, as in Olmo Hybrid. All combinations of routes are missing for it: `run_family.sh granite` gives them. Granite Tiny came with 12 pairs only and is not used.
+- **Missing for the registered comparison of content scores:** `control_content.jsonl` of 4B and 9B on photographs.
+

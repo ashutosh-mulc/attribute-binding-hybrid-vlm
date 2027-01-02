@@ -4,6 +4,7 @@
 #   bash run_family.sh olmo-hybrid              Olmo Hybrid 7B, already in the model cache. About 32 GB
 #   DOWNLOAD=1 bash run_family.sh olmo3         Olmo 3 7B, about 32 GB
 #   DOWNLOAD=1 bash run_family.sh gemma         Gemma 4 E4B with photographs, about 34 GB
+#   DOWNLOAD=1 bash run_family.sh granite      Granite 4.0-H Micro 3B (Mamba-2), about 13 GB. The weights are in the cache where run_control.sh granite has run
 #   bash run_family.sh show                     prints the results again (no GPU)
 # PAIRS=3 in front of any of them makes a short test.
 set -uo pipefail
@@ -26,6 +27,7 @@ case "${1:-}" in
   olmo-hybrid) both allenai/Olmo-Hybrid-Instruct-DPO-7B; show ;;
   olmo3) both allenai/Olmo-3-7B-Instruct; show ;;
   gemma) [ -d data/docci ] || uv run --frozen ois prepare docci; go google/gemma-4-E4B-it --data docci mention squad --lengths; show ;;
+  granite) both ibm-granite/granite-4.0-h-micro; show ;;
   show) show ;;
-  *) echo "nemotron, olmo-hybrid, olmo3, gemma or show"; exit 1 ;;
+  *) echo "nemotron, granite, olmo-hybrid, olmo3, gemma or show"; exit 1 ;;
 esac

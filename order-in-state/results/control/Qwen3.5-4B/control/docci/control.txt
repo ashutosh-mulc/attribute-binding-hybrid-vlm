@@ -1,0 +1,25 @@
+Qwen3.5-4B docci float32 | pairs 200 | FOLLOWS both words (100%) | own entries give the usual answer within 0.0002 | usual signal 15.51 logits
+  usual          signal +1.00 [+1.00,+1.00]  lean -0.04 [-0.05,-0.04]  first 100%  last 100%  both 100%
+  exchanged      signal -0.74 [-0.75,-0.72]  lean +0.22 [+0.21,+0.23]  first   0%  last   0%  both   0%
+  reset kept     signal +0.02 [+0.02,+0.02]  lean +0.03 [+0.02,+0.04]  first  38%  last  88%  both  26%
+  reset free     signal +0.01 [+0.00,+0.01]  lean +0.12 [+0.11,+0.13]  first   2%  last  99%  both   0%
+  foreign kept   signal +0.60 [+0.59,+0.61]  lean +0.16 [+0.15,+0.17]  first 100%  last 100%  both 100%
+  foreign free   signal +0.67 [+0.66,+0.68]  lean +0.22 [+0.21,+0.23]  first 100%  last 100%  both 100%
+  mean both kept signal +0.57 [+0.56,+0.59]  lean +0.24 [+0.23,+0.25]  first 100%  last 100%  both 100%
+  mean both free signal +0.65 [+0.64,+0.66]  lean +0.29 [+0.28,+0.30]  first 100%  last 100%  both 100%
+  mean free      signal +1.00 [+0.99,+1.00]  lean -0.04 [-0.04,-0.03]  first 100%  last 100%  both 100%
+  shift          signal +0.14 [+0.14,+0.15]  lean -0.18 [-0.19,-0.17]  first 100%  last  18%  both  18%
+  random         signal +0.02 [+0.02,+0.03]  lean -0.03 [-0.04,-0.02]  first  94%  last  40%  both  33%
+  own            signal +1.00 [+1.00,+1.00]  lean -0.04 [-0.05,-0.04]  first 100%  last 100%  both 100%
+  content, usual          right  91%  against usual +0 [+0,+0] points
+  content, reset kept     right  63%  against usual -28 [-30,-25] points
+  content, reset free     right  69%  against usual -22 [-24,-20] points
+  content, foreign kept   right  73%  against usual -17 [-19,-15] points
+  content, foreign free   right  77%  against usual -14 [-16,-12] points
+  content, mean both kept right  75%  against usual -15 [-17,-13] points
+  content, mean both free right  79%  against usual -12 [-14,-10] points
+  content, mean free      right  91%  against usual +1 [-0,+1] points
+  VERDICT reset: signal BELOW the midpoint -0.11 [-0.12,-0.11], lean BELOW it -0.06 [-0.07,-0.05], content NOT KEPT (recomputed state: NOT KEPT)
+  VERDICT foreign: signal ABOVE the midpoint +0.47 [+0.45,+0.49], lean ABOVE it +0.07 [+0.06,+0.08], content NOT KEPT (recomputed state: NOT KEPT)
+  VERDICT mean both: signal ABOVE the midpoint +0.44 [+0.43,+0.46], lean ABOVE it +0.15 [+0.14,+0.16], content NOT KEPT (recomputed state: NOT KEPT)
+  VERDICT mean past restores, shared shift does not restore, random shift does not restore

@@ -1,0 +1,19 @@
+Olmo-Hybrid-Instruct-DPO-7B squad float32 | pairs 200 | FOLLOWS both words (92%) | own entries give the usual answer within 0.0001 | usual signal 4.04 logits
+  usual          signal +1.00 [+1.00,+1.00]  lean +0.27 [+0.21,+0.32]  first  94%  last  99%  both  92%
+  exchanged      signal -0.02 [-0.06,+0.01]  lean +0.52 [+0.46,+0.57]  first  10%  last  84%  both   6%
+  reset kept     signal +0.30 [+0.28,+0.32]  lean +0.28 [+0.24,+0.31]  first  57%  last  94%  both  52%
+  foreign kept   signal +0.58 [+0.55,+0.60]  lean +0.53 [+0.48,+0.58]  first  54%  last 100%  both  54%
+  mean both kept signal +0.71 [+0.68,+0.73]  lean +0.25 [+0.20,+0.30]  first  90%  last  99%  both  90%
+  mean free      signal +1.18 [+1.14,+1.24]  lean +0.91 [+0.83,+0.99]  first  64%  last 100%  both  64%
+  shift          signal +0.57 [+0.55,+0.60]  lean -0.05 [-0.11,-0.00]  first  96%  last  87%  both  84%
+  random         signal +0.29 [+0.27,+0.31]  lean +0.29 [+0.26,+0.33]  first  53%  last  96%  both  48%
+  own            signal +1.00 [+1.00,+1.00]  lean +0.27 [+0.21,+0.32]  first  94%  last  99%  both  92%
+  content, usual          right  68%  against usual +0 [+0,+0] points
+  content, reset kept     right  73%  against usual +5 [+4,+6] points
+  content, foreign kept   right  59%  against usual -9 [-11,-8] points
+  content, mean both kept right  64%  against usual -4 [-5,-3] points
+  content, mean free      right  62%  against usual -6 [-7,-5] points
+  VERDICT reset: signal BELOW the midpoint -0.19 [-0.21,-0.17], lean BELOW it -0.12 [-0.14,-0.09], content KEPT
+  VERDICT foreign: signal ABOVE the midpoint +0.09 [+0.07,+0.11], lean ABOVE it +0.14 [+0.10,+0.17], content NOT KEPT
+  VERDICT mean both: signal ABOVE the midpoint +0.22 [+0.20,+0.24], lean BELOW it -0.14 [-0.17,-0.11], content KEPT
+  VERDICT mean past partial, shared shift partial, random shift partial
