@@ -186,12 +186,12 @@ difference between the logits of \yes{} and \no{} \citep{lin2024vqascore}.
 
 For one word we place each input in turn in the position that the word names and score both questions. This
 gives a matrix $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ with the named input in rows and correct
-answers on the diagonal. Following \citet[Appendix J]{anudeep2026shared}, we use
+answers on the diagonal. We use the interaction of a two-by-two design \citep{yates1935complex},
 \[
 H = (a-b-c+d)/2 ,
 \]
-which is positive when the answers follow the named input \citep{zhu2026matching} and in which a preference for one question or for one input
-cancels. Three numbers sum up a test. An item is \emph{right for both words} if $H>0$ for both. The \emph{order signal} is the mean of $H$ over the order words, which are \emph{first} and \emph{last} unless we say that there are eight. We give it relative to the
+in which a preference for one question or for one input cancels. It is positive when the matched pairs score higher than the
+swapped ones, which is the matching rule of \citet{zhu2026matching}. Three numbers sum up a test. An item is \emph{right for both words} if $H>0$ for both. The \emph{order signal} is the mean of $H$ over the order words, which are \emph{first} and \emph{last} unless we say that there are eight. We give it relative to the
 usual pass, where it is then one. It is zero for a model that ignores the words and negative when they pick the wrong input. The \emph{lean to the later input} is $(H_{\text{last}}-H_{\text{first}})/2$ on the same scale. A model that always answers from the later input has no order signal and a positive lean. We say that a word \emph{picks} the input whose text scores higher. The plain answers can still be \yes{} for both (Table~\ref{tab:answers}).
 
 \paragraph{Rules.} Each test run has decision rules written before it ran. The one exception is which rows we read in Section~\ref{sec:people} (Appendix~\ref{app:people}). A model \emph{follows the words} if at least 60\% of items are
