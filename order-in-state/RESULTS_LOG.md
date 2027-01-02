@@ -376,3 +376,17 @@ The Lean note and the folder `lean` are out of the paper and the branch (last ve
 ## 2 Jan 2027, 03:50, Figure 2 has its own photographs
 
 Figure 2 now shows test pair 337 (fire truck, wooden house), Figure 1 keeps pair 345. The answer in Figure 2 is the one Qwen3.5-4B gives in its usual state. No number changed.
+
+## 2 January 2027, morning: fifth review (3.5), what changed
+
+- **Positions (W4).** Inputs computed apart keep the positions of the whole prompt, so the cap of 69 % is not strict. With positions alone the models are at chance (47 to 52 % on photographs, 49 to 50 % in Qwen3-VL 4B). Both facts are in the paper now.
+- **Attention against its midpoint (W2).** From stored runs with the same two words: phrase question 0.8B 0.83 against 0.95, 2B 0.79 against 0.93, as large a gap as for the marks. Attention-only Qwen3-VL 4B -0.01, 0.05, 0.05 against 0.17, 0.42, 0.40. The extra cost of removal is a general property, and the paper says so. The saturation caveat (four of ten rows) is in the main text.
+- **Marks on paragraphs (W1).** Main text, abstract and contributions now give what is left with the question's state kept: 0.02 to 0.03 on photographs, 0.13 to 0.30 on paragraphs, above our limit of 0.10.
+- **Pairwise terms (W3).** Said to cancel by construction. The finding is the 4 %.
+- **Counted states (W4).** They do not help on paragraphs (48 to 57 % against 52 to 59 % with one state). Reported.
+- **Plain answers (W5).** New Table 1: after a reset 49 % about the other photograph, 40 % yes to both, on paragraphs 93 % yes to both.
+- **Shared shift (W7).** Out of the main text. The appendix says that an earlier run on photographs was weaker and that nothing is claimed beyond drawn scenes.
+- **Readability (W8).** One name for one measure: order signal (mean of H) and lean. The statement of the theorem on unknown contents moved to the appendix.
+- **Also.** Wang et al. (ICLR 2025) cited, empty appendix heading gone, range of R2 explained, no explanation claimed for bare image tokens.
+- **Registered, not run yet:** removal, length (96, 384, 1536 tokens), open question and the attention-only control (`EXTRA.md`). Kaggle: 2B and 4B. H100: `run_extra.sh` for 9B and Qwen3-VL 8B.
+
