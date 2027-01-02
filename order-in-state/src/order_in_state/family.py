@@ -23,6 +23,7 @@ from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageText
 
 from . import real
 from .cache import resolve
+from .cached import short_blocks
 from .combos import _row, _todo
 from .extra import LENGTHS, boot, long_items, long_pairs, read
 
@@ -50,6 +51,7 @@ class Blocks:
         self.tok, self.sees = AutoTokenizer.from_pretrained(name), getattr(AutoConfig.from_pretrained(name), "vision_config", None) is not None
         self.proc, self._pix, many = AutoProcessor.from_pretrained(name) if self.sees else None, {}, torch.cuda.device_count() > 1
         self.model = (AutoModelForImageTextToText if self.sees else AutoModelForCausalLM).from_pretrained(name, dtype=dtype, **({} if self.sees else dict(attn_implementation="sdpa")), **(dict(device_map="auto") if many else {})).eval()
+        short_blocks(self.model)
         if torch.cuda.is_available() and not many:
             self.model.cuda()
         self.dev = self.model.get_input_embeddings().weight.device

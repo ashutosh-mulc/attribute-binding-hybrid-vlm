@@ -24,6 +24,14 @@ def is_text_hybrid(name):
     return AutoConfig.from_pretrained(resolve(name)).model_type in ("granitemoehybrid", "olmo_hybrid")
 
 
+def short_blocks(model, n=64):
+    """The plain Mamba-2 code fills every input up to blocks of 256 tokens, also a question of 30. Blocks of 64 give the same result
+    (Granite 4.0-H 1B: within 0.00004 logits) for a fraction of the work. Models without Mamba layers are not changed."""
+    for m in model.modules():
+        if "Mamba" in type(m).__name__ and getattr(m, "chunk_size", 0) > n:
+            m.chunk_size = n
+
+
 class Text:
     recurrent = True
 
@@ -34,6 +42,7 @@ class Text:
         # Mixture of experts (Granite 4.0-H Tiny, Small): the default reads a GPU value that torch 2.7.1 lacks, batched_mm copies weights for every token. Other models refuse the argument.
         moe = dict(experts_implementation="grouped_mm") if getattr(AutoConfig.from_pretrained(name), "num_local_experts", 0) else {}
         self.model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation="sdpa", **moe, **(dict(device_map="auto") if many else {})).eval()
+        short_blocks(self.model)
         if torch.cuda.is_available() and not many:
             self.model.cuda()
         self.dev = self.model.get_input_embeddings().weight.device
