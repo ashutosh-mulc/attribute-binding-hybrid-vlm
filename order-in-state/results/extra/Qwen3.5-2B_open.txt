@@ -1,0 +1,16 @@
+Qwen3.5-2B open float32 | pairs 200 | FOLLOWS both words (86%) | usual signal 2.49
+  usual       signal +1.00 [+1.00,+1.00]  lean +0.01 [-0.03,+0.06]  first  90%  last  92%  both  86%
+  exch S      signal -0.68 [-0.70,-0.65]  lean +0.14 [+0.09,+0.18]  first  16%  last  14%  both   6%
+  reset kept  signal +0.11 [+0.10,+0.13]  lean +0.18 [+0.16,+0.21]  first  36%  last  90%  both  25%
+  reset free  signal -0.00 [-0.01,+0.00]  lean +0.60 [+0.55,+0.66]  first   5%  last  96%  both   2%
+  foreign     signal +1.00 [+0.99,+1.01]  lean -0.03 [-0.07,+0.01]  first  92%  last  90%  both  86%
+  cut A       signal +0.85 [+0.83,+0.87]  lean +0.00 [-0.04,+0.04]  first  88%  last  92%  both  86%
+  EXCESS marks: -0.05 [-0.06,-0.03] EXCESS
+  EXCESS marks, question's state recomputed: -0.17 [-0.18,-0.15] EXCESS
+  FOREIGN restores
+  SENTENCES usual, asked for first: first image 44, second image 1, tie 5
+  SENTENCES usual, asked for last: first image 0, second image 44, tie 6
+  SENTENCES reset free, asked for first: first image 10, second image 36, tie 4
+  SENTENCES reset free, asked for last: first image 8, second image 32, tie 10
+  SENTENCES foreign, asked for first: first image 44, second image 2, tie 4
+  SENTENCES foreign, asked for last: first image 1, second image 42, tie 7

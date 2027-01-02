@@ -442,3 +442,20 @@ Length 1536: 301 of 800 questions done, no errors.
 - **Mamba-2 (Granite, Nemotron): changed.** The plain code of transformers fills every input up to blocks of 256 tokens. Our inputs have 30 to 96, so most of the work was padding. `cached.py` and `family.py` now use blocks of 64, which is the same sum cut differently. Granite 4.0-H 1B on a CPU: 64 answers within 0.00004 logits. With blocks of 256 one pair was finished when the run was stopped after 280 seconds, loading included. With blocks of 64 two pairs took 176 seconds. GPU times are not measured yet.
 - **DeltaNet (Qwen3.5, Olmo Hybrid): cause of the rounding on the A6000 found.** `flash-linear-attention` multiplies in the format tf32 on A6000 and H100, which keeps about three digits. A T4 has no tf32, so it agreed there and not on the A6000 (2e-03). Two settings should turn it off: `TRITON_F32_DEFAULT=ieee` and `FLA_TRIL_PRECISION=ieee`. Found by reading the code of version 0.6.2, not tested on an A6000 yet. Until then the plain version stays.
 - **conv1d:** the package must be compiled. Its share of the time is being measured on a T4 (notebook `ois-fast-kernels`).
+
+## 2 January 2027, 21:25: Qwen3.5 2B complete (T1, T2, T3). Files in `results/extra/`. Not in the paper yet
+
+**T2, length, 100 pairs, the same at every length.**
+
+| Tokens | usual signal | both right, usual | reset, question's state kept | reset, recomputed | unrelated state | shares S, A, P, Q | S, A, P, Q in logits |
+|---|---|---|---|---|---|---|---|
+| 96 | 0.85 | 92 % | 26 % | 9 % | 100 % | 66, 8, 4, 23 | 0.56, 0.06, 0.04, 0.19 |
+| 384 | 0.54 | 94 % | 69 % | 39 % | 96 % | 47, 17, 13, 22 | 0.25, 0.09, 0.07, 0.12 |
+| 1536 | 0.65 | 95 % | 84 % | 73 % | 93 % | 25, 13, 29, 29 | 0.16, 0.09, 0.19, 0.19 |
+
+- **L1 met** at all three lengths.
+- **L2 not met** at 1536 tokens. Positions carry 4 points more than the marks [0.7, 7.1], and so does the question's state [0.1, 7.4]. By the rule the paper limits "the marks carry the largest share" to shorter inputs.
+- **L3 not met, the opposite holds.** The lean to the later input after a reset is smaller at 1536 than at 96 tokens, -0.19 [-0.28, -0.10]. By the rule the paper does not name fading as the source of the default on paragraphs.
+- The marks' share falls by 40 points [37, 43] from 96 to 1536 tokens. The data do not show why.
+
+**T3, own sentences, 50 per row.** Asked for the first image, the model describes the first one 44 times in the usual pass (1 second, 5 ties), 10 times after a reset (36 second, 4 ties) and 44 times with an unrelated state (2 second, 4 ties). Asked for the last one: 44, 32 and 42 describe the second image.

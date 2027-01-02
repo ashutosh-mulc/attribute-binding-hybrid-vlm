@@ -1,0 +1,30 @@
+Qwen3.5-2B removal docci float32 | pairs 200 | FOLLOWS both words (100%) | usual signal 2.37
+  usual       signal +1.00 [+1.00,+1.00]  lean -0.26 [-0.28,-0.24]  first 100%  last 100%  both 100%
+  exch A      signal +0.89 [+0.88,+0.90]  lean -0.27 [-0.29,-0.26]  first 100%  last 100%  both 100%
+  cut A       signal +0.79 [+0.78,+0.80]  lean -0.22 [-0.24,-0.21]  first 100%  last 100%  both 100%
+  exch S      signal -0.84 [-0.85,-0.83]  lean +0.47 [+0.45,+0.48]  first   0%  last   2%  both   0%
+  reset kept  signal +0.01 [+0.01,+0.01]  lean +0.09 [+0.08,+0.10]  first  12%  last  94%  both   6%
+  reset free  signal -0.02 [-0.02,-0.01]  lean +0.27 [+0.25,+0.30]  first   0%  last 100%  both   0%
+  EXCESS attention: -0.16 [-0.17,-0.15] EXCESS
+  EXCESS marks: -0.07 [-0.08,-0.07] EXCESS
+  EXCESS marks, question's state recomputed: -0.10 [-0.10,-0.09] EXCESS
+Qwen3.5-2B removal squad float32 | pairs 200 | DOES NOT FOLLOW both words (54%) | usual signal 0.31
+  usual       signal +1.00 [+1.00,+1.00]  lean +0.88 [+0.77,+1.00]  first  55%  last  98%  both  54%
+  exch A      signal +0.90 [+0.88,+0.91]  lean +0.84 [+0.75,+0.95]  first  54%  last  98%  both  52%
+  cut A       signal +0.78 [+0.75,+0.80]  lean +0.97 [+0.87,+1.08]  first  38%  last  99%  both  36%
+  exch S      signal -0.24 [-0.28,-0.21]  lean +0.99 [+0.89,+1.10]  first   4%  last  88%  both   2%
+  reset kept  signal +0.24 [+0.22,+0.27]  lean +0.81 [+0.73,+0.90]  first  12%  last  98%  both  11%
+  reset free  signal +0.10 [+0.08,+0.13]  lean +1.53 [+1.38,+1.69]  first   4%  last  97%  both   2%
+  EXCESS attention: -0.17 [-0.19,-0.16] EXCESS
+  EXCESS marks: -0.13 [-0.15,-0.12] EXCESS
+  EXCESS marks, question's state recomputed: -0.27 [-0.30,-0.25] EXCESS
+Qwen3.5-2B removal mention float32 | pairs 200 | FOLLOWS both words (93%) | usual signal 0.84
+  usual       signal +1.00 [+1.00,+1.00]  lean +0.45 [+0.41,+0.50]  first  93%  last 100%  both  93%
+  exch A      signal +0.86 [+0.84,+0.87]  lean +0.42 [+0.38,+0.46]  first  90%  last 100%  both  90%
+  cut A       signal +0.79 [+0.77,+0.81]  lean +0.48 [+0.44,+0.53]  first  84%  last 100%  both  84%
+  exch S      signal -0.33 [-0.36,-0.29]  lean +0.51 [+0.46,+0.56]  first   0%  last  66%  both   0%
+  reset kept  signal +0.26 [+0.24,+0.28]  lean +0.36 [+0.34,+0.39]  first  28%  last  99%  both  27%
+  reset free  signal +0.18 [+0.16,+0.20]  lean +0.53 [+0.49,+0.57]  first   4%  last  97%  both   4%
+  EXCESS attention: -0.14 [-0.15,-0.13] EXCESS
+  EXCESS marks: -0.07 [-0.09,-0.06] EXCESS
+  EXCESS marks, question's state recomputed: -0.15 [-0.17,-0.13] EXCESS

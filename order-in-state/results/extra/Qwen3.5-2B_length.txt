@@ -1,0 +1,45 @@
+Qwen3.5-2B length 96 float32 | pairs 100 | FOLLOWS both words (92%) | usual signal 0.85
+  usual       signal +1.00 [+1.00,+1.00]  lean +0.44 [+0.38,+0.51]  first  92%  last 100%  both  92%
+  exch S      signal -0.31 [-0.36,-0.26]  lean +0.49 [+0.43,+0.56]  first   3%  last  65%  both   2%
+  exch A      signal +0.85 [+0.83,+0.87]  lean +0.40 [+0.34,+0.46]  first  91%  last 100%  both  91%
+  exch P      signal +0.91 [+0.89,+0.93]  lean +0.40 [+0.34,+0.46]  first  91%  last 100%  both  91%
+  exch Q      signal +0.55 [+0.50,+0.59]  lean -0.60 [-0.67,-0.53]  first 100%  last  44%  both  44%
+  reset kept  signal +0.25 [+0.22,+0.27]  lean +0.35 [+0.31,+0.40]  first  26%  last  99%  both  26%
+  reset free  signal +0.14 [+0.11,+0.17]  lean +0.48 [+0.42,+0.54]  first  11%  last  98%  both   9%
+  foreign     signal +0.94 [+0.91,+0.98]  lean +0.26 [+0.19,+0.33]  first 100%  last 100%  both 100%
+  cut A       signal +0.78 [+0.76,+0.81]  lean +0.46 [+0.40,+0.53]  first  80%  last 100%  both  80%
+  EXCESS attention: -0.14 [-0.16,-0.12] EXCESS
+  EXCESS marks: -0.10 [-0.12,-0.08] EXCESS
+  EXCESS marks, question's state recomputed: -0.20 [-0.23,-0.17] EXCESS
+  FOREIGN restores
+  SHARES S 66%  A 8%  P 4%  Q 23%
+Qwen3.5-2B length 384 float32 | pairs 100 | FOLLOWS both words (94%) | usual signal 0.54
+  usual       signal +1.00 [+1.00,+1.00]  lean +0.02 [-0.06,+0.10]  first  95%  last  99%  both  94%
+  exch S      signal +0.05 [+0.01,+0.10]  lean +0.27 [+0.21,+0.34]  first  33%  last  87%  both  26%
+  exch A      signal +0.66 [+0.63,+0.68]  lean +0.16 [+0.09,+0.23]  first  89%  last  96%  both  85%
+  exch P      signal +0.74 [+0.71,+0.76]  lean +0.09 [+0.01,+0.17]  first  86%  last  99%  both  85%
+  exch Q      signal +0.56 [+0.51,+0.61]  lean -0.79 [-0.86,-0.72]  first 100%  last  24%  both  24%
+  reset kept  signal +0.40 [+0.36,+0.43]  lean +0.16 [+0.10,+0.23]  first  72%  last  97%  both  69%
+  reset free  signal +0.34 [+0.30,+0.38]  lean +0.48 [+0.39,+0.58]  first  41%  last  98%  both  39%
+  foreign     signal +1.11 [+1.07,+1.15]  lean -0.14 [-0.23,-0.06]  first  98%  last  98%  both  96%
+  cut A       signal +0.54 [+0.50,+0.57]  lean +0.24 [+0.17,+0.32]  first  72%  last  99%  both  71%
+  EXCESS attention: -0.29 [-0.31,-0.27] EXCESS
+  EXCESS marks: -0.13 [-0.15,-0.11] EXCESS
+  EXCESS marks, question's state recomputed: -0.19 [-0.22,-0.15] EXCESS
+  FOREIGN restores
+  SHARES S 47%  A 17%  P 13%  Q 22%
+Qwen3.5-2B length 1536 float32 | pairs 100 | FOLLOWS both words (95%) | usual signal 0.65
+  usual       signal +1.00 [+1.00,+1.00]  lean +0.02 [-0.07,+0.11]  first  98%  last  97%  both  95%
+  exch S      signal +0.49 [+0.45,+0.53]  lean +0.36 [+0.28,+0.45]  first  63%  last  97%  both  60%
+  exch A      signal +0.73 [+0.71,+0.76]  lean +0.20 [+0.12,+0.26]  first  93%  last  96%  both  89%
+  exch P      signal +0.41 [+0.38,+0.45]  lean +0.01 [-0.08,+0.11]  first  74%  last  81%  both  56%
+  exch Q      signal +0.41 [+0.37,+0.46]  lean -0.77 [-0.87,-0.67]  first  98%  last  25%  both  23%
+  reset kept  signal +0.69 [+0.66,+0.73]  lean +0.16 [+0.09,+0.23]  first  88%  last  96%  both  84%
+  reset free  signal +0.67 [+0.64,+0.72]  lean +0.35 [+0.27,+0.43]  first  75%  last  98%  both  73%
+  foreign     signal +1.02 [+0.99,+1.05]  lean -0.16 [-0.24,-0.07]  first  98%  last  95%  both  93%
+  cut A       signal +0.68 [+0.66,+0.71]  lean +0.20 [+0.13,+0.28]  first  86%  last  97%  both  83%
+  EXCESS attention: -0.18 [-0.20,-0.17] EXCESS
+  EXCESS marks: -0.05 [-0.07,-0.03] EXCESS
+  EXCESS marks, question's state recomputed: -0.07 [-0.10,-0.04] EXCESS
+  FOREIGN restores
+  SHARES S 25%  A 13%  P 29%  Q 29%
