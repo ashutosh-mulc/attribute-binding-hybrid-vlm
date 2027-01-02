@@ -441,6 +441,10 @@ experiments cover. The theory was developed alongside the experiments, and Propo
 replace states by those of other inputs and do not test the repairs that serving systems apply. The edits locate what a model uses. They do not show that other training could
 not make it use other routes.
 
+\section*{Ethical Considerations}
+
+We use open models for inference only, public data and no human subjects (Appendix~\ref{app:data}). Our edits can make a model answer about the wrong input. They need access to the model's internal states, which users of a hosted model do not have. Systems that store and reuse states can make the same error without an attack, and the answer then still reads well. Questions about order are a cheap test for it.
+
 \paragraph{Release.} We plan to release the intervention code, run configurations, rule files, item lists, model revision
 identifiers and all per-item scores.
 
