@@ -1,7 +1,7 @@
-"""Text models of other families, see EXTRA.md (Other families): one route at a time, all combinations, longer inputs.
+"""Models of other families, see EXTRA.md (Other families): one route at a time, all combinations, longer inputs.
 
     hybrids without positions   nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (Mamba-2), allenai/Olmo-Hybrid-Instruct-DPO-7B (Gated DeltaNet), Granite 4.0-H
-    attention only              allenai/Olmo-3-7B-Instruct, the attention-only twin of Olmo Hybrid
+    attention only              allenai/Olmo-3-7B-Instruct, the attention-only twin of Olmo Hybrid. google/gemma-4-E4B-it, also on photographs
 
     python -m order_in_state.family --model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 --dtype float32
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
+from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoProcessor, AutoTokenizer, DynamicCache
 
 from . import real
 from .cache import resolve
@@ -31,28 +31,56 @@ HYBRID = tuple("usual" if not c else f"exch {c}" for c in CELLS) + ("reset kept"
 PLAIN = ("usual", "exch A", "exch P", "exch AP", "cut A", "cut A, exch P", "all closed")
 
 
+SOFT = 140        # tokens per photograph in Gemma 4: 121 for a square one, so that the whole prompt lies within its window of 512 tokens
+
+
+class Seg(list):
+    """Token ids of a block, with the photographs in it."""
+    pix = ()
+
+    def __add__(self, other):
+        out = Seg(list(self) + list(other)); out.pix = (*self.pix, *getattr(other, "pix", ())); return out
+
+
 class Blocks:
-    """A text model that is run block by block."""
+    """A model that is run block by block."""
 
     def __init__(self, name, dtype):
         name = resolve(name)
-        self.tok = AutoTokenizer.from_pretrained(name)
-        many = torch.cuda.device_count() > 1
-        self.model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation="sdpa", **(dict(device_map="auto") if many else {})).eval()
+        self.tok, self.sees = AutoTokenizer.from_pretrained(name), getattr(AutoConfig.from_pretrained(name), "vision_config", None) is not None
+        self.proc, self._pix, many = AutoProcessor.from_pretrained(name) if self.sees else None, {}, torch.cuda.device_count() > 1
+        self.model = (AutoModelForImageTextToText if self.sees else AutoModelForCausalLM).from_pretrained(name, dtype=dtype, **({} if self.sees else dict(attn_implementation="sdpa")), **(dict(device_map="auto") if many else {})).eval()
         if torch.cuda.is_available() and not many:
             self.model.cuda()
         self.dev = self.model.get_input_embeddings().weight.device
         self.kind = ["state" if hasattr(x, "recurrent_states") else "kv" if hasattr(x, "keys") else "none" for x in DynamicCache(config=self.model.config).layers]
-        types = getattr(self.model.config, "layer_types", None) or ["full_attention"] * len(self.kind)
+        cfg = self.model.config.get_text_config(); types = getattr(cfg, "layer_types", None) or ["full_attention"] * len(self.kind)
+        types = ["mlp" if m == "reuse" else t for t, m in zip(types, getattr(cfg, "kv_sharing_modes", None) or types)]      # Gemma 4: late layers use the entries of earlier ones
+        self.window = getattr(cfg, "sliding_window", None) if "sliding_attention" in types else None
         self.kind = ["none" if t in ("mlp", "moe") else k for t, k in zip(types, self.kind)]
-        self.recurrent, self.positions = "state" in self.kind, getattr(self.model.model, "rotary_emb", None) is not None
+        self.recurrent, self.positions = "state" in self.kind, any(n.endswith("rotary_emb") and "vision" not in n and "audio" not in n for n, _ in self.model.named_modules())
         assert not (self.recurrent and self.positions), "a hybrid with positions needs its own list of conditions"
-        print("layers", {k: self.kind.count(k) for k in set(self.kind)}, "| positions", self.positions, flush=True)
+        print("layers", {k: self.kind.count(k) for k in set(self.kind)}, "| positions", self.positions, "| window", self.window, flush=True)
 
     def ids(self, text):
         return self.tok(text, add_special_tokens=False).input_ids
 
+    def photo(self, im):
+        """Token ids and pixels of one photograph."""
+        if id(im) not in self._pix:
+            e = self.proc.image_processor(images=[im], max_soft_tokens=SOFT, return_tensors="pt"); t = self.proc
+            b = Seg(self.ids(t.boi_token + t.image_token * int(e["num_soft_tokens_per_image"][0]) + t.eoi_token)); b.pix = ((e["pixel_values"], e["image_position_ids"]),)
+            self._pix[id(im)] = b, im                                # keeping im keeps its id unique
+        return self._pix[id(im)][0]
+
     def blocks(self, it):
+        if it.images:
+            text = self.proc.apply_chat_template([dict(role="user", content=[dict(type="image")] * 2 + [dict(type="text", text=it.question)])], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+            pre, gap, post = text.split(self.proc.image_token)
+            assert post.startswith(gap), (pre, gap, post)            # what stands between the photographs also follows the second one
+            x = [self.photo(im) + self.ids(gap) for im in it.images]; a, b = (self.ids(t)[0] for t in it.answers)
+            assert len(x[0]) == len(x[1]) and a != b
+            return Seg(self.ids(pre)), x, Seg(self.ids(post[len(gap):])), (a, b)
         hole = "@@BODY@@"
         pre, post = self.tok.apply_chat_template([dict(role="user", content=hole)], tokenize=False, add_generation_prompt=True, enable_thinking=False).split(hole)
         gap = self.ids("\n\n")
@@ -60,7 +88,7 @@ class Blocks:
         assert a != b
         body = it.meta["ids"] if "ids" in it.meta else [self.ids(p)[: it.cut] for p in it.segments]
         assert len(body[0]) == len(body[1])
-        return self.ids(pre), [list(p) + gap for p in body], self.ids(it.question + post), (a, b)
+        return Seg(self.ids(pre)), [Seg(p) + gap for p in body], Seg(self.ids(it.question + post)), (a, b)
 
     def step(self, ids, kv=(), state=None, at=0):
         """Compute one block. kv: saved blocks it can attend to. state: the saved block whose final state it starts from. at: its first position."""
@@ -77,6 +105,9 @@ class Blocks:
                 layer.update(torch.cat([fit(s[l][0]) for s in kv], -2), torch.cat([fit(s[l][1]) for s in kv], -2))
                 past = layer.get_seq_length()
         pos = dict(position_ids=torch.arange(at, at + x.shape[1], device=self.dev)[None].expand(n, -1), attention_mask=torch.ones(n, past + x.shape[1], dtype=torch.long, device=self.dev)) if self.positions else {}
+        if getattr(ids, "pix", ()):
+            pos |= dict(pixel_values=torch.cat([v for v, _ in ids.pix]).to(self.dev, self.model.dtype), image_position_ids=torch.cat([i for _, i in ids.pix]).to(self.dev))
+        assert self.window is None or past + x.shape[1] <= self.window, "the prompt is longer than the attention window"
         out = self.model(input_ids=x, cache=cache, use_cache=True, logits_to_keep=1, **pos)
         save = [(y.conv_states[0].clone(), y.recurrent_states[0].clone()) if k == "state" else (y.keys[:, :, past:].clone(), y.values[:, :, past:].clone()) if k == "kv" else None for y, k in zip(cache.layers, self.kind)]
         return out.logits[:, -1].float(), save
@@ -161,7 +192,7 @@ def shares(js):
 
 def main():
     a = argparse.ArgumentParser(description="other families, see EXTRA.md")
-    a.add_argument("--model", required=True); a.add_argument("--data", nargs="*", default=["mention", "squad"]); a.add_argument("--lengths", nargs="*", type=int, default=list(LENGTHS))
+    a.add_argument("--model", required=True); a.add_argument("--data", nargs="*", default=["mention", "squad"], choices=["docci", "mention", "squad"]); a.add_argument("--lengths", nargs="*", type=int, default=list(LENGTHS))
     a.add_argument("--pairs", type=int, default=0, help="0 = as registered: 200, and 100 for the lengths"); a.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16"]); a.add_argument("--out", default="results_family")
     a = a.parse_args()
     run, size, lines = Blocks(a.model, getattr(torch, a.dtype)), a.model.rstrip("/").split("/")[-1], []
@@ -178,6 +209,8 @@ def main():
     if a.lengths:
         pairs, _ = long_pairs(run, a.pairs or 100, Path(real.ROOT) / "squad")
         for T in a.lengths:
+            if run.window and 2 * T + 100 > run.window:
+                print(f"length {T} skipped: longer than the attention window of {run.window} tokens"); continue
             one(f"length_{T}", long_items(pairs, T))
     print("==== SEND THIS TEXT ====\n" + "\n".join(lines))
 
