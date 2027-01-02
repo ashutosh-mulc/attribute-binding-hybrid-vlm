@@ -419,3 +419,20 @@ Still running: open question and paragraphs of 1536 tokens. Numbers below are fr
 
 - L1 met at 96 and 384. L2 met at 96 and 384, with a smaller share at 384. L3 needs 1536.
 - Not predicted: at 384 tokens a reset costs less. 39 % of the pairs are still right for both words, against 9 % at 96, and exchanged marks no longer reverse the answer. The statement that an input needs a past is weaker for longer paragraphs in this model. To be reported in the paper, after 1536 tokens and the 4B and 9B runs.
+
+## 2 January 2027, 16:15: open question (T3), Qwen3.5 2B, 200 pairs of photographs. Not in the paper yet
+
+Prompt: "Describe the first (last) image only, in one sentence." The score is the log-probability of the two human sentences, so there is no yes or no.
+
+| Setting | signal | *first* right | *last* right | both right |
+|---|---|---|---|---|
+| Usual | 1.00 | 90 % | 92 % | 86 % |
+| Marks exchanged | -0.68 [-0.70, -0.65] | 16 % | 14 % | 6 % |
+| Reset, question's state kept | 0.11 [0.10, 0.13] | 36 % | 90 % | 25 % |
+| Reset, recomputed | -0.00 [-0.01, 0.00] | 5 % | 96 % | 2 % |
+| State of an unrelated photograph | 1.00 [0.99, 1.01] | 92 % | 90 % | 86 % |
+| Attention removed | 0.85 [0.83, 0.87] | 88 % | 92 % | 86 % |
+
+All three parts of the prediction are met at 2B: at most 25 % of the signal is left after a reset, *first* prefers the second image on more than half of the pairs (64 and 95 %), and the unrelated state restores the signal. By the rule the finding does not depend on the yes or no format for this model. 4B and 9B are still to come.
+In its own sentences the model often describes the other image after a reset, and sometimes mixes both (a dog of one image with the water tower of the other). The count over all 100 sentences comes when the run ends.
+Length 1536: 301 of 800 questions done, no errors.
