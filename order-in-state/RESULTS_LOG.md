@@ -388,5 +388,5 @@ Figure 2 now shows test pair 337 (fire truck, wooden house), Figure 1 keeps pair
 - **Shared shift (W7).** Out of the main text. The appendix says that an earlier run on photographs was weaker and that nothing is claimed beyond drawn scenes.
 - **Readability (W8).** One name for one measure: order signal (mean of H) and lean. The statement of the theorem on unknown contents moved to the appendix.
 - **Also.** Wang et al. (ICLR 2025) cited, empty appendix heading gone, range of R2 explained, no explanation claimed for bare image tokens.
-- **Registered, not run yet:** removal, length (96, 384, 1536 tokens), open question and the attention-only control (`EXTRA.md`). Kaggle: 2B and 4B. H100: `run_extra.sh` for 9B and Qwen3-VL 8B.
+- **Registered, not run yet:** removal, length (96, 384, 1536 tokens), open question and the attention-only control (`EXTRA.md`). Kaggle: 2B and 4B (in the queue since 09:45). H100: `run_extra.sh` for 9B and Qwen3-VL 8B.
 
