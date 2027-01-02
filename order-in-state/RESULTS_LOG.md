@@ -403,3 +403,19 @@ Stored in `results/control/`, checked by `paper/make_control.py`. 200 pairs, *fi
 - **Granite 4.0-H Micro (Mamba-2)** follows both words on every pair. Exchanged marks -0.40 and -0.32, neither past 0.27 and 0.37, same past 0.43 and 0.48. The reset misses our limit of 0.10, as in Olmo Hybrid. All combinations of routes are missing for it: `run_family.sh granite` gives them. Granite Tiny came with 12 pairs only and is not used.
 - **Missing for the registered comparison of content scores:** `control_content.jsonl` of 4B and 9B on photographs.
 
+
+## 2 January 2027, 14:15: Qwen3.5 2B on Kaggle (`ois-extra-a`), read by EXTRA.md. Not in the paper yet
+
+Still running: open question and paragraphs of 1536 tokens. Numbers below are from the printed log, the result files come when the run ends.
+
+**T1, removal, 200 pairs.** Attention leaves less than its midpoint in every row: photographs -0.16 [-0.17, -0.15], phrase -0.14 [-0.15, -0.13], reader's question -0.17 (this row does not follow the words, 54 %). Marks, question's state kept: -0.07, -0.07, -0.13. So the extra cost is no property of marks. The paper already says so.
+
+**T2, length, 100 pairs.**
+
+| Tokens | usual, both right | exchanged marks | reset, question's state kept | reset, recomputed | unrelated state | attention removed | shares S, A, P, Q |
+|---|---|---|---|---|---|---|---|
+| 96 | 92 % | -0.31 (2 %) | 0.25 (26 %) | 0.14 (9 %) | 0.94 (100 %) | 0.78 (80 %) | 66, 8, 4, 23 |
+| 384 | 94 % | 0.05 (26 %) | 0.40 (69 %) | 0.34 (39 %) | 1.11 (96 %) | 0.54 (71 %) | 47, 17, 13, 22 |
+
+- L1 met at 96 and 384. L2 met at 96 and 384, with a smaller share at 384. L3 needs 1536.
+- Not predicted: at 384 tokens a reset costs less. 39 % of the pairs are still right for both words, against 9 % at 96, and exchanged marks no longer reverse the answer. The statement that an input needs a past is weaker for longer paragraphs in this model. To be reported in the paper, after 1536 tokens and the 4B and 9B runs.
