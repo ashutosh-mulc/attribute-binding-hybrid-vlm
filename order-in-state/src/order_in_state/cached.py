@@ -31,7 +31,9 @@ class Text:
         name = resolve(name)
         self.tok = AutoTokenizer.from_pretrained(name)
         many = torch.cuda.device_count() > 1
-        self.model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation="sdpa", **(dict(device_map="auto") if many else {})).eval()
+        # Mixture of experts (Granite 4.0-H Tiny, Small): the default reads a GPU value that torch 2.7.1 lacks, batched_mm copies weights for every token. Other models refuse the argument.
+        moe = dict(experts_implementation="grouped_mm") if getattr(AutoConfig.from_pretrained(name), "num_local_experts", 0) else {}
+        self.model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, attn_implementation="sdpa", **moe, **(dict(device_map="auto") if many else {})).eval()
         if torch.cuda.is_available() and not many:
             self.model.cuda()
         self.dev = self.model.get_input_embeddings().weight.device
