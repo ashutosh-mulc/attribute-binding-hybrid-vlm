@@ -76,6 +76,31 @@ for yy, s, head in lab:
 t += [r"\end{axis}", r"\end{tikzpicture}"]
 (G / "fig_shares.tex").write_text(HEAD + "\n".join(t) + "\n")
 
+# ---- Figure 1: the shares of two models on photographs as bands, 1 cm is 100 %
+def figure_one():
+    h, v = A["Q4B", "docci"], A["VL4B", "docci"]; S, Q, At, Po = (h["s"][k][0] for k in "SQAP"); VA, VP = v["s"]["A"][0], v["s"]["P"][0]
+    assert h["follows"] == v["follows"] == 100 and h["n"] == v["n"] == 200 and Po == 0 and S + Q + At == VA + VP == 100
+    photo = lambda x, y, f: (rf"\begin{{scope}}\clip[rounded corners=1.6pt] ({x-.5:.3f},{y-.36:.3f}) rectangle ({x+.5:.3f},{y+.36:.3f});\node[inner sep=0pt] at ({x},{y}) {{\includegraphics[width=1cm]{{figs/photos/{f}.jpg}}}};\end{{scope}}"
+                             rf"\draw[black!35,line width=.4pt,rounded corners=1.6pt] ({x-.5:.3f},{y-.36:.3f}) rectangle ({x+.5:.3f},{y+.36:.3f});")
+    def band(top, size, mid, col):
+        e, lo = size / 100, lambda y: y - size / 100
+        return (rf"\fill[{col}] (2.28,{top:.3f}) .. controls (2.62,{top:.3f}) and (2.52,{mid:.3f}) .. (2.90,{mid:.3f})--(5.45,{mid:.3f}) .. controls (5.83,{mid:.3f}) and (5.73,{top:.3f}) .. (6.07,{top:.3f})--(6.07,{lo(top):.3f})"
+                rf" .. controls (5.73,{lo(top):.3f}) and (5.83,{lo(mid):.3f}) .. (5.45,{lo(mid):.3f})--(2.90,{lo(mid):.3f}) .. controls (2.52,{lo(mid):.3f}) and (2.62,{lo(top):.3f}) .. (2.28,{lo(top):.3f})--cycle;")
+    big, small = r"\fontsize{7.8}{9}\selectfont\bfseries", r"\fontsize{7}{8}\selectfont"
+    text = lambda x, y, t, o="": rf"\node[inner sep=0pt{o}] at ({x},{y:.3f}) {{{t}}};"
+    def row(y, name, model):
+        o = [text(0, y + .60, big + " " + name, ",anchor=base west"), text(0, y + .30, small + " " + model, ",anchor=base west,text=black!60"), photo(.5, y - .16, "345_0"), photo(1.6, y - .16, "345_1")]
+        for k, x in ((1, .14), (2, 1.24)): o += [rf"\fill[black!85] ({x},{y+.06:.3f}) circle (.14);", text(x, y + .06, small + rf"\bfseries {k}", ",text=white")]
+        return o + [text(6.92, y + .30, small + " finds ``first''"), rf"\draw[okc,line width=1.3pt] (6.32,{y-.08:.3f})--(6.40,{y-.17:.3f})--(6.55,{y+.05:.3f});", text(7.10, y - .08, r"\fontsize{10.5}{11}\selectfont\bfseries 100\%", ",text=okc"), text(6.92, y - .44, small + " of pairs", ",text=black!60")]
+    o = [r"\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,text=black!85]", text(0, .38, big + " Both find the first image, but in different ways", ",anchor=base west")]
+    y = -.77; o += row(y, "Hybrid", "Qwen3.5 4B"); t = y + .50
+    o += [band(t, S, y + .82, "rstate"), band(t - S / 100, Q, y - .36, "rstate!45"), band(t - (S + Q) / 100, At, y - .72, "rattn"), text(4.175, y + .52, big + rf" inherited state {S}\%", ",text=white"), text(4.175, y + .18, small + " handed from image 1 to image 2", ",text=white"),
+          text(4.175, y - .21, small + rf" question's state {Q}\%"), text(4.175, y - .58, small + rf" attention {At}\%"), text(4.175, y - .93, small + rf" positions {Po}\%", ",text=black!60")]
+    o.append(r"\draw[black!15] (0,-1.94)--(7.65,-1.94);"); y = -2.86; o += row(y, "Attention only", "Qwen3-VL 4B"); t = y + .50
+    o += [band(t, VA, y + .62, "rattn"), band(t - VA / 100, VP, t - VA / 100, "rmute"), text(4.175, y + .205, big + rf" attention {VA}\%", ",text=white"), text(4.175, y - .66, small + rf" positions {VP}\%"), r"\end{tikzpicture}"]
+    (G / "fig_first.tex").write_text(HEAD + "%\n".join(o) + "%\n")
+figure_one()
+
 # ---- one route at a time
 B = {}
 for ln in L:

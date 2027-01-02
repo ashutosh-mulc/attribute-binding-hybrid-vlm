@@ -28,3 +28,5 @@ Group 1 is not the typical case. On photographs it holds 129 of 300 items and gr
 - Photographs: pairs 102, 106 (both answers turn), 103, 104 (one answer turns), 108 (borrowed state does not repair), 101 (own error).
 - Paragraphs: pairs 41, then 31 and 32, then 30, then 63. Pair 30 is the first of groups 2 and 3 and stands for group 3.
 - Code: `paper/make_examples.py`. An answer is yes if its log-odds are above 0.
+
+Changed on 2 January 2027: Figure 1 now shows the shares of the four routes for two models. Its two photographs (pair 345) are only examples, and no answer to this pair is shown any more.

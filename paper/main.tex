@@ -81,20 +81,9 @@ are told apart as well as together once they carry labels and one borrowed state
 
 \begin{figure}[t]
 \centering
-\resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=1.7mm]},font=\sffamily\scriptsize,
-  photo/.style={draw=black!45,line width=.4pt,inner sep=0pt},
-  tile/.style={draw=rstate,fill=rstate!18,line width=.9pt,rounded corners=1.5pt,inner sep=1.3pt},
-  none/.style={draw=black!45,densely dashed,rounded corners=1.5pt,minimum width=6.9mm,minimum height=5.4mm,inner sep=0pt,text=black!55}]
-\node[draw=black!30,fill=black!4,rounded corners=3pt,text width=8.85cm,inner sep=4.5pt,anchor=south west,align=left,font=\sffamily\footnotesize] at (0,1.12)
-  {Answer about the \textbf{first} image only. Does the image match this description: ``A white cat with patches of black fur is laying down on a dark blue couch.''?};
-\node at (3.24,.72) {image 1}; \node at (5.78,.72) {image 2};
-\node[text=rstate!85!black] at (2.02,.72) {state of}; \node[text=rstate!85!black] at (4.56,.72) {state of};
-\node at (7.48,.96) {model picks for}; \node at (7.02,.68) {\textbf{first}}; \node at (7.94,.68) {\textbf{last}}; \node[align=center] at (8.86,.80) {both\\[-1pt]right};
-\input{gen/fig_finding}
-\end{tikzpicture}}
-\caption{An image needs some past to be found as \emph{first}. Orange boxes show whose state an image starts from, $\varnothing$ is the state after the chat prefix. One test item with DOCCI photographs and the answers of Qwen3.5-4B. Last column: pairs right for both words, of 300.}
-\label{fig:edits}
+\input{gen/fig_first}
+\caption{Two models find the first image by different routes. Band width is the share of each route in the order signal (DOCCI photographs, 200 pairs). Example photographs.}
+\label{fig:first}
 \end{figure}
 
 A user who puts two charts into a prompt and asks about the first one relies on the model to know which chart came
@@ -106,7 +95,7 @@ models add a second memory. Most of their layers are recurrent layers, such as G
 Mamba-2 \citep{dao2024transformers}, which fold every token into a state of fixed size, and only a few keep a key and a
 value for every token. It is not obvious how such a model learns the order of its inputs.
 
-The possibilities can be listed. Order can reach the answer only through the state an input starts from, attention between the inputs, their positions, and the state the question starts from. If all four treat two inputs of equal length alike, exchanging the inputs changes nothing at the question, for any weights (Proposition~\ref{prop:routes}, Figure~\ref{fig:routes}). We edit the four routes in trained models and measure what happens to order words. Our contributions are:
+The possibilities can be listed. Order can reach the answer only through the state an input starts from, attention between the inputs, their positions, and the state the question starts from. If all four treat two inputs of equal length alike, exchanging the inputs changes nothing at the question, for any weights (Proposition~\ref{prop:routes}, Figure~\ref{fig:routes}). We edit the four routes in trained models and measure what happens to order words (Figure~\ref{fig:first}). Our contributions are:
 
 \begin{figure*}[t]
 \centering
@@ -225,7 +214,7 @@ trained model uses. Equal length holds for our images and the paragraphs of Sect
 We edit what an input starts from and leave the tokens, their order and the question as they are
 \citep{geva2023dissecting,zhang2024patching}. For Qwen3.5 the state is the matrix and the convolution buffer of every
 DeltaNet layer. Later tokens' keys and values are then computed from the edited state, while the entries that the first input
-has stored are not touched (Figure~\ref{fig:edits}).
+has stored are not touched (Figure~\ref{fig:routes}).
 
 A \textbf{reset} starts the second input from the state after the chat prefix, as a single input would. The question then starts from a state that lacks the first input as well, which Section~\ref{sec:people} avoids. To \textbf{replace} the state we use what something else leaves after the chat prefix: an unrelated image or paragraph, an average over many, a blank image,
 a line of text, the image delimiters alone, or an image without them. In an \textbf{exchange} each input starts from the state meant for the other, and we ask whether the order words follow
@@ -1013,7 +1002,7 @@ It is in the entries at 0.8B on both materials and at 4B on photographs. In the 
 
 Figures~\ref{fig:photos} and~\ref{fig:texts} show test items with the answers of Qwen3.5-4B, the largest model for which we stored every answer after a reset of the second input alone. An answer is \yes{} if \yes{} has the higher score.
 
-\paragraph{How the items were chosen.} We sort the 300 items of each kind into groups by the answers, before we look at any of them. The figures show the first items of each group in test order, two for the larger groups and one for the others. One pair is left out because it shows a toy of a protected film character, whose use the licence of the photograph does not settle. The items in Figures~\ref{fig:edits} and~\ref{fig:routes} were picked for short sentences and clear photographs. The one in Figure~\ref{fig:edits} is a clean case. All its answers are right or wrong as plain \yes{} and \no{}, which holds for 14\% of the pairs in a given order.
+\paragraph{How the items were chosen.} We sort the 300 items of each kind into groups by the answers, before we look at any of them. The figures show the first items of each group in test order, two for the larger groups and one for the others. One pair is left out because it shows a toy of a protected film character, whose use the licence of the photograph does not settle. The photographs in Figures~\ref{fig:first} and~\ref{fig:routes} were picked because they are clear.
 
 \paragraph{Two ways to fail.} We take the prompts on which both answers about \emph{first} are right in the usual state, with the pairs in both orders. After a reset the two kinds of input fail differently. On photographs the model answers as if asked about the second one on 272 of 552 prompts, and \yes{} to both sentences on 222. Of the others, on 30 it says \no{} to both, and on 28 it stays right. On paragraphs it says \yes{} to both phrases on 557 of 597 prompts, as if asked about either one. On paragraphs the other 40 turn both answers. Where it says \yes{} to both, the input in second place still has the higher score on 165 of 222 and 480 of 557 prompts. Our measure $H$ compares the two scores and counts such cases as picking the later input.
 
