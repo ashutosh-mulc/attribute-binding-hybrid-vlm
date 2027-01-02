@@ -138,8 +138,7 @@ Hybrid models interleave a few attention layers with many recurrent layers that 
 while a context is read and find that the effect reaches the answer through the KV cache, whereas exchanging the final
 state flips no answer. We ask about the order of two
 inputs. For vision, \citet{shin2026locating} finds that removing
-the visual KV rows of Qwen3.5-0.8B removes almost all of an image's benefit on reading tasks. Zeroing recurrent buffers
-damages behaviour that states from real contexts preserve \citep{dubovikov2026memory}, so we also use states of other inputs.
+the visual KV rows of Qwen3.5-0.8B removes almost all of an image's benefit on reading tasks. Zeroing a state can misrepresent what it holds, and \citet{dubovikov2026memory} recommend states from real contexts, so we also use states of other inputs.
 
 \paragraph{Order and reference.}
 Language models bind entities to attributes with identifiers, part of which encodes their order of appearance
