@@ -48,3 +48,24 @@ The stored runs already hold T1 for some rows, with the words *first* and *last*
 | Qwen3-VL 4B, reader's question | -0.20 | 0.05 | 0.40 | -0.35 |
 
 For Qwen3-VL the value with attention removed is the run with the inputs computed apart, which cuts attention and keeps the positions. For the same two words and the marks, the excess on the phrase question is -0.13 (0.8B) and -0.15 (2B), so as large as for attention. By the rule for the attention-only model the extra cost is read as a general property of removal. The runs add the other rows and do not decide this any more.
+
+## Other families, added on 2 January 2027 before the runs (`family.py`)
+
+So far the paper rests on Qwen3.5, one other Gated DeltaNet hybrid (Olmo Hybrid) and one attention-only Qwen model. Two text models of other families are added.
+
+- **Nemotron 3 Nano 4B** (NVIDIA): 21 Mamba-2 layers, 4 attention layers, no position embeddings. Another kind of recurrent layer.
+- **Olmo 3 7B Instruct** (Ai2): the attention-only model that Olmo Hybrid was built to be compared with. Its authors replaced the sliding-window attention layers of Olmo 3 by Gated DeltaNet layers and kept the rest of the recipe close. Olmo 3 has rotary positions.
+- **Olmo Hybrid 7B** is run again with the same conditions, since its attention was never removed.
+
+**Items.** The phrase question and the reader's question on SQuAD, 200 pairs, *first* and *last*, the same items as in the paper, and the length test of T2 (96, 384, 1536 tokens, 100 pairs).
+**Runs.** Hybrids: all combinations of marks, attention and question's state, marks removed (question's state kept and recomputed), state of an unrelated input (kept and recomputed), attention removed. Olmo 3: all combinations of attention and positions, attention removed with both settings of the positions, and everything closed, where Proposition 1 requires a signal of zero.
+**Seen before this text.** Two random models of four layers to test the code (whole reversal -1.00, everything closed 0.00, blocks equal to one pass), and one pair of paragraphs on Nemotron, which followed both words.
+
+**Predictions.**
+- F1. In every hybrid that follows the words the marks carry the largest share, and the state of an unrelated input (question's state kept) restores the signal by the rule of T2, L1.
+- F2. With marks removed and the question's state recomputed, both words lean to the later input (interval of the lean above 0).
+- F3. In Olmo 3 attention carries more than positions, and with attention removed the signal is below its midpoint.
+- F4. In every model removing attention costs more than its share (excess below 0).
+
+**Rule.** A model is read only on rows where it follows the words. If F1 holds for Nemotron on at least one of the two questions, the paper speaks of hybrid models with Gated DeltaNet and Mamba-2 layers, otherwise of Gated DeltaNet hybrids, also in the title. F2 to F4 are reported per row as met, not met or open.
+
